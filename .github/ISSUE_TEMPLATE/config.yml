@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Comunicar falha de segurança
+    url: mailto:douglas.cavasso@gmail.com
+    about: Não publique tokens, dados pessoais ou vulnerabilidades sensíveis em uma issue aberta.

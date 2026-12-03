@@ -1,0 +1,21 @@
+name: Sugerir melhoria
+description: Proponha uma ferramenta, dobra, aula ou melhoria de interface.
+title: "[Melhoria] "
+labels: [enhancement]
+body:
+  - type: textarea
+    id: objetivo
+    attributes:
+      label: Qual problema a melhoria resolve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposta
+    attributes:
+      label: Como deveria funcionar?
+    validations:
+      required: true
+  - type: textarea
+    id: pronto
+    attributes:
+      label: Como saberemos que está pronto?

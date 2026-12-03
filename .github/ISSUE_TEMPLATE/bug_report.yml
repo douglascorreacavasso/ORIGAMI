@@ -1,0 +1,29 @@
+name: Relatar erro
+description: Informe um problema no site, no aplicativo local ou em uma dobra.
+title: "[Erro] "
+labels: [bug]
+body:
+  - type: textarea
+    id: problema
+    attributes:
+      label: O que aconteceu?
+      description: Descreva o resultado observado e o resultado esperado.
+    validations:
+      required: true
+  - type: textarea
+    id: passos
+    attributes:
+      label: Como reproduzir
+      description: Liste o origami, o passo e as ações realizadas.
+    validations:
+      required: true
+  - type: input
+    id: ambiente
+    attributes:
+      label: Ambiente
+      description: Navegador, sistema operacional e versão site ou local.
+  - type: textarea
+    id: evidencias
+    attributes:
+      label: Imagens ou arquivos
+      description: Se possível, anexe capturas sem dados pessoais ou material protegido.
