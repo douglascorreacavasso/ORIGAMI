@@ -2,7 +2,7 @@
 
 **Desenvolvido por Douglas Corrêa Cavasso** · contato: douglas.cavasso@gmail.com
 
-[Abrir o site](https://douglascorreacavasso.github.io/origami-studio/) · [Baixar a versão local](download/OrigamiStudio_Computador.zip) · [Reportar problema](https://github.com/douglascorreacavasso/origami-studio/issues)
+[Abrir o site](https://douglascorreacavasso.github.io/ORIGAMI/) · [Baixar a versão local](download/OrigamiStudio_Computador.zip) · [Comparar motor × mãos nos 21 passos](feedback/barco21_maos/RELATORIO_BARCO_21_PASSOS_MOTOR_X_MAOS.html) · [Reportar problema](https://github.com/douglascorreacavasso/ORIGAMI/issues)
 
 > Status: versão pública experimental. As ferramentas principais funcionam, mas algumas formas 3D complexas — especialmente
 > certas etapas do Tsuru, tigela, torre, caixa, balão e come-come — ainda têm aproximações físicas documentadas.

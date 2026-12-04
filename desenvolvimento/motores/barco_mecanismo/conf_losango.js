@@ -1,0 +1,4 @@
+const M=require('./mec.js');const R=Math.PI/180,Q=M.B.quadros,FA=M.FA;
+function comp(P,Qk,rot){const por={};let m=0;P.forEach((p,i)=>{const d=Math.hypot(p[0]-Qk[i][0],p[1]-Qk[i][1],p[2]-Qk[i][2]);m=Math.max(m,d);});
+ const tipos={};FA.F.forEach((f,fi)=>{const nm=FA.papel[fi].lado+FA.papel[fi].tipo+(FA.papel[fi].dir||'');let mx=0;f.vs.forEach(v=>{mx=Math.max(mx,Math.hypot(P[v][0]-Qk[v][0],P[v][1]-Qk[v][1],P[v][2]-Qk[v][2]));});tipos[nm]=Math.max(tipos[nm]||0,+(mx*297).toFixed(0));});return {max_mm:+(m*297).toFixed(1),tipos};}
+for(const [ps,k] of [[177,0],[150,10],[120,20],[90,30],[47,37],[39,38]]){let P=M.pose(0,ps*R,{gap:0});let zmin=Math.min(...P.map(p=>p[2])),zq=Math.min(...Q[k].map(p=>p[2]));P=P.map(p=>[p[0],p[1],p[2]-zmin+zq]);console.log('psi',ps,'x quadro antigo',k,JSON.stringify(comp(P,Q[k])));}

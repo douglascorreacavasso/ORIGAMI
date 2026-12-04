@@ -1,0 +1,3 @@
+Relatório completo: RELATORIO_BARCO_21_PASSOS_MOTOR_X_MAOS.html
+Fonte das medidas: C:\Users\Douglas\Downloads\Criatividade e Absorver\OrigamiSimulator-V04-TESTE\tests\saida\barco21_tecido.json
+Imagens: 21 passos x 10 vistas x 2 versões = 420 SVGs.
