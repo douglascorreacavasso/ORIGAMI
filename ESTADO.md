@@ -1,6 +1,17 @@
 # Estado do projeto
 
-Atualizado em 03/12/2026.
+Atualizado em 06/12/2026.
+
+## Novo nesta versão (06/12)
+
+- aba Dobras redesenhada: o 3D fica sozinho; passo a passo e animação viraram uma lista só, com Animar no alto;
+- "Dobrar você mesmo" (estúdio 2D) em aba própria;
+- cores do papel em bolinhas; Detalhes (medidas, estatísticas, camadas, papel) e Arquivos (salvar, baixar, livro) recolhidos em balões;
+- varredura de textos e números repetidos no site inteiro;
+- saíram os botões do topo "mãos", "moldar" e "21 dobras auditadas" (os relatórios continuam em `feedback/`);
+- idioma pelo fuso horário, conserto do travamento em inglês, aula de português, modo aula pulsante e folha para recortar e colar.
+
+Detalhes no `CHANGELOG.md`.
 
 ## Pronto para avaliação
 
@@ -12,8 +23,6 @@ Atualizado em 03/12/2026.
 ## Em correção
 
 - continuidade física das malhas 2 a 21;
-- orientação da virada no passo 9 do roteiro das mãos, que faz os passos 10–21 herdarem uma grande divergência;
 - mecanismo tridimensional das etapas 20 e 21;
-- auditoria ampliada dos demais origamis.
-
-O relatório não usa mais “aprovado” como sinônimo de desenho visual plausível. Contrato geométrico e malha física aparecem separadamente.
+- Tsuru: virada e abertura das asas;
+- os textos dos passos ainda aparecem em português quando o site está em inglês.

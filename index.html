@@ -235,11 +235,13 @@ body.pp180 main.v2[data-v2="popup"]{--bh:0px}.ppLin.on{background:#16305a}
 #tutDica.on{opacity:1;transform:none;pointer-events:auto}#tutDica:before{content:"";position:absolute;left:-7px;bottom:12px;border:7px solid transparent;border-right-color:#fff;border-left:0}
 #tutDica button{position:absolute;right:6px;top:6px;border:0;background:none;font-size:14px;cursor:pointer;color:#475569}
 #tutCamada{position:fixed;inset:0;z-index:99995}
-.tutFoco{position:fixed;border-radius:10px;box-shadow:0 0 0 9999px rgba(2,6,23,.62);outline:3px solid #fbbf24;transition:all .25s;cursor:pointer}
+.tutFoco{position:fixed;border-radius:10px;box-shadow:0 0 0 9999px rgba(2,6,23,.62);outline:3px solid #dcae45;transition:all .25s;cursor:pointer;animation:tutPulso 1.8s ease-in-out infinite}
+.tutSeta{position:fixed;z-index:2;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#f4ead2;color:#40352b;font-size:25px;font-weight:800;box-shadow:0 4px 12px rgba(0,0,0,.35);animation:tutSeta 1.4s ease-in-out infinite;transform-origin:center}
+@keyframes tutPulso{50%{outline-width:6px;outline-color:#f0c968}}@keyframes tutSeta{50%{margin-left:7px}}
 .tutBalao{position:fixed;background:#fff;color:#0f172a;border-radius:14px;padding:14px 16px 12px;box-shadow:0 12px 32px rgba(0,0,0,.45);font-size:15px;line-height:1.45;transition:left .25s,top .25s}
 .tutBalao b{font-size:17px;display:block;margin:2px 26px 4px 0;color:#1d4ed8}.tutBalao p{margin:0 0 10px}
 .tutNum{font-size:12px;color:#64748b}.tutX{position:absolute;right:8px;top:8px;width:28px;height:28px;border-radius:50%;border:0;background:#f1f5f9;color:#334155;font-size:15px;cursor:pointer}.tutX:hover{background:#fee2e2;color:#b91c1c}
-.tutBts{display:flex;align-items:center;justify-content:space-between;gap:8px}.tutBts button{border:0;border-radius:8px;padding:7px 12px;font-size:14px;cursor:pointer;background:#e2e8f0;color:#0f172a}.tutBts button.prim{background:#2563eb;color:#fff}.tutBts button:disabled{opacity:.4;cursor:default}
+.tutBts{display:flex;align-items:center;justify-content:space-between;gap:8px}.tutBts button{border:0;border-radius:8px;padding:7px 12px;min-height:44px;font-size:14px;cursor:pointer;background:#e2e8f0;color:#0f172a}.tutBts button.prim{background:#2563eb;color:#fff}.tutBts button:disabled{opacity:.4;cursor:default}
 .tutPontos{display:flex;gap:4px}.tutPontos i{width:7px;height:7px;border-radius:50%;background:#cbd5e1}.tutPontos i.on{background:#2563eb}
 
 /* revisão 09/11 (Claude): menu Exportar no topo; busca não cobre o PT; telas baixas; botões antigos de vista fora do Voo */
@@ -248,14 +250,16 @@ body.pp180 main.v2[data-v2="popup"]{--bh:0px}.ppLin.on{background:#16305a}
 #expBarra.fechada #expMenu{display:none}#expMenu button{text-align:left;background:#13233d;color:#e2e8f0;border:1px solid #29406a;border-radius:7px;padding:8px 10px;font-size:13px;cursor:pointer}#expMenu button:hover{background:#1d3a66}
 #expMenu label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:#a8b5cc}#expMenu select{background:#0b1324;color:#e2e8f0;border:1px solid #29406a;border-radius:6px;padding:5px;font-size:13px}
 #expMenu .gravando,#expAbre.gravando{background:#b91c1c;border-color:#ef4444;animation:pisca 1s infinite}
-#buscaBox{overflow:hidden;min-width:0}#buscaBox input{min-width:0;width:100%}#idioma{flex:0 0 auto}#topo>*{flex-shrink:0}#topo #buscaBox,#topo #abas{flex-shrink:1}
+#buscaBox{overflow:hidden;min-width:0}#buscaBox input{min-width:0;width:100%}#idioma{flex:0 0 auto;min-width:44px;height:44px;border:1px solid #536783;border-radius:9px;background:#13233d;color:#e6edf7;font-weight:750;cursor:pointer}#topo>*{flex-shrink:0}#topo #buscaBox,#topo #abas{flex-shrink:1}
 @media(max-width:1440px){#buscaBox{flex-basis:120px;min-width:90px}#logo small{letter-spacing:2px}}
 @media(max-width:1280px){#buscaBox{display:none}}
 @media(max-height:900px){main.v2{grid-template-rows:minmax(0,1fr) min(var(--bh,300px),36vh)}}
 @media(max-height:760px){main.v2{grid-template-rows:minmax(0,1fr) min(var(--bh,300px),30vh)}}
 main.v2[data-v2="voo"] #palco #visoes{display:none}
 .vazioMsg{color:var(--tx2);font-size:13px;padding:12px;text-align:center}
-#tutBotao.noTopo{position:static;width:34px;height:34px;font-size:18px;border-width:1px;box-shadow:none;flex:0 0 auto}#tutDica{left:auto;right:180px;top:62px;bottom:auto}#tutDica:before{left:auto;right:auto;display:none}
+#tutBotao.noTopo{position:static;width:auto;min-width:44px;height:44px;padding:0 10px;font-size:18px;border-width:1px;box-shadow:none;flex:0 0 auto;display:flex;align-items:center;gap:6px}#tutBotao em{font:650 13px/1 system-ui;font-style:normal}#tutDica{left:auto;right:180px;top:62px;bottom:auto}#tutDica:before{left:auto;right:auto;display:none}
+@media(max-width:1120px){#tutBotao em{display:none}#tutBotao.noTopo{width:44px;padding:0;justify-content:center}}
+@media(prefers-reduced-motion:reduce){.tutFoco,.tutSeta{animation:none!important;transition:none!important}}
 main.v2[data-v2="fisica"] #palco #visoes{display:none}
 
 /* 09/11: título do palco em duas linhas passava por baixo dos botões Cima/Lado/Perspectiva */
@@ -267,6 +271,105 @@ main.v2[data-v2="fisica"] #palco #visoes{display:none}
 
 /* 10/11 noite: abas numa linha só (rolam de lado); antes quebravam e Imagem/Avião sumiam em 1366 px */
 #abas{flex-wrap:nowrap}
+
+/* 06/12 (doug): modo aula pulsante e botão de pular 3 passos no tutorial */
+#tutBotao.pulsa{background:#2563eb;color:#fff;border-color:#93c5fd;animation:tutBotaoPulsa 1.8s ease-in-out infinite}
+@keyframes tutBotaoPulsa{0%,100%{box-shadow:0 0 0 0 rgba(147,197,253,.75)}50%{box-shadow:0 0 0 9px rgba(147,197,253,0)}}
+.tutBts .tutPula{background:#fef3c7;color:#7c5a10;min-width:44px;font-size:18px;padding:4px 8px}
+@media (prefers-reduced-motion:reduce){#tutBotao.pulsa{animation:none;outline:3px solid #93c5fd}}
+/* 06/12 (Claude): TELA DE DOBRAS SEM REPETIÇÃO (pedido do doug com prints). 3D grande + um passo a passo ao lado; editor 2D numa aba;
+   detalhes e arquivos recolhidos. Montada por js/dobras_limpa.js. */
+main.v2[data-v2="dobrar"]{grid-template-columns:minmax(0,1fr) 380px!important;--bh:0px}
+main.v2[data-v2="dobrar"] #esq2,main.v2[data-v2="dobrar"] #baixo{display:none!important}
+main.v2[data-v2="dobrar"] #palco{grid-column:1;grid-row:1}
+main.v2[data-v2="dobrar"] #esq{display:none!important}
+main.v2[data-v2="dobrar"].dlEditor #esq{display:flex!important;grid-column:1;grid-row:1;margin:8px}
+main.v2[data-v2="dobrar"].dlEditor #palco{display:none}
+main.v2[data-v2="dobrar"] #lado{grid-column:2;grid-row:1;overflow:hidden;display:flex;flex-direction:column}
+main.v2[data-v2="dobrar"] .pag[data-a="dobrar"]:not([hidden]){display:flex;flex-direction:column;min-height:0;flex:1}
+main.v2[data-v2="dobrar"] .pag[data-a="dobrar"]>*:not(#dlPainel):not(#vaiVoo){display:none!important}
+main.v2[data-v2="dobrar"] #palcoTopo .voCab>b{display:none}
+#dlPainel{display:flex;flex-direction:column;gap:8px;min-height:0;flex:1}
+.dlAbas{display:flex;gap:4px;background:var(--f1,#0f1b2e);border:1px solid var(--bd,#1e3150);border-radius:10px;padding:3px}
+.dlAbas button{flex:1;border:0;background:transparent;color:inherit;border-radius:8px;padding:7px 6px;font-weight:600;cursor:pointer}
+.dlAbas button.on{background:#2563eb;color:#fff}
+.dlModelo label{display:flex;flex-direction:column;gap:3px;margin:0;font-size:12px;opacity:.95}
+.dlModelo select{width:100%}
+.dlCores{display:flex;gap:7px;align-items:center}
+.dlCor{width:20px;height:20px;border-radius:50%;border:2px solid rgba(255,255,255,.35);cursor:pointer;padding:0}
+.dlCor.on{outline:2px solid #fff;outline-offset:2px}
+.dlLinhas #edLin{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;opacity:.9}
+.dlLinhas #edLin .lnT{display:flex;align-items:center;gap:5px;border:0;padding:0}
+.dlLinhas #edLin .lnT i{width:16px;height:3px;display:inline-block}
+.dlLinhas #edLin .lnT b{margin-left:2px}
+.dlLinhas #edLin .lnT:nth-child(3){display:none}
+.dlAnim .bts{display:flex;gap:6px;margin:0}
+.dlAnim #play{flex:1.6;background:#2563eb;color:#fff;font-weight:700;font-size:15px;border:0;border-radius:9px;padding:9px}
+.dlAnim #ant,.dlAnim #prox{flex:1}
+.dlAnim label{display:block;font-size:11.5px;margin-top:4px;opacity:.85}
+.dlAnim label input{width:100%}
+.dlLista{list-style:none;margin:0;padding:0 2px 0 0;overflow:auto;flex:1;min-height:120px;border-top:1px solid var(--bd,#1e3150)}
+.dlP{display:grid;grid-template-columns:24px 64px minmax(0,1fr);gap:8px;align-items:start;padding:7px 4px;border-bottom:1px solid var(--bd,#1e3150);cursor:pointer;border-radius:6px}
+.dlP:hover{background:rgba(255,255,255,.04)}
+.dlP.on{background:rgba(37,99,235,.18);outline:1px solid #2563eb}
+.dlN{width:22px;height:22px;border-radius:50%;background:var(--f1,#0f1b2e);border:1px solid var(--bd,#1e3150);display:grid;place-items:center;font-size:11.5px;font-weight:700}
+.dlP.on .dlN{background:#2563eb;color:#fff;border-color:#2563eb}
+.dlP canvas{width:64px;height:40px;border-radius:5px}
+.dlT b{display:block;font-size:13px;line-height:1.25}
+.dlT small{display:flex;align-items:center;gap:5px;font-size:11px;opacity:.75;margin-top:2px}
+.dlT small i{width:12px;height:3px;display:inline-block}
+.dlT .dlM{background:#dc2626}.dlT .dlV{background:#2563eb}
+.dlTxt{display:none;font-size:12.5px;line-height:1.4;margin:4px 0 0;opacity:.95}
+.dlP.on .dlTxt{display:block}
+.dlRodape{display:flex;gap:6px}
+.dlPop{position:relative;flex:1}
+.dlPop>button{width:100%}
+.dlCaixa{position:absolute;bottom:calc(100% + 6px);left:0;width:340px;max-height:60vh;overflow:auto;background:var(--f0,#0b1527);border:1px solid var(--bd,#1e3150);border-radius:10px;padding:10px 12px;box-shadow:0 10px 30px rgba(0,0,0,.45);z-index:50}
+.dlPop:last-child .dlCaixa{left:auto;right:0}
+.dlCaixa[hidden]{display:none}
+.dlSec h4{margin:6px 0 4px;font-size:12.5px;opacity:.8;text-transform:uppercase;letter-spacing:.04em}
+.dlSec #edEst>span:nth-child(1),.dlSec #edEst>b:nth-child(2){display:none}
+#dlArq{display:flex;flex-direction:column;gap:6px}
+#dlArq button{width:100%;text-align:left}
+.dlMed{display:none;font-size:11.5px;opacity:.75;margin:3px 0 0}
+.dlP.on .dlMed:not(:empty){display:block}
+main.v2[data-v2="dobrar"] #palcoTopo .voCab{background:transparent;border:0;box-shadow:none;justify-content:flex-end}
+main.v2[data-v2="dobrar"] #palcoTopo{pointer-events:none}
+main.v2[data-v2="dobrar"] #palcoTopo button{pointer-events:auto}
+.dlSec #edEst>span:nth-child(7),.dlSec #edEst>b:nth-child(8){display:none}
+.dlSec #edCam .ppLin>span.cinza:first-child{display:none}
+.dlSec #edCam .ppLin{display:flex!important;gap:8px;align-items:center;padding:4px 0}
+.dlSec #edCam .ppLin i{width:12px;height:12px;border-radius:3px;flex:0 0 auto}
+.dlSec #edCam .ppLin small{margin-left:auto;opacity:.7}
+
+/* 06/12 (Claude): VARREDURA DE REPETIÇÕES no site inteiro (pedido do doug: "rastreie esses detalhes de duplicado redundante e retire").
+   Nada foi apagado do código: só deixa de aparecer o que já estava em outro lugar da mesma tela. */
+/* Pop-up: o cartão do passo mostrava a mesma frase duas vezes (no quadrinho e embaixo) */
+.psCard .ppTx{display:none}
+/* Simulação: "Sequência do Impacto" (sobre o 3D) repetia os "Estados da Simulação" de baixo */
+.smSeqBox{display:none!important}
+/* Manuais: a "Sequência de Páginas" de baixo repetia as "Miniaturas das Páginas"; e cada miniatura dizia o nome duas vezes */
+.mgBaixo{display:none!important}
+.mgMini>small{display:none}
+/* Modulares: o nível aparecia 3 vezes (subtítulo, etiqueta e número) e o tempo 2 vezes (esquerda e "Progresso"); o total 3 vezes */
+#mdChips .chip.ouro{display:none}
+.stats>div:has(#mdNv),.stats>div:has(#mdTempo){display:none}
+#mdTot{display:none}
+.mdTipo div>small:nth-of-type(2){display:none}
+/* painéis recolhidos (Máscaras: motor de áreas e de arestas): clique no título abre e fecha */
+.pn.recolhe>.tit{cursor:pointer}
+.pn.recolhe>.tit::before{content:"▸ ";opacity:.7}
+.pn.recolhe.aberto>.tit::before{content:"▾ "}
+.pn.recolhe:not(.aberto)>:not(.tit){display:none!important}
+.psCard:has(.ppTx) .psN{position:static;display:inline-grid;margin:0 0 4px}
+/* 06/12: o topo cortava as abas (Máscaras, Manuais, Galeria 3D, Imagem sumiam): a busca fica estreita e cresce ao clicar */
+#buscaBox{max-width:120px;transition:max-width .2s}
+#buscaBox:focus-within{max-width:340px}
+/* o nome do projeto no topo repetia o título de cada página; o "salvo às" vai para a dica do botão Salvar Projeto */
+#projInfo{display:none!important}
+/* 06/12 noite (Claude): na aba Dobras o botão Exportar entra no topo e empurrava a aba Imagem para fora; a busca encolhe ali */
+body:has(main[data-v2="dobrar"]) #buscaBox{max-width:64px}
+body:has(main[data-v2="dobrar"]) #buscaBox:focus-within{max-width:220px}
 
 </style>
 <script>/* js/api_estatica.js */
@@ -300,6 +403,61 @@ window.fetch=function(u,o){var url=typeof u==="string"?u:(u&&u.url)||"",cam=url.
     return f0(u,o);};
 window.apiEstatica={carregar:carregar,log:[]};
 }());
+
+</script>
+<script>/* js/i18n.js */
+// Idioma do Origami Studio (Codex, 06/12/2026).
+// Português para navegadores em português; inglês para os demais. A escolha
+// manual fica guardada apenas neste navegador. Também traduz conteúdo criado
+// depois pelos módulos do site (catálogo, pop-up, máscaras e simulador).
+(function(raiz,fabrica){var api=fabrica(raiz);if(typeof module!=="undefined"&&module.exports)module.exports=api;else raiz.OrigamiI18n=api;})(typeof globalThis!=="undefined"?globalThis:this,function(raiz){
+"use strict";
+var CHAVE="origami_idioma",idioma="pt-BR",observador=null,ocupado=false;
+var D={
+"Catálogo":"Catalog","Dobras":"Folds","Modulares":"Modular","Pop-up":"Pop-up","Simulação":"Simulation","Voo":"Flight","Manuais":"Manuals","Galeria 3D":"3D Gallery","Imagem":"Image","Avião":"Airplane",
+"DESIGN · SIMULA · ENSINA":"DESIGN · SIMULATE · LEARN","Buscar modelos, técnicas ou projetos...":"Search models, techniques or projects...","Buscar modelos":"Search models","Idioma":"Language","Projeto":"Project","Projeto atual":"Current project","Sem projeto":"No project","Salvar Projeto":"Save Project","Catálogo de Origamis":"Origami Catalog",
+"Site das mãos":"Hands-on folding","Site das mãos: dobrar a folha com o mouse (linha de dobra, seleção, puxar, giroscópio, medir)":"Hands-on folding: fold the sheet with the mouse (crease line, selection, pulling, view cube and measuring)","Moldar o barco":"Shape the boat","Moldar o barco com nós":"Shape the boat with control points","Manual":"Manual","Manual curto em documento":"Short document manual",
+"O catálogo mostra só modelos com geometria real. Padrões de dobra do acervo do Origami Simulator (autores creditados lá) abrem no simulador 3D.":"The catalog only shows models with real geometry. Crease patterns from the Origami Simulator collection (authors credited there) open in the 3D simulator.",
+"Padrão de dobras (2D)":"Crease pattern (2D)","Vermelho: montanha":"Red: mountain","Azul: vale":"Blue: valley","Cima":"Top","Lado":"Side","Perspectiva":"Perspective","Abrir e fechar":"Open and close","Tempo":"Time","Até":"Up to","Repetir":"Repeat","Arraste para girar · roda do mouse para aproximar · botão direito para mover":"Drag to rotate · mouse wheel to zoom · right button to pan",
+"Modelo":"Model","Material":"Material","Passo":"Step","Andamento da dobra":"Fold progress","◀ Anterior":"◀ Previous","▶ Animar":"▶ Animate","Próximo ▶":"Next ▶","Criar sua dobra":"Create your fold","Clique em \"Marcar\" e depois em dois pontos do papel, na vista de cima.":"Click “Mark”, then click two points on the paper in the top view.","Marcar dobra":"Mark fold","Trocar lado":"Switch side","Tipo":"Type","Vale (para cima)":"Valley (up)","Montanha (para baixo)":"Mountain (down)","Camadas":"Layers","Todas":"All","Só as de cima":"Top layers only","Dobrar":"Fold","Desfazer":"Undo","Papel novo":"New sheet",
+"Simular o voo deste avião":"Simulate this airplane's flight","Nenhum avião no projeto. Abra um avião no catálogo para simular o voo.":"There is no airplane in the project. Open one from the catalog to simulate its flight.","Avião do projeto":"Project airplane","Editar o formato na mesa":"Edit shape on the table","Lançamento":"Launch","Velocidade":"Speed","Ângulo":"Angle","Altura":"Height","Papel":"Paper","Ambiente":"Environment","Brisa":"Breeze","De onde vem":"Wind direction","Contra o voo":"Against the flight","A favor do voo":"With the flight","De lado":"From the side","De cima":"From above","De baixo":"From below","Sem brisa":"No breeze","Temperatura do ar":"Air temperature","Rajadas":"Gusts","Gravidade":"Gravity","Câmera":"Camera","Seguindo o avião":"Follow airplane","Livre":"Free","Lateral":"Side","Superior":"Top","Alvo de distância (m)":"Distance target (m)","Simular voo":"Simulate flight","▶ Ver voo":"▶ Watch flight","Salvar vídeo do voo":"Save flight video",
+"Modelo simplificado de planeio (sustentação, arrasto, vento e densidade do ar), com coeficientes estimados para cada dobra. A probabilidade vem de 200 lançamentos com pequenas variações.":"Simplified gliding model (lift, drag, wind and air density), with coefficients estimated for each fold. Probability comes from 200 launches with small variations.",
+"Nome":"Name","Remover nó":"Remove point","Diedro (asas levantadas)":"Dihedral (raised wings)","Profundor (borda de trás)":"Elevator (rear edge)","Quilha":"Fin","Lastro no bico":"Nose ballast","Medidas":"Measurements","Voar com este formato":"Fly with this shape","Salvar variação":"Save variation","Como dobrar e montar":"How to fold and assemble","Ver dobras em 3D":"View folds in 3D",
+"Sólido":"Solid","Tetraedro estrelado":"Stellated tetrahedron","Octaedro estrelado":"Stellated octahedron","Icosaedro estrelado":"Stellated icosahedron","Bipirâmide (9 peças)":"Bipyramid (9 pieces)","Estrela pentagonal (15 peças)":"Pentagonal star (15 pieces)","Cubo estrelado (36 peças)":"Stellated cube (36 pieces)","Bola de 90 Sonobe":"90-unit Sonobe ball","Geodésica de 120 peças":"120-piece geodesic","Geodésica de 270 peças":"270-piece geodesic","Estrela hexagonal (18 peças)":"Hexagonal star (18 pieces)","Geodésica de 480 peças":"480-piece geodesic","Tetraedro vazado (6 tábuas)":"Open tetrahedron (6 slats)","Octaedro vazado (12 tábuas)":"Open octahedron (12 slats)","Caixa decorativa (12 tábuas de 90°)":"Decorative box (12 90° slats)","Bipirâmide pentagonal vazada (15 tábuas)":"Open pentagonal bipyramid (15 slats)","Cuboctaedro vazado (24 tábuas)":"Open cuboctahedron (24 slats)","Icosaedro vazado (30 tábuas)":"Open icosahedron (30 slats)","Dodecaedro de 108° (30 tábuas)":"108° dodecahedron (30 slats)","Torre Eiffel de encaixe (12 peças com fendas)":"Slot-fit Eiffel Tower (12 pieces)","Lado da folha (mm)":"Sheet side (mm)","Módulos encaixados":"Connected units","◀ Tirar":"◀ Remove","▶ Montar":"▶ Assemble","Encaixar ▶":"Connect ▶","Ver a dobra do módulo":"View unit fold","Como encaixar":"How to connect",
+"Modelo pronto":"Ready-made model","↶ Desfazer":"↶ Undo","↷ Refazer":"↷ Redo","Abertura do livro":"Book opening","Avisos":"Warnings","Peças":"Pieces","Nós da peça":"Piece points","Editar nós da frente desta peça":"Edit this piece's front points","+ Nó":"+ Point","− Nó":"− Point","Curva":"Curve","Reta":"Straight","Mostrar os nós no 3D":"Show points in 3D","Adicionar forma":"Add shape","Com uma peça selecionada, a forma nasce colada nela. Sem seleção, nasce na página.":"With a piece selected, the new shape is attached to it. With no selection, it starts on the page.","Caixa":"Box","Redonda":"Round","Retângulo":"Rectangle","Círculo":"Circle","Semicírculo":"Semicircle","Arco":"Arch","Triângulo":"Triangle","Telhado":"Roof","Pentágono":"Pentagon","Hexágono":"Hexagon","Árvore":"Tree","Estrela":"Star","Borboleta":"Butterfly","Nuvem":"Cloud","Ameias":"Battlements","Coração":"Heart","Balão":"Balloon","Chama":"Flame","Bandeirinhas":"Pennants","Ondas":"Waves","Barco":"Boat","Vela":"Sail","Minhas formas":"My shapes","Desenhar sua forma":"Draw your shape","Ferramenta":"Tool","Clicar pontos":"Click points","Mão livre":"Freehand","Desfazer ponto":"Undo point","Limpar":"Clear","Colocar na página":"Place on page","Material da peça":"Piece material","Página (mm)":"Page (mm)","Largura (mm)":"Width (mm)","Molde":"Template","Passo a passo":"Step by step","Imprimir instruções":"Print instructions","Molde em tamanho real":"Full-size template",
+"Superfície":"Surface","Objeto":"Object","Massa (g)":"Mass (g)","Altura (m)":"Height (m)","Soltar objeto":"Drop object","Faixa dobrada: peso e vento":"Folded strip: weight and wind","Painéis":"Panels","Largura":"Width","Peso (g)":"Weight (g)","Painel":"Panel","Vento":"Wind","Direção":"Direction","Direita":"Right","Esquerda":"Left","Baixo":"Down","Limite (mm)":"Limit (mm)","Calcular":"Calculate","Quanto peso aguenta?":"How much weight can it hold?",
+"Modelos":"Models","Buscar padrão...":"Search pattern...","Dobra":"Fold","Plano":"Flat","Dobrado":"Folded","▶ Dobrar passo a passo":"▶ Fold step by step","Tempo (s)":"Time (s)","Repetir abrindo e fechando":"Repeat opening and closing","Reiniciar":"Restart","Recentralizar":"Recenter","Interação":"Interaction","Mouse":"Mouse","Girar a câmera":"Rotate camera","Puxar o papel":"Pull paper","Aparência":"Appearance","Mostrar":"Display","Cor do papel":"Paper color","Mapa de tensão":"Strain map","Frente":"Front","Verso":"Back","Vincos":"Creases","Montanhas":"Mountains","Vales":"Valleys","Linhas de painel":"Panel lines","Borda":"Edge","Física":"Physics","Dinâmico":"Dynamic","Estático":"Static","Rígido":"Rigid","Rigidez axial":"Axial stiffness","Rigidez das faces":"Face stiffness","Rigidez dos vincos":"Crease stiffness","Rigidez dos painéis":"Panel stiffness","Amortecimento":"Damping","Passos por quadro":"Steps per frame","Arquivo":"File","Importar SVG/FOLD":"Import SVG/FOLD","Exportar STL":"Export STL","Exportar OBJ":"Export OBJ","Exportar FOLD":"Export FOLD",
+"Origami por imagem":"Origami from image","Ler manual":"Read manual","Identificar origami":"Identify origami","Converter em modular":"Convert to modular","Imagem em pop-up":"Image to pop-up","Arraste as imagens aqui ou clique para escolher":"Drag images here or click to choose","Separar os quadros da página sozinho":"Automatically split page panels","Ou colunas":"Or columns","e linhas":"and rows","Meu origami":"My origami","Categoria":"Category","Tradicionais":"Traditional","Animais":"Animals","Flores":"Flowers","Aviões":"Airplanes","Geométricos":"Geometric","Bases":"Bases","Tipo de estrutura":"Structure type","Módulos triangulares (origami 3D)":"Triangular units (3D origami)","Gomos (como balão junino)":"Segments (like a paper lantern)","Poliedro Sonobe (kusudama)":"Sonobe polyhedron (kusudama)","Mosaico de módulos quadrados":"Square-unit mosaic","Altura (cm)":"Height (cm)","Cores":"Colors","Gomos":"Segments","Colunas do mosaico":"Mosaic columns","Módulo triangular":"Triangular unit","1/16 de A4 (grande)":"1/16 A4 (large)","1/32 de A4 (padrão)":"1/32 A4 (standard)","1/64 de A4 (pequeno)":"1/64 A4 (small)","Ler o manual":"Read manual","Prévia: arraste para girar.":"Preview: drag to rotate.","Adicionar um origami por manual":"Add an origami from a manual","Crie as dobras na aba Dobras (Folha livre) e dê nome aqui; escreva o texto de cada passo se quiser. O modelo entra no Catálogo. As imagens do manual ficam guardadas de referência: a leitura automática delas é o pedido STU-001.":"Create the folds in the Folds tab (Free sheet), name the model here, and optionally write each step. The model is added to the Catalog. Manual images are kept as reference; automatic reading is request STU-001.","Imagens do manual":"Manual images","Salvar no catálogo":"Save to catalog","Imprimir o manual":"Print manual",
+"Como usar esta página":"How to use this page","Primeira vez aqui? Clique no ? que eu te ensino!":"First time here? Click Tutorial and I will guide you!","Sair do tutorial (Esc)":"Exit tutorial (Esc)","Sair":"Exit","◀ Voltar":"◀ Back","Terminar ✓":"Finish ✓","Próximo ▶":"Next ▶","Ajuda":"Help","Tutorial":"Tutorial",
+"Oi! Eu vou te mostrar o site 😊":"Hi! I will show you around 😊","Aqui em cima ficam as salas do site. Cada palavra leva para um lugar diferente: dobrar, montar, voar, fazer pop-up... Clique numa delas quando quiser trocar de sala.":"The rooms of the site are up here. Each tab opens a different workspace: folding, assembly, flight, pop-up and more. Click one whenever you want to change rooms.",
+"Escolha o tipo de origami":"Choose an origami category","Aqui do lado ficam as famílias de origami: bichinhos, flores, aviões, modulares... Clique numa família para ver só ela.":"Origami families are listed here: animals, flowers, airplanes, modular models and more. Click a family to filter the catalog.","Os cartões dos origamis":"Origami cards","Cada cartão é um origami. As estrelinhas mostram se é fácil ou difícil. Clique em \"Abrir\" para começar a fazer o que você gostou.":"Each card is an origami model. Stars show its difficulty. Click “Open” to start the model you like.","Os detalhes":"Model details","Aqui aparece o origami que você escolheu: quantas peças, quanto tempo leva e que papel usar. O botão azul \"Começar projeto\" já te leva para dobrar.":"This area shows the selected model: number of pieces, estimated time and recommended paper. The blue “Start project” button takes you straight to folding.","Procurar pelo nome":"Search by name","Sabe o nome do origami? Escreva aqui, por exemplo \"barquinho\", e ele aparece.":"If you know the model's name, type it here—for example “boat”—and it will appear.","Dobrar com as mãos":"Fold with your hands","Abre o site das mãos: uma folha de papel que você dobra puxando com o mouse, como na mesa. Lá também tem o passo a passo com balões.":"Opens the hands-on workspace: pull a sheet with the mouse as if it were on a table. It also has its own guided tour.","O manual":"The manual","Abre o manual curto em documento, com os primeiros passos e os atalhos.":"Opens the short document manual with first steps and shortcuts.","Sempre que precisar":"Whenever you need help","Este botão com o ponto de interrogação fica em todas as páginas. Clique nele quando quiser que eu explique de novo. Até já! 👋":"The Tutorial button is always available. Click it whenever you want this explanation again. See you! 👋",
+"O papel visto de cima":"Paper from above","Este quadrado é o seu papel. Para dobrar, clique em dois pontos dele: a dobra passa pelos dois pontos.":"This square is your paper. To create a fold, click two points; the crease passes through them.","Que tipo de dobra?":"Which kind of fold?","\"Vale\" dobra para a frente, como um V. \"Montanha\" dobra para trás, como um telhado. Escolha antes de clicar no papel.":"A valley fold bends toward you like a V. A mountain fold bends away like a roof. Choose before clicking the paper.","O papel em 3D":"The paper in 3D","Aqui o papel aparece de verdade, em 3D. Arraste com o mouse para girar e use a rodinha para chegar mais perto.":"This is the live 3D paper. Drag to rotate and use the mouse wheel or pinch gesture to zoom.","Os passos":"The steps","Cada quadrinho é um passo da dobradura. Clique num passo para ver como fica. O botão \"Ver animação\" mostra tudo se dobrando sozinho.":"Each tile is one folding step. Click a step to inspect it. “Play animation” reproduces the complete fold.","Guardar o que você fez":"Save your work","📷 tira uma foto, 🖼 junta todos os passos numa imagem só (bom para imprimir) e 🎬 grava um vídeo da dobradura. Os arquivos vão para a pasta de downloads.":"📷 saves a picture, 🖼 joins the steps into a printable sheet, and 🎬 records the fold as a video. Files go to Downloads.","As informações":"Information","Aqui você vê o tamanho do papel e quantas dobras tem. Pode trocar o tipo de papel também.":"See paper size and fold count here. You can also change the paper type.","Conferir este modelo":"Check this model","Mede cada quadro de cada passo: papel esticando, cortado ou atravessando. Vermelho mostra o problema; clique na linha para ir ao passo.":"Checks every frame of every step for stretching, gaps and intersections. Red marks a problem; click a row to open that step.","Levar o molde para o computador":"Export the crease pattern","⬇ DXF (em milímetros, para AutoCAD e corte a laser), SVG (Inkscape) e FOLD (formato aberto de origami): o padrão de vincos até o passo que está na tela.":"Export the current crease pattern as DXF (millimeters), SVG (Inkscape) or FOLD (open origami format).","Os 7 axiomas":"The 7 axioms","Escolha um axioma, clique nos pontos e bordas que ele pede e aplique a dobra como vale ou montanha. É a matemática de toda dobra reta.":"Choose an axiom, select the requested points and edges, then apply it as a valley or mountain fold. These constructions describe every straight fold.","Giroscópio":"View cube","Clique numa face, aresta ou canto do cubo para olhar o modelo daquele lado.":"Click a face, edge or corner of the cube to view the model from that direction.",
+"Ver ou dobrar":"View or fold","\"👁 Ver em 3D\" mostra o modelo pronto. \"✏ Dobrar você mesmo\" abre o papel visto de cima para você fazer as dobras.":"\"👁 View in 3D\" shows the finished model. \"✏ Fold it yourself\" opens the paper seen from above so you can make the folds.","Animar":"Animate","\"▶ Animar\" mostra as dobras uma por uma no 3D. ◀ e ▶ andam um passo; a barra mostra o meio da dobra.":"\"▶ Animate\" plays the folds one by one in 3D. ◀ and ▶ move one step; the slider shows the middle of a fold.","O passo a passo":"Step by step","Cada linha é um passo: o desenho do papel, quantas camadas tem e o tipo de dobra (vermelho montanha, azul vale). Clique num passo para ir até ele.":"Each row is a step: a drawing of the paper, how many layers it has and the fold type (red mountain, blue valley). Click a step to go to it.","Cor do papel":"Paper color","Cada bolinha pinta o papel do 3D com uma cor.":"Each dot paints the 3D paper with a color.","Detalhes":"Details","Medidas, estatísticas, camadas e tipo de papel ficam guardados aqui. Clique para abrir; clique de novo ou fora para fechar.":"Measurements, statistics, layers and paper type are kept here. Click to open; click again or outside to close.","Arquivos":"Files","Baixar o arquivo do projeto, duplicar no catálogo, conferir o modelo e levar o molde em DXF, SVG ou FOLD.":"Download the project file, duplicate it in the catalog, check the model and take the crease pattern as DXF, SVG or FOLD.","Este botão \"🎓 Modo aula\" fica em todas as páginas. Clique nele quando quiser que eu explique de novo. Até já! 👋":"This \"🎓 Lesson mode\" button is on every page. Click it whenever you want this explanation again. See you! 👋","Ver em 3D":"View in 3D","Dobrar você mesmo":"Fold it yourself","Medidas":"Measurements","Camadas neste passo":"Layers at this step","Aula de inglês":"English lesson","Escolha Linha Montanha ou Vale e clique em dois pontos do papel: o papel dobra de verdade e o passo a passo ao lado acompanha. Para ver em 3D, clique em \"Ver em 3D\".":"Choose Mountain or Valley line and click two points on the paper: the paper really folds and the step list beside follows. To see it in 3D, click \"View in 3D\".",
+"As pecinhas":"The units","Origami modular é feito de várias pecinhas iguais que se encaixam. Aqui aparece quantas peças de cada cor você vai precisar.":"Modular origami uses many equal units that fit together. This area lists how many pieces of each color you need.","O modelo montado":"The assembled model","Este é o modelo pronto. Arraste para girar e ver de todos os lados.":"This is the assembled model. Drag it to inspect every side.","Como montar":"Assembly steps","Siga estes passos na ordem: eles mostram onde cada pecinha encaixa.":"Follow these steps in order; they show where each unit connects.","Guardar":"Save","📷 tira uma foto do modelo e 🎬 grava um vídeo girando em volta dele.":"📷 saves a model picture and 🎬 records a turntable video.",
+"Que tipo de livro?":"Which type of book?","\"Página apoiada\" é o cartão que abre até ficar em pé. \"Livro aberto · no meio\" é o livro grande, em que o desenho sai do meio para fora quando você abre.":"“Supported page” is a card that opens upright. “Open book · center” is a full book whose artwork rises from the middle.","O seu pop-up":"Your pop-up","Aqui você vê o pop-up em 3D. Arraste para girar e use a rodinha do mouse para chegar perto.":"Inspect the pop-up in 3D here. Drag to rotate and use the mouse wheel or pinch to zoom.","Arraste esta barrinha para abrir e fechar o livro devagar. O botão ▶ faz isso sozinho.":"Drag this slider to open and close the book slowly. The ▶ button plays it automatically.","As peças":"The pieces","Cada peça tem uma cor. Clique numa peça para mudar o tamanho, o lugar e a cor dela.":"Each piece has a color. Click it to change its size, position and color.","Um desenho vira pop-up":"Turn a drawing into a pop-up","Escolha um desenho do computador. Ele vira uma peça que sai do livro. Se não couber, o site avisa e arruma sozinho com \"Ajustar automaticamente\".":"Choose a drawing from your computer. It becomes a piece that rises from the book. If it does not fit, the site warns you and “Auto fit” can correct it.","Copiar um livro de verdade":"Copy a real book","Mande a foto de um livro pop-up e clique nos 4 cantos do livro. Se a foto estiver torta, tudo bem: o site descobre o ângulo. Para ajudar mais, clique em \"Marcar a dobra\".":"Load a pop-up book photo and click its four corners. A tilted photo is fine; the site estimates its perspective. Use “Mark fold” to provide more guidance.","O livro inteiro":"The complete book","Gostou da página? Clique em \"Guardar esta página no livro\". Cada página vira uma abinha. Depois \"Abrir o livro todo\" mostra uma página de cada vez, e 🎬 grava o livro em vídeo.":"When a page is ready, click “Save this page to the book”. Each page becomes a tab. “Open full book” then presents the pages in sequence, and 🎬 records the book.","📷 tira uma foto, 🖼 mostra a abertura em vários ângulos numa imagem só e 🎬 grava o pop-up abrindo. Você pode deixar a câmera girar enquanto grava.":"📷 saves a picture, 🖼 creates a multi-angle sheet, and 🎬 records the pop-up opening. The camera can rotate during recording.",
+"O que vai cair?":"What will fall?","Escolha o objeto que vai bater no origami: uma bolinha, uma pedra...":"Choose the object that will hit the origami, such as a ball or a stone.","Onde ele está":"Choose the surface","Escolha o chão: mesa, grama, areia... Cada um amortece de um jeito.":"Choose the ground: table, grass, sand and more. Each absorbs impact differently.","Começar":"Start","Clique aqui e veja o que acontece com o papel!":"Click here to see what happens to the paper.","O filme da batida":"Impact timeline","Estes quadros mostram a batida em câmera lenta, do começo ao fim.":"These frames show the impact in slow motion from start to finish.",
+"Escolha o avião":"Choose an airplane","Aqui ficam os aviões de papel. Clique num para ver como ele voa.":"Paper airplanes are listed here. Click one to test its flight.","Onde ele vai voar":"Choose the environment","Escolha o lugar: parque, praia, cidade... O vento muda em cada um.":"Choose a location such as a park, beach or city. Wind conditions change with it.","Voar!":"Fly!","Clique para jogar o avião. Ele voa sozinho, seguindo o vento e o peso do papel.":"Click to launch. The airplane follows the wind and paper weight.","Os números do voo":"Flight data","Aqui aparece a distância, a altura e quanto tempo ele ficou no ar.":"See distance, altitude and time in the air here.","Guardar o voo":"Save the flight","🎬 grava o voo inteiro em vídeo e 🖼 junta 6 momentos do voo numa imagem.":"🎬 records the whole flight and 🖼 combines six moments in one image.",
+"Escolha o modelo":"Choose a model","Diga qual origami vai ganhar um manual.":"Choose the origami that will receive a manual.","O jeito do manual":"Manual style","Escolha como as páginas ficam: com desenhos coloridos, simples para imprimir...":"Choose how pages look: colorful drawings, simple printing and more.","O livrinho":"The booklet","Aqui está o manual pronto, página por página. Use as setas para folhear.":"The finished manual is shown page by page. Use the arrows to browse.","Levar para casa":"Export","Clique para salvar o manual e imprimir.":"Click to save and print the manual.",
+"O que você quer?":"What do you want to do?","Escolha: ler um manual, descobrir qual origami é, transformar um objeto em origami modular ou um desenho em pop-up.":"Choose whether to read a manual, identify an origami, convert an object into modular origami, or turn a drawing into a pop-up.","Mande a imagem":"Load an image","Clique aqui ou arraste a foto para cá. Pode ser foto de celular, de site, torta, pequena ou grande.":"Click here or drag a photo into this area. Phone photos, web images, tilted, small or large images are accepted.","Página com vários quadros":"Page with multiple panels","Deixe isto ligado quando a imagem for uma página de manual: o site separa cada passo sozinho.":"Keep this enabled for a manual page; the site will split its steps automatically.","Os quadros achados":"Detected panels","Cada quadrinho é um pedaço da imagem. Se a ordem estiver errada, use as setinhas ◀ ▶ de cada um.":"Each tile is one detected image section. If the order is wrong, use its ◀ ▶ arrows.","Pronto, pode começar":"Start processing","Clique aqui e espere um pouquinho: o site dobra o papel por dentro para conferir tudo.":"Click here and wait while the site reconstructs the folds internally.","O resultado":"The result","Aqui aparece o que o site descobriu, e os botões para ver em 3D ou guardar no catálogo.":"See what the site found here, then open it in 3D or save it to the catalog.","A galeria 3D":"The 3D gallery","Aqui o papel é dobrado de verdade, com física. Arraste para girar e veja os vincos se fechando.":"The paper folds with physics here. Drag to rotate and watch the creases close.",
+"Abre o barquinho de 55 pontos: puxe os pontos para dar a forma final do barco e salve o molde.":"Opens the 55-point boat. Pull its control points to shape the final hull, then save the template.","Idioma do site":"Site language","O site escolhe português no Brasil e inglês nos outros idiomas. Clique em PT ou EN para trocar manualmente; a escolha fica guardada neste computador.":"The site chooses Portuguese for Portuguese-language computers and English for other languages. Click PT or EN to switch manually; the choice is saved on this computer.","Projeto e salvamento":"Project and saving","O nome do trabalho atual aparece aqui. Use Salvar Projeto para guardar as dobras, peças e ajustes antes de fechar o navegador.":"The current work name appears here. Use Save Project to keep folds, pieces and adjustments before closing the browser.","Arraste os nós rosa para mudar a asa; o outro lado acompanha. Duplo clique na borda cria um nó. Delete remove o nó.":"Drag the pink points to reshape the wing; the other side mirrors it. Double-click the edge to create a point. Delete removes it.","Arraste um nó para deformar. Duplo clique na linha cria um nó ali. Nó com curva mostra duas alças laranjas. Sem nó selecionado, Curva e Reta valem para a forma toda.":"Drag a point to reshape the piece. Double-click a line to add a point. A curved point shows two orange handles. With no point selected, Curve and Straight apply to the whole shape.","Clique para criar cada nó. Clique e arraste para fazer curva. Clique no primeiro nó para fechar.":"Click to create each point. Click and drag to make a curve. Click the first point to close the shape.","📷 tira uma foto e 🎬 grava a simulação em vídeo.":"📷 saves a picture and 🎬 records the simulation as a video.","Escolha um padrão":"Choose a pattern","Procure um padrão de vincos e clique nele. O arquivo aparece no simulador central sem apagar os outros projetos do catálogo.":"Search for a crease pattern and click it. It opens in the central simulator without deleting catalog projects.","Aqui o papel é dobrado de verdade, com física. Arraste para girar, use a roda para aproximar e observe cada vinco se fechando.":"The paper folds with physics here. Drag to rotate, use the wheel to zoom, and watch each crease close.","Controle a dobra":"Control the fold","Arraste a porcentagem ou use Plano, 25%, 50%, 75% e Dobrado. Assim você consegue parar exatamente onde uma camada começa a passar por outra.":"Drag the percentage or use Flat, 25%, 50%, 75% and Folded. This lets you stop exactly where one layer begins to cross another.","Câmera ou papel":"Camera or paper","Em Girar a câmera, o mouse muda o ponto de vista. Em Puxar o papel, você segura a malha para experimentar a resposta física.":"With Rotate camera, the mouse changes the viewpoint. With Pull paper, you grab the mesh to test its physical response.","Aparência e diagnóstico":"Appearance and diagnostics","Mostre o papel, os vincos, montanhas, vales e o mapa de tensão. O mapa ajuda a enxergar onde a malha está sendo forçada.":"Show the paper, creases, mountains, valleys and strain map. The map reveals where the mesh is being forced.","Levar o resultado":"Export the result","Importe SVG/FOLD ou exporte a forma como STL, OBJ e FOLD para continuar em outro programa.":"Import SVG/FOLD, or export the shape as STL, OBJ and FOLD to continue in another program.","Arraste com o mouse para girar e use a rodinha para chegar perto.":"Drag with the mouse to rotate and use the wheel to zoom.","Fechar":"Close","Origami Studio":"Origami Studio","Pop-up":"Pop-up","Material":"Material","Mouse":"Mouse","Solver":"Solver","mm":"mm","Bases":"Bases"
+};
+function normalizar(x){return String(x==null?"":x).replace(/\s+/g," ").trim();}
+function detectar(preferencias){preferencias=preferencias||{};/* 06/12: ?idioma=en ou ?idioma=pt no endereço manda (vale mais que a escolha guardada): para mandar o link em inglês e para os testes */try{var qs=preferencias.busca!==undefined?preferencias.busca:(raiz.location&&location.search)||"",mq=/[?&]idioma=(en|pt)/i.exec(qs);if(mq)return mq[1].toLowerCase()==="en"?"en":"pt-BR";}catch(e){}var salvo=preferencias.salvo;try{if(!salvo&&raiz.localStorage)salvo=localStorage.getItem(CHAVE);}catch(e){}if(salvo==="pt-BR"||salvo==="en")return salvo;
+/* 06/12 (doug: "quando abrir em um país diferente, muda a linguagem para inglês"): o país vem do fuso horário do computador. Fuso do
+   Brasil = português; fuso de outro país = inglês, mesmo com o navegador em português. Sem fuso conhecido, vale o idioma do navegador. */
+var fuso=preferencias.fuso;try{if(fuso===undefined&&raiz.Intl&&Intl.DateTimeFormat)fuso=Intl.DateTimeFormat().resolvedOptions().timeZone||"";}catch(e){fuso="";}
+if(fuso){var noBrasil=/^America\/(Sao_Paulo|Rio_Branco|Manaus|Cuiaba|Campo_Grande|Belem|Fortaleza|Recife|Bahia|Maceio|Araguaina|Santarem|Porto_Velho|Boa_Vista|Noronha|Eirunepe)$/i.test(fuso)||/^Brazil\//i.test(fuso);return noBrasil?"pt-BR":"en";}
+var ls=preferencias.linguas||(raiz.navigator&&(navigator.languages||[navigator.language]))||[];return ls.some(function(x){return /^pt(?:-|$)/i.test(x||"");})?"pt-BR":"en";}
+function lang(){return idioma;}
+function em(txt,alvo){if(alvo!=="en")return txt;var s=normalizar(txt),m=D[s];if(!m&&raiz.modoAula&&modoAula.PASSO_EN)m=modoAula.PASSO_EN[s];if(m)return m;var base=s.match(/^(.+):$/);if(base){var bt=em(base[1],"en");if(bt!==base[1])return bt+":";}var pref=s.match(/^([^A-Za-zÀ-ÿ0-9]+)(.+)$/);if(pref){var pt=em(pref[2],"en");if(pt!==pref[2])return pref[1]+pt;}var x=s.match(/^Passo (\d+)(?: de (\d+))?$/i);if(x)return "Step "+x[1]+(x[2]?" of "+x[2]:"");x=s.match(/^(\d+) páginas?$/i);if(x)return x[1]+(x[1]==="1"?" page":" pages");return txt;}
+function t(txt){return em(txt,idioma);}
+function traduzNo(no){if(idioma!=="en"||!no)return;if(no.nodeType===3){var pai=no.parentElement;if(!pai||/^(SCRIPT|STYLE|TEXTAREA|CODE|PRE)$/i.test(pai.tagName)||pai.isContentEditable)return;var bruto=no.nodeValue,ini=(bruto.match(/^\s*/)||[""])[0],fim=(bruto.match(/\s*$/)||[""])[0],novo=t(bruto);/* 06/12 (Claude): compara o texto FINAL; antes, palavra que fica igual em inglês ("Pop-up", "Material") com espaço em volta era regravada igual, o vigia via a mudança e regravava de novo, sem parar: o site em inglês travava ao abrir */if(novo!==bruto){var fin=ini+novo+fim;if(fin!==bruto)no.nodeValue=fin;}return;}if(no.nodeType!==1)return;["title","placeholder","aria-label","alt"].forEach(function(a){if(no.hasAttribute(a)){var v=no.getAttribute(a),n=t(v);if(n!==v)no.setAttribute(a,n);}});Array.prototype.forEach.call(no.childNodes,traduzNo);}
+function atualizarBotao(){var b=raiz.document&&document.getElementById("idioma");if(!b)return;b.textContent=idioma==="en"?"EN":"PT";b.title=idioma==="en"?"Language: English. Click for Português.":"Idioma: Português. Clique para English.";b.setAttribute("aria-label",b.title);b.onclick=function(){definir(idioma==="en"?"pt-BR":"en");};}
+function aplicar(){if(!raiz.document)return;document.documentElement.lang=idioma;document.documentElement.dataset.idioma=idioma;traduzNo(document.body);atualizarBotao();if(observador)observador.disconnect();observador=new MutationObserver(function(ms){if(ocupado)return;ocupado=true;try{ms.forEach(function(m){Array.prototype.forEach.call(m.addedNodes,traduzNo);if(m.type==="characterData")traduzNo(m.target);});}finally{ocupado=false;}});observador.observe(document.body,{subtree:true,childList:true,characterData:true});raiz.dispatchEvent(new CustomEvent("origami:idioma",{detail:{idioma:idioma}}));}
+function definir(novo){if(novo!=="pt-BR"&&novo!=="en")return;try{localStorage.setItem(CHAVE,novo);}catch(e){}idioma=novo;if(raiz.location&&location.reload)location.reload();}
+idioma=detectar();if(raiz.document){if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",aplicar);else setTimeout(aplicar,0);}
+return {lang:lang,t:t,em:em,aplicar:aplicar,definir:definir,detectar:detectar,dicionario:D};
+});
 
 </script>
 <script>/* js/entrada.js */
@@ -2293,11 +2451,9 @@ Object.defineProperties( THREE.OrbitControls.prototype, {
     <button data-a="fisica">Simulação</button><button data-a="voo">Voo</button><button data-a="manual">Manuais</button><button data-a="sim3d">Galeria 3D</button><button data-a="imagem">Imagem</button><button data-a="aviao" hidden>Avião</button>
   </nav>
   <label id="buscaBox"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15 15l6 6" stroke="currentColor" stroke-width="2"/></svg><input id="busca" placeholder="Buscar modelos, técnicas ou projetos..." aria-label="Buscar modelos"></label>
-  <span id="idioma" title="Idioma">PT</span>
+  <button id="idioma" type="button" title="Idioma" aria-label="Idioma">PT</button>
   <div id="projInfo" title="Projeto atual"><small>Projeto</small><b id="projNome">Sem projeto</b><small id="salvo"></small></div>
-  <a id="linkMaos" href="tecido.html" target="_blank" title="Site das mãos: dobrar a folha com o mouse (linha de dobra, seleção, puxar, giroscópio, medir)" style="display:inline-flex;align-items:center;gap:5px;padding:7px 11px;border-radius:8px;background:#e8f1ea;color:#24432c;font-weight:600;text-decoration:none;margin-right:6px">🖐 Site das mãos</a>
-  <a id="linkAuditoriaBarco" href="feedback/barco21_maos/RELATORIO_BARCO_21_PASSOS_MOTOR_X_MAOS.html" target="_blank" title="Comparar os 21 passos do motor com a dobra física feita no site das mãos" style="display:inline-flex;align-items:center;gap:5px;padding:7px 11px;border-radius:8px;background:#fff3d8;color:#5f4616;font-weight:700;text-decoration:none;margin-right:6px">⛵ Motor × mãos: 21 passos</a>
-  <a id="linkMoldar" href="modelar_nos.html" target="_blank" title="Moldar o barco com nós" style="display:inline-flex;align-items:center;gap:5px;padding:7px 11px;border-radius:8px;background:#eef0f7;color:#2a3150;font-weight:600;text-decoration:none;margin-right:6px">⛵ Moldar o barco</a><a id="botaoManualOS" href="MANUAL_ORIGAMI.docx" download title="Manual curto em documento" style="margin-left:8px;padding:7px 10px;border:1px solid rgba(255,255,255,.25);border-radius:9px;text-decoration:none;color:inherit;font-size:13px;white-space:nowrap">📘 Manual</a>
+  <a id="botaoManualOS" href="MANUAL_ORIGAMI.docx" download title="Manual curto em documento" style="margin-left:8px;padding:7px 10px;border:1px solid rgba(255,255,255,.25);border-radius:9px;text-decoration:none;color:inherit;font-size:13px;white-space:nowrap">📘 Manual</a>
   <button id="btSalvar" class="prim">Salvar Projeto</button>
 </header>
 <main class="p-catalogo">
@@ -3675,10 +3831,15 @@ var BARCO={proaX:.25,proaZ:.20,velaZ:.215,bordaX:.06,bordaZ:.145,fundoX:.145,mei
 var MALHA=(typeof BARCO_MALHA!=="undefined"&&BARCO_MALHA)||(typeof require!=="undefined"?(function(){try{return require("./barco_malha.js");}catch(e){return null;}})():null);
 // 19/11: passo 20 para no quadro que o doug marcou e o passo 21 parte dali (js/barco_malha_abre.js)
 if(MALHA&&!MALHA._abre19nov&&typeof require!=="undefined"){try{require("./barco_malha_abre.js")(MALHA);}catch(e){}}
-// 22/11: os passos 20 e 21 vêm do MECANISMO de painéis rígidos (js/barco_mecanismo.js): mesma estrutura (uv, tri, quadros, quadros2), papel sem
-// esticar e sem atravessar, passo 20 parando no barco aberto que o doug marcou e passo 21 abrindo o miolo por baixo. O antigo fica em MALHA_FISICA.
+// 22/11: o mecanismo de paineis rigidos foi uma tentativa para os passos 20 e
+// 21. A auditoria de 04/12 mostrou que ele tem 42 componentes separados, 8
+// triangulos degenerados, salto de 105,1 mm e fundo 74% tampado. Portanto nao
+// pode substituir silenciosamente a folha continua. Fica disponivel apenas
+// para experimento explicito (window.BARCO_USAR_MECANISMO_FRAGMENTADO=true ou
+// BARCO_USAR_MECANISMO_FRAGMENTADO=1 no Node); o site volta por padrao para
+// barco_malha.js + barco_malha_abre.js.
 var MALHA_FISICA=MALHA;
-(function(){var mec=(typeof BARCO_MECANISMO!=="undefined"&&BARCO_MECANISMO)||(typeof require!=="undefined"?(function(){try{return require("./barco_mecanismo.js");}catch(e){return null;}})():null);if(mec&&mec.quadros&&mec.quadros2)MALHA=mec;})();
+(function(){var usar=(typeof window!=="undefined"&&window.BARCO_USAR_MECANISMO_FRAGMENTADO===true)||(typeof process!=="undefined"&&process.env&&process.env.BARCO_USAR_MECANISMO_FRAGMENTADO==="1");if(!usar)return;var mec=(typeof BARCO_MECANISMO!=="undefined"&&BARCO_MECANISMO)||(typeof require!=="undefined"?(function(){try{return require("./barco_mecanismo.js");}catch(e){return null;}})():null);if(mec&&mec.quadros&&mec.quadros2)MALHA=mec;})();
 function poseBarcoMalha(u){var Q=MALHA.quadros,B0=.5-r2,cyF=.3;
     if(u<.25){var ua=sstep(u/.25),fi=ua*Math.PI/2,ty=(cyF-B0)*ua,reg=[];
         function emPe(p){var dx=p[0]-cx,dz=p[1]-B0;return [cx+dx,B0+ty+dz*Math.cos(fi),dz*Math.sin(fi)];}
@@ -4549,7 +4710,57 @@ setTimeout(function(){renderizar();O.abrir("catalogo");},200);
 }());
 
 </script>
-<script>/* js/popup3d.js */
+<script>/* js/folha_recorte.js */
+// FOLHA PARA RECORTAR E COLAR (Claude, 06/12/2026; um testador achou o pop-up carregado e sem instrução clara; pedido do doug: "um
+// papel separado: pega uma folha, faz um desenho assim, recorta assim, essa parte é a de colagem").
+// Abre uma página limpa, pronta para imprimir: o que você precisa, a legenda das linhas com desenhos (recortar, dobrar para dentro,
+// dobrar para fora, colar), os 5 passos curtos de sempre, o molde em tamanho real e, embaixo, os passos detalhados do modelo.
+// Uso: FolhaRecorte.abrir({titulo, svg (o molde), passos: [textos do modelo]})
+(function () {
+"use strict";
+function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;" }[c]; }); }
+function ingles() { return !!(window.OrigamiI18n && OrigamiI18n.lang() === "en"); }
+function L(pt, en) { return ingles() ? en : pt; }
+function tr(s) { return ingles() && window.OrigamiI18n ? OrigamiI18n.t(s) : s; }
+// desenhinho de cada tipo de linha
+function amostra(tipo) {
+  var linha = { marca: 'stroke="#cc0000" stroke-width="3"', recorte: 'stroke="#111" stroke-width="3"', vale: 'stroke="#2563eb" stroke-width="3" stroke-dasharray="9 6"', montanha: 'stroke="#dc2626" stroke-width="3" stroke-dasharray="12 4 2 4"' }[tipo];
+  if (tipo === "cola") return '<svg width="90" height="34" viewBox="0 0 90 34"><rect x="4" y="6" width="82" height="22" rx="3" fill="#c9c9c9" stroke="#888"/><text x="45" y="22" font-size="12" text-anchor="middle" fill="#333">' + esc(L("cola", "glue")) + '</text></svg>';
+  return '<svg width="90" height="34" viewBox="0 0 90 34"><line x1="4" y1="17" x2="86" y2="17" ' + linha + '/></svg>';
+}
+function abrir(o) {
+  o = o || {}; var w = window.open("", "_blank"); if (!w) { alert(L("O navegador bloqueou a janela nova. Permita janelas deste site e clique de novo.", "The browser blocked the new window. Allow pop-ups for this site and click again.")); return null; }
+  var titulo = o.titulo || L("Pop-up", "Pop-up"), passos = (o.passos || []).filter(Boolean);
+  var css = "body{font:16px/1.5 'Segoe UI',Arial,sans-serif;color:#222;margin:12mm;max-width:190mm}h1{font-size:24px;margin:0 0 4px}h2{font-size:18px;margin:18px 0 6px;border-bottom:2px solid #eee;padding-bottom:3px}" +
+    ".pre{display:flex;gap:14px;flex-wrap:wrap;font-size:17px}.pre span{background:#f5f1e8;border-radius:10px;padding:6px 12px}.leg{display:grid;grid-template-columns:100px 1fr;gap:6px 10px;align-items:center}" +
+    ".grandes{font-size:18px;padding-left:22px}.grandes li{margin:6px 0}.molde svg{width:100%;height:auto;border:1px dashed #bbb}.det{font-size:14px;color:#444}.det li{margin:3px 0}" +
+    ".bt{font:inherit;padding:8px 16px;border-radius:10px;border:1px solid #bbb;background:#fff;cursor:pointer}@media print{.bt{display:none}body{margin:8mm}h2{break-after:avoid}.molde{break-inside:avoid}}";
+  var h = "<!doctype html><html lang='" + (ingles() ? "en" : "pt-BR") + "'><meta charset='utf-8'><title>" + esc(L("Folha para recortar e colar", "Cut-and-glue sheet")) + " · " + esc(titulo) + "</title><style>" + css + "</style>" +
+    "<p><button class='bt' onclick='print()'>🖨 " + esc(L("Imprimir esta folha", "Print this sheet")) + "</button></p>" +
+    "<h1>✂ " + esc(tr(titulo)) + "</h1><div>" + esc(L("Folha para recortar e colar", "Cut-and-glue sheet")) + "</div>" +
+    "<h2>" + esc(L("Você vai precisar", "You will need")) + "</h2><div class='pre'><span>📄 " + esc(L("1 folha A4 (ou cartolina)", "1 A4 sheet (or card stock)")) + "</span><span>✂ " + esc(L("tesoura", "scissors")) + "</span><span>🧴 " + esc(L("cola", "glue")) + "</span><span>📏 " + esc(L("régua", "ruler")) + "</span></div>" +
+    "<h2>" + esc(L("As linhas do desenho", "The lines on the drawing")) + "</h2><div class='leg'>" +
+    amostra("recorte") + "<div><b>" + esc(L("Linha preta cheia: RECORTE", "Solid black line: CUT")) + "</b> " + esc(L("com a tesoura.", "with scissors.")) + "</div>" +
+    amostra("vale") + "<div><b>" + esc(L("Tracejado azul: DOBRE PARA DENTRO", "Blue dashes: FOLD INWARD")) + "</b> " + esc(L("(a dobra fica como um V).", "(the fold makes a V).")) + "</div>" +
+    amostra("montanha") + "<div><b>" + esc(L("Traço e ponto vermelho: DOBRE PARA FORA", "Red dash-dot: FOLD OUTWARD")) + "</b> " + esc(L("(a dobra fica como um telhado).", "(the fold makes a roof).")) + "</div>" +
+    amostra("cola") + "<div><b>" + esc(L("Parte cinza: COLA", "Gray part: GLUE")) + "</b> " + esc(L("só aqui vai cola.", "only here.")) + "</div>" +
+    amostra("marca") + "<div><b>" + esc(L("Linha vermelha cheia: MARCA NA PÁGINA", "Solid red line: MARK ON THE PAGE")) + "</b> " + esc(L("é onde a borda da peça encosta quando você cola (o número diz qual peça).", "is where the edge of the piece goes when you glue it (the number tells which piece).")) + "</div></div>" +
+    "<h2>" + esc(L("Faça assim", "Do it like this")) + "</h2><ol class='grandes'>" +
+    "<li>" + esc(L("Imprima esta folha. Sem impressora: copie o desenho do molde na sua folha, com régua, no mesmo tamanho.", "Print this sheet. No printer? Copy the template onto your sheet with a ruler, at the same size.")) + "</li>" +
+    "<li>" + esc(L("Recorte nas linhas pretas cheias. Não corte as tracejadas.", "Cut along the solid black lines. Do not cut the dashed ones.")) + "</li>" +
+    "<li>" + esc(L("Vinque as linhas tracejadas com a régua e dobre: azul para dentro, vermelho para fora.", "Crease the dashed lines with the ruler and fold: blue inward, red outward.")) + "</li>" +
+    "<li>" + esc(L("Passe cola só nas partes cinza e cole cada uma no lugar marcado.", "Put glue only on the gray parts and stick each one where it is marked.")) + "</li>" +
+    "<li>" + esc(L("Espere secar, feche o livro devagar e abra de novo: o desenho sobe.", "Let it dry, close the book slowly and open it again: the shape pops up.")) + "</li></ol>" +
+    "<h2>" + esc(L("Molde em tamanho real", "Full-size template")) + "</h2><div class='molde'>" + (o.svg || "<p>" + esc(L("(sem molde para este modelo)", "(no template for this model)")) + "</p>") + "</div>" +
+    (passos.length ? "<h2>" + esc(L("Detalhes deste modelo", "Details for this model")) + "</h2><ol class='det'>" + passos.map(function (t) { return "<li>" + esc(tr(t)) + "</li>"; }).join("") + "</ol>" : "") +
+    "</html>";
+  w.document.open(); w.document.write(h); w.document.close(); return w;
+}
+if (window.OrigamiI18n && OrigamiI18n.dicionario) OrigamiI18n.dicionario["Folha para recortar e colar"] = "Cut-and-glue sheet";
+window.FolhaRecorte = { abrir: abrir };
+})();
+
+</script><script>/* js/popup3d.js */
 // Editor de pop-up (Claude, 30/10, versão 2). Cada peça é um paralelogramo ou uma forma plana, e as peças se ligam umas às outras:
 // página (lombada), teto (teto de outra peça e parede), frente (degrau: frente de outra peça e chão), colada (plana, sobre outra peça).
 // Regra física: ao fechar e ao abrir tudo, nada pode sair do livro. Contornos usam nós com alças de curva (Bézier), como em programas vetoriais.
@@ -4903,7 +5114,7 @@ $("popMat").onchange=passos;$("popP").onchange=function(){st.P=+this.value;tudo(
 $("popMod").innerHTML=Object.keys(MODELOS).map(function(k){return '<option value="'+k+'">'+MODELOS[k].n+"</option>";}).join("");$("popMod").onchange=function(){carregar(this.value);};
 Array.prototype.forEach.call(document.querySelectorAll("#popFormas button"),function(b){b.onclick=function(){novo(b.getAttribute("data-f"),b.getAttribute("data-s"));};});
 $("popImp").onclick=function(){$("manTit").textContent="Pop-up: passo a passo";var d=$("cartoes");d.innerHTML="";Array.prototype.forEach.call($("popPassos").children,function(li,i){var k=document.createElement("div");k.className="cartao";k.textContent=(i+1)+". "+li.textContent;d.appendChild(k);});O.abrir("manual",true);setTimeout(function(){window.print();},200);};
-$("popImpM").onclick=function(){var w=window.open("","_blank");if(!w)return;w.document.write("<!doctype html><title>Molde em tamanho real</title><body style='margin:0'>"+moldeSVG()+"<script>print()<\/script>");w.document.close();};
+$("popImpM").onclick=function(){/* 06/12: folha separada e clara para recortar e colar */if(window.FolhaRecorte){var tt=document.getElementById("ppTit"),pp=Array.prototype.map.call(document.querySelectorAll("#popPassos li"),function(li){return li.textContent;});FolhaRecorte.abrir({titulo:(tt&&tt.textContent)||"Pop-up",passos:pp,svg:moldeSVG()});return;}var w=window.open("","_blank");if(!w)return;w.document.write("<!doctype html><title>Molde em tamanho real</title><body style='margin:0'>"+moldeSVG()+"<script>print()<\/script>");w.document.close();};
 $("popDesf").onclick=function(){voltar(hist,fut);};$("popRef").onclick=function(){voltar(fut,hist);};
 iniciarDes();iniciarNos();
 }());
@@ -7212,7 +7423,7 @@ function curva(){var c=$("ppCurva");if(!c)return;var g=c.getContext("2d"),W=c.wi
     g.strokeStyle="#3b82f6";g.lineWidth=2;g.beginPath();for(i=0;i<=60;i++){var t=i/60,fase=t<.5?t*2:2-t*2,a=mx*(1-Math.cos(Math.PI*fase))/2,x=30+(W-40)*t,y=H-20-(H-30)*a/180;i?g.lineTo(x,y):g.moveTo(x,y);}g.stroke();g.lineWidth=1;g.fillStyle="#cfd8e6";g.fillText("Ângulo (°) × Tempo (s): abre até "+mx+"° e fecha",34,12);}
 function trocarModo(m){modo=m;Array.prototype.forEach.call($("ppModos").children,function(b){b.classList.toggle("on",b.getAttribute("data-m")===m);});document.body.classList.toggle("ppSim",m==="sim");quadros();if(m==="instr")$("popImp").click();}
 TP.pagina("popup",{
- esq:function(c){c.innerHTML='<div class="volta" id="ppBread"></div><h1 id="ppTit"></h1><div class="sub">Projeto de Pop-up</div><p class="desc" id="ppDesc"></p><div class="bts2"><button class="prim" id="ppSalvar">☁ Salvar Projeto</button><button class="sec" id="ppMolde">⤓ Molde em tamanho real</button></div>'+
+ esq:function(c){c.innerHTML='<div class="volta" id="ppBread"></div><h1 id="ppTit"></h1><div class="sub">Projeto de Pop-up</div><p class="desc" id="ppDesc"></p><div class="bts2"><button class="prim" id="ppSalvar">☁ Salvar Projeto</button><button class="sec" id="ppMolde">✂ Folha para recortar e colar</button></div>'+
     '<div class="tabs" id="ppModos" style="margin:12px 0"><button data-m="projeto" class="on">Projeto</button><button data-m="sim">Simulação</button><button data-m="instr">Instruções</button></div>'+
     '<div class="pn ppSoProj"><div class="tit">Biblioteca de Pop-ups <span><a id="ppExp">Explorar ›</a></span></div><div class="tabs" id="ppFil"><button data-f="todos" class="on"></button><button data-f="arquitetura"></button><button data-f="natureza"></button><button data-f="cartoes"></button></div><div id="ppBib" class="ppGrade"></div></div>'+
     '<div class="pn ppSoSim"><div class="tit">Configurações da Simulação</div><div class="tit mini">Tipo de livro</div><div class="cenG" id="ppLivro"></div><div class="tit mini" style="margin-top:8px">Cenário</div><div class="cenG" id="ppCen"></div><div id="ppSimCfg"></div></div>';
@@ -7421,7 +7632,7 @@ function montar(){var esq=document.querySelector('#esq2 [data-p="popup"]'),dir=d
     Array.prototype.forEach.call(m.querySelectorAll("button"),function(b){b.onclick=function(){Array.prototype.forEach.call(m.querySelectorAll("button"),function(x){x.classList.toggle("on",x===b);});ligar(b.getAttribute("data-l")==="180");};});
     var p=el("div","p8So");p.innerHTML='<div class="pn"><div class="tit">Pop-up no meio do livro (180°)</div><label class="cond">Modelo pronto<select id="p8Mod">'+'<optgroup label="Dobra em V">'+Object.keys(P1.MODELOS).map(function(k){return '<option value="'+k+'">'+P1.MODELOS[k].n+"</option>";}).join("")+'</optgroup><optgroup label="Outros motores">'+Object.keys(PM.MODELOS).map(function(k){return '<option value="m:'+k+'">'+PM.MODELOS[k].n+"</option>";}).join("")+'</optgroup></select></label>'+
       '<div class="linha"><label>Página: largura (cm)<input id="p8W" type="number" value="20"></label><label>altura (cm)<input id="p8H" type="number" value="28"></label></div>'+
-      '<div class="tit mini" style="margin-top:8px">Peças</div><div id="p8Pecas"></div><div class="bts"><button id="p8NovoV">+ V central</button><button id="p8NovoVV">+ V sobre a peça</button><button id="p8NovaT">+ Tenda</button><button id="p8NovaTT">+ Tenda torta</button><button id="p8NovaF">+ Plataforma flutuante</button><button id="p8NovaA">+ Aba de puxar</button></div><div class="bts"><button id="p8Molde" class="prim">⎙ Molde com abas de cola e passo a passo</button></div><div class="bts"><button id="p8Ajus">⚙ Ajustar automaticamente</button><button id="p8Val">✔ Validar com todos os motores</button></div><div id="p8ValR" class="peq"></div></div>'+
+      '<div class="tit mini" style="margin-top:8px">Peças</div><div id="p8Pecas"></div><div class="bts"><button id="p8NovoV">+ V central</button><button id="p8NovoVV">+ V sobre a peça</button><button id="p8NovaT">+ Tenda</button><button id="p8NovaTT">+ Tenda torta</button><button id="p8NovaF">+ Plataforma flutuante</button><button id="p8NovaA">+ Aba de puxar</button></div><div class="bts"><button id="p8Molde" class="prim">✂ Folha para recortar e colar</button></div><div class="bts"><button id="p8Ajus">⚙ Ajustar automaticamente</button><button id="p8Val">✔ Validar com todos os motores</button></div><div id="p8ValR" class="peq"></div></div>'+
       '<div class="pn"><div class="tit">Desenho que vira pop-up</div><label class="cond">Altura na página (cm): <b id="p8AltV">15</b><input id="p8Alt" type="range" min="4" max="26" value="15"></label><label class="cond">Formato<select id="p8Forma"><option value="v">Figura de frente (V central)</option><option value="globo">Globo (camadas em V)</option></select></label><label class="sec" style="display:block;text-align:center;margin-top:6px">Escolher desenho<input id="p8Img" type="file" accept="image/*" hidden></label><p class="peq" id="p8Msg"></p><div class="bts"><button id="p8Mec">🧪 Testar mecanismos para este desenho</button></div><div id="p8MecR" class="peq"></div></div>'+
       '<div class="pn"><div class="tit">Ler foto de livro pop-up</div><div id="p8Fotos" class="lvAbas"></div><div class="bts"><label class="sec" style="display:inline-block;text-align:center;cursor:pointer">Escolher foto<input id="p8FotoArq" type="file" accept="image/*" hidden></label><button id="p8Outra" title="Mais uma foto do MESMO pop-up, de outro ângulo">+ Outra foto da mesma página</button></div><label class="cond" id="p8MesmaL" style="display:none"><input type="checkbox" id="p8Mesma" checked> Todas estas fotos são da <b>mesma página</b> (usar todas juntas)</label><canvas id="p8Foto" width="300" height="200" style="width:100%;margin-top:6px;cursor:crosshair;display:none"></canvas><p class="peq" id="p8FotoMsg">Mande a foto e clique nos 4 cantos do livro aberto. A foto pode estar torta e o livro meio aberto.</p><div class="bts"><button id="p8Auto" class="prim">🔎 Achar o livro sozinho</button></div><div class="bts"><button id="p8Dobra">Marcar a dobra</button><button id="p8Cont">Contornar a figura</button><button id="p8BaseB">Marcar a base</button></div><div class="bts"><button id="p8Ler" class="prim">Reproduzir a foto</button><button id="p8Limpa">Remarcar tudo</button></div></div>';
     esq.appendChild(p);
@@ -7434,7 +7645,7 @@ function montar(){var esq=document.querySelector('#esq2 [data-p="popup"]'),dir=d
     $("p8NovaA").onclick=function(){var id=++st.id;st.pecas.push({id:id,tipo:"aba",nome:"Aba "+id,x:9,y:-4,r:2,braco:7,ang:-80,curso:3,s:0,cor:0xf59e0b});st.sel=id;lista();props();desenhar();};
     $("p8NovaF").onclick=function(){var id=++st.id;st.pecas.push({id:id,tipo:"flutuante",nome:"Plataforma "+id,d:3,h:3,w:7,y0:-9,larg:7,perna:1.5,cor:0x38bdf8,corPerna:0x0e7490});st.sel=id;lista();desenhar();};
     $("p8NovaT").onclick=function(){var id=++st.id;st.pecas.push({id:id,tipo:"tenda",nome:"Tenda "+id,d:4,L:8,y0:-5,w:7,cor:0x65a30d});st.sel=id;lista();desenhar();};
-    $("p8Molde").onclick=function(){var w=window.open("","_blank");if(!w)return;var vs=st.pecas.filter(function(p){return !p.tipo||p.tipo==="V";}),mo=PM.moldeOutros(st.pecas),ps=(vs.length?P1.passosColagem(vs):[]).concat(mo.passos);w.document.write("<!doctype html><meta charset=utf-8><title>Molde e passo a passo</title><style>body{font-family:Segoe UI,Arial,sans-serif;margin:1cm}svg{width:100%;height:auto;border:1px solid #ccc}li{margin:.35em 0}</style><h2>"+esc(st.nomeModelo||"Pop-up de 180°")+"</h2><h3>Passo a passo da montagem</h3><ol>"+ps.map(function(t){return "<li>"+esc(t)+"</li>";}).join("")+"</ol><h3>Molde (tamanho real)</h3>"+(vs.length?P1.moldeSVG180(vs,st.livro):"")+(mo.svg?"<h3>Tendas e plataformas</h3>"+mo.svg:"")+"<p><button onclick='print()'>Imprimir</button></p>");w.document.close();};$("p8Val").onclick=validar;$("p8Mec").onclick=mecanismos;
+    $("p8Molde").onclick=function(){var vs=st.pecas.filter(function(p){return !p.tipo||p.tipo==="V";}),mo=PM.moldeOutros(st.pecas),ps=(vs.length?P1.passosColagem(vs):[]).concat(mo.passos);/* 06/12: folha separada e clara para recortar e colar (testador: "sem instrução clara") */if(window.FolhaRecorte){FolhaRecorte.abrir({titulo:st.nomeModelo||"Pop-up de 180°",passos:ps,svg:(vs.length?P1.moldeSVG180(vs,st.livro):"")+(mo.svg?mo.svg:"")});return;}var w=window.open("","_blank");if(!w)return;w.document.write("<!doctype html><meta charset=utf-8><title>Molde e passo a passo</title><style>body{font-family:Segoe UI,Arial,sans-serif;margin:1cm}svg{width:100%;height:auto;border:1px solid #ccc}li{margin:.35em 0}</style><h2>"+esc(st.nomeModelo||"Pop-up de 180°")+"</h2><h3>Passo a passo da montagem</h3><ol>"+ps.map(function(t){return "<li>"+esc(t)+"</li>";}).join("")+"</ol><h3>Molde (tamanho real)</h3>"+(vs.length?P1.moldeSVG180(vs,st.livro):"")+(mo.svg?"<h3>Tendas e plataformas</h3>"+mo.svg:"")+"<p><button onclick='print()'>Imprimir</button></p>");w.document.close();};$("p8Val").onclick=validar;$("p8Mec").onclick=mecanismos;
     $("p8Ajus").onclick=function(){st.pecas.forEach(function(p){p._tab=null;});var m2=PM.ajustar(st.pecas,st.livro);$("p8Msg").textContent=m2.length?m2.join(" "):"Nada a ajustar.";lista();desenhar();};
     $("p8Alt").oninput=function(){$("p8AltV").textContent=this.value;};$("p8Img").onchange=function(){if(this.files[0])daImagem(this.files[0],$("p8Forma").value);this.value="";};
     $("p8Ang").oninput=function(){if(st.anim)tocar();if(st.anim2){clearTimeout(st.anim2);st.anim2=null;}st.theta=+this.value;desenhar();};$("p8Play").onclick=tocar;
@@ -7607,21 +7818,23 @@ var PASSOS={
   ["#grade","Os cartões dos origamis","Cada cartão é um origami. As estrelinhas mostram se é fácil ou difícil. Clique em \"Abrir\" para começar a fazer o que você gostou."],
   ["#catDet","Os detalhes","Aqui aparece o origami que você escolheu: quantas peças, quanto tempo leva e que papel usar. O botão azul \"Começar projeto\" já te leva para dobrar."],
   ["#busca,#buscaBox","Procurar pelo nome","Sabe o nome do origami? Escreva aqui, por exemplo \"barquinho\", e ele aparece."],
-  ["#linkMaos","Dobrar com as mãos","Abre o site das mãos: uma folha de papel que você dobra puxando com o mouse, como na mesa. Lá também tem o passo a passo com balões."],
-  ["#linkMoldar","Moldar o barco","Abre o barquinho de 55 pontos: puxe os pontos para dar a forma final do barco e salve o molde."],
   ["#botaoManualOS","O manual","Abre o manual curto em documento, com os primeiros passos e os atalhos."],
-  ["#tutBotao","Sempre que precisar","Este botão com o ponto de interrogação fica em todas as páginas. Clique nele quando quiser que eu explique de novo. Até já! 👋"]],
+  ["#idioma","Idioma do site","O site escolhe português no Brasil e inglês nos outros idiomas. Clique em PT ou EN para trocar manualmente; a escolha fica guardada neste computador."],
+  ["#projInfo,#btSalvar","Projeto e salvamento","O nome do trabalho atual aparece aqui. Use Salvar Projeto para guardar as dobras, peças e ajustes antes de fechar o navegador."],
+  ["#tutBotao","Sempre que precisar","Este botão \"🎓 Modo aula\" fica em todas as páginas. Clique nele quando quiser que eu explique de novo. Até já! 👋"]],
  dobrar:[
-  ["#edCanvas,#padrao","O papel visto de cima","Este quadrado é o seu papel. Para dobrar, clique em dois pontos dele: a dobra passa pelos dois pontos."],
-  ["#edFer","Que tipo de dobra?","\"Vale\" dobra para a frente, como um V. \"Montanha\" dobra para trás, como um telhado. Escolha antes de clicar no papel."],
-  ["#palco","O papel em 3D","Aqui o papel aparece de verdade, em 3D. Arraste com o mouse para girar e use a rodinha para chegar mais perto."],
-  ["#edSeq","Os passos","Cada quadrinho é um passo da dobradura. Clique num passo para ver como fica. O botão \"Ver animação\" mostra tudo se dobrando sozinho."],
-  ["#expBarra","Guardar o que você fez","📷 tira uma foto, 🖼 junta todos os passos numa imagem só (bom para imprimir) e 🎬 grava um vídeo da dobradura. Os arquivos vão para a pasta de downloads."],
-  ["#edProp","As informações","Aqui você vê o tamanho do papel e quantas dobras tem. Pode trocar o tipo de papel também."],
-  ["#edConf","Conferir este modelo","Mede cada quadro de cada passo: papel esticando, cortado ou atravessando. Vermelho mostra o problema; clique na linha para ir ao passo."],
-  [".expVincos","Levar o molde para o computador","⬇ DXF (em milímetros, para AutoCAD e corte a laser), SVG (Inkscape) e FOLD (formato aberto de origami): o padrão de vincos até o passo que está na tela."],
-  ["#edFer [data-f=axioma]","Os 7 axiomas","Escolha um axioma, clique nos pontos e bordas que ele pede e aplique a dobra como vale ou montanha. É a matemática de toda dobra reta."],
-  [".giroscopioVista","Giroscópio","Clique numa face, aresta ou canto do cubo para olhar o modelo daquele lado."]],
+  ["#dlPainel .dlAbas", "Ver ou dobrar", "\"👁 Ver em 3D\" mostra o modelo pronto. \"✏ Dobrar você mesmo\" abre o papel visto de cima para você fazer as dobras."],
+  ["#palco", "O papel em 3D", "Aqui o papel aparece de verdade, em 3D. Arraste com o mouse para girar e use a rodinha para chegar mais perto."],
+  ["#dlAnim", "Animar", "\"▶ Animar\" mostra as dobras uma por uma no 3D. ◀ e ▶ andam um passo; a barra mostra o meio da dobra."],
+  ["#dlLista", "O passo a passo", "Cada linha é um passo: o desenho do papel, quantas camadas tem e o tipo de dobra (vermelho montanha, azul vale). Clique num passo para ir até ele."],
+  ["#dlCores", "Cor do papel", "Cada bolinha pinta o papel do 3D com uma cor."],
+  ["#dlDetBt", "Detalhes", "Medidas, estatísticas, camadas e tipo de papel ficam guardados aqui. Clique para abrir; clique de novo ou fora para fechar."],
+  ["#dlArqBt", "Arquivos", "Baixar o arquivo do projeto, duplicar no catálogo, conferir o modelo e levar o molde em DXF, SVG ou FOLD."],
+  ["#expBarra", "Guardar o que você fez", "📷 tira uma foto, 🖼 junta todos os passos numa imagem só (bom para imprimir) e 🎬 grava um vídeo da dobradura. Os arquivos vão para a pasta de downloads."],
+  ["#edCanvas,#padrao", "O papel visto de cima", "Este quadrado é o seu papel. Para dobrar, clique em dois pontos dele: a dobra passa pelos dois pontos."],
+  ["#edFer", "Que tipo de dobra?", "\"Vale\" dobra para a frente, como um V. \"Montanha\" dobra para trás, como um telhado. Escolha antes de clicar no papel."],
+  ["#edFer [data-f=axioma]", "Os 7 axiomas", "Escolha um axioma, clique nos pontos e bordas que ele pede e aplique a dobra como vale ou montanha. É a matemática de toda dobra reta."],
+  [".giroscopioVista", "Giroscópio", "Clique numa face, aresta ou canto do cubo para olhar o modelo daquele lado."]],
  modular:[
   ["#mdMods","As pecinhas","Origami modular é feito de várias pecinhas iguais que se encaixam. Aqui aparece quantas peças de cada cor você vai precisar."],
   ["#palco","O modelo montado","Este é o modelo pronto. Arraste para girar e ver de todos os lados."],
@@ -7661,25 +7874,32 @@ var PASSOS={
   ["#imBt","Pronto, pode começar","Clique aqui e espere um pouquinho: o site dobra o papel por dentro para conferir tudo."],
   ["#imRes","O resultado","Aqui aparece o que o site descobriu, e os botões para ver em 3D ou guardar no catálogo."]],
  sim3d:[
-  ["#palco","A galeria 3D","Aqui o papel é dobrado de verdade, com física. Arraste para girar e veja os vincos se fechando."]]};
-var cur=null,i=0;
+  ["#simEsq","Escolha um padrão","Procure um padrão de vincos e clique nele. O arquivo aparece no simulador central sem apagar os outros projetos do catálogo."],
+  ["#simFrame","A galeria 3D","Aqui o papel é dobrado de verdade, com física. Arraste para girar, use a roda para aproximar e observe cada vinco se fechando."],
+  ["#sdFold,#sdEt","Controle a dobra","Arraste a porcentagem ou use Plano, 25%, 50%, 75% e Dobrado. Assim você consegue parar exatamente onde uma camada começa a passar por outra."],
+  ["#sdCtl","Câmera ou papel","Em Girar a câmera, o mouse muda o ponto de vista. Em Puxar o papel, você segura a malha para experimentar a resposta física."],
+  ["#simDir details:nth-of-type(3)","Aparência e diagnóstico","Mostre o papel, os vincos, montanhas, vales e o mapa de tensão. O mapa ajuda a enxergar onde a malha está sendo forçada."],
+  ["#simDir details:last-of-type","Levar o resultado","Importe SVG/FOLD ou exporte a forma como STL, OBJ e FOLD para continuar em outro programa."]]};
+var cur=null,i=0;if(window.OrigamiI18n&&OrigamiI18n.dicionario){var DI=OrigamiI18n.dicionario;DI["Modo aula: como usar"]="Lesson mode: how to use";DI["Modo aula"]="Lesson mode";DI["Pular 3 passos"]="Skip 3 steps";}
+function tr(s){return window.OrigamiI18n?OrigamiI18n.t(s):s;}
 function pagina(){var v=function(id){var e=document.getElementById(id);return e&&e.offsetParent!==null;};if(v("imModos"))return "imagem";if(v("mgLivro")||v("mgSel"))return "manual";if(v("simFrame"))return "sim3d";if(v("catCentro")||v("grade")&&v("catFiltros"))return "catalogo";
     var m=document.querySelector("main"),d=m&&m.getAttribute("data-v2");if(d&&PASSOS[d])return d;var c=m?m.className:"";if(/manual/.test(c)&&v("mgLivro"))return "manual";if(/sim3d/.test(c))return "sim3d";if(/dobrar/.test(c))return "dobrar";return d||"catalogo";}
 function achar(sel){var l=sel.split(",");for(var k=0;k<l.length;k++){var e=document.querySelector(l[k]);if(e&&e.offsetParent!==null&&e.getBoundingClientRect().width>4)return e;}return null;}
 function iniciar(){var p=pagina(),lista=(PASSOS[p]||[]).filter(function(s){return achar(s[0]);});if(!lista.length)lista=[["#palco","Ajuda","Arraste com o mouse para girar e use a rodinha para chegar perto."]];cur=lista;i=0;mostrar();document.addEventListener("keydown",tecla,true);window.addEventListener("resize",mostrar);}
 function sair(){cur=null;var o=document.getElementById("tutCamada");if(o)o.remove();document.removeEventListener("keydown",tecla,true);window.removeEventListener("resize",mostrar);}
-function tecla(e){if(!cur)return;if(e.key==="Escape"){sair();e.preventDefault();}else if(e.key==="ArrowRight"){ir(1);e.preventDefault();}else if(e.key==="ArrowLeft"){ir(-1);e.preventDefault();}}
+function tecla(e){if(!cur)return;if(e.key==="Escape"){sair();e.preventDefault();}else if(e.key==="ArrowRight"){ir(1);e.preventDefault();}else if(e.key==="ArrowLeft"){ir(-1);e.preventDefault();}else if(e.key==="PageDown"){ir(3);e.preventDefault();}else if(e.key==="PageUp"){ir(-3);e.preventDefault();}}
 function ir(d){if(!cur)return;i+=d;if(i<0)i=0;if(i>=cur.length){sair();return;}mostrar();}
 function mostrar(){if(!cur)return;var s=cur[i],alvo=achar(s[0]),o=document.getElementById("tutCamada");if(!o){o=document.createElement("div");o.id="tutCamada";document.body.appendChild(o);}
     if(alvo&&alvo.scrollIntoView){var r0=alvo.getBoundingClientRect();if(r0.top<0||r0.bottom>innerHeight)alvo.scrollIntoView({block:"center"});}
     var r=alvo?alvo.getBoundingClientRect():{left:innerWidth/2-60,top:innerHeight/2-40,width:120,height:80},m=6,box={l:Math.max(4,r.left-m),t:Math.max(4,r.top-m),w:Math.min(innerWidth-8,r.width+2*m),h:Math.min(innerHeight-8,r.height+2*m)};
-    o.innerHTML='<div class="tutFoco" style="left:'+box.l+'px;top:'+box.t+'px;width:'+box.w+'px;height:'+box.h+'px"></div><div class="tutBalao" role="dialog" aria-label="Tutorial"><button class="tutX" title="Sair do tutorial (Esc)" aria-label="Sair">✕</button><div class="tutNum">'+(i+1)+' de '+cur.length+'</div><b>'+s[1]+'</b><p>'+s[2]+'</p><div class="tutBts"><button class="tutAnt"'+(i?"":" disabled")+'>◀ Voltar</button><span class="tutPontos">'+cur.map(function(_,k){return '<i class="'+(k===i?"on":"")+'"></i>';}).join("")+'</span><button class="tutProx prim">'+(i===cur.length-1?"Terminar ✓":"Próximo ▶")+'</button></div></div>';
+    var pelaEsquerda=box.l>58,setaL=pelaEsquerda?box.l-44:Math.min(innerWidth-40,box.l+box.w+10),setaT=Math.max(8,Math.min(innerHeight-40,box.t+box.h/2-18));
+    o.innerHTML='<div class="tutFoco" style="left:'+box.l+'px;top:'+box.t+'px;width:'+box.w+'px;height:'+box.h+'px"></div><div class="tutSeta" aria-hidden="true" style="left:'+setaL+'px;top:'+setaT+'px;transform:rotate('+(pelaEsquerda?0:180)+'deg)">➜</div><div class="tutBalao" role="dialog" aria-label="'+tr("Tutorial")+'"><button class="tutX" title="'+tr("Sair do tutorial (Esc)")+'" aria-label="'+tr("Sair")+'">✕</button><div class="tutNum">'+tr("Passo "+(i+1)+" de "+cur.length)+'</div><b>'+tr(s[1])+'</b><p>'+tr(s[2])+'</p><div class="tutBts"><button class="tutAnt"'+(i?"":" disabled")+'>'+tr("◀ Voltar")+'</button><span class="tutPontos">'+cur.map(function(_,k){return '<i class="'+(k===i?"on":"")+'"></i>';}).join("")+'</span>'+(i<cur.length-2?'<button class="tutPula" title="'+tr("Pular 3 passos")+'" aria-label="'+tr("Pular 3 passos")+'">⏩</button>':'')+'<button class="tutProx prim">'+tr(i===cur.length-1?"Terminar ✓":"Próximo ▶")+'</button></div></div>';
     var b=o.querySelector(".tutBalao"),bw=Math.min(340,innerWidth-24);b.style.width=bw+"px";var bh=b.offsetHeight,abaixo=box.t+box.h+bh+16<innerHeight,acima=box.t-bh-16>0,x=Math.max(12,Math.min(innerWidth-bw-12,box.l+box.w/2-bw/2)),y;
     if(abaixo)y=box.t+box.h+12;else if(acima)y=box.t-bh-12;else{y=Math.max(12,Math.min(innerHeight-bh-12,box.t+box.h/2-bh/2));x=box.l+box.w+12+bw<innerWidth?box.l+box.w+12:Math.max(12,box.l-bw-12);}b.style.left=x+"px";b.style.top=y+"px";b.classList.add(abaixo?"seta-cima":acima?"seta-baixo":"seta-lado");
-    o.querySelector(".tutX").onclick=sair;o.querySelector(".tutAnt").onclick=function(){ir(-1);};o.querySelector(".tutProx").onclick=function(){ir(1);};o.querySelector(".tutFoco").onclick=function(){ir(1);};}
-function botao(){if(document.getElementById("tutBotao"))return;var b=document.createElement("button");b.id="tutBotao";b.title="Como usar esta página";b.innerHTML='<span>?</span>';b.onclick=function(){if(cur)sair();else iniciar();};var topo=document.getElementById("topo"),id=document.getElementById("idioma");if(topo&&id){b.className="noTopo";topo.insertBefore(b,id);}else document.body.appendChild(b); /* no topo nunca cobre o conteúdo da página */
+    o.querySelector(".tutX").onclick=sair;o.querySelector(".tutAnt").onclick=function(){ir(-1);};o.querySelector(".tutProx").onclick=function(){ir(1);};var pu=o.querySelector(".tutPula");if(pu)pu.onclick=function(){ir(3);};o.querySelector(".tutFoco").onclick=function(){ir(1);};}
+function botao(){if(document.getElementById("tutBotao"))return;var b=document.createElement("button");b.id="tutBotao";b.title=tr("Como usar esta página");b.setAttribute("aria-label",b.title);b.innerHTML='<span>🎓</span><em>'+tr("Modo aula")+'</em>';b.classList.add("pulsa");/* 06/12 (doug): opção bem destacada e pulsante do modo aula que ensina a mexer no site; para de pulsar depois de aberta uma vez */try{if(localStorage.getItem("origami_aula_usada"))b.classList.remove("pulsa");}catch(e){}b.onclick=function(){if(cur)sair();else{iniciar();b.classList.remove("pulsa");try{localStorage.setItem("origami_aula_usada","1");}catch(e){}}};var topo=document.getElementById("topo"),id=document.getElementById("idioma");if(topo&&id){b.classList.add("noTopo");topo.insertBefore(b,id);}else document.body.appendChild(b); /* no topo nunca cobre o conteúdo da página */
     // primeira visita: um balãozinho pequeno chama para o tutorial
-    var visto=false;try{visto=!!localStorage.getItem("origami_tutorial_visto");}catch(e){}if(!visto){var d=document.createElement("div");d.id="tutDica";d.innerHTML='Primeira vez aqui? Clique no <b>?</b> que eu te ensino! <button aria-label="Fechar">✕</button>';document.body.appendChild(d);var fecha=function(){d.remove();try{localStorage.setItem("origami_tutorial_visto","1");}catch(e){}};d.querySelector("button").onclick=fecha;b.addEventListener("click",fecha);setTimeout(function(){if(d.parentNode)d.classList.add("on");},1500);}}
+    var visto=false;try{visto=!!localStorage.getItem("origami_tutorial_visto");}catch(e){}if(!visto){var d=document.createElement("div");d.id="tutDica";d.innerHTML=tr("Primeira vez aqui? Clique no ? que eu te ensino!")+' <button aria-label="'+tr("Fechar")+'">✕</button>';document.body.appendChild(d);var fecha=function(){d.remove();try{localStorage.setItem("origami_tutorial_visto","1");}catch(e){}};d.querySelector("button").onclick=fecha;b.addEventListener("click",fecha);setTimeout(function(){if(d.parentNode)d.classList.add("on");},1500);}}
 var t=setInterval(function(){if(document.getElementById("topo")){botao();clearInterval(t);}},300);
 window.tutorial={iniciar:iniciar,sair:sair,ir:ir,PASSOS:PASSOS,pagina:pagina};
 }());
@@ -8281,7 +8501,7 @@ var CSS='#aulaBt{background:#16a34a;color:#fff;border:0;border-radius:8px;height
 '@media (max-width:820px){.auPasso{grid-template-columns:1fr}.auOps{grid-template-columns:1fr}#aula header h2{font-size:1.05em}}';
 
 function montar(){if($("aula"))return;var s=el("style");s.textContent=CSS;document.head.appendChild(s);
-    var b=el("button");b.id="aulaBt";b.type="button";b.title="Modo Aula: passo a passo em português e inglês, vocabulário com voz, quiz e ficha para imprimir";b.textContent="🎓 Aula";b.onclick=abrir;
+    var b=el("button");b.id="aulaBt";b.type="button";b.title="Modo Aula: passo a passo em português e inglês, vocabulário com voz, quiz e ficha para imprimir";b.textContent="🗣 Inglês";b.onclick=abrir;
     var topo=$("topo"),ref=$("tutBotao")||$("idioma");if(topo&&ref)topo.insertBefore(b,ref);else if(topo)topo.appendChild(b);
     var a=el("div");a.id="aula";a.hidden=true;a.innerHTML='<header><h2>🎓 Modo Aula</h2><select id="auModelo" title="Modelo da aula"></select><nav id="auAbas">'+
         '<button data-a="passos">Passo a passo</button><button data-a="voc">Vocabulário</button><button data-a="quiz">Quiz</button><button data-a="prova">Prova por nível</button><button data-a="ficha">Ficha para imprimir</button><button data-a="plano">Plano de aula</button></nav>'+
@@ -8421,8 +8641,149 @@ function telaPlano(c){var d=el("div","auPlano");d.innerHTML=htmlPlano(false)+'<p
     $("auCopiar").onclick=function(){var t=d.innerText.replace(/📋 Copiar o plano.*$/s,"").trim();try{navigator.clipboard.writeText(t).then(function(){$("auCopMsg").textContent="Copiado. Cole no seu editor de texto.";});}catch(e){$("auCopMsg").textContent="Não consegui copiar; selecione o texto e copie.";}};}
 
 var t=setInterval(function(){if($("topo")&&O&&O.RECEITAS&&window.exportar){clearInterval(t);montar();}},400);
-window.modoAula={abrir:function(k){abrir();if(k&&k!==st.modelo){$("auModelo").value=k;carregarModelo(k);}},fechar:fechar,st:st,aba:function(a){st.aba=a;desenhar();},falar:falar,PASSO_EN:PASSO_EN,VOC:VOC,palavrasDoPasso:palavrasDoPasso,htmlFicha:htmlFicha,novoQuiz:novoQuiz};
+window.modoAula={abrir:function(k){abrir();if(k&&k!==st.modelo){$("auModelo").value=k;carregarModelo(k);}},fechar:fechar,st:st,aba:function(a){st.aba=a;desenhar();},falar:falar,PASSO_EN:PASSO_EN,NOME_EN:NOME_EN,VOC:VOC,palavrasDoPasso:palavrasDoPasso,htmlFicha:htmlFicha,novoQuiz:novoQuiz};
+if(window.OrigamiI18n)OrigamiI18n.aplicar();
 }());
+
+</script>
+<script>/* js/aula_portugues.js */
+// AULA DE PORTUGUÊS para quem abre o Origami fora do Brasil (Claude, 06/12/2026; pedido do doug: "quando abrir em um país diferente,
+// muda a linguagem para inglês e a aula vai ensinar português, até gírias baiana, nordestina, mineira, do sul").
+// Botão "🇧🇷 Learn Portuguese" no topo (em português aparece como "🇧🇷 Português e gírias"). Painel com 4 partes: palavras do origami
+// (as mesmas do Modo Aula, ao contrário: inglês -> português), frases de dobrar, gírias por região (Bahia, Nordeste, Minas, Sul, e os
+// nomes da pipa em cada canto do Brasil) e um quiz. Cada palavra em português tem 🔊 com a voz pt-BR do navegador. Tudo escrito aqui,
+// sem nada da internet. As palavras em português ficam dentro de <code> para o tradutor automático do site não mexer nelas.
+(function () {
+"use strict";
+function $(id) { return document.getElementById(id); }
+function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;" }[c]; }); }
+function ingles() { return window.OrigamiI18n ? OrigamiI18n.lang() === "en" : !/^pt/i.test(navigator.language || ""); }
+function L(en, pt) { return ingles() ? en : pt; }
+function falar(txt) {
+  if (window.modoAula && modoAula.falar) { modoAula.falar(txt, "pt-BR"); return; }
+  try { speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(txt); u.lang = "pt-BR"; u.rate = .9; var v = (speechSynthesis.getVoices() || []).filter(function (x) { return /^pt(-|_)BR/i.test(x.lang); })[0]; if (v) u.voice = v; speechSynthesis.speak(u); } catch (e) {}
+}
+var FRASES = [
+  ["Pegue uma folha de papel.", "Take a sheet of paper."], ["Dobre o papel ao meio.", "Fold the paper in half."], ["Desdobre e vire o papel.", "Unfold and turn the paper over."],
+  ["Leve o canto até o centro.", "Bring the corner to the center."], ["Passe o dedo para marcar bem o vinco.", "Run your finger along it to make a sharp crease."],
+  ["Recorte na linha contínua.", "Cut along the solid line."], ["Dobre na linha tracejada.", "Fold on the dashed line."], ["Passe cola só na parte cinza.", "Put glue only on the gray part."],
+  ["Espere a cola secar.", "Wait for the glue to dry."], ["Abra o livro devagar.", "Open the book slowly."], ["Ficou lindo!", "It looks beautiful!"], ["Vamos fazer de novo?", "Shall we do it again?"]];
+// gírias: [expressão, significado em inglês, exemplo em português, exemplo em inglês]
+var GIRIAS = [
+  { regiao: "Bahia", cor: "#f6e7c8", itens: [
+    ["Oxe! / Oxente!", "Wow! / What?! (surprise; heard all over the Northeast)", "Oxe, o barquinho virou chapéu!", "Wow, the little boat turned into a hat!"],
+    ["Mainha / Painho", "Mom / Dad (affectionate)", "Mainha, olha o tsuru que eu fiz!", "Mom, look at the crane I made!"],
+    ["Massa!", "Cool! / Great!", "Ficou massa esse origami.", "This origami turned out great."],
+    ["Barril", "tough, complicated (by context it can also mean amazing)", "Essa dobra invertida é barril!", "This reverse fold is tough!"],
+    ["Lá ele!", "God forbid! / Not me! (to ward off something bad)", "Rasgar o papel? Lá ele!", "Tear the paper? God forbid!"]] },
+  { regiao: L("Northeast (Nordeste)", "Nordeste"), cor: "#e7f0d4", itens: [
+    ["Arretado", "awesome (by context it can also mean furious)", "Esse sapo pulador é arretado!", "This jumping frog is awesome!"],
+    ["Visse?", "Got it? / Right? (Pernambuco)", "Dobra no meio primeiro, visse?", "Fold it in half first, got it?"],
+    ["Avexado", "in a hurry, anxious", "Não fique avexado, dobra com calma.", "Don't rush, fold calmly."],
+    ["Aperreado", "stressed, worried", "Fiquei aperreado com a cola acabando.", "I got stressed when the glue was running out."],
+    ["Mangar", "to make fun of", "Não manga do meu origami torto!", "Don't make fun of my crooked origami!"],
+    ["Cabra", "guy, dude", "Esse cabra dobra rápido demais.", "This guy folds way too fast."]] },
+  { regiao: "Minas Gerais", cor: "#dde9f5", itens: [
+    ["Uai!", "Huh! / Well! (surprise, all-purpose)", "Uai, cadê a ponta do papel?", "Huh, where is the tip of the paper?"],
+    ["Trem", "thing, stuff", "Me passa esse trem de cola aí.", "Pass me that glue thing."],
+    ["Sô", "buddy, mister (from \"senhor\")", "Calma, sô! Vai rasgar.", "Easy, buddy! It's going to tear."],
+    ["Nó!", "Wow! (short for \"Nossa Senhora\")", "Nó, que tsuru bonito!", "Wow, what a beautiful crane!"],
+    ["Cê / Ocê", "you (short for \"você\")", "Cê já fez barquinho?", "Have you ever made a paper boat?"],
+    ["Bão?", "All good? (short for \"tudo bom?\")", "Bão? Bora dobrar?", "All good? Shall we fold?"]] },
+  { regiao: L("South (Sul)", "Sul"), cor: "#efe0ef", itens: [
+    ["Bah!", "Wow! / Oh man!", "Bah, ficou bonito!", "Wow, it looks nice!"],
+    ["Tri", "very, super", "Esse avião voa tri longe.", "This plane flies super far."],
+    ["Tchê", "buddy (Rio Grande do Sul)", "Olha só, tchê!", "Look at that, buddy!"],
+    ["Guri / Guria", "boy / girl", "A guria fez um balão de papel.", "The girl made a paper balloon."],
+    ["Capaz!", "No way! / Of course not!", "Rasgou? Capaz!", "Did it tear? No way!"],
+    ["Bergamota", "tangerine (elsewhere: mexerica, tangerina)", "Fiz uma bergamota de papel.", "I made a paper tangerine."]] }];
+var PIPA = [["pipa", "São Paulo " + L("and much of Brazil", "e boa parte do Brasil")], ["papagaio", "Minas Gerais, Rio de Janeiro, Espírito Santo"],
+  ["pandorga", "Rio Grande do Sul, Santa Catarina, Paraná"], ["arraia / raia", "Bahia " + L("and parts of the Northeast", "e partes do Nordeste")]];
+var st = { aba: "palavras", quiz: null };
+var CSS = "#ptBt{background:#f4ead2;color:#3a2f22;border:1px solid #c9b48a;border-radius:8px;height:34px;padding:0 10px;font-weight:650;cursor:pointer;flex:0 0 auto}" +
+  "#ptAula{position:fixed;inset:4vh 4vw;z-index:99980;background:#fbf7ee;color:#2d261f;border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.45);display:flex;flex-direction:column;font:15px/1.45 'Segoe UI',system-ui,sans-serif}" +
+  "#ptAula[hidden]{display:none}#ptAula header{display:flex;gap:10px;align-items:center;padding:12px 16px;border-bottom:1px solid #e5dccb;flex-wrap:wrap}#ptAula h2{margin:0;font-size:19px}" +
+  "#ptAula nav button,#ptAula .bt{border:1px solid #d8ccb4;background:#fff;border-radius:9px;padding:6px 12px;cursor:pointer;font:inherit}#ptAula nav button.on{background:#3a2f22;color:#fbf7ee}" +
+  "#ptAula .fechar{margin-left:auto}#ptCorpo{overflow:auto;padding:14px 18px}#ptAula code{font:inherit;font-weight:700;color:#7a3e10;background:none}" +
+  ".ptGrade{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}.ptCartao{background:#fff;border:1px solid #e5dccb;border-radius:12px;padding:10px 12px}" +
+  ".ptCartao .em{font-size:24px}.ptSom{border:0;background:#efe6d3;border-radius:8px;cursor:pointer;padding:2px 8px;margin-left:6px}" +
+  ".ptRegiao{border-radius:14px;padding:10px 12px;margin:0 0 12px}.ptRegiao h3{margin:0 0 6px}.ptGiria{background:rgba(255,255,255,.75);border-radius:10px;padding:8px 10px;margin:6px 0}" +
+  ".ptGiria .ex{opacity:.85;font-size:14px}.ptQ{background:#fff;border:1px solid #e5dccb;border-radius:12px;padding:12px;max-width:640px}.ptQ .op{display:block;width:100%;text-align:left;margin:6px 0}" +
+  ".ptQ .op.certo{background:#dcefdc;border-color:#86b886}.ptQ .op.errado{background:#f6dcdc;border-color:#d39a9a}.ptNota{font-size:13px;opacity:.8;margin:8px 0 0}";
+function montar() {
+  if ($("ptAula")) return;
+  var s = document.createElement("style"); s.textContent = CSS; document.head.appendChild(s);
+  var a = document.createElement("div"); a.id = "ptAula"; a.hidden = true; a.setAttribute("role", "dialog");
+  a.innerHTML = '<header><h2>🇧🇷 ' + esc(L("Learn Portuguese", "Português e gírias")) + '</h2><nav id="ptAbas">' +
+    '<button data-a="palavras">' + esc(L("Origami words", "Palavras do origami")) + '</button><button data-a="frases">' + esc(L("Folding phrases", "Frases de dobrar")) + '</button>' +
+    '<button data-a="girias">' + esc(L("Regional slang", "Gírias regionais")) + '</button><button data-a="quiz">Quiz</button></nav><button class="bt fechar" id="ptFechar">✕ ' + esc(L("Close", "Fechar")) + '</button></header><div id="ptCorpo"></div>';
+  document.body.appendChild(a);
+  $("ptFechar").onclick = fechar; Array.prototype.forEach.call($("ptAbas").children, function (b) { b.onclick = function () { st.aba = b.getAttribute("data-a"); if (st.aba === "quiz") st.quiz = null; desenhar(); }; });
+  a.addEventListener("click", function (e) { var b = e.target.closest && e.target.closest("[data-fala]"); if (b) falar(b.getAttribute("data-fala")); });
+  document.addEventListener("keydown", function (e) { if (!a.hidden && e.key === "Escape") fechar(); });
+}
+function som(txt) { return '<button class="ptSom" data-fala="' + esc(txt) + '" title="' + esc(L("Listen", "Ouvir")) + '" aria-label="' + esc(L("Listen", "Ouvir")) + '">🔊</button>'; }
+function desenhar() {
+  Array.prototype.forEach.call($("ptAbas").children, function (b) { b.classList.toggle("on", b.getAttribute("data-a") === st.aba); });
+  var c = $("ptCorpo"), h = "";
+  if (st.aba === "palavras") {
+    var voc = (window.modoAula && modoAula.VOC) || [];
+    h = '<p>' + esc(L("Each card shows the English word and the Portuguese one. Click 🔊 to hear it with a Brazilian voice.", "Cada cartão tem a palavra em inglês e em português. Clique no 🔊 para ouvir com a voz do Brasil.")) + '</p><div class="ptGrade">' +
+      voc.map(function (v) { return '<div class="ptCartao"><span class="em">' + esc(v[3] || "") + '</span> ' + esc(v[2]) + ' → <code>' + esc(v[1]) + '</code>' + som(v[1]) + '</div>'; }).join("") + '</div>';
+  } else if (st.aba === "frases") {
+    h = '<div class="ptGrade">' + FRASES.map(function (f) { return '<div class="ptCartao"><code>' + esc(f[0]) + '</code>' + som(f[0]) + '<div class="ex">' + esc(f[1]) + '</div></div>'; }).join("") + '</div>';
+  } else if (st.aba === "girias") {
+    h = GIRIAS.map(function (g) { return '<div class="ptRegiao" style="background:' + g.cor + '"><h3>' + esc(g.regiao) + '</h3>' + g.itens.map(function (x) {
+      return '<div class="ptGiria"><code>' + esc(x[0]) + '</code>' + som(x[0].split(" / ")[0]) + ' — ' + esc(x[1]) + '<div class="ex"><code>' + esc(x[2]) + '</code>' + som(x[2]) + ' · ' + esc(x[3]) + '</div></div>'; }).join("") + '</div>'; }).join("") +
+      '<div class="ptRegiao" style="background:#e9e4f4"><h3>' + esc(L("A kite has many names in Brazil", "A pipa tem muitos nomes no Brasil")) + '</h3>' + PIPA.map(function (p) { return '<div class="ptGiria"><code>' + esc(p[0]) + '</code>' + som(p[0].split(" / ")[0]) + ' — ' + esc(p[1]) + '</div>'; }).join("") + '</div>' +
+      '<p class="ptNota">' + esc(L("Each word is listed where it is most typical; many of them are also heard in neighboring states.", "Cada palavra está onde é mais típica; muitas também se ouvem nos estados vizinhos.")) + '</p>';
+  } else {
+    if (!st.quiz) st.quiz = novoQuiz(); var z = st.quiz, q = z.qs[z.i];
+    if (!q) { h = '<div class="ptQ"><h3>' + esc(L("Score", "Placar")) + ': ' + z.certos + ' / ' + z.qs.length + '</h3><button class="bt" id="ptDeNovo">' + esc(L("Play again", "Jogar de novo")) + '</button></div>'; }
+    else h = '<div class="ptQ"><div class="ptNota">' + (z.i + 1) + ' / ' + z.qs.length + '</div><h3>' + q.pergunta + '</h3>' + q.ops.map(function (o, k) { return '<button class="bt op" data-k="' + k + '">' + o + '</button>'; }).join("") + '</div>';
+  }
+  c.innerHTML = h;
+  if (st.aba === "quiz") {
+    var dn = $("ptDeNovo"); if (dn) dn.onclick = function () { st.quiz = null; desenhar(); };
+    Array.prototype.forEach.call(c.querySelectorAll(".op"), function (b) { b.onclick = function () { var z = st.quiz, q = z.qs[z.i], k = +b.getAttribute("data-k"); if (z.respondida) return; z.respondida = true;
+      b.classList.add(k === q.certa ? "certo" : "errado"); c.querySelectorAll(".op")[q.certa].classList.add("certo"); if (k === q.certa) z.certos++; if (q.fala) falar(q.fala);
+      setTimeout(function () { z.i++; z.respondida = false; desenhar(); }, 1100); }; });
+  }
+}
+function embaralhar(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function novoQuiz() {
+  var todas = []; GIRIAS.forEach(function (g) { g.itens.forEach(function (x) { todas.push({ g: g, x: x }); }); });
+  var voc = (window.modoAula && modoAula.VOC) || [], qs = [];
+  embaralhar(todas).slice(0, 4).forEach(function (t) { var erradas = embaralhar(todas.filter(function (o) { return o !== t; })).slice(0, 3).map(function (o) { return esc(o.x[1]); }), ops = embaralhar(erradas.concat([esc(t.x[1])]));
+    qs.push({ pergunta: esc(L("What does", "O que quer dizer")) + ' <code>' + esc(t.x[0]) + '</code>?', ops: ops, certa: ops.indexOf(esc(t.x[1])), fala: t.x[0].split(" / ")[0] }); });
+  embaralhar(todas).slice(0, 3).forEach(function (t) { var regs = GIRIAS.map(function (g) { return esc(g.regiao); }), ops = embaralhar(regs);
+    qs.push({ pergunta: esc(L("Where would you most likely hear", "Onde é mais comum ouvir")) + ' <code>' + esc(t.x[0]) + '</code>?', ops: ops, certa: ops.indexOf(esc(t.g.regiao)), fala: t.x[0].split(" / ")[0] }); });
+  embaralhar(voc).slice(0, 3).forEach(function (v) { var erradas = embaralhar(voc.filter(function (o) { return o !== v; })).slice(0, 3).map(function (o) { return '<code>' + esc(o[1]) + '</code>'; }), certo = '<code>' + esc(v[1]) + '</code>', ops = embaralhar(erradas.concat([certo]));
+    qs.push({ pergunta: esc(L("How do you say", "Como se diz")) + ' "' + esc(v[2]) + '" ' + esc(L("in Portuguese?", "em português?")), ops: ops, certa: ops.indexOf(certo), fala: v[1] }); });
+  return { qs: embaralhar(qs), i: 0, certos: 0 };
+}
+function abrir() { montar(); $("ptAula").hidden = false; desenhar(); }
+function fechar() { var a = $("ptAula"); if (a) a.hidden = true; try { speechSynthesis.cancel(); } catch (e) {} }
+function botao() {
+  // em inglês, o próprio botão do Modo Aula vira a aula de português (o Modo Aula de inglês é para quem fala português); em português
+  // não aparece nada novo (a tela já tem muita coisa)
+  if (!ingles()) return true;
+  var au = $("aulaBt"); if (!au) return false;
+  if (au.dataset.pt) return true; au.dataset.pt = "1"; au.textContent = "🎓 Learn Portuguese";
+  au.title = "Portuguese lesson: origami words, folding phrases, regional slang from Bahia, the Northeast, Minas Gerais and the South, and a quiz";
+  au.addEventListener("click", function (e) { e.stopImmediatePropagation(); e.preventDefault(); abrir(); }, true);
+  return true;
+}
+function botaoAntigo() {
+  if ($("ptBt")) return true; var topo = $("topo"), ref = $("aulaBt") || $("tutBotao") || $("idioma"); if (!topo || !ref) return false;
+  var s = document.createElement("style"); s.textContent = "#ptBt{background:#f4ead2;color:#3a2f22;border:1px solid #c9b48a;border-radius:8px;height:34px;padding:0 10px;font-weight:650;cursor:pointer;flex:0 0 auto}"; document.head.appendChild(s);
+  var b = document.createElement("button"); b.id = "ptBt"; b.type = "button"; b.textContent = "🇧🇷 " + L("Learn Portuguese", "Português e gírias");
+  b.title = L("Portuguese lesson: origami words, folding phrases, regional slang from Bahia, the Northeast, Minas Gerais and the South, and a quiz", "Aula de português: palavras do origami, frases de dobrar, gírias da Bahia, do Nordeste, de Minas e do Sul, e quiz");
+  b.onclick = abrir; topo.insertBefore(b, ref); return true;
+}
+var t = setInterval(function () { if (botao()) clearInterval(t); }, 400);
+window.aulaPortugues = { abrir: abrir, fechar: fechar, GIRIAS: GIRIAS, PIPA: PIPA, FRASES: FRASES, novoQuiz: novoQuiz };
+})();
 
 </script>
 <script>/* js/sobre.js */
@@ -8730,6 +9091,139 @@ TP.pagina("dobrar",{
 window.addEventListener("resize",function(){if(TP.atual()==="dobrar")desenhar();});
 }());
 
+</script><script>/* js/dobras_limpa.js */
+// TELA DE DOBRAS SEM REPETIÇÃO (Claude, 06/12/2026; pedido do doug com prints: "está muito poluído com dados... é a mesma coisa
+// 2 vezes em 2 lugares"). Reorganiza a página Dobras montada pelo telas_dobras.js, sem apagar nada (os mesmos ids continuam vivos):
+//  - fica o 3D grande e, ao lado, UM passo a passo: "▶ Animar" no alto e a lista de passos (cada passo com desenho, camadas e o tipo
+//    de linha). A "Sequência de Dobra" de baixo, a lista antiga e o texto solto do passo viram essa lista só;
+//  - o editor 2D sai da tela e vira a aba "✏ Dobrar você mesmo" (escolhe o modelo e vai dobrando, passo a passo);
+//  - as cores (Resultados e Variações) viram bolinhas ao lado do modelo; os tipos de linha, uma linha pequena no alto;
+//  - Propriedades, Estatísticas, Camadas e Papel ficam recolhidos em "ⓘ Detalhes"; arquivos e conferência em "⬇ Arquivos";
+//    clicar de novo ou fora fecha;
+//  - sai o menu da esquerda (repetia as abas do topo) e a faixa de baixo.
+(function () {
+"use strict";
+var $ = function (i) { return document.getElementById(i); };
+var O = window.oficina, MO = window.dobraMotor, TP = window.telasPaginas;
+if (!O || !MO || !TP) return;
+var CORES = [["Original", 0x2563eb], ["Dourado", 0xc9a14a], ["Vermelho", 0xdc2626], ["Verde", 0x16a34a], ["Roxo", 0x7c3aed], ["Preto", 0x1f2937]];
+var montado = false, modo = "ver", ultimo = { receita: null, passo: -1, cor: null };
+function tr(s) { return window.OrigamiI18n && OrigamiI18n.lang && OrigamiI18n.lang() === "en" && OrigamiI18n.t ? OrigamiI18n.t(s) : s; }
+function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;" }[c]; }); }
+function hex(c) { return "#" + ("000000" + c.toString(16)).slice(-6); }
+function el(t, cls, html) { var e = document.createElement(t); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+function camadas(f) { var c = {}; (f || []).forEach(function (x) { c[Math.round(x.c * 2) / 2] = 1; }); return Object.keys(c).length; }
+
+function montar() {
+  if (montado) return true;
+  var pag = document.querySelector('.pag[data-a="dobrar"]');
+  if (!pag || !$("edLin") || !$("edSeq")) return false;
+  montado = true;
+  var p = el("div", "", ""); p.id = "dlPainel";
+  p.innerHTML =
+    '<div class="dlAbas" role="tablist"><button type="button" data-m="ver" class="on">👁 ' + esc(tr("Ver em 3D")) + '</button><button type="button" data-m="dobrar">✏ ' + esc(tr("Dobrar você mesmo")) + '</button></div>' +
+    '<div class="dlModelo" id="dlModelo"></div>' +
+    '<div class="dlCores" id="dlCores" title="' + esc(tr("Cor do papel")) + '"></div>' +
+    '<div class="dlLinhas" id="dlLinhas"></div>' +
+    '<div class="dlAnim" id="dlAnim"></div>' +
+    '<ol class="dlLista" id="dlLista"></ol>' +
+    '<div class="dlRodape"><div class="dlPop"><button type="button" class="sec" id="dlDetBt" aria-expanded="false">ⓘ ' + esc(tr("Detalhes")) + '</button><div class="dlCaixa" id="dlDet" hidden></div></div>' +
+    '<div class="dlPop"><button type="button" class="sec" id="dlArqBt" aria-expanded="false">⬇ ' + esc(tr("Arquivos")) + '</button><div class="dlCaixa" id="dlArq" hidden></div></div></div>';
+  pag.insertBefore(p, pag.firstChild);
+  // modelo + bolinhas de cor
+  var lr = $("receita").closest("label"); if (lr) $("dlModelo").appendChild(lr);
+  CORES.forEach(function (x) { var b = el("button", "dlCor"); b.type = "button"; b.title = tr(x[0]); b.setAttribute("aria-label", tr(x[0])); b.style.background = hex(x[1]); b.onclick = function () { O.cor(x[1]); marcarCor(); }; b.setAttribute("data-c", x[1]); $("dlCores").appendChild(b); });
+  // tipos de linha: a mesma caixa edLin (o telas_dobras.js continua atualizando), pequena, no alto
+  $("dlLinhas").appendChild($("edLin"));
+  // animar no alto: os mesmos botões (◀ ▶ Animar ▶) e a barra de andamento
+  var bts = $("play").parentNode; $("dlAnim").appendChild(bts); var lp = $("passoPct").closest("label"); if (lp) $("dlAnim").appendChild(lp);
+  // Detalhes: medidas + estatísticas + camadas do passo + papel (os mesmos ids)
+  var det = $("dlDet");
+  [["Medidas", "edProp"], ["Estatísticas", "edEst"], ["Camadas neste passo", "edCam"], ["Papel", "edMat"]].forEach(function (s) { var n = $(s[1]); if (!n) return; var sec = el("section", "dlSec", "<h4>" + esc(tr(s[0])) + "</h4>"); sec.appendChild(n); det.appendChild(sec); });
+  // Arquivos: baixar, duplicar, DXF/SVG/FOLD e conferir (os mesmos botões)
+  var arq = $("dlArq"), conf = $("edConf"), box = conf ? conf.parentNode : null;
+  [["edExp", "⬇ " + tr("Baixar arquivo do projeto")], ["edDup", "⧉ " + tr("Duplicar no catálogo")]].forEach(function (x) { var b = $(x[0]); if (b) { b.textContent = x[1]; arq.appendChild(b); } });
+  if (box) Array.prototype.slice.call(box.children).forEach(function (b) { if (b.id !== "edAnim") arq.appendChild(b); });
+  if (conf) conf.textContent = "✔ " + tr("Conferir este modelo");
+  // abrir e fechar as caixas
+  [["dlDetBt", "dlDet"], ["dlArqBt", "dlArq"]].forEach(function (x) { $(x[0]).onclick = function (e) { e.stopPropagation(); var c = $(x[1]), abrir = c.hidden; fecharCaixas(); c.hidden = !abrir; this.setAttribute("aria-expanded", abrir ? "true" : "false"); }; });
+  document.addEventListener("click", function (e) { if (!e.target.closest || !e.target.closest(".dlPop")) fecharCaixas(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") fecharCaixas(); });
+  // abas: ver em 3D x dobrar você mesmo
+  Array.prototype.forEach.call(p.querySelectorAll(".dlAbas button"), function (b) { b.onclick = function () { trocarModo(b.getAttribute("data-m")); }; });
+  // o editor 2D ganha "Papel novo" (antes ficava solto em "Criar sua dobra", que repetia as ferramentas do editor)
+  var fer = $("edFer"); if (fer && $("limpar") && !$("dlPapelNovo")) { var pn = el("button", "", "▢<small>" + esc(tr("Papel novo")) + "</small>"); pn.id = "dlPapelNovo"; pn.type = "button"; pn.onclick = function () { $("limpar").click(); setTimeout(function () { window.dispatchEvent(new Event("resize")); lista(true); }, 80); }; fer.appendChild(pn); }
+  var dica = $("edDica"); if (dica) dica.textContent = tr("Escolha Linha Montanha ou Vale e clique em dois pontos do papel: o papel dobra de verdade e o passo a passo ao lado acompanha. Para ver em 3D, clique em \"Ver em 3D\".");
+  return true;
+}
+function fecharCaixas() { ["dlDet", "dlArq"].forEach(function (i) { var c = $(i); if (c) c.hidden = true; }); ["dlDetBt", "dlArqBt"].forEach(function (i) { var b = $(i); if (b) b.setAttribute("aria-expanded", "false"); }); }
+function trocarModo(m) {
+  modo = m === "dobrar" ? "dobrar" : "ver";
+  var main = document.querySelector("main"); main.classList.toggle("dlEditor", modo === "dobrar");
+  Array.prototype.forEach.call(document.querySelectorAll("#dlPainel .dlAbas button"), function (b) { b.classList.toggle("on", b.getAttribute("data-m") === modo); });
+  setTimeout(function () { window.dispatchEvent(new Event("resize")); }, 30);
+}
+function marcarCor() { var c = O.cor(); Array.prototype.forEach.call(document.querySelectorAll("#dlCores .dlCor"), function (b) { b.classList.toggle("on", +b.getAttribute("data-c") === c); }); ultimo.cor = c; }
+// a lista única de passos
+function lista(forcar) {
+  var r = O.receita(), ol = $("dlLista"); if (!r || !ol) return;
+  var id = O.atualId ? O.atualId() : r.nome;
+  // o seletor de modelo mostrava outro nome quando o modelo vinha do catálogo (ex.: Barquinho aberto, seletor em "Avião de papel")
+  var sel = $("receita"); if (sel && sel.value !== id && Array.prototype.some.call(sel.options, function (o) { return o.value === id; })) sel.value = id;
+  if (forcar || ultimo.receita !== id || ol.children.length !== r.passos.length) {
+    ultimo.receita = id; ol.innerHTML = "";
+    var E = O.estadosTodos();
+    r.passos.forEach(function (s, i) {
+      var f = E[i + 1] || [], vz = [], m = 0, v = 0;
+      try { vz = MO.vincos(E[i], s) || []; } catch (e) {}
+      vz.forEach(function (x) { x.m ? m++ : v++; });
+      // título = a primeira frase inteira; o resto do texto só aparece no passo aberto (antes o título cortado e o texto repetiam a mesma frase)
+      var txt = String(s.t || "").trim(), corte = txt.search(/[.:(]/), tit = corte > 0 ? txt.slice(0, corte) : txt, resto = corte > 0 ? txt.slice(corte).replace(/^[.:]\s*/, "").trim() : "", li = el("li", "dlP");
+      li.innerHTML = '<span class="dlN">' + (i + 1) + '</span><canvas width="64" height="40" aria-hidden="true"></canvas><div class="dlT"><b>' + esc(tr(tit)) + '</b><small>' +
+        (m ? '<i class="dlM" title="' + esc(tr("Dobra Montanha")) + '"></i>' : "") + (v ? '<i class="dlV" title="' + esc(tr("Dobra Vale")) + '"></i>' : "") +
+        camadas(f) + " " + esc(tr(camadas(f) === 1 ? "camada" : "camadas")) + '</small>' + (resto ? '<p class="dlTxt">' + esc(tr(resto)) + '</p>' : "") + '<p class="dlMed"></p></div>';
+      li.onclick = function () { var card = $("edSeq") && $("edSeq").children[i]; if (card) card.click(); else O.ir(i + 1); setTimeout(function () { realce(true); }, 30); };
+      ol.appendChild(li);
+      // desenho pequeno do papel depois do passo (o mesmo desenho da antiga Sequência de Dobra)
+      try { var cv = li.querySelector("canvas"), g = cv.getContext("2d"), b = MO.caixa(f), k = Math.min(56 / (b.x1 - b.x0 || 1), 32 / (b.y1 - b.y0 || 1));
+        g.fillStyle = "#0b1527"; g.fillRect(0, 0, 64, 40);
+        f.slice().sort(function (a, b2) { return a.c - b2.c; }).forEach(function (x) { g.beginPath(); x.p.forEach(function (q, j) { var X = 32 + (q[0] - b.cx) * k, Y = 20 - (q[1] - b.cy) * k; j ? g.lineTo(X, Y) : g.moveTo(X, Y); }); g.closePath(); g.fillStyle = x.virada ? "#f1ede4" : "#60a5fa"; g.fill(); g.strokeStyle = "#334155"; g.lineWidth = .7; g.stroke(); });
+      } catch (e) {}
+    });
+    ultimo.passo = -1;
+  }
+  realce();
+}
+function realce(rolar) {
+  var ol = $("dlLista"); if (!ol) return; var n = O.passo();
+  if (n === ultimo.passo && !rolar) return; ultimo.passo = n;
+  Array.prototype.forEach.call(ol.children, function (li, i) { li.classList.toggle("on", i === n - 1); });
+  medida();
+  var on = ol.children[n - 1]; if (on && on.scrollIntoView) { var a = on.offsetTop - ol.scrollTop; if (rolar || a < 0 || a > ol.clientHeight - 40) ol.scrollTop = on.offsetTop - ol.offsetTop - 30; }
+}
+// as medidas do passo (o mesmo texto que o oficina.js escreve em #passoMed) aparecem dentro do passo aberto
+function medida() { var on = document.querySelector("#dlLista li.on .dlMed"), pm = $("passoMed"); if (!on || !pm) return; var x = pm.textContent.trim(); if (on.textContent !== x) on.textContent = x; }
+function aoMostrar() {
+  if (!montar()) return setTimeout(aoMostrar, 150);
+  trocarModo(modo); lista(); marcarCor();
+}
+// liga no "mostrar" da página Dobras, sem mexer no telas_dobras.js
+(function ligar() {
+  var T = window.telas; if (!T || !document.querySelector("main")) return setTimeout(ligar, 100);
+  var main = document.querySelector("main");
+  new MutationObserver(function () { if (main.getAttribute("data-v2") === "dobrar" && main.classList.contains("v2")) aoMostrar(); }).observe(main, { attributes: true, attributeFilter: ["data-v2", "class"] });
+  if (main.getAttribute("data-v2") === "dobrar") aoMostrar();
+  // acompanha o passo (animação, ◀ ▶, barra) e troca de modelo
+  setInterval(function () { if (!montado || main.getAttribute("data-v2") !== "dobrar") return; lista(); medida(); if (O.cor() !== ultimo.cor) marcarCor(); }, 300);
+  var rc = $("receita"); if (rc) rc.addEventListener("change", function () { setTimeout(function () { lista(true); }, 200); });
+})();
+if (window.OrigamiI18n && OrigamiI18n.dicionario) { var D = OrigamiI18n.dicionario;
+  D["Ver em 3D"] = "View in 3D"; D["Dobrar você mesmo"] = "Fold it yourself"; D["Detalhes"] = "Details"; D["Arquivos"] = "Files"; D["Medidas"] = "Measurements"; D["Estatísticas"] = D["Estatísticas"] || "Statistics";
+  D["Camadas neste passo"] = "Layers at this step"; D["Papel"] = D["Papel"] || "Paper"; D["Baixar arquivo do projeto"] = D["Baixar arquivo do projeto"] || "Download project file"; D["Duplicar no catálogo"] = D["Duplicar no catálogo"] || "Duplicate in catalog";
+  D["Conferir este modelo"] = D["Conferir este modelo"] || "Check this model"; D["Papel novo"] = D["Papel novo"] || "New paper"; D["Cor do papel"] = "Paper color"; D["camada"] = "layer"; D["camadas"] = "layers"; D["Dobra Montanha"] = "Mountain fold"; D["Dobra Vale"] = "Valley fold"; }
+window.dobrasLimpa = { modo: trocarModo, lista: lista };
+})();
+
 </script>
 <script>/* js/telas_manual.js */
 // Gerador de Manuais no formato da tela de referência (Claude, 08/11). As páginas saem dos estados reais do motor de dobras.
@@ -8991,6 +9485,22 @@ function iniciar(){O=window.oficina;S=window.studio;montarNav();var f=el("button
     abaGuiada();modo("completo");}
 window.modoSimples={ir:ir,abrir:abrir,voltar:voltar,modo:modo,estado:estado,GRUPOS:GRUPOS,grupoDe:grupoDe,tour:function(){gravar("origami_tour_v3","");ir("inicio");}};
 var t=setInterval(function(){if(window.oficina&&window.studio&&window.studio.catalogoLista&&$("topo")&&$("play")&&window.oficina.passo){clearInterval(t);setTimeout(iniciar,300);}},120);
+})();
+
+</script><script>/* js/limpeza_telas.js */
+// Painéis de números recolhidos (Claude, 06/12/2026; pedido do doug: "deixa minimizado... clica, abre; clica de novo, recolhe").
+// Hoje: Máscaras (motor de áreas e de arestas). Clique no título abre e fecha; nada é apagado.
+(function () {
+"use strict";
+var IDS = ["mcAreas", "mcArestas"];
+function aplicar() {
+  IDS.forEach(function (id) { var e = document.getElementById(id), pn = e && e.closest(".pn"); if (!pn || pn.classList.contains("recolhe")) return;
+    pn.classList.add("recolhe"); var t = pn.querySelector(".tit"); if (t) t.addEventListener("click", function () { pn.classList.toggle("aberto"); }); });
+}
+// o quadro "Projeto" do topo saiu (repetia o título de cada página): nome e hora do salvamento viram a dica do botão Salvar Projeto
+function dicaSalvar() { var b = document.getElementById("btSalvar"), n = document.getElementById("projNome"), s = document.getElementById("salvo"); if (!b || !n) return;
+  var d = (n.textContent || "") + (s && s.textContent ? " · " + s.textContent : ""); if (b.title !== d) b.title = d; }
+setInterval(function () { aplicar(); dicaSalvar(); }, 1000); aplicar();
 })();
 
 </script>
