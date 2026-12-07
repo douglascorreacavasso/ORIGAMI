@@ -2,7 +2,16 @@
 
 Atualizado em 06/12/2026.
 
-## Novo nesta versão (06/12)
+## Novo nesta versão (06/12, noite)
+
+- enciclopédia de máscaras: 240 famílias × 5 variações no catálogo, com busca, variações V1 a V5 e receita;
+- todas as máscaras com olhos quadrados ou retangulares; porco refeito (gordo, magro, focinho longo, olhos finos, infantil plana);
+- molde com abas de cola numeradas e marca de onde colar, folha A4 ou A3, animação ▶ Montar;
+- pop-up: botão grande "📖 Como montar" com livro (peças, medidas, cortes, vincos, ângulos, cola e fita);
+- botão "🎬 Baixar vídeo da animação completa" (catálogo, passo a passo, pop-up); a gravação não conta tempo na pausa;
+- barquinho, passos 20 e 21: fim das manchas vermelho e branco; número de camadas agora é a grossura real do papel.
+
+## Novo antes, no mesmo dia (06/12)
 
 - aba Dobras redesenhada: o 3D fica sozinho; passo a passo e animação viraram uma lista só, com Animar no alto;
 - "Dobrar você mesmo" (estúdio 2D) em aba própria;
@@ -21,6 +30,8 @@ Detalhes no `CHANGELOG.md`.
 - fontes separadas do motor, receita e mecanismo do barco em `desenvolvimento/`.
 
 ## Em correção
+
+- barquinho, passos 20 e 21: ainda sobram uns 40 pedaços de camadas que só se encostam no 3D (o motor não sabe a ordem delas);
 
 - continuidade física das malhas 2 a 21;
 - mecanismo tridimensional das etapas 20 e 21;

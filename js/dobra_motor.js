@@ -156,14 +156,14 @@ function unit(a){var l=Math.hypot(a[0],a[1],a[2])||1;return [a[0]/l,a[1]/l,a[2]/
 function posar(faces,def,gap){var fc=faixaC(faces),meio=def.meio==="baixo"?fc[0]:def.meio==="cima"?fc[1]:def.meio!==undefined?def.meio:(fc[0]+fc[1])/2, /* 30/11: meio "baixo"/"cima" = a dobradiça na face de trás/da frente da pilha (dobra para trás sem a frente passar pelas camadas de trás) */i0=def.em==="uv"?2:0,saida=[];
     // 25/11: a pilha ainda deitada (zMundo) usa a ALTURA LOCAL, a mesma do desenho do passo anterior; sem isso o primeiro quadro da tigela
     // (48 camadas) pulava 13% do tamanho, porque o passo anterior já é desenhado com a altura local desde 23/11
-    var hL=(def.zMundo||def.alturaLocal)?alturas(faces):null; /* 30/11: def.alturaLocal = a espessura das camadas pela altura local (só as folhas empilhadas ali), não pela numeração do modelo inteiro */
+    var hL=(def.zMundo||def.alturaLocal)&&faces.some(function(f){return !f.d3;})?alturas(faces):null; /* 06/12: forma 3D já traz a altura em f.h (não recalcula a cada quadro) */ /* 30/11: def.alturaLocal = a espessura das camadas pela altura local (só as folhas empilhadas ali), não pela numeração do modelo inteiro */
     def.regioes.forEach(function(g){var poli=g.poli||g.de,o=areaEm(g.de.map(function(q){return [q[0],q[1]];}),0)>0?1:-1,
         n=unit(cruz(sub3(g.para[1],g.para[0]),sub3(g.para[2],g.para[0]))).map(function(x){return x*o;});
         faces.forEach(function(f,fi){if(g.filtro&&!g.filtro(f))return; /* 26/11 (tsuru): região escolhe as placas pela origem no papel aberto (u,v), não pela camada */
             if(g.lado==="frente"&&f.c<=meio)return;if(g.lado==="tras"&&f.c>meio)return;if(g.cmin!==undefined&&f.c<g.cmin)return;if(g.cmax!==undefined&&f.c>g.cmax)return;
-            var p=recortar(f.p,poli,i0);if(!p||(i0?areaUV(p):area(p))<1e-10)return;var off=(def.alturaLocal&&hL&&!f.d3?hL[fi]:(f.c-meio))*gap*(def.escalaGap!==undefined?def.escalaGap:1)*(i0&&f.virada?-1:1); // escalaGap: forma com muitas camadas empilhadas (ex.: tigela, 48) não precisa do afastamento inteiro entre camadas
+            var p=recortar(f.p,poli,i0);if(!p||(i0?areaUV(p):area(p))<1e-10)return;var hF=def.alturaLocal?(!f.d3?(hL?hL[fi]:undefined):f.h):undefined,off=(hF!==undefined?hF+(def.desempate||0)*(f.c-meio) /* 06/12: altura local (a forma 3D herda a do papel deitado em f.h; desempate = camadas que só se encostam no 3D não ficam no mesmo lugar) */:(f.c-meio))*gap*(def.escalaGap!==undefined?def.escalaGap:1)*(i0&&f.virada?-1:1); // escalaGap: forma com muitas camadas empilhadas (ex.: tigela, 48) não precisa do afastamento inteiro entre camadas
             var zm=def.zMundo||0,wL=hL&&!f.d3?Math.pow(zm,typeof DOBRA_PILHA_K==="undefined"?4:DOBRA_PILHA_K):0,oz=((f.c-meio)*(1-wL)+(wL?hL[fi]*wL:0))*gap*(def.escalaGap!==undefined?def.escalaGap:1); /* zMundo: camadas empilhadas em z do mundo (pilha ainda deitada) */
-            saida.push({p:p.map(function(v){var Q=aplicarAfim(g.de,g.para,[v[i0],v[i0+1]]);return [Q[0]+n[0]*off*(1-zm),Q[1]+n[1]*off*(1-zm),v[2],v[3],Q[2]+n[2]*off*(1-zm)+oz*zm];}),c:f.c,virada:f.virada,k:f.k,d3:true,sub:g.sub});});}); /* g.sub: malha fina (barco), sem riscar as arestas internas */
+            saida.push({p:p.map(function(v){var Q=aplicarAfim(g.de,g.para,[v[i0],v[i0+1]]);return [Q[0]+n[0]*off*(1-zm),Q[1]+n[1]*off*(1-zm),v[2],v[3],Q[2]+n[2]*off*(1-zm)+oz*zm];}),c:f.c,virada:f.virada,k:f.k,d3:true,sub:g.sub,h:hF});});}); /* g.sub: malha fina (barco), sem riscar as arestas internas */
     return saida;}
 // inflar: o ar empurra as camadas da frente para cima e as de trás para baixo (perfil de almofada quase cúbica)
 function casco(pts){pts=pts.slice().sort(function(a,b){return a[0]-b[0]||a[1]-b[1];});var cr=function(o,a,b){return (a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]);},lo=[],hi=[],i;
@@ -1005,7 +1005,7 @@ function pontes(ps,opc){opc=opc||{};var mx0=1e9,mx1=-1e9,my0=1e9,my1=-1e9;ps.for
         /* pontas casadas pelo (u,v): a ponta de A com a mesma origem no papel da de B */
         var a0=A.a,a1=A.b,b0=B.a,b1=B.b;if(ch(a0)!==ch(b0)){var t=b0;b0=b1;b1=t;}
         var d0=Math.hypot(a0[0]-b0[0],a0[1]-b0[1],a0[2]-b0[2]),d1=Math.hypot(a1[0]-b1[0],a1[1]-b1[1],a1[2]-b1[2]);if(Math.max(d0,d1)<5e-5)return; /* mesma camada: sem dobra aí */
-        var PA=ps[A.qi],PB=ps[B.qi],nA=normal(PA),cA=centro(PA),cB=centro(PB),m0=[(a0[0]+b0[0])/2,(a0[1]+b0[1])/2,(a0[2]+b0[2])/2],m1=[(a1[0]+b1[0])/2,(a1[1]+b1[1])/2,(a1[2]+b1[2])/2],mm=[(m0[0]+m1[0])/2,(m0[1]+m1[1])/2,(m0[2]+m1[2])/2];
+        var PA=ps[A.qi],PB=ps[B.qi];if(!!PA.virada===!!PB.virada&&dt(normal(PA),normal(PB))>.95)return; /* 06/12: mesmo lado do papel e paralelas = só o degrau entre camadas afastadas, não é dobra: sem meio tubo */var nA=normal(PA),cA=centro(PA),cB=centro(PB),m0=[(a0[0]+b0[0])/2,(a0[1]+b0[1])/2,(a0[2]+b0[2])/2],m1=[(a1[0]+b1[0])/2,(a1[1]+b1[1])/2,(a1[2]+b1[2])/2],mm=[(m0[0]+m1[0])/2,(m0[1]+m1[1])/2,(m0[2]+m1[2])/2];
         var eixo=un(sub(m1,m0));if(!isFinite(eixo[0]))return;
         /* "para fora" = afastando das duas peças (bissetriz oposta aos centros delas), tirando a parte ao longo da aresta */
         var o=[2*mm[0]-cA[0]-cB[0],2*mm[1]-cA[1]-cB[1],2*mm[2]-cA[2]-cB[2]],de=dt(o,eixo);o=[o[0]-de*eixo[0],o[1]-de*eixo[1],o[2]-de*eixo[2]];if(Math.hypot(o[0],o[1],o[2])<1e-9)return;o=un(o);
@@ -1036,5 +1036,21 @@ var API={alturas:alturas,pontes:pontes,duracao:duracao,medidas:medidas,medidaFol
 (function(){var fg=function(g){return (g===undefined?.004:g)*PAPEIS[PAPEL_ATUAL].esp/.1;};
     API.quadro=function(f,s,i,u,g){return quadro(f,s,i,u,fg(g));};API.poligonos=function(f,g){return poligonos(f,fg(g));};
     API.passo=function(f,s,i,g){return passo(f,s,i,g===undefined?undefined:fg(g));};API.estados=function(r,g){var ant=PAPEL_ATUAL;if(r&&r.papel&&PAPEIS[r.papel])PAPEL_ATUAL=r.papel;try{return estados(r,g===undefined?undefined:fg(g));}finally{if(r&&r.papel)PAPEL_ATUAL=ant;}};})();
+// CAMADAS DE VERDADE (06/12, pedido do doug + análise do beta tester: "17 e 21 camadas" no barco eram o número de faces em alturas diferentes,
+// não a grossura do papel). Agora: quantas folhas de papel um alfinete atravessa no ponto mais grosso do modelo. Para cada pedaço de papel,
+// pega o centro e 3 pontos perto dos cantos e conta quantos pedaços passam ali (no mesmo plano, perto: 0,4% da folha deitada; 1,6% no 3D). Vale para o
+// papel deitado (passos planos) e para as formas 3D (passos 20 e 21 do barco).
+function camadasReais(faces,eps){if(!faces||!faces.length)return 0;eps=eps||(faces.some(function(f){return f.d3;})?.016:.004); /* 3D: as camadas ficam afastadas pela altura local (até ~13 folhas cabem em 1,6 cm de folha de 1) */
+    var F=[];faces.forEach(function(f){if(!f.p||f.p.length<3)return;var P=f.p.map(function(q){return [q[0],q[1],f.d3?(q[4]||0):0];});
+        var n=[0,0,0];for(var i=0;i<P.length;i++){var A=P[i],B=P[(i+1)%P.length];n[0]+=(A[1]-B[1])*(A[2]+B[2]);n[1]+=(A[2]-B[2])*(A[0]+B[0]);n[2]+=(A[0]-B[0])*(A[1]+B[1]);}
+        var L=Math.hypot(n[0],n[1],n[2]);if(L<1e-12)return;F.push({P:P,n:[n[0]/L,n[1]/L,n[2]/L]});});
+    function dentro(s,G){var d=(s[0]-G.P[0][0])*G.n[0]+(s[1]-G.P[0][1])*G.n[1]+(s[2]-G.P[0][2])*G.n[2];if(Math.abs(d)>eps)return false;
+        var q=[s[0]-d*G.n[0],s[1]-d*G.n[1],s[2]-d*G.n[2]],sg=0;
+        for(var i=0;i<G.P.length;i++){var A=G.P[i],B=G.P[(i+1)%G.P.length],e=[B[0]-A[0],B[1]-A[1],B[2]-A[2]],w=[q[0]-A[0],q[1]-A[1],q[2]-A[2]],
+            t=(e[1]*w[2]-e[2]*w[1])*G.n[0]+(e[2]*w[0]-e[0]*w[2])*G.n[1]+(e[0]*w[1]-e[1]*w[0])*G.n[2];if(Math.abs(t)<1e-12)continue;var s2=t>0?1:-1;if(sg&&s2!==sg)return false;sg=s2;}return true;}
+    var mx=0;F.forEach(function(A){var m=A.P.length,c=[0,0,0];A.P.forEach(function(p){c[0]+=p[0]/m;c[1]+=p[1]/m;c[2]+=p[2]/m;});
+        [c].concat(A.P.map(function(p){return [(p[0]+2*c[0])/3,(p[1]+2*c[1])/3,(p[2]+2*c[2])/3];})).forEach(function(s){var k=0;for(var j=0;j<F.length;j++)if(dentro(s,F[j]))k++;if(k>mx)mx=k;});});
+    return mx;}
+API.camadasReais=camadasReais;
 if(typeof module!=="undefined"&&module.exports)module.exports=API;else raiz.dobraMotor=API;
 }(typeof window!=="undefined"?window:this));

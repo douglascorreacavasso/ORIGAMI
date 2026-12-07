@@ -1,5 +1,33 @@
 # Histórico de versões
 
+## 2026-12-06 (noite) — enciclopédia de máscaras, livro "Como montar" do pop-up e vídeos
+
+### Máscaras
+- **Enciclopédia no catálogo:** 240 famílias de máscaras, cada uma com 5 variações (V1 plana até V5 fechada atrás), busca por nome, grupos que abrem e fecham, barra de variações e a receita de cada uma.
+- **Olhos sempre quadrados ou retangulares** em todas as máscaras.
+- **Porco nas regras novas:** orelhas em folha dos lados, focinho redondo comprido com 2 furos (quadrado, triângulo, pedra ou redondo), bochechas largas; versões gorda, magra, de focinho longo, de olhos finos e a infantil plana em camadas coladas.
+- **Raposa, caveira, coelho e médico da peste refeitos** pelo mesmo motor da enciclopédia.
+- **Molde para imprimir com abas de cola numeradas** e marca roxa de onde cada aba cola; folha A4 ou A3 (A3 usa metade das folhas).
+- **▶ Montar:** animação de montagem em um passo, peça por peça.
+- O texto "vinque" virou "marque o vinco" em todo o site.
+
+### Pop-up
+- **Botão grande "📖 Como montar":** abre um livro com capa, materiais, cada peça com medidas, cortes, vincos (montanha e vale), ângulos, onde colar e onde vai fita dupla face ou pingos de cola. Vira as páginas com as setas e imprime. O botão fica no alto da coluna da esquerda, logo abaixo do nome do pop-up, e o livro abre por cima de tudo (o botão Modo aula não cobre mais o contador de páginas).
+
+### Vídeos
+- **🎬 Baixar vídeo da animação completa:** na ficha do catálogo, no passo a passo e no pop-up. Grava do papel aberto ao modelo pronto (dobras, modulares, pop-ups e voo) e baixa o vídeo.
+- **Pausa na gravação:** o tempo da gravação para enquanto a animação está pausada (voo, simulação e vídeo de postagem); botão ⏸ ao lado do Parar.
+
+### Dobras
+- **Barquinho, passos 20 e 21 sem manchas vermelho e branco:** as camadas ficavam no mesmo lugar no 3D e a placa de vídeo escolhia a cor ao acaso; agora cada camada fica na altura dela (pedaços colados: 140 para 43 no passo 20, 116 para 38 no passo 21).
+- **Camadas de verdade:** o número de camadas de cada passo agora é quantas folhas um alfinete atravessa no ponto mais grosso (antes contava alturas diferentes e mostrava 17 e 21 no barco; agora no máximo 16).
+- **Dobrar você mesmo:** 3D com cubo de giro e botão para travar o giro.
+- **Modulares:** começam do módulo 1, "Continuar" anima, montagem em ordem.
+
+### Catálogo e manual
+- Ficha do modelo com botões mais claros: Começar, Passo a passo e manual, Ver variações, Simular, Dobrar você mesmo.
+- Manual: apagar e trazer de volta páginas, página em branco, tela cheia com a barra fixa, setas do teclado e clique nas metades para virar a página.
+
 ## 2026-12-06 — tela de Dobras nova, idioma pelo fuso e aulas
 
 ### Melhorias

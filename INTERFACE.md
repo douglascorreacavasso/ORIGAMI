@@ -6,3 +6,5 @@
 - `download/OrigamiStudio_Computador.zip`: versão local oferecida pelo botão ⤓ Baixar.
 
 Na aba **Dobras**: o 3D à esquerda; à direita o modelo, as cores, os tipos de linha, os botões Anterior / Animar / Próximo e a lista dos passos. **ⓘ Detalhes** e **⬇ Arquivos** abrem balões que fecham ao clicar fora. A aba **✏ Dobrar você mesmo** abre o estúdio 2D.
+
+Na ficha do **Catálogo**: Começar, Passo a passo e manual, Ver variações, Simular, Dobrar você mesmo e 🎬 Baixar vídeo da animação completa. No **Pop-up**, o botão grande 📖 Como montar abre o livro de montagem. Nas **Máscaras**: busca, grupos da enciclopédia, barra de variações V1 a V5, Receita, ▶ Montar e a escolha da folha (A4 ou A3) para o molde. Durante uma gravação, o botão ⏸ ao lado de Parar pausa e o tempo não corre.

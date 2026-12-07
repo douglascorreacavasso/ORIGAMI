@@ -4,7 +4,9 @@
 
 [Abrir o site](https://douglascorreacavasso.github.io/ORIGAMI/) · [Baixar a versão local](download/OrigamiStudio_Computador.zip) · [Comparar motor × mãos nos 21 passos](feedback/barco21_maos/RELATORIO_BARCO_21_PASSOS_MOTOR_X_MAOS.html) · [Reportar problema](https://github.com/douglascorreacavasso/ORIGAMI/issues)
 
-**Novidades de 06/12/2026:** aba Dobras redesenhada (3D sozinho, passo a passo único com Animar no alto, "Dobrar você mesmo" em aba própria, Detalhes e Arquivos recolhidos), varredura de repetições no site inteiro, idioma pelo fuso horário, aula de português para quem fala inglês e folha para recortar e colar. Lista completa no [CHANGELOG.md](CHANGELOG.md).
+**Novidades de 06/12/2026 (noite):** enciclopédia de máscaras no catálogo (240 famílias × 5 variações, olhos retos, molde com abas de cola numeradas em A4 ou A3, animação de montagem), porco nas regras novas, livro "📖 Como montar" no pop-up, botão "🎬 Baixar vídeo da animação completa", tempo da gravação parado na pausa, barquinho sem manchas vermelho e branco nos passos 20 e 21 e contagem de camadas de verdade.
+
+**Antes, no mesmo dia:** aba Dobras redesenhada (3D sozinho, passo a passo único com Animar no alto, "Dobrar você mesmo" em aba própria, Detalhes e Arquivos recolhidos), varredura de repetições no site inteiro, idioma pelo fuso horário, aula de português para quem fala inglês e folha para recortar e colar. Lista completa no [CHANGELOG.md](CHANGELOG.md).
 
 > Status: versão pública experimental. As ferramentas principais funcionam, mas algumas formas 3D complexas — especialmente
 > certas etapas do Tsuru, tigela, torre, caixa, balão e come-come — ainda têm aproximações físicas documentadas.
