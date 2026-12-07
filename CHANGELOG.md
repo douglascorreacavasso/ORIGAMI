@@ -1,5 +1,20 @@
 # Histórico de versões
 
+## 2026-12-07 (madrugada) — modular de verdade, Guiado no site publicado e botões do voo
+
+### Site publicado (GitHub)
+- **Guiado e volta ao catálogo:** no site publicado o estilo do caminho Guiado não ia junto (o arquivo `css/simples.css` é carregado só quando a pessoa clica em Guiado e o gerador da versão site apagava a pasta `css`). Por isso o Guiado aparecia sem estilo e o catálogo parecia desconfigurado. Agora o arquivo vai junto.
+- O link "Manual curto em documento" do topo dava erro (o arquivo não ia para o site). Agora vai.
+
+### Modular (Sonobe)
+- **Dobra do módulo corrigida:** as pontas eram dobradas só pela metade. Agora é o Sonobe clássico: a ponta inteira vai até a borda oposta (o triângulo da aba), vinca e desdobra, e o quadrado do meio dobra ao meio pela diagonal em 90°. A receita antiga ficou guardada como variante "SONOBE-003 (ponta parcial, a validar)", fora do menu.
+- **Quadradinho do passo acende:** o cartão do passo que está acontecendo agora fica com borda âmbar, pulsa e mostra "agora"; os já feitos ganham ✓; a tira anda sozinha junto com a montagem guiada.
+- **A aba entrando no bolso:** cada encaixe tem duas fases. O módulo chega de fora e depois a aba (amarela, piscando) desliza no plano da face e entra no bolso (azul) pela boca (linha vermelha), seguindo uma seta laranja. A câmera vai devagar para a frente dessa face. Uma legenda em cima da vista 3D diz o que está acontecendo ("1 · Aproxime...", "2 · A aba entra no bolso...", "✓ Encaixado; fechou uma pirâmide").
+- Cada encaixe dura 2,5 s (antes 1,4 s) e a montagem guiada espera 3,3 s por módulo.
+
+### Voo do avião
+- **Botões como num tocador:** ▶ "Iniciar voo" começa do início do percurso; durante o voo vira "Voando..."; ❚❚ pausa onde está e o ▶ vira "Continuar" (segue de onde parou); ■ cancela e volta ao início; no fim do percurso o ▶ vira "↻ Voar de novo" e já começa do início.
+
 ## 2026-12-06 (noite) — enciclopédia de máscaras, livro "Como montar" do pop-up e vídeos
 
 ### Máscaras
