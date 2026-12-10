@@ -1,0 +1,52 @@
+{
+  "masks": {
+    "medico_peste": {
+      "name": "Médico da peste — Julius Perdana",
+      "page": "https://paper-replika.com/index.php/celebration/plague-doctor-wearable-mask-paper-craft?start=1",
+      "format": "PDO / PDF",
+      "license": "CC BY-NC-SA 3.0; termos adicionais de distribuição do autor; link à página original",
+      "status": "arquivo não baixado; referência externa"
+    },
+    "raposa": {
+      "name": "Raposa — acky.otk / MyPaperCraft",
+      "page": "https://mypapercraft.net/fox-mask-paper-craft/",
+      "format": "PDF / PDO",
+      "license": "redistribuição não confirmada",
+      "status": "referência externa"
+    },
+    "lobo": {
+      "name": "Lobo — Dasaki / SuperColoring",
+      "page": "https://www.supercoloring.com/media/paper-craft/2342663/wolf-mask-3d-papercraft",
+      "format": "molde",
+      "license": "CC BY-NC 4.0 indicada",
+      "status": "referência externa"
+    },
+    "panda": {
+      "name": "Panda — SuperColoring / che_ater",
+      "page": "https://www.supercoloring.com/media/paper-craft/2445612/3d-papercraft-of-panda-mask",
+      "format": "molde",
+      "license": "CC BY 4.0 indicada",
+      "status": "referência externa"
+    },
+    "enc012_v3": {
+      "name": "Touro — SuperColoring / che_ater",
+      "page": "https://www.supercoloring.com/media/paper-craft/2445630/bull-mask-3d-papercraft-model",
+      "format": "molde",
+      "license": "CC BY 4.0 indicada",
+      "status": "referência externa"
+    }
+  },
+  "objects": [
+    {
+      "name": "Porco estilizado — Cute Pig (Grab3D)",
+      "category": "Objetos 3D decorativos — não é máscara nem origami",
+      "page": "https://grab3d.com/models/animals/cute-pig/",
+      "license": "CC0 1.0",
+      "status": "referência externa; GLB não baixado; não planificado",
+      "triangles": 10752
+    }
+  ],
+  "excluded": [
+    "Grab3D Low Poly Pig: não é máscara e rejeitado pelo usuário"
+  ]
+}

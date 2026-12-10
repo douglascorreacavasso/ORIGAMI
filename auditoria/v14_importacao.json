@@ -1,0 +1,34 @@
+{
+  "passed": 7,
+  "failed": 0,
+  "tests": [
+    {
+      "name": "convex polygon preserves source positions",
+      "ok": true
+    },
+    {
+      "name": "closed object separate from mask",
+      "ok": true
+    },
+    {
+      "name": "concave polygon refused rather than redrawn",
+      "ok": true
+    },
+    {
+      "name": "nonplanar quad refused",
+      "ok": true
+    },
+    {
+      "name": "negative indices",
+      "ok": true
+    },
+    {
+      "name": "duplicate faces refused",
+      "ok": true
+    },
+    {
+      "name": "separate components refused without explicit seam",
+      "ok": true
+    }
+  ]
+}

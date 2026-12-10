@@ -137,3 +137,9 @@ Motor experimental de folha material indexada, auditoria de topologia/métrica/c
 - Novo adaptador de receitas ortogonais com prévia física e commit integral; preserva V08–V12.
 - 71 controles anteriores e 7 novos aprovados; 3000 verificações legadas.
 - Sem homologação de dobra fechada; não substitui o motor anterior.
+
+## V14 — recuperação de catálogo e importação de superfície
+- Restauração histórica dos seis porcos e carregamento offline da enciclopédia; preservadas revisões anteriores.
+- Importador OBJ experimental, auditoria de moldes e biblioteca separada de fontes externas.
+- Primeiro vinco com faixa de largura finita (180°), experimental.
+- Ver auditoria/RELATORIO_V14.md.

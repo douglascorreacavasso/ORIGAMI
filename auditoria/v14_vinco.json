@@ -1,0 +1,127 @@
+{
+  "passed": 8,
+  "failed": 0,
+  "tests": [
+    {
+      "name": "barquinho",
+      "ok": true,
+      "data": {
+        "vertices": 22,
+        "triangles": 20,
+        "components": 1,
+        "states": 181,
+        "max": 4.2932324362254803e-13,
+        "closedGap": 0.0020503323581932053,
+        "thickness": 0.0001,
+        "contact": {
+          "ok": true,
+          "blocked": 0,
+          "uncertain": 0,
+          "budgetExceeded": false,
+          "tested": 190,
+          "adjacent": 37,
+          "evaluations": 110529,
+          "examples": [],
+          "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+        },
+        "returned": false,
+        "completed": 1
+      }
+    },
+    {
+      "name": "v04_livro",
+      "ok": true,
+      "data": {
+        "vertices": 22,
+        "triangles": 20,
+        "components": 1,
+        "states": 181,
+        "max": 4.2932324362254803e-13,
+        "closedGap": 0.0020503323581932053,
+        "thickness": 0.0001,
+        "contact": {
+          "ok": true,
+          "blocked": 0,
+          "uncertain": 0,
+          "budgetExceeded": false,
+          "tested": 190,
+          "adjacent": 37,
+          "evaluations": 110527,
+          "examples": [],
+          "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+        },
+        "returned": false,
+        "completed": 1
+      }
+    },
+    {
+      "name": "v04_portas",
+      "ok": true,
+      "data": {
+        "vertices": 22,
+        "triangles": 20,
+        "components": 1,
+        "states": 181,
+        "max": 4.2932324362254803e-13,
+        "closedGap": 0.0020503323581932053,
+        "thickness": 0.0001,
+        "contact": {
+          "ok": true,
+          "blocked": 0,
+          "uncertain": 0,
+          "budgetExceeded": false,
+          "tested": 190,
+          "adjacent": 37,
+          "evaluations": 110527,
+          "examples": [],
+          "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+        },
+        "returned": true,
+        "completed": 1
+      }
+    },
+    {
+      "name": "v04_carteira",
+      "ok": true,
+      "data": {
+        "vertices": 22,
+        "triangles": 20,
+        "components": 1,
+        "states": 181,
+        "max": 1.0325074129013956e-13,
+        "closedGap": 0.0020503323581932053,
+        "thickness": 0.0001,
+        "contact": {
+          "ok": true,
+          "blocked": 0,
+          "uncertain": 0,
+          "budgetExceeded": false,
+          "tested": 190,
+          "adjacent": 37,
+          "evaluations": 50139,
+          "examples": [],
+          "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+        },
+        "returned": true,
+        "completed": 1
+      }
+    },
+    {
+      "name": "rollback on exhausted contact budget",
+      "ok": true,
+      "data": "closure_blocked"
+    },
+    {
+      "name": "reject insufficient band and nonfinite thickness",
+      "ok": true
+    },
+    {
+      "name": "unsupported diagonal and later fold",
+      "ok": true
+    },
+    {
+      "name": "mountain vs valley reflected without changing material",
+      "ok": true
+    }
+  ]
+}

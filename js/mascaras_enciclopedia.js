@@ -235,7 +235,7 @@ function registrar(fam,opt,cfg){cfg=cfg||{};var suf=cfg.sufixo||"",grupo=cfg.gru
         M[id]=d;})(vi);
     return ID(fam,vis,suf);}
 MS.gerarEnciclopediaV02=gerar;
-fetch("dados/mascaras_enciclopedia.json?v=0612a").then(function(r){return r.json();}).then(function(D){var esp=setInterval(function(){var S=window.studio;if(!S||!S.catalogoLista||!window.oficina||!window.oficina.abrir)return;clearInterval(esp);carregar(D);},300);}).catch(function(e){console.warn("enciclopédia de máscaras não carregou",e);});
+(window.MASCARAS_DADOS_V14?Promise.resolve(window.MASCARAS_DADOS_V14):fetch("dados/mascaras_enciclopedia.json?v=0612a").then(function(r){return r.json();})).then(function(D){var esp=setInterval(function(){var S=window.studio;if(!S||!S.catalogoLista||!window.oficina||!window.oficina.abrir)return;clearInterval(esp);carregar(D);},300);}).catch(function(e){console.warn("enciclopédia de máscaras não carregou",e);});
 function carregar(D){DADOS=D;var fams={};D.familias.forEach(function(f){fams[f.n]=f;});
     // ---- porco com as regras do doug (06/12): orelha em folha nos lados (base larga, ponta), focinho redondo com 2 furos, bochecha larga,
     // focinho longo, gordo e magro, olhos retangulares (normais ou finos) e a versão plana infantil em camadas, sem dobra
@@ -258,8 +258,25 @@ function carregar(D){DADOS=D;var fams={};D.familias.forEach(function(f){fams[f.n
     D.familias.forEach(function(f){registrar(f,{});});
     // V04: variants beyond the five standard types; same physical net/assembly engine.
     [["009","_v04_cabeca","Cavalo — cabeça alongada",{focinhoComp:1.25,focinhoLarg:.72,orelha:"folha",olhoForma:"retangulo"}],["019","_v04_javali","Javali — focinho largo e presas",{focinhoComp:.65,focinhoLarg:1.23,olhoForma:"triangulo"}],["030","_v04_africano","Elefante — orelhas amplas",{orelhaEsc:2.15,olhoForma:"quadrado"}]].forEach(function(a){registrar(fams[a[0]],a[3],{sufixo:a[1],nome:a[2],grupo:"Enciclopédia · Laboratório V04",vis:3,info:"Design experimental original, sem homologação visual ou física."});});
+    // V14: recuperação fiel à geometria HISTÓRICA local (não afirma ser arquivo comercial importado).
+    var historical=window.PORCOS_HISTORICOS_V14;
+    if(historical&&Array.isArray(historical.records))historical.records.forEach(function(r){
+        var id=r.id,d=M[id],group="Máscaras · Porco (regras do doug)";
+        if(d){var copy=Object.assign({},d,{id:id+"_revisao_v13",n:d.n+" · revisão procedural V13",grupo:"Enciclopédia · Revisões preservadas",oculto:false,base:null,variantes:null});M[copy.id]=copy;}
+        else d={id:id,n:r.nome,grupo:group};
+        d=Object.assign({},d);
+        // Keep the four known visible IDs. Restore all metadata used by the original planifier.
+        var oldRecipe=d.receita;d.fn=function(){return JSON.parse(JSON.stringify(r.mesh));};
+        Object.defineProperty(d,"larg",{value:r.larg,writable:true,enumerable:true,configurable:true});
+        d.n=r.nome;d.grupo=group;d.oculto=false;d.historico=true;d.sourceHash=r.sha256;
+        d.info="Geometria histórica recuperada da V01 (preservada, sem redesenho). A origem comercial original não foi localizada. Formas dos olhos fixas nesta versão histórica.";
+        d.receita=function(){return "<b>Geometria histórica preservada.</b> Não é um clone confirmado de um molde externo. "+(oldRecipe?oldRecipe():"");};
+        M[id]=d;delete MS.miniaturas[id];
+    });
+    var fontes=window.PAPERCRAFT_FONTES_V14;
+    if(fontes)Object.keys(fontes.masks).forEach(function(id){var d=M[id],f=fontes.masks[id];if(!d)return;var old=d.receita;d.receita=function(){return (old?old():"")+"<div class='rcP'><b>Molde externo para estudo:</b> <a href='"+esc(f.page)+"' target='_blank' rel='noopener noreferrer'>"+esc(f.name)+"</a> · "+esc(f.format)+" · "+esc(f.license)+". "+esc(f.status)+".</div>";};});
     // catálogo do site
-    var S=window.studio;if(S&&S.catalogoLista){var L=S.catalogoLista();Object.keys(M).forEach(function(k){var d=M[k];if(!d.fam||d.oculto||L.some(function(x){return x.id==="masc_"+k;}))return;L.push({id:"masc_"+k,mid:k,n:"Máscara: "+d.n,cat:d.grupo,dif:"Intermediário",p:1,tipo:"masc",recursos:"Papercraft · enciclopédia · planificação calculada · abas com letra"});});if(window.telas&&window.telas.recatalogo)window.telas.recatalogo();}
+    var S=window.studio;if(S&&S.catalogoLista){var L=S.catalogoLista();Object.keys(M).forEach(function(k){var d=M[k];if((!d.fam&&!d.historico)||d.oculto||L.some(function(x){return x.id==="masc_"+k;}))return;L.push({id:"masc_"+k,mid:k,n:"Máscara: "+d.n,cat:d.grupo,dif:"Intermediário",p:1,tipo:"masc",recursos:"Papercraft · enciclopédia · planificação calculada · abas com letra"});});if(window.telas&&window.telas.recatalogo)window.telas.recatalogo();}
     MS.enciclopedia={dados:D,gerar:gerar,registrar:registrar,familias:fams};MS.lista();
 }
 }

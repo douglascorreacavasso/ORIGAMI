@@ -1,0 +1,136 @@
+{
+  "offlineFetches": 0,
+  "families": 240,
+  "models": 1314,
+  "visibleCatalog": 254,
+  "records": [
+    {
+      "id": "enc003_gordo_v3",
+      "sourcePreserved": true,
+      "visible": true,
+      "vertices": 132,
+      "faces": 188,
+      "topology": true,
+      "plan": {
+        "ok": true,
+        "faces": 188,
+        "duplicateFaces": 0,
+        "invalidCoverage": 0,
+        "glueMismatch": 0,
+        "unmarked": 0,
+        "nonManifold": 0,
+        "flatOverlap": 0,
+        "issues": [],
+        "scope": "Verificação de moldes e costuras; não certifica colisões na montagem, conforto ou fidelidade visual."
+      },
+      "pieces": 16
+    },
+    {
+      "id": "enc003_magro_v3",
+      "sourcePreserved": true,
+      "visible": true,
+      "vertices": 124,
+      "faces": 180,
+      "topology": true,
+      "plan": {
+        "ok": true,
+        "faces": 180,
+        "duplicateFaces": 0,
+        "invalidCoverage": 0,
+        "glueMismatch": 0,
+        "unmarked": 0,
+        "nonManifold": 0,
+        "flatOverlap": 0,
+        "issues": [],
+        "scope": "Verificação de moldes e costuras; não certifica colisões na montagem, conforto ou fidelidade visual."
+      },
+      "pieces": 12
+    },
+    {
+      "id": "enc003_longo_v3",
+      "sourcePreserved": true,
+      "visible": true,
+      "vertices": 122,
+      "faces": 178,
+      "topology": true,
+      "plan": {
+        "ok": true,
+        "faces": 178,
+        "duplicateFaces": 0,
+        "invalidCoverage": 0,
+        "glueMismatch": 0,
+        "unmarked": 0,
+        "nonManifold": 0,
+        "flatOverlap": 0,
+        "issues": [],
+        "scope": "Verificação de moldes e costuras; não certifica colisões na montagem, conforto ou fidelidade visual."
+      },
+      "pieces": 15
+    },
+    {
+      "id": "enc003_pedra_v3",
+      "sourcePreserved": true,
+      "visible": true,
+      "vertices": 128,
+      "faces": 184,
+      "topology": true,
+      "plan": {
+        "ok": true,
+        "faces": 184,
+        "duplicateFaces": 0,
+        "invalidCoverage": 0,
+        "glueMismatch": 0,
+        "unmarked": 0,
+        "nonManifold": 0,
+        "flatOverlap": 0,
+        "issues": [],
+        "scope": "Verificação de moldes e costuras; não certifica colisões na montagem, conforto ou fidelidade visual."
+      },
+      "pieces": 16
+    },
+    {
+      "id": "enc003_infantil_v1",
+      "sourcePreserved": true,
+      "visible": true,
+      "vertices": 116,
+      "faces": 112,
+      "topology": false,
+      "plan": {
+        "ok": false,
+        "faces": 112,
+        "duplicateFaces": 0,
+        "invalidCoverage": 0,
+        "glueMismatch": 0,
+        "unmarked": 0,
+        "nonManifold": 0,
+        "flatOverlap": 0,
+        "issues": [
+          "topologia da superfície"
+        ],
+        "scope": "Verificação de moldes e costuras; não certifica colisões na montagem, conforto ou fidelidade visual."
+      },
+      "pieces": 7
+    },
+    {
+      "id": "porco_lowpoly_anterior",
+      "sourcePreserved": true,
+      "visible": true,
+      "vertices": 122,
+      "faces": 148,
+      "topology": true,
+      "plan": {
+        "ok": true,
+        "faces": 148,
+        "duplicateFaces": 0,
+        "invalidCoverage": 0,
+        "glueMismatch": 0,
+        "unmarked": 0,
+        "nonManifold": 0,
+        "flatOverlap": 0,
+        "issues": [],
+        "scope": "Verificação de moldes e costuras; não certifica colisões na montagem, conforto ou fidelidade visual."
+      },
+      "pieces": 10
+    }
+  ]
+}

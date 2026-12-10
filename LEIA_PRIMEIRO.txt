@@ -1,6 +1,5 @@
-ORIGAMI V12 - folha material unica (experimental)
-Extraia o pacote. Abra index.html. Na aba de dobraduras, painel Folha unica V12, execute o controle de arestas. Nao modifica a receita aberta.
-Versao para computador: download/OrigamiStudio_Computador.zip.
-Relatorio: auditoria/RELATORIO_V12.md. O barco permanece nao certificado.
-Testes: node auditoria/v12_arestas.cjs; node auditoria/v12_barco.cjs; node auditoria/v11_integracao.cjs.
-Nao reutilize o banco antigo de 200 milhoes de ataques sem regenerar o banco para a nova versao.
+ORIGAMI V14 — Recuperação de catálogo e superfícies papercraft
+Extraia o ZIP e abra index.html. Na aba Máscaras, grupo Máscaras · Porco (regras do doug), estão os modelos recuperados. A enciclopédia funciona sem fetch. O botão Importar OBJ original (sessão) carrega uma geometria local temporariamente; não redesenha.
+Fontes externas: fontes_papercraft.html. Relatório: auditoria/RELATORIO_V14.md.
+O barco final permanece não certificado. O painel V14 testa somente o primeiro vinco.
+Versão computador: download/OrigamiStudio_Computador.zip.

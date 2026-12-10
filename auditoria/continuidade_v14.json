@@ -1,0 +1,30 @@
+{
+  "base": "ORIGAMI_V13.zip",
+  "preserved": 637,
+  "removed": [],
+  "updated": [
+    "CHANGELOG.md",
+    "LEIA_PRIMEIRO.txt",
+    "download/OrigamiStudio_Computador.zip",
+    "index.html",
+    "js/mascaras.js",
+    "js/mascaras_enciclopedia.js"
+  ],
+  "added": [
+    "auditoria/RELATORIO_V14.md",
+    "auditoria/v14_importacao.cjs",
+    "auditoria/v14_importacao.json",
+    "auditoria/v14_mascaras.cjs",
+    "auditoria/v14_mascaras.json",
+    "auditoria/v14_regressao.json",
+    "auditoria/v14_vinco.cjs",
+    "auditoria/v14_vinco.json",
+    "dados/fontes_papercraft_v14.json",
+    "dados/porcos_historicos_v01.json",
+    "fontes_papercraft.html",
+    "js/folha_v14.js",
+    "js/mascaras_dados_v14.js",
+    "js/mascaras_superficie_v14.js"
+  ],
+  "scope": "Hash comparison; does not guarantee functional equivalence."
+}
