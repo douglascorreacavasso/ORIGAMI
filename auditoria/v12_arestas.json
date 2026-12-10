@@ -1,0 +1,132 @@
+{
+  "passed": 11,
+  "failed": 0,
+  "tests": [
+    {
+      "name": "arestas cruzadas em projecao: minimo interior",
+      "ok": true,
+      "data": {
+        "s": 0.5,
+        "t": 0.5,
+        "p": [
+          0,
+          0,
+          0
+        ],
+        "q": [
+          0,
+          0,
+          0.02
+        ],
+        "delta": [
+          0,
+          0,
+          -0.02
+        ],
+        "distance": 0.02
+      }
+    },
+    {
+      "name": "paralelas sobrepostas: centro do intervalo",
+      "ok": true,
+      "data": {
+        "s": 0.75,
+        "t": 0.25,
+        "p": [
+          1.5,
+          0,
+          0
+        ],
+        "q": [
+          1.5,
+          0,
+          0.01
+        ],
+        "delta": [
+          0,
+          0,
+          -0.01
+        ],
+        "distance": 0.01
+      }
+    },
+    {
+      "name": "segmentos separados: extremos",
+      "ok": true
+    },
+    {
+      "name": "degeneracao sinalizada",
+      "ok": true
+    },
+    {
+      "name": "500 pares: simetria, limites e comparacao com grade discreta",
+      "ok": true,
+      "data": {
+        "pairs": 500,
+        "gridComparisons": 60500,
+        "maxSymmetryError": 0
+      }
+    },
+    {
+      "name": "100 poses: BVH e exaustiva geram mesmos contatos",
+      "ok": true,
+      "data": {
+        "poses": 100,
+        "checks": 21700,
+        "full": 21700,
+        "contacts": 1890
+      }
+    },
+    {
+      "name": "malha plana grande: busca espacial vs exaustiva em malha menor",
+      "ok": true,
+      "data": {
+        "small": {
+          "vertices": 169,
+          "faces": 288,
+          "edges": 456,
+          "bvh": 17405,
+          "exhaustive": 256608
+        },
+        "large": {
+          "vertices": 1681,
+          "faces": 3200,
+          "edges": 4880,
+          "bvh": 174933,
+          "exhaustivePotential": 29193600,
+          "visits": 228485
+        }
+      }
+    },
+    {
+      "name": "folha em U: contato de arestas recebe impulso",
+      "ok": true,
+      "data": {
+        "contacts": 13,
+        "positive": 3,
+        "edgeInteriorPositive": 1,
+        "finalGap": 0.010200000255999878,
+        "max": 1.599999741586089e-7
+      }
+    },
+    {
+      "name": "falha de orcamento impede movimento e preserva estado",
+      "ok": true
+    },
+    {
+      "name": "normal ambigua nao recebe aprovacao de descoberta",
+      "ok": true,
+      "data": {
+        "ambiguous": 17
+      }
+    },
+    {
+      "name": "integracao V12 da dobra simples",
+      "ok": true,
+      "data": {
+        "steps": 1,
+        "max": 9.99998999939855e-7
+      }
+    }
+  ]
+}

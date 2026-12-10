@@ -1,0 +1,792 @@
+{
+  "source": "malha-base BARCO_MIOLO; orientacao UV para auditoria, nao alteracao do renderizador",
+  "topologyBefore": {
+    "vertices": 1361,
+    "faces": 2560,
+    "edges": 3920,
+    "area": 0.7071070000000121,
+    "components": 1,
+    "boundaryEdges": 160,
+    "boundaryLoops": 1,
+    "boundaryBranches": 0,
+    "euler": 1,
+    "invalid": 0,
+    "degenerate": 0,
+    "duplicate": 0,
+    "nonManifold": 0,
+    "orientation": 256,
+    "ok": false,
+    "materialOrientationFlips": 0,
+    "areaOK": true
+  },
+  "topologyAfter": {
+    "vertices": 1361,
+    "faces": 2560,
+    "edges": 3920,
+    "area": 0.7071070000000121,
+    "components": 1,
+    "boundaryEdges": 160,
+    "boundaryLoops": 1,
+    "boundaryBranches": 0,
+    "euler": 1,
+    "invalid": 0,
+    "degenerate": 0,
+    "duplicate": 0,
+    "nonManifold": 0,
+    "orientation": 0,
+    "ok": true,
+    "materialOrientationFlips": 1280,
+    "areaOK": true
+  },
+  "frames": [
+    {
+      "candidate": false,
+      "step": 20,
+      "u": 0.25,
+      "seam": 0,
+      "metric": {
+        "max": 0.8132634277008444,
+        "maxStretch": 0.8132634277008444,
+        "maxCompression": 0.23279329268372395,
+        "bad": 3912,
+        "invalid": 0,
+        "rms": 0.05600445317038567,
+        "rupture": true,
+        "ok": false
+      },
+      "contact": {
+        "ok": false,
+        "blocked": 1,
+        "uncertain": 0,
+        "budgetExceeded": false,
+        "tested": 1,
+        "examples": [
+          {
+            "faces": [
+              21,
+              128
+            ],
+            "status": "blocked"
+          }
+        ],
+        "thickness": 0.0001,
+        "scope": "pares de triangulos sem vertices compartilhados; trajetoria linear; margem conservadora numerica, nao certificado formal"
+      }
+    },
+    {
+      "candidate": false,
+      "step": 20,
+      "u": 0.5,
+      "seam": 0,
+      "metric": {
+        "max": 0.6456840369411769,
+        "maxStretch": 0.6456840369411769,
+        "maxCompression": 0.19362797276400256,
+        "bad": 3917,
+        "invalid": 0,
+        "rms": 0.04236119748630131,
+        "rupture": true,
+        "ok": false
+      },
+      "contact": {
+        "ok": false,
+        "blocked": 1,
+        "uncertain": 0,
+        "budgetExceeded": false,
+        "tested": 1,
+        "examples": [
+          {
+            "faces": [
+              21,
+              128
+            ],
+            "status": "blocked"
+          }
+        ],
+        "thickness": 0.0001,
+        "scope": "pares de triangulos sem vertices compartilhados; trajetoria linear; margem conservadora numerica, nao certificado formal"
+      }
+    },
+    {
+      "candidate": false,
+      "step": 20,
+      "u": 0.75,
+      "seam": 0,
+      "metric": {
+        "max": 0.6318198575514744,
+        "maxStretch": 0.6318198575514744,
+        "maxCompression": 0.19335396831317297,
+        "bad": 3916,
+        "invalid": 0,
+        "rms": 0.061149688956326644,
+        "rupture": true,
+        "ok": false
+      },
+      "contact": {
+        "ok": false,
+        "blocked": 1,
+        "uncertain": 0,
+        "budgetExceeded": false,
+        "tested": 1,
+        "examples": [
+          {
+            "faces": [
+              21,
+              128
+            ],
+            "status": "blocked"
+          }
+        ],
+        "thickness": 0.0001,
+        "scope": "pares de triangulos sem vertices compartilhados; trajetoria linear; margem conservadora numerica, nao certificado formal"
+      }
+    },
+    {
+      "candidate": false,
+      "step": 20,
+      "u": 1,
+      "seam": 0,
+      "metric": {
+        "max": 0.7591855051575593,
+        "maxStretch": 0.7591855051575593,
+        "maxCompression": 0.20923321524060345,
+        "bad": 3917,
+        "invalid": 0,
+        "rms": 0.06638288293361758,
+        "rupture": true,
+        "ok": false
+      },
+      "contact": {
+        "ok": false,
+        "blocked": 1,
+        "uncertain": 0,
+        "budgetExceeded": false,
+        "tested": 32,
+        "examples": [
+          {
+            "faces": [
+              661,
+              811
+            ],
+            "status": "blocked"
+          }
+        ],
+        "thickness": 0.0001,
+        "scope": "pares de triangulos sem vertices compartilhados; trajetoria linear; margem conservadora numerica, nao certificado formal"
+      }
+    },
+    {
+      "candidate": false,
+      "step": 21,
+      "u": 0,
+      "seam": 0,
+      "metric": {
+        "max": 0.7591855051575593,
+        "maxStretch": 0.7591855051575593,
+        "maxCompression": 0.20923321524060345,
+        "bad": 3917,
+        "invalid": 0,
+        "rms": 0.06638288293361758,
+        "rupture": true,
+        "ok": false
+      },
+      "contact": {
+        "ok": false,
+        "blocked": 1,
+        "uncertain": 0,
+        "budgetExceeded": false,
+        "tested": 32,
+        "examples": [
+          {
+            "faces": [
+              661,
+              811
+            ],
+            "status": "blocked"
+          }
+        ],
+        "thickness": 0.0001,
+        "scope": "pares de triangulos sem vertices compartilhados; trajetoria linear; margem conservadora numerica, nao certificado formal"
+      }
+    },
+    {
+      "candidate": false,
+      "step": 21,
+      "u": 0.2,
+      "seam": 0,
+      "metric": {
+        "max": 0.7115187083731798,
+        "maxStretch": 0.7115187083731798,
+        "maxCompression": 0.2057691940875428,
+        "bad": 3919,
+        "invalid": 0,
+        "rms": 0.07645739086155187,
+        "rupture": true,
+        "ok": false
+      },
+      "contact": {
+        "ok": false,
+        "blocked": 1,
+        "uncertain": 0,
+        "budgetExceeded": false,
+        "tested": 31,
+        "examples": [
+          {
+            "faces": [
+              661,
+              599
+            ],
+            "status": "blocked"
+          }
+        ],
+        "thickness": 0.0001,
+        "scope": "pares de triangulos sem vertices compartilhados; trajetoria linear; margem conservadora numerica, nao certificado formal"
+      }
+    },
+    {
+      "candidate": false,
+      "step": 21,
+      "u": 0.4,
+      "seam": 0,
+      "metric": {
+        "max": 0.7993758298860631,
+        "maxStretch": 0.7993758298860631,
+        "maxCompression": 0.21886266670778953,
+        "bad": 3916,
+        "invalid": 0,
+        "rms": 0.08368370941001452,
+        "rupture": true,
+        "ok": false
+      },
+      "contact": {
+        "ok": false,
+        "blocked": 1,
+        "uncertain": 0,
+        "budgetExceeded": false,
+        "tested": 55,
+        "examples": [
+          {
+            "faces": [
+              533,
+              811
+            ],
+            "status": "blocked"
+          }
+        ],
+        "thickness": 0.0001,
+        "scope": "pares de triangulos sem vertices compartilhados; trajetoria linear; margem conservadora numerica, nao certificado formal"
+      }
+    },
+    {
+      "candidate": false,
+      "step": 21,
+      "u": 0.55,
+      "seam": 0,
+      "metric": {
+        "max": 0.787647320813071,
+        "maxStretch": 0.787647320813071,
+        "maxCompression": 0.18879588777343947,
+        "bad": 3918,
+        "invalid": 0,
+        "rms": 0.08448253234818091,
+        "rupture": true,
+        "ok": false
+      },
+      "contact": {
+        "ok": false,
+        "blocked": 1,
+        "uncertain": 0,
+        "budgetExceeded": false,
+        "tested": 48,
+        "examples": [
+          {
+            "faces": [
+              533,
+              808
+            ],
+            "status": "blocked"
+          }
+        ],
+        "thickness": 0.0001,
+        "scope": "pares de triangulos sem vertices compartilhados; trajetoria linear; margem conservadora numerica, nao certificado formal"
+      }
+    },
+    {
+      "candidate": false,
+      "step": 21,
+      "u": 0.7,
+      "seam": 0,
+      "metric": {
+        "max": 0.7349156663265917,
+        "maxStretch": 0.7349156663265917,
+        "maxCompression": 0.14861850170494195,
+        "bad": 3919,
+        "invalid": 0,
+        "rms": 0.08222061974425843,
+        "rupture": true,
+        "ok": false
+      },
+      "contact": {
+        "ok": false,
+        "blocked": 1,
+        "uncertain": 0,
+        "budgetExceeded": false,
+        "tested": 48,
+        "examples": [
+          {
+            "faces": [
+              533,
+              808
+            ],
+            "status": "blocked"
+          }
+        ],
+        "thickness": 0.0001,
+        "scope": "pares de triangulos sem vertices compartilhados; trajetoria linear; margem conservadora numerica, nao certificado formal"
+      }
+    },
+    {
+      "candidate": false,
+      "step": 21,
+      "u": 0.85,
+      "seam": 0,
+      "metric": {
+        "max": 0.7707487401972251,
+        "maxStretch": 0.7707487401972251,
+        "maxCompression": 0.17657510823180123,
+        "bad": 3919,
+        "invalid": 0,
+        "rms": 0.08166513846730447,
+        "rupture": true,
+        "ok": false
+      },
+      "contact": {
+        "ok": false,
+        "blocked": 1,
+        "uncertain": 0,
+        "budgetExceeded": false,
+        "tested": 4,
+        "examples": [
+          {
+            "faces": [
+              533,
+              1130
+            ],
+            "status": "blocked"
+          }
+        ],
+        "thickness": 0.0001,
+        "scope": "pares de triangulos sem vertices compartilhados; trajetoria linear; margem conservadora numerica, nao certificado formal"
+      }
+    },
+    {
+      "candidate": false,
+      "step": 21,
+      "u": 1,
+      "seam": 0,
+      "metric": {
+        "max": 0.7518510595346262,
+        "maxStretch": 0.7518510595346262,
+        "maxCompression": 0.20287442182879123,
+        "bad": 3920,
+        "invalid": 0,
+        "rms": 0.07567275972631247,
+        "rupture": true,
+        "ok": false
+      },
+      "contact": {
+        "ok": false,
+        "blocked": 1,
+        "uncertain": 0,
+        "budgetExceeded": false,
+        "tested": 6,
+        "examples": [
+          {
+            "faces": [
+              533,
+              811
+            ],
+            "status": "blocked"
+          }
+        ],
+        "thickness": 0.0001,
+        "scope": "pares de triangulos sem vertices compartilhados; trajetoria linear; margem conservadora numerica, nao certificado formal"
+      }
+    },
+    {
+      "candidate": true,
+      "step": 20,
+      "u": 0.25,
+      "seam": 0,
+      "metric": {
+        "max": 0.0032559350571232937,
+        "maxStretch": 0.0032559350571232937,
+        "maxCompression": 0.003131781733581418,
+        "bad": 3630,
+        "invalid": 0,
+        "rms": 0.0003351660897024155,
+        "rupture": false,
+        "ok": false
+      },
+      "contact": {
+        "ok": false,
+        "blocked": 1,
+        "uncertain": 0,
+        "budgetExceeded": false,
+        "tested": 8,
+        "examples": [
+          {
+            "faces": [
+              128,
+              555
+            ],
+            "status": "blocked"
+          }
+        ],
+        "thickness": 0.0001,
+        "scope": "pares de triangulos sem vertices compartilhados; trajetoria linear; margem conservadora numerica, nao certificado formal"
+      }
+    },
+    {
+      "candidate": true,
+      "step": 20,
+      "u": 0.5,
+      "seam": 0,
+      "metric": {
+        "max": 0.011925062526565111,
+        "maxStretch": 0.0038067826109549063,
+        "maxCompression": 0.011925062526565111,
+        "bad": 3795,
+        "invalid": 0,
+        "rms": 0.0007918500911069966,
+        "rupture": false,
+        "ok": false
+      },
+      "contact": {
+        "ok": false,
+        "blocked": 1,
+        "uncertain": 0,
+        "budgetExceeded": false,
+        "tested": 1,
+        "examples": [
+          {
+            "faces": [
+              21,
+              554
+            ],
+            "status": "blocked"
+          }
+        ],
+        "thickness": 0.0001,
+        "scope": "pares de triangulos sem vertices compartilhados; trajetoria linear; margem conservadora numerica, nao certificado formal"
+      }
+    },
+    {
+      "candidate": true,
+      "step": 20,
+      "u": 0.75,
+      "seam": 0,
+      "metric": {
+        "max": 0.021477580726545598,
+        "maxStretch": 0.0034178017342152422,
+        "maxCompression": 0.021477580726545598,
+        "bad": 3862,
+        "invalid": 0,
+        "rms": 0.001326853496336044,
+        "rupture": false,
+        "ok": false
+      },
+      "contact": {
+        "ok": false,
+        "blocked": 1,
+        "uncertain": 0,
+        "budgetExceeded": false,
+        "tested": 1,
+        "examples": [
+          {
+            "faces": [
+              21,
+              128
+            ],
+            "status": "blocked"
+          }
+        ],
+        "thickness": 0.0001,
+        "scope": "pares de triangulos sem vertices compartilhados; trajetoria linear; margem conservadora numerica, nao certificado formal"
+      }
+    },
+    {
+      "candidate": true,
+      "step": 20,
+      "u": 1,
+      "seam": 0,
+      "metric": {
+        "max": 0.006872918500394065,
+        "maxStretch": 0.005220270461717025,
+        "maxCompression": 0.006872918500394065,
+        "bad": 3708,
+        "invalid": 0,
+        "rms": 0.0006079567896264071,
+        "rupture": true,
+        "ok": false
+      },
+      "contact": {
+        "ok": false,
+        "blocked": 1,
+        "uncertain": 0,
+        "budgetExceeded": false,
+        "tested": 40,
+        "examples": [
+          {
+            "faces": [
+              1130,
+              533
+            ],
+            "status": "blocked"
+          }
+        ],
+        "thickness": 0.0001,
+        "scope": "pares de triangulos sem vertices compartilhados; trajetoria linear; margem conservadora numerica, nao certificado formal"
+      }
+    },
+    {
+      "candidate": true,
+      "step": 21,
+      "u": 0,
+      "seam": 0,
+      "metric": {
+        "max": 0.006872918500394065,
+        "maxStretch": 0.005220270461717025,
+        "maxCompression": 0.006872918500394065,
+        "bad": 3708,
+        "invalid": 0,
+        "rms": 0.0006079567896264071,
+        "rupture": true,
+        "ok": false
+      },
+      "contact": {
+        "ok": false,
+        "blocked": 1,
+        "uncertain": 0,
+        "budgetExceeded": false,
+        "tested": 40,
+        "examples": [
+          {
+            "faces": [
+              1130,
+              533
+            ],
+            "status": "blocked"
+          }
+        ],
+        "thickness": 0.0001,
+        "scope": "pares de triangulos sem vertices compartilhados; trajetoria linear; margem conservadora numerica, nao certificado formal"
+      }
+    },
+    {
+      "candidate": true,
+      "step": 21,
+      "u": 0.2,
+      "seam": 0,
+      "metric": {
+        "max": 0.012952486541865538,
+        "maxStretch": 0.012952486541865538,
+        "maxCompression": 0.009758385986345042,
+        "bad": 3719,
+        "invalid": 0,
+        "rms": 0.000910797927778143,
+        "rupture": true,
+        "ok": false
+      },
+      "contact": {
+        "ok": false,
+        "blocked": 1,
+        "uncertain": 0,
+        "budgetExceeded": false,
+        "tested": 1,
+        "examples": [
+          {
+            "faces": [
+              469,
+              533
+            ],
+            "status": "blocked"
+          }
+        ],
+        "thickness": 0.0001,
+        "scope": "pares de triangulos sem vertices compartilhados; trajetoria linear; margem conservadora numerica, nao certificado formal"
+      }
+    },
+    {
+      "candidate": true,
+      "step": 21,
+      "u": 0.4,
+      "seam": 0,
+      "metric": {
+        "max": 0.03209630571198474,
+        "maxStretch": 0.012290637122244652,
+        "maxCompression": 0.03209630571198474,
+        "bad": 3744,
+        "invalid": 0,
+        "rms": 0.0014901189787773713,
+        "rupture": true,
+        "ok": false
+      },
+      "contact": {
+        "ok": false,
+        "blocked": 1,
+        "uncertain": 0,
+        "budgetExceeded": false,
+        "tested": 1,
+        "examples": [
+          {
+            "faces": [
+              469,
+              533
+            ],
+            "status": "blocked"
+          }
+        ],
+        "thickness": 0.0001,
+        "scope": "pares de triangulos sem vertices compartilhados; trajetoria linear; margem conservadora numerica, nao certificado formal"
+      }
+    },
+    {
+      "candidate": true,
+      "step": 21,
+      "u": 0.55,
+      "seam": 0,
+      "metric": {
+        "max": 0.03000157085997024,
+        "maxStretch": 0.016054503276954124,
+        "maxCompression": 0.03000157085997024,
+        "bad": 3782,
+        "invalid": 0,
+        "rms": 0.0014634192560997043,
+        "rupture": true,
+        "ok": false
+      },
+      "contact": {
+        "ok": false,
+        "blocked": 1,
+        "uncertain": 0,
+        "budgetExceeded": false,
+        "tested": 1,
+        "examples": [
+          {
+            "faces": [
+              469,
+              533
+            ],
+            "status": "blocked"
+          }
+        ],
+        "thickness": 0.0001,
+        "scope": "pares de triangulos sem vertices compartilhados; trajetoria linear; margem conservadora numerica, nao certificado formal"
+      }
+    },
+    {
+      "candidate": true,
+      "step": 21,
+      "u": 0.7,
+      "seam": 0,
+      "metric": {
+        "max": 0.01855628030504075,
+        "maxStretch": 0.011265422236715006,
+        "maxCompression": 0.01855628030504075,
+        "bad": 3751,
+        "invalid": 0,
+        "rms": 0.0012519344722545448,
+        "rupture": true,
+        "ok": false
+      },
+      "contact": {
+        "ok": false,
+        "blocked": 1,
+        "uncertain": 0,
+        "budgetExceeded": false,
+        "tested": 4,
+        "examples": [
+          {
+            "faces": [
+              533,
+              1130
+            ],
+            "status": "blocked"
+          }
+        ],
+        "thickness": 0.0001,
+        "scope": "pares de triangulos sem vertices compartilhados; trajetoria linear; margem conservadora numerica, nao certificado formal"
+      }
+    },
+    {
+      "candidate": true,
+      "step": 21,
+      "u": 0.85,
+      "seam": 0,
+      "metric": {
+        "max": 0.01871393833978252,
+        "maxStretch": 0.01871393833978252,
+        "maxCompression": 0.012278906763969477,
+        "bad": 3764,
+        "invalid": 0,
+        "rms": 0.001309943381058199,
+        "rupture": true,
+        "ok": false
+      },
+      "contact": {
+        "ok": false,
+        "blocked": 1,
+        "uncertain": 0,
+        "budgetExceeded": false,
+        "tested": 4,
+        "examples": [
+          {
+            "faces": [
+              533,
+              1130
+            ],
+            "status": "blocked"
+          }
+        ],
+        "thickness": 0.0001,
+        "scope": "pares de triangulos sem vertices compartilhados; trajetoria linear; margem conservadora numerica, nao certificado formal"
+      }
+    },
+    {
+      "candidate": true,
+      "step": 21,
+      "u": 1,
+      "seam": 0,
+      "metric": {
+        "max": 0.015448811679748986,
+        "maxStretch": 0.007245998053965197,
+        "maxCompression": 0.015448811679748986,
+        "bad": 3718,
+        "invalid": 0,
+        "rms": 0.001074542348330779,
+        "rupture": true,
+        "ok": false
+      },
+      "contact": {
+        "ok": false,
+        "blocked": 1,
+        "uncertain": 0,
+        "budgetExceeded": false,
+        "tested": 26,
+        "examples": [
+          {
+            "faces": [
+              1045,
+              808
+            ],
+            "status": "blocked"
+          }
+        ],
+        "thickness": 0.0001,
+        "scope": "pares de triangulos sem vertices compartilhados; trajetoria linear; margem conservadora numerica, nao certificado formal"
+      }
+    }
+  ],
+  "rejection": "invalid_previous_metric"
+}

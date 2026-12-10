@@ -1,0 +1,9 @@
+'use strict';
+const fs=require('fs'),assert=require('node:assert/strict'),F=require('../js/folha_v08'),M=require('../js/folha_v13'),C=require('./v04_inspect.cjs');
+const tests=[],test=(name,fn)=>{try{tests.push({name,ok:true,data:fn()})}catch(e){tests.push({name,ok:false,error:String(e)})}};
+const R=C.RECEITAS_BASICAS.receitas;
+for(const id of ['barquinho','v04_livro','v04_portas','v04_carteira'])test(id+' — primeira dobra material',()=>{const r=R[id],S=M.prepare(r,id),before=JSON.stringify(S),q=M.preview(S,0,120);assert(q.accepted&&q.alpha===1);assert(F.metric(S.S,q.P).ok);assert.equal(JSON.stringify(S),before);const x=M.execute(S);assert(!x.accepted&&x.state===S&&x.state.completed===0);assert(x.preview.accepted&&x.preview.alpha<1);assert.equal(JSON.stringify(S),before);return {steps:r.passos.length,supportedPrefix:S.specs.length,vertices:S.S.uv.length,faces:S.S.F.length,components:S.S.report.components,area:S.S.report.area,previewDegrees:q.actualDegrees,max:F.metric(S.S,q.P).max,fullRequested:180,fullPreviewDegrees:x.preview.actualDegrees,completed:0};});
+test('rollback when path search budget exhausted',()=>{const s=M.prepare(R.barquinho),r=M.execute(s,{maxPairs:1,retries:0});assert(!r.accepted&&r.state===s);return {reason:r.reason};});
+test('unsupported initial operation rejects',()=>assert.throws(()=>M.prepare(R.v04_blintz)));
+test('120 previews with real recipe, persistent material IDs',()=>{let max=0;const s=M.prepare(R.barquinho);for(let i=1;i<=120;i++){const q=M.preview(s,0,i);assert(q.accepted&&q.alpha===1);assert.equal(q.materialId,s.S.id);assert.equal(s.completed,0);const m=F.metric(s.S,q.P);assert(m.ok);max=Math.max(max,m.max);}return {count:120,max};});
+const out={passed:tests.filter(t=>t.ok).length,failed:tests.filter(t=>!t.ok).length,tests};fs.writeFileSync(__dirname+'/v13_receitas.json',JSON.stringify(out,null,2));console.log(JSON.stringify(out,null,2));if(out.failed)process.exitCode=1;

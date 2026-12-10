@@ -1,0 +1,275 @@
+{
+  "passed": 15,
+  "failed": 0,
+  "tests": [
+    {
+      "name": "pilha 3 camadas: transmissao simultanea de impulso e atrito",
+      "ok": true,
+      "data": {
+        "ok": true,
+        "velocities": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "contacts": [
+          {
+            "id": 0,
+            "gap": 0,
+            "active": true,
+            "normalImpulse": 1,
+            "tangentImpulse": [
+              -0.2,
+              0,
+              0
+            ],
+            "pressure": 10000,
+            "normalVelocity": 0,
+            "tangentSpeed": 0,
+            "mode": "stick",
+            "residual": 0
+          },
+          {
+            "id": 1,
+            "gap": 0,
+            "active": true,
+            "normalImpulse": 1,
+            "tangentImpulse": [
+              -0.2,
+              0,
+              0
+            ],
+            "pressure": 10000,
+            "normalVelocity": 0,
+            "tangentSpeed": 0,
+            "mode": "stick",
+            "residual": 0
+          }
+        ],
+        "iterations": 120,
+        "residual": 0,
+        "edgeResidual": 0,
+        "coneViolation": 0,
+        "scope": "velocity-only; supplied contact stencils and material edges; no positional or continuous collision approval"
+      }
+    },
+    {
+      "name": "distribuicao baricentrica por tres vertices e conservacao de momento",
+      "ok": true,
+      "data": {
+        "ok": true,
+        "velocities": [
+          [
+            0,
+            0,
+            -0.2727272727272727
+          ],
+          [
+            0,
+            0,
+            -0.18181818181818182
+          ],
+          [
+            0,
+            0,
+            -0.18181818181818182
+          ],
+          [
+            0,
+            0,
+            -0.36363636363636365
+          ]
+        ],
+        "contacts": [
+          {
+            "id": 0,
+            "gap": 0,
+            "active": true,
+            "normalImpulse": 0.7272727272727273,
+            "tangentImpulse": [
+              0,
+              0,
+              0
+            ],
+            "pressure": 7272.727272727273,
+            "normalVelocity": 5.551115123125783e-17,
+            "tangentSpeed": 0,
+            "mode": "stick",
+            "residual": 5.551115123125783e-17
+          }
+        ],
+        "iterations": 120,
+        "residual": 5.551115123125783e-17,
+        "edgeResidual": 0,
+        "coneViolation": 0,
+        "scope": "velocity-only; supplied contact stencils and material edges; no positional or continuous collision approval"
+      }
+    },
+    {
+      "name": "deslizamento com saturacao Coulomb",
+      "ok": true,
+      "data": {
+        "ok": true,
+        "velocities": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            1.7,
+            0,
+            0
+          ]
+        ],
+        "contacts": [
+          {
+            "id": 0,
+            "gap": 0,
+            "active": true,
+            "normalImpulse": 1,
+            "tangentImpulse": [
+              -0.3,
+              0,
+              0
+            ],
+            "pressure": 10000,
+            "normalVelocity": 0,
+            "tangentSpeed": 1.7,
+            "mode": "slide",
+            "residual": 0
+          }
+        ],
+        "iterations": 120,
+        "residual": 0,
+        "edgeResidual": 0,
+        "coneViolation": 0,
+        "scope": "velocity-only; supplied contact stencils and material edges; no positional or continuous collision approval"
+      }
+    },
+    {
+      "name": "sem atracao na separacao",
+      "ok": true
+    },
+    {
+      "name": "distante sem contato",
+      "ok": true
+    },
+    {
+      "name": "aproximacao em um passo: limite da velocidade normal",
+      "ok": true
+    },
+    {
+      "name": "arestas materiais e contato acoplados",
+      "ok": true,
+      "data": {
+        "ok": true,
+        "velocities": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "contacts": [
+          {
+            "id": 0,
+            "gap": 0,
+            "active": true,
+            "normalImpulse": 1,
+            "tangentImpulse": [
+              0,
+              0,
+              0
+            ],
+            "pressure": 10000,
+            "normalVelocity": 0,
+            "tangentSpeed": 0,
+            "mode": "stick",
+            "residual": 0
+          }
+        ],
+        "iterations": 120,
+        "residual": 0,
+        "edgeResidual": 0,
+        "coneViolation": 0,
+        "scope": "velocity-only; supplied contact stencils and material edges; no positional or continuous collision approval"
+      }
+    },
+    {
+      "name": "pinos impossiveis nao aprovados",
+      "ok": true
+    },
+    {
+      "name": "rejeitar contato com mesmo vertice material",
+      "ok": true
+    },
+    {
+      "name": "rejeitar area zero",
+      "ok": true
+    },
+    {
+      "name": "raio de vinco semicircular preserva comprimento neutro",
+      "ok": true,
+      "data": {
+        "angle": 3.141592653589793,
+        "width": 0.003,
+        "thickness": 0.0001,
+        "neutralRadius": 0.000954929658551372,
+        "innerRadius": 0.000904929658551372,
+        "outerRadius": 0.001004929658551372,
+        "outerFiberStrain": 0.05235987755982988,
+        "ok": true,
+        "scope": "ideal cylindrical neutral surface; not a rupture or crease material calibration"
+      }
+    },
+    {
+      "name": "vinco com raio interno nao positivo rejeitado",
+      "ok": true
+    },
+    {
+      "name": "500 variantes de pilhas com duas interfaces",
+      "ok": true,
+      "data": {
+        "variants": 500,
+        "maxResidual": 4.440892098500626e-16,
+        "slidingContacts": 340
+      }
+    },
+    {
+      "name": "deteccao de contato proximo vertice-face e pesos materiais",
+      "ok": true,
+      "data": {
+        "contacts": 3,
+        "checks": 12,
+        "residual": 0
+      }
+    },
+    {
+      "name": "descoberta com orcamento insuficiente fica inconclusiva",
+      "ok": true
+    }
+  ]
+}

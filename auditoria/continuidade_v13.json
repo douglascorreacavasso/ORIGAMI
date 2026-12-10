@@ -1,0 +1,25 @@
+{
+  "base": "ORIGAMI_V12.zip",
+  "baseFiles": 637,
+  "unchanged": 634,
+  "changed": [
+    "CHANGELOG.md",
+    "download/OrigamiStudio_Computador.zip",
+    "index.html"
+  ],
+  "missing": [],
+  "newControls": 7,
+  "priorControls": 71,
+  "legacyChecks": 3000,
+  "implementationStatus": {
+    "autocorrecao_transacional": "implementada",
+    "homologacao_global": "parcial"
+  },
+  "added": [
+    "auditoria/RELATORIO_V13.md",
+    "auditoria/v13_receitas.cjs",
+    "auditoria/v13_receitas.json",
+    "auditoria/v13_regressao.json",
+    "js/folha_v13.js"
+  ]
+}

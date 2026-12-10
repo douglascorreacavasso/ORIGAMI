@@ -8,7 +8,7 @@
 //   bolso           dobra simples + bolso:true (a ponta entra por baixo da camada de cima, em vez de ficar por cima de tudo)
 //   colapso         {grupos:[...]} várias dobras ao mesmo tempo: cada grupo leva um pedaço (triângulo r) para o triângulo "para"
 //   forma 3D        {pose3d:function(u){...}} posição rígida em 3D (u de 0 a 1 anima a abertura); a função pode devolver escalaGap (0 a 1) para encolher o afastamento entre camadas
-//   inflar          {inflar:{h,borda}} enche de ar (aproximação visual: o papel real estica e enruga)
+//   inflar          {inflar:{h,borda}} enche de ar (aproximação visual legada: o papel real abre pelos vincos e pode enrugar; alongamento não é permitido no modelo físico)
 //   invertida       {invertida:"dentro"|"fora", p,q ou leva, mover} dobra invertida (pescoço, rabo, cabeça); só a aba segura
 //   pétala          {petala:true, ponta, topo, esq, dir} dobra pétala num losango (base pássaro)
 //   esmagada        {esmagar:true, v, a, h, camadas?, acima?} aba de 2 camadas no triângulo h-v-a (dobradiça h-v, beirada v-a) é

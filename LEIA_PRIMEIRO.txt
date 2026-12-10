@@ -1,8 +1,6 @@
-ORIGAMI V04 - revisao de motores, 10/12/2026
-Extraia todo o pacote. Abra index.html para usar o site local.
+ORIGAMI V12 - folha material unica (experimental)
+Extraia o pacote. Abra index.html. Na aba de dobraduras, painel Folha unica V12, execute o controle de arestas. Nao modifica a receita aberta.
 Versao para computador: download/OrigamiStudio_Computador.zip.
-Leia auditoria/RELATORIO_V04.md para resultados e limitacoes.
-O barco possui candidato experimental opcional; nao esta homologado.
-Os executores antigos de 200 milhoes nao acompanham esta revisao: os checkpoints V03 devem permanecer separados.
-Os testes V04 em Node estao na pasta auditoria. Nao exigem downloads.
-A pasta desenvolvimento inclui snapshots legados, nao a versao publicada.
+Relatorio: auditoria/RELATORIO_V12.md. O barco permanece nao certificado.
+Testes: node auditoria/v12_arestas.cjs; node auditoria/v12_barco.cjs; node auditoria/v11_integracao.cjs.
+Nao reutilize o banco antigo de 200 milhoes de ataques sem regenerar o banco para a nova versao.

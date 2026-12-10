@@ -1,0 +1,56 @@
+{
+  "scope": "diagnostic on invalid legacy frame; not simulation or repair",
+  "vertices": 1361,
+  "faces": 2560,
+  "edges": 3920,
+  "frames": [
+    {
+      "step": 20,
+      "u": 0.5,
+      "metric": {
+        "max": 0.6456840369411769,
+        "maxStretch": 0.6456840369411769,
+        "maxCompression": 0.19362797276400256,
+        "bad": 3917,
+        "invalid": 0,
+        "rms": 0.04236119748630131,
+        "rupture": true,
+        "ok": false
+      },
+      "discovery": {
+        "checks": 426524,
+        "visits": 310807,
+        "vf": 117,
+        "ee": 650,
+        "ambiguous": 0,
+        "complete": true
+      },
+      "stepAccepted": false,
+      "reason": "initial_metric"
+    },
+    {
+      "step": 21,
+      "u": 0.5,
+      "metric": {
+        "max": 0.7912860016198433,
+        "maxStretch": 0.7912860016198433,
+        "maxCompression": 0.21906658439032556,
+        "bad": 3918,
+        "invalid": 0,
+        "rms": 0.08486170246445116,
+        "rupture": true,
+        "ok": false
+      },
+      "discovery": {
+        "checks": 313823,
+        "visits": 244951,
+        "vf": 72,
+        "ee": 316,
+        "ambiguous": 0,
+        "complete": true
+      },
+      "stepAccepted": false,
+      "reason": "initial_metric"
+    }
+  ]
+}

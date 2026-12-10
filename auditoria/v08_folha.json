@@ -1,0 +1,454 @@
+{
+  "tests": [
+    {
+      "name": "folha quadrada unica",
+      "ok": true,
+      "details": {
+        "vertices": 4,
+        "faces": 2,
+        "edges": 5,
+        "area": 1,
+        "components": 1,
+        "boundaryEdges": 4,
+        "boundaryLoops": 1,
+        "boundaryBranches": 0,
+        "euler": 1,
+        "invalid": 0,
+        "degenerate": 0,
+        "duplicate": 0,
+        "nonManifold": 0,
+        "orientation": 0,
+        "ok": true,
+        "materialOrientationFlips": 0,
+        "expectedArea": 1,
+        "areaOK": true
+      }
+    },
+    {
+      "name": "vinco subdivide sem corte e preserva area",
+      "ok": true,
+      "details": {
+        "vertices": 8,
+        "faces": 8,
+        "edges": 15,
+        "area": 1,
+        "components": 1,
+        "boundaryEdges": 6,
+        "boundaryLoops": 1,
+        "boundaryBranches": 0,
+        "euler": 1,
+        "invalid": 0,
+        "degenerate": 0,
+        "duplicate": 0,
+        "nonManifold": 0,
+        "orientation": 0,
+        "ok": true,
+        "materialOrientationFlips": 0,
+        "expectedArea": 1,
+        "areaOK": true
+      }
+    },
+    {
+      "name": "juncao T conformada no dominio material",
+      "ok": true,
+      "details": {
+        "vertices": 11,
+        "faces": 13,
+        "edges": 23,
+        "area": 1,
+        "components": 1,
+        "boundaryEdges": 7,
+        "boundaryLoops": 1,
+        "boundaryBranches": 0,
+        "euler": 1,
+        "invalid": 0,
+        "degenerate": 0,
+        "duplicate": 0,
+        "nonManifold": 0,
+        "orientation": 0,
+        "ok": true,
+        "materialOrientationFlips": 0,
+        "expectedArea": 1,
+        "areaOK": true
+      }
+    },
+    {
+      "name": "fresta preexistente medida e nao aprovada",
+      "ok": true,
+      "details": {
+        "seam": 0.02,
+        "copyCount": 2,
+        "invalid": 0,
+        "nonConvex": 0,
+        "ok": false
+      }
+    },
+    {
+      "name": "duas folhas separadas nao se fundem por coincidencia 3D",
+      "ok": true,
+      "details": {
+        "vertices": 10,
+        "faces": 8,
+        "edges": 16,
+        "area": 2,
+        "components": 2,
+        "boundaryEdges": 8,
+        "boundaryLoops": 2,
+        "boundaryBranches": 0,
+        "euler": 2,
+        "invalid": 0,
+        "degenerate": 0,
+        "duplicate": 0,
+        "nonManifold": 0,
+        "orientation": 0,
+        "ok": false,
+        "materialOrientationFlips": 0,
+        "expectedArea": 2,
+        "areaOK": true
+      }
+    },
+    {
+      "name": "extensao rejeitada e ruptura virtual sinalizada",
+      "ok": true,
+      "details": {
+        "max": 0.10000000000000009,
+        "maxStretch": 0.10000000000000009,
+        "maxCompression": 0,
+        "bad": 3,
+        "invalid": 0,
+        "rms": 0.06726127539251125,
+        "rupture": true,
+        "ok": false
+      }
+    },
+    {
+      "name": "rotacao rigida e translacao conservam folha",
+      "ok": true,
+      "details": {
+        "max": 0,
+        "maxStretch": 0,
+        "maxCompression": 0,
+        "bad": 0,
+        "invalid": 0,
+        "rms": 0,
+        "rupture": false,
+        "ok": true
+      }
+    },
+    {
+      "name": "projecao global corrige tracao leve sem alterar topologia",
+      "ok": true,
+      "details": {
+        "alpha": 1,
+        "metric": {
+          "max": 0,
+          "maxStretch": 0,
+          "maxCompression": 0,
+          "bad": 0,
+          "invalid": 0,
+          "rms": 0,
+          "rupture": false,
+          "ok": true
+        }
+      }
+    },
+    {
+      "name": "pinos incompatíveis causam rollback",
+      "ok": true,
+      "details": {
+        "reason": "constraints_or_contact"
+      }
+    },
+    {
+      "name": "contato coplanar sem identificadores compartilhados detectado",
+      "ok": true,
+      "details": {
+        "ok": false,
+        "blocked": 1,
+        "uncertain": 0,
+        "budgetExceeded": false,
+        "tested": 1,
+        "examples": [
+          {
+            "faces": [
+              0,
+              1
+            ],
+            "status": "blocked"
+          }
+        ],
+        "thickness": 0.0001,
+        "scope": "pares de triangulos sem vertices compartilhados; trajetoria linear; margem conservadora numerica, nao certificado formal"
+      }
+    },
+    {
+      "name": "espessura positiva bloqueia folhas demasiado proximas",
+      "ok": true,
+      "details": {
+        "ok": false,
+        "blocked": 1,
+        "uncertain": 0,
+        "budgetExceeded": false,
+        "tested": 1,
+        "examples": [
+          {
+            "faces": [
+              0,
+              1
+            ],
+            "status": "blocked"
+          }
+        ],
+        "thickness": 0.0001,
+        "scope": "pares de triangulos sem vertices compartilhados; trajetoria linear; margem conservadora numerica, nao certificado formal"
+      }
+    },
+    {
+      "name": "trajetoria que atravessa com extremos validos bloqueada",
+      "ok": true,
+      "details": {
+        "ok": false,
+        "blocked": 1,
+        "uncertain": 0,
+        "budgetExceeded": false,
+        "tested": 1,
+        "examples": [
+          {
+            "faces": [
+              0,
+              1
+            ],
+            "status": "blocked"
+          }
+        ],
+        "thickness": 0.0001,
+        "scope": "pares de triangulos sem vertices compartilhados; trajetoria linear; margem conservadora numerica, nao certificado formal"
+      }
+    },
+    {
+      "name": "trajetoria lateral paralela com folga permitida",
+      "ok": true,
+      "details": {
+        "ok": true,
+        "blocked": 0,
+        "uncertain": 0,
+        "budgetExceeded": false,
+        "tested": 0,
+        "examples": [],
+        "thickness": 0.0001,
+        "scope": "pares de triangulos sem vertices compartilhados; trajetoria linear; margem conservadora numerica, nao certificado formal"
+      }
+    },
+    {
+      "name": "cruzamento entre instantes deslocados detectado",
+      "ok": true,
+      "details": {
+        "ok": false,
+        "blocked": 1,
+        "uncertain": 0,
+        "budgetExceeded": false,
+        "tested": 1,
+        "examples": [
+          {
+            "faces": [
+              0,
+              1
+            ],
+            "status": "blocked"
+          }
+        ],
+        "thickness": 0.0001,
+        "scope": "pares de triangulos sem vertices compartilhados; trajetoria linear; margem conservadora numerica, nao certificado formal"
+      }
+    },
+    {
+      "name": "estado incerto com limite de subdivisao nao aprovado",
+      "ok": true,
+      "details": {
+        "ok": false,
+        "blocked": 0,
+        "uncertain": 1,
+        "budgetExceeded": false,
+        "tested": 1,
+        "examples": [
+          {
+            "faces": [
+              0,
+              1
+            ],
+            "status": "uncertain"
+          }
+        ],
+        "thickness": 0.0001,
+        "scope": "pares de triangulos sem vertices compartilhados; trajetoria linear; margem conservadora numerica, nao certificado formal"
+      }
+    },
+    {
+      "name": "distancia aresta aresta detecta contato cruzado coplanar",
+      "ok": true
+    },
+    {
+      "name": "autocontato entre regioes de uma mesma folha conectado",
+      "ok": true,
+      "details": {
+        "topology": {
+          "vertices": 10,
+          "faces": 8,
+          "edges": 17,
+          "area": 4,
+          "components": 1,
+          "boundaryEdges": 10,
+          "boundaryLoops": 1,
+          "boundaryBranches": 0,
+          "euler": 1,
+          "invalid": 0,
+          "degenerate": 0,
+          "duplicate": 0,
+          "nonManifold": 0,
+          "orientation": 0,
+          "ok": true,
+          "materialOrientationFlips": 0,
+          "expectedArea": 4,
+          "areaOK": true
+        },
+        "contact": {
+          "ok": false,
+          "blocked": 3,
+          "uncertain": 0,
+          "budgetExceeded": false,
+          "tested": 7,
+          "examples": [
+            {
+              "faces": [
+                6,
+                0
+              ],
+              "status": "blocked"
+            },
+            {
+              "faces": [
+                6,
+                1
+              ],
+              "status": "blocked"
+            },
+            {
+              "faces": [
+                7,
+                1
+              ],
+              "status": "blocked"
+            }
+          ],
+          "thickness": 0.0001,
+          "scope": "pares de triangulos sem vertices compartilhados; trajetoria linear; margem conservadora numerica, nao certificado formal"
+        }
+      }
+    },
+    {
+      "name": "transacao nao aceita fechamento que atravessa",
+      "ok": true,
+      "details": {
+        "reason": "constraints_or_contact",
+        "attempts": [
+          {
+            "alpha": 1,
+            "metric": {
+              "max": 0,
+              "maxStretch": 0,
+              "maxCompression": 0,
+              "bad": 0,
+              "invalid": 0,
+              "rms": 0,
+              "rupture": false,
+              "ok": true
+            },
+            "contact": {
+              "ok": false,
+              "blocked": 1,
+              "uncertain": 0,
+              "budgetExceeded": false,
+              "tested": 1,
+              "examples": [
+                {
+                  "faces": [
+                    6,
+                    0
+                  ],
+                  "status": "blocked"
+                }
+              ],
+              "thickness": 0.0001,
+              "scope": "pares de triangulos sem vertices compartilhados; trajetoria linear; margem conservadora numerica, nao certificado formal"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "correcao global reduz movimento e aceita somente passo seguro",
+      "ok": true,
+      "details": {
+        "alpha": 0.5,
+        "attempts": [
+          {
+            "alpha": 1,
+            "metric": {
+              "max": 0,
+              "maxStretch": 0,
+              "maxCompression": 0,
+              "bad": 0,
+              "invalid": 0,
+              "rms": 0,
+              "rupture": false,
+              "ok": true
+            },
+            "contact": {
+              "ok": false,
+              "blocked": 1,
+              "uncertain": 0,
+              "budgetExceeded": false,
+              "tested": 1,
+              "examples": [
+                {
+                  "faces": [
+                    6,
+                    0
+                  ],
+                  "status": "blocked"
+                }
+              ],
+              "thickness": 0.0001,
+              "scope": "pares de triangulos sem vertices compartilhados; trajetoria linear; margem conservadora numerica, nao certificado formal"
+            }
+          },
+          {
+            "alpha": 0.5,
+            "metric": {
+              "max": 2.220446049250313e-16,
+              "maxStretch": 0,
+              "maxCompression": 2.220446049250313e-16,
+              "bad": 0,
+              "invalid": 0,
+              "rms": 5.3853727041438086e-17,
+              "rupture": false,
+              "ok": true
+            },
+            "contact": {
+              "ok": true,
+              "blocked": 0,
+              "uncertain": 0,
+              "budgetExceeded": false,
+              "tested": 3,
+              "examples": [],
+              "thickness": 0.0001,
+              "scope": "pares de triangulos sem vertices compartilhados; trajetoria linear; margem conservadora numerica, nao certificado formal"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "passed": 19,
+  "failed": 0
+}

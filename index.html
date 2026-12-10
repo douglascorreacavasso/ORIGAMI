@@ -2677,7 +2677,7 @@ raiz.REGRAS_COLA=API;if(typeof module!=="undefined"&&module.exports)module.expor
 //   bolso           dobra simples + bolso:true (a ponta entra por baixo da camada de cima, em vez de ficar por cima de tudo)
 //   colapso         {grupos:[...]} várias dobras ao mesmo tempo: cada grupo leva um pedaço (triângulo r) para o triângulo "para"
 //   forma 3D        {pose3d:function(u){...}} posição rígida em 3D (u de 0 a 1 anima a abertura); a função pode devolver escalaGap (0 a 1) para encolher o afastamento entre camadas
-//   inflar          {inflar:{h,borda}} enche de ar (aproximação visual: o papel real estica e enruga)
+//   inflar          {inflar:{h,borda}} enche de ar (aproximação visual legada: o papel real abre pelos vincos e pode enrugar; alongamento não é permitido no modelo físico)
 //   invertida       {invertida:"dentro"|"fora", p,q ou leva, mover} dobra invertida (pescoço, rabo, cabeça); só a aba segura
 //   pétala          {petala:true, ponta, topo, esq, dir} dobra pétala num losango (base pássaro)
 //   esmagada        {esmagar:true, v, a, h, camadas?, acima?} aba de 2 camadas no triângulo h-v-a (dobradiça h-v, beirada v-a) é
@@ -4084,15 +4084,22 @@ tigela.passos.push({t:"Abra as pregas em roda com a dobra do meio para baixo: os
 // Caixa de torção (padrão Kresling, a caixa da foto do Douglas: gira o tampo e ela sobe um nível). Tira de 4 paredes quadradas com
 // uma diagonal em cada parede. Medido: com arestas rígidas só existem DOIS estados exatos, a caixa em pé (giro 0°, altura 1) e a
 // caixa achatada (giro 90°, altura 0); no meio do caminho o papel se curva um pouco (é o "estalo" da caixa de torção). A animação
-// interpola o giro e usa a altura média das duas condições; o erro máximo das arestas fica registrado no relatório.
+// interpola o giro e minimiza o maior erro relativo das duas condições; o erro máximo das arestas fica registrado no relatório.
 var NTW=4,RTW=Math.SQRT1_2;
-function poseTorcao(u){var phi=(1-u)*Math.PI/2,h=Math.sqrt(Math.max(0,(Math.cos(phi)+1-Math.sin(phi))/2)),reg=[];
+// V07: minimiza o maior erro relativo das duas familias de arestas (lateral e diagonal).
+// Nao transforma o mecanismo de torcao em origami rigido: os estados intermediarios continuam aproximados.
+function alturaTorcao(phi){var a=1-Math.cos(phi),b=1+Math.sin(phi),lo=0,hi=1;
+    for(var k=0;k<48;k++){var m=(lo+hi)/2,e=Math.sqrt(a+m)-1,d=Math.sqrt((b+m)/2)-1;if(e+d>0)hi=m;else lo=m;}
+    return Math.sqrt((lo+hi)/2);}
+function poseTorcao(u){var phi=(1-u)*Math.PI/2,h=alturaTorcao(phi),reg=[];
     var B=function(i){var t=Math.PI/4+i*Math.PI/2;return [.5+RTW*Math.cos(t),.5+RTW*Math.sin(t),0];},T=function(i){var t=Math.PI/4+i*Math.PI/2+phi;return [.5+RTW*Math.cos(t),.5+RTW*Math.sin(t),h];};
     for(var i=0;i<NTW;i++){var j=(i+1)%NTW;
         reg.push({poli:[[i,0],[i+1,0],[i+1,1]],de:[[i,0],[i+1,0],[i+1,1]],para:[B(i),B(j),T(j)]});
         reg.push({poli:[[i,0],[i+1,1],[i,1]],de:[[i,0],[i+1,1],[i,1]],para:[B(i),T(j),T(i)]});}
     // aba de cola (10/11): a faixa a mais fica colada por dentro da primeira parede
-    reg.push({poli:[[4,0],[4.25,0],[4.25,1],[4,1]],de:[[4,0],[5,0],[4,1]],para:[B(0),B(1),T(0)]});
+    // A aba colada herda os DOIS paineis da primeira parede, com a mesma diagonal.
+    // O recorte em UV de posar limita a regiao real a 0,25 de largura; sem deslocar a aba material.
+    reg.slice(0,2).forEach(function(g){var de=g.de.map(function(q){return [q[0]+4,q[1]];});reg.push({poli:de,de:de,para:g.para});});
     return {em:"uv",regioes:reg,escalaGap:.5};}
 var caixa_torcao={nome:"Caixa de torção (gira e sobe)",w:4.25,h:1,cmUnidade:4,passos:[
  {t:"Use uma tira de 4 quadrados mais uma aba estreita (um quarto de quadrado) para a cola: sem essa faixa a mais não há onde colar. Marque a linha da aba (vale).",linhas:[[[4,0],[4,1]]],tipo:"vale"},
@@ -4143,7 +4150,7 @@ function poseTubo(u){var ue=Math.min(1,u/.3),up=Math.max(0,(u-.3)/.7),fe=(ue*ue*
     var t=[Math.cos(4*fi),Math.sin(4*fi)],P4=P[4];reg.push({poli:[[4,0],[4+ABA,0],[4+ABA,NAND],[4,NAND]],de:[[4,0],[5,0],[4,NAND]],para:[L3(P4[0],P4[1],0),L3(P4[0]+t[0],P4[1]+t[1],0),L3(P4[0],P4[1],NAND)]});
     return {em:"uv",regioes:reg,escalaGap:.3};}
 // giro: phi = 90°·sen(π u) — a torre em pé (u = 0) desce até achatada (u = 0,5) e volta em pé (u = 1)
-function poseTorre(u){var phi=Math.sin(Math.PI*u)*Math.PI/2,h=Math.sqrt(Math.max(0,(Math.cos(phi)+1-Math.sin(phi))/2)),cx=.5,cy=.5;
+function poseTorre(u){var phi=Math.sin(Math.PI*u)*Math.PI/2,h=alturaTorcao(phi),cx=.5,cy=.5;
     var psi=[0];for(var k=0;k<NAND;k++)psi.push(psi[k]+(k%2?phi:-phi));
     var V=function(k,i){var t=-Math.PI*3/4+i*Math.PI/2+psi[k];return [cx+RTW*Math.cos(t),cy+RTW*Math.sin(t),k*Math.max(h,.012)];}; /* achatada, os andares ficam empilhados com a espessura do papel (antes caíam todos no mesmo plano e piscavam) */
     return {em:"uv",regioes:regTorre(V),escalaGap:.3};}
@@ -4375,6 +4382,13 @@ API.BARCO=BARCO;if(typeof module!=="undefined"&&module.exports)module.exports=AP
 
 
 </script>
+<script src="js/folha_v08.js"></script>
+<script src="js/folha_v09.js"></script>
+<script src="js/folha_v10.js"></script>
+<script src="js/folha_v11.js"></script>
+<script src="js/folha_v12.js"></script>
+<script src="js/folha_v13.js"></script>
+<script src="js/regras_folha_v08.js"></script>
 <script>/* js/oficina.js */
 
 // Oficina de Origami (Claude, 30/10). Motor de dobra por camadas: cada passo divide as faces na linha da dobra e gira um lado;
@@ -4504,7 +4518,8 @@ function linhas(pos){var g=new THREE.BufferGeometry();g.setAttribute?g.setAttrib
     return new THREE.LineSegments(g,new THREE.LineBasicMaterial({color:0x33414f}));}
 var GAP=.0012;
 function zOf(c){return c*GAP;}
-function desenharPolis(ps){ // ps: [{pts:[[x,y,z]...], virada}] (estado parado ou quadro de animação)
+var ultimaFolhaV08=null;
+function desenharPolis(ps){ ultimaFolhaV08=ps; // ps: [{pts:[[x,y,z]...], virada}] (estado parado ou quadro de animação)
     limparGrupo();var fr=[],tras=[],ln=[];
     if(window.PONTES_DOBRA===true&&MO.pontes)try{ps=ps.concat(MO.pontes(ps));}catch(e){} /* 18/11: faixa mole contínua na linha de toda dobra (pedido do doug) */
     ps.forEach(function(q){var pts3=q.pts,a=q.virada?tras:fr,b=q.virada?fr:tras;
@@ -4526,7 +4541,20 @@ function mostrar(){
     Array.prototype.forEach.call($("lista").children,function(li,i){li.className=i===passo-1?"on":"";});
     var aviso4=document.getElementById("avisoFisicaV04");if(!aviso4){aviso4=document.createElement("div");aviso4.id="avisoFisicaV04";aviso4.style.cssText="padding:8px;margin:5px 0;border:1px solid #d97706;border-radius:6px;color:inherit;font-size:12px";$("passoTxt").insertAdjacentElement("afterend",aviso4);}aviso4.replaceChildren();aviso4.hidden=true;
     var critica4=(atual==="barquinho"&&passo>=20)||((atual==="tigela"||atual==="balao"||atual==="caixa_torcao"||atual==="torre_torcao")&&passo>0&&(r.passos[passo-1].pose3d||r.passos[passo-1].inflar));
-    if(critica4){aviso4.hidden=false;aviso4.append(document.createTextNode("V06: geometria experimental — ainda não certificada como dobra inextensível ou livre de colisões. "));if(atual==="barquinho"&&window.BARCO_V04_CANDIDATO){var b4=document.createElement("button");b4.type="button";b4.textContent=window.BARCO_V04_USAR_CANDIDATO?"Voltar à malha original":"Comparar candidato V06 (experimental)";b4.onclick=function(){window.BARCO_V04_USAR_CANDIDATO=!window.BARCO_V04_USAR_CANDIDATO;calcular();mostrar();};aviso4.appendChild(b4);}if(atual==="tigela"){var bt5=document.createElement("button");bt5.type="button";bt5.textContent=window.TIGELA_V06_EXPERIMENTAL?"Voltar à tigela original":"Comparar malha contínua V06 (experimental)";bt5.onclick=function(){window.TIGELA_V06_EXPERIMENTAL=!window.TIGELA_V06_EXPERIMENTAL;calcular();mostrar();};aviso4.appendChild(bt5);}}
+    if(critica4){aviso4.hidden=false;aviso4.append(document.createTextNode("V07: geometria ainda não certificada como dobra inextensível ou livre de colisões. "));if(atual==="barquinho"&&window.BARCO_V04_CANDIDATO){aviso4.append(document.createTextNode("A malha V06 reduz alguns erros de comprimento, mas teve mais cruzamentos que a original nos 11 estados amostrados pela auditoria V07. Ambas estão reprovadas no contato. "));var b4=document.createElement("button");b4.type="button";b4.textContent=window.BARCO_V04_USAR_CANDIDATO?"Voltar à malha original":"Comparar candidato V06 (experimental)";b4.onclick=function(){window.BARCO_V04_USAR_CANDIDATO=!window.BARCO_V04_USAR_CANDIDATO;calcular();mostrar();};aviso4.appendChild(b4);}if(atual==="tigela"){var bt5=document.createElement("button");bt5.type="button";bt5.textContent=window.TIGELA_V06_EXPERIMENTAL?"Voltar à tigela original":"Comparar malha contínua V06 (experimental)";bt5.onclick=function(){window.TIGELA_V06_EXPERIMENTAL=!window.TIGELA_V06_EXPERIMENTAL;calcular();mostrar();};aviso4.appendChild(bt5);}}
+    var painel8=document.getElementById("painelFolhaV08");if(!painel8){painel8=document.createElement("details");painel8.id="painelFolhaV08";painel8.style.cssText="margin:6px 0;padding:6px;border:1px solid #64748b;border-radius:6px;font-size:12px";aviso4.insertAdjacentElement("afterend",painel8);}painel8.replaceChildren();
+    var sum8=document.createElement("summary");sum8.textContent="Folha única V12 — contato entre arestas (experimental)";painel8.appendChild(sum8);
+    var txt8=document.createElement("div"),btn8=document.createElement("button"),out8=document.createElement("div");btn8.type="button";btn8.textContent="Auditar quadro atual (V09)";out8.setAttribute("role","status");out8.style.whiteSpace="pre-wrap";painel8.append(txt8,btn8,out8);var demo9=document.createElement("button");demo9.type="button";demo9.textContent="Testar vinco rígido em folha única";painel8.appendChild(demo9);demo9.onclick=function(){try{var V=window.folhaV09,F=window.folhaV08,uv=[[0,0],[1,0],[1,1],[0,1],[2,0],[2,1]],P=uv.map(function(p){return [p[0],p[1],0];}),S=F.create(uv,[[0,1,2],[0,2,3],[1,4,5],[1,5,2]],{expectedArea:2}),r=V.fold(S,P,{axis:[1,2],moving:[4,5],angle:Math.PI});out8.textContent="Controle isolado: tentativa de 180°; "+(r.accepted?"avanço aceito "+(r.angle*180/Math.PI).toFixed(2)+"°; erro máximo "+(F.metric(S,r.P).max*100).toExponential(2)+"%":"movimento rejeitado")+". Não modifica a receita aberta.";}catch(e){out8.textContent=String(e);}};
+    var demo10=document.createElement("button");demo10.type="button";demo10.textContent="Testar pressão e atrito em três camadas";painel8.appendChild(demo10);demo10.onclick=function(){try{var M=window.folhaV10;if(!M)throw Error("Módulo V10 não carregado");var t=M.demo(),c=M.crease(Math.PI,.003,.0001);out8.textContent="Controle isolado de três camadas: "+(t.ok?"convergente":"inconclusivo")+"\n"+t.contacts.map(function(q,i){return "Interface "+(i+1)+": impulso "+q.normalImpulse.toFixed(4)+" N·s; pressão média estimada "+q.pressure.toFixed(2)+" Pa; "+q.mode;}).join("\n")+"\nVinco cilíndrico ideal: raio neutro "+(c.neutralRadius*1000).toFixed(3)+" mm, raio interno "+(c.innerRadius*1000).toFixed(3)+" mm. Controle de velocidades; não modifica a receita nem certifica a posição ou colisões.";}catch(e){out8.textContent=String(e);}};
+    var demo11=document.createElement("button");demo11.type="button";demo11.textContent="Testar integração da folha única V11";painel8.appendChild(demo11);demo11.onclick=function(){try{if(!window.folhaV11)throw Error("Módulo V11 não carregado");var r=window.folhaV11.demo();out8.textContent=r.accepted?"Controle isolado aceito: "+r.steps.length+" subpasso(s); intervalo "+r.elapsed.toFixed(4)+" s; erro máximo da trajetória "+(Math.max.apply(null,r.steps.map(function(t){return t.pathMetric.max;}))*100).toExponential(3)+"%. Não modifica a receita aberta.":"Controle rejeitado: "+r.reason+". Estado inicial preservado.";}catch(e){out8.textContent=String(e);}};
+    var demo12=document.createElement("button");demo12.type="button";demo12.textContent="Testar contato de arestas V12";painel8.appendChild(demo12);demo12.onclick=function(){try{var F=window.folhaV08,M=window.folhaV12,uv=[],P=[],faces=[];[[0,0,0],[1,1,0],[1.011,1,.011],[2.011,0,.011]].forEach(function(a,i){uv.push([a[0],0],[a[0],1]);P.push([a[1],0,a[2]],[a[1],1,a[2]]);if(i)faces.push([2*i-2,2*i,2*i+1],[2*i-2,2*i+1,2*i-1]);});var S=F.create(uv,faces),U=P.map(function(p,i){return i>=6?[0,0,-1]:[0,0,0];}),r=M.step(S,P,U,[0,0,0,0,0,0,1,1],{dt:.005,thickness:.01,depth:18});var a=r.attempts[r.attempts.length-1];out8.textContent=r.accepted?"Controle isolado aceito: "+a.edgeContacts+" contatos de arestas; "+r.impulses.filter(function(c){return c.normalImpulse>0;}).length+" impulsos normais positivos; erro máximo "+(r.pathMetric.max*100).toExponential(3)+"%. Não altera a receita aberta.":"Controle rejeitado: "+r.reason+". Estado preservado.";}catch(e){out8.textContent=String(e);}};
+    var demo13=document.createElement("button");demo13.type="button";demo13.textContent="Prévia material do primeiro vinco (V13)";painel8.appendChild(demo13);demo13.onclick=function(){try{var M=window.folhaV13,F=window.folhaV08;if(!M)throw Error("Módulo V13 não carregado");var estado=M.prepare(r,atual),teste=M.preview(estado,0,120),fecho=M.execute(estado);out8.textContent="Prévia independente do primeiro passo da receita: "+(teste.accepted?teste.actualDegrees.toFixed(2)+"°; erro máximo "+(F.metric(estado.S,teste.P).max*100).toExponential(3)+"%; componentes "+estado.S.report.components:"rejeitada: "+teste.reason)+".\nFechamento integral: "+(fecho.accepted?"aceito":"bloqueado: "+fecho.reason)+". A prévia não altera a receita aberta nem avança o passo.";}catch(e){out8.textContent="Receita não suportada pela migração inicial: "+String(e);}};
+    var lista8=window.regrasFolhaV08,reg8=lista8&&lista8.recipes.find(function(x){return x.id===atual;}),etapa8=reg8&&reg8.passos[passo-1];txt8.textContent=etapa8?"Operação: "+etapa8.operacao+". Regras: "+etapa8.regras.join(", ")+". "+etapa8.criterios.join(" "):"Um corpo material por folha; contatos não unem vértices de UV diferentes. Auditoria não altera a animação.";
+    btn8.onclick=function(){try{var F=window.folhaV08;if(!F)throw Error("Módulo V08 não carregado");var B=window.BARCO_MIOLO,D,S,P,rel,origem="polígonos de visualização (inclui afastamentos visuais)",seam=0;
+        if(atual==="barquinho"&&passo>=20&&B&&r.passos[passo-1].pose3d){var pose=r.passos[passo-1].pose3d(u);if(pose.regioes.length===B.tri.length){S=F.create(B.uv,B.tri,{orientMaterial:true});P=new Array(B.uv.length);pose.regioes.forEach(function(g,i){B.tri[i].forEach(function(j,k){var q=g.para[k];if(P[j])seam=Math.max(seam,Math.hypot(q[0]-P[j][0],q[1]-P[j][1],q[2]-P[j][2]));else P[j]=q.slice();});});origem="malha-base indexada do barco";rel={seam:seam,ok:seam<=1e-8};}}
+        if(!S){if(!ultimaFolhaV08)throw Error("Não existe quadro para auditar");D=F.fromPolygons(ultimaFolhaV08,{expectedArea:r.w*r.h});S=D.sheet;P=D.P;rel=D.legacy;}
+        var m=F.metric(S,P),cont=S.report.ok?window.folhaV09.staticContact(S,P,{stopFirst:true,maxPairs:50000}):null;var aprov=S.report.ok&&rel.ok&&m.ok&&cont&&cont.ok;out8.textContent=(aprov?"Passou nos critérios limitados":"Não aprovado nos critérios limitados")+"\nOrigem: "+origem+"\nComponentes: "+S.report.components+"; vértices: "+S.report.vertices+"; faces: "+S.report.faces+"; topologia material: "+(S.report.ok?"OK":"falha")+"\nDescontinuidade UV: "+rel.seam.toExponential(3)+"; erro dimensional máximo: "+(m.max*100).toFixed(5)+"%; arestas inválidas: "+m.bad+"\nContato: "+(cont?(cont.ok?"sem violação nos pares examinados":"bloqueado ou inconclusivo (primeira ocorrência)"):"não avaliado por topologia inválida")+". Inclui características não incidentes de faces vizinhas; pares examinados: "+(cont?cont.tested:0)+"; vizinhos: "+(cont?cont.adjacent:0)+". Espessura na região do vinco, atrito global e fidelidade visual não estão certificados. Não altera o quadro.";
+    }catch(e){out8.textContent="Auditoria não concluída: "+String(e.message||e);}};
     var u=(+$("passoPct").value)/100;
     padrao2D();if(window.studioSalvar&&atual)window.studioSalvar("receita",atual);
     if(passo===0){desenhar(estados[0]);if(n)desenharSetas(estados[0],r.passos[0]);return;}
@@ -10374,9 +10402,7 @@ function exportarPdf(){gerar();if(!paginas.length){if(window.exportar)window.exp
         .catch(function(e){bt.disabled=false;bt.textContent=txt;window.exportar.aviso("Não consegui gerar o PDF: "+e);});},40);}
 function exportar(){if(!$("mgFmt")||$("mgFmt").value==="pdf")return exportarPdf();gerar();var w=window.open("","_blank");if(!w){window.exportar.aviso("O navegador bloqueou a janela de impressão: escolha \"PDF pronto\" em Formato do arquivo.");return;}if(!w)return;var tmp=el("div");paginas.forEach(function(p,i){var d=render(p,i,tmp);Array.prototype.forEach.call(d.querySelectorAll("canvas"),function(cv){var im=document.createElement("img");im.src=cv.toDataURL("image/png");im.className=cv.className;im.style.width="100%";cv.parentNode.replaceChild(im,cv);});});
     var css=Array.prototype.map.call(document.querySelectorAll('link[rel=stylesheet]'),function(l){return '<link rel="stylesheet" href="'+l.href+'">';}).join("");
-    w.document.write("<!doctype html><html><head><meta charset='utf-8'><title>Manual - "+esc(receita().nome)+"</title>"+css+"<style>@page{size:"+(cfg.papel==="A4"?"A4":"letter")+" "+(cfg.ori==="paisagem"?"landscape":"portrait")+";margin:0}body{background:#fff!important;overflow:auto!important}.mpPag{margin:0 auto;page-break-after:always;box-shadow:none}</style></head><body class='mpImp'>"+tmp.innerHTML+"<script>setTimeout(function(){print()},400)<\/script><script src="js/barco_v04_candidato.js"></script>
-<script src="js/barco_v06_intermediarios.js"></script>
-</body></html>");w.document.close();}
+    w.document.write("<!doctype html><html><head><meta charset='utf-8'><title>Manual - "+esc(receita().nome)+"</title>"+css+"<style>@page{size:"+(cfg.papel==="A4"?"A4":"letter")+" "+(cfg.ori==="paisagem"?"landscape":"portrait")+";margin:0}body{background:#fff!important;overflow:auto!important}.mpPag{margin:0 auto;page-break-after:always;box-shadow:none}</style></head><body class='mpImp'>"+tmp.innerHTML+"<script>setTimeout(function(){print()},400)<\/script></body></html>");w.document.close();}
 function opcao(id,chave,valores){var c=$(id);Array.prototype.forEach.call(c.querySelectorAll("button"),function(b){b.classList.toggle("on",b.getAttribute("data-v")===cfg[chave]);b.onclick=function(){cfg[chave]=b.getAttribute("data-v");opcao(id,chave);livro();};});}
 function montar(){var m=$("manual");m.classList.add("v2m");var antigo=el("div");antigo.id="mgAntigo";while(m.firstChild)antigo.appendChild(m.firstChild);
     m.innerHTML='<div id="mgCab"><div><a class="volta" id="mgVolta">← Voltar</a><h1>Gerador de Manuais</h1><p class="cinza">Crie manuais do seu modelo de origami, com diagramas calculados pelo motor e instruções.</p></div><div class="pn mgModelo"><span class="smImg" id="mgImg"></span><div><b id="mgNome"></b><small class="cinza" id="mgInfo"></small></div><select id="mgSel"></select><button class="prim" id="mgExp">⤓ Baixar manual em PDF</button></div></div>'+

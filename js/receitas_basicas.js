@@ -319,15 +319,22 @@ tigela.passos.push({t:"Abra as pregas em roda com a dobra do meio para baixo: os
 // Caixa de torção (padrão Kresling, a caixa da foto do Douglas: gira o tampo e ela sobe um nível). Tira de 4 paredes quadradas com
 // uma diagonal em cada parede. Medido: com arestas rígidas só existem DOIS estados exatos, a caixa em pé (giro 0°, altura 1) e a
 // caixa achatada (giro 90°, altura 0); no meio do caminho o papel se curva um pouco (é o "estalo" da caixa de torção). A animação
-// interpola o giro e usa a altura média das duas condições; o erro máximo das arestas fica registrado no relatório.
+// interpola o giro e minimiza o maior erro relativo das duas condições; o erro máximo das arestas fica registrado no relatório.
 var NTW=4,RTW=Math.SQRT1_2;
-function poseTorcao(u){var phi=(1-u)*Math.PI/2,h=Math.sqrt(Math.max(0,(Math.cos(phi)+1-Math.sin(phi))/2)),reg=[];
+// V07: minimiza o maior erro relativo das duas familias de arestas (lateral e diagonal).
+// Nao transforma o mecanismo de torcao em origami rigido: os estados intermediarios continuam aproximados.
+function alturaTorcao(phi){var a=1-Math.cos(phi),b=1+Math.sin(phi),lo=0,hi=1;
+    for(var k=0;k<48;k++){var m=(lo+hi)/2,e=Math.sqrt(a+m)-1,d=Math.sqrt((b+m)/2)-1;if(e+d>0)hi=m;else lo=m;}
+    return Math.sqrt((lo+hi)/2);}
+function poseTorcao(u){var phi=(1-u)*Math.PI/2,h=alturaTorcao(phi),reg=[];
     var B=function(i){var t=Math.PI/4+i*Math.PI/2;return [.5+RTW*Math.cos(t),.5+RTW*Math.sin(t),0];},T=function(i){var t=Math.PI/4+i*Math.PI/2+phi;return [.5+RTW*Math.cos(t),.5+RTW*Math.sin(t),h];};
     for(var i=0;i<NTW;i++){var j=(i+1)%NTW;
         reg.push({poli:[[i,0],[i+1,0],[i+1,1]],de:[[i,0],[i+1,0],[i+1,1]],para:[B(i),B(j),T(j)]});
         reg.push({poli:[[i,0],[i+1,1],[i,1]],de:[[i,0],[i+1,1],[i,1]],para:[B(i),T(j),T(i)]});}
     // aba de cola (10/11): a faixa a mais fica colada por dentro da primeira parede
-    reg.push({poli:[[4,0],[4.25,0],[4.25,1],[4,1]],de:[[4,0],[5,0],[4,1]],para:[B(0),B(1),T(0)]});
+    // A aba colada herda os DOIS paineis da primeira parede, com a mesma diagonal.
+    // O recorte em UV de posar limita a regiao real a 0,25 de largura; sem deslocar a aba material.
+    reg.slice(0,2).forEach(function(g){var de=g.de.map(function(q){return [q[0]+4,q[1]];});reg.push({poli:de,de:de,para:g.para});});
     return {em:"uv",regioes:reg,escalaGap:.5};}
 var caixa_torcao={nome:"Caixa de torção (gira e sobe)",w:4.25,h:1,cmUnidade:4,passos:[
  {t:"Use uma tira de 4 quadrados mais uma aba estreita (um quarto de quadrado) para a cola: sem essa faixa a mais não há onde colar. Marque a linha da aba (vale).",linhas:[[[4,0],[4,1]]],tipo:"vale"},
@@ -378,7 +385,7 @@ function poseTubo(u){var ue=Math.min(1,u/.3),up=Math.max(0,(u-.3)/.7),fe=(ue*ue*
     var t=[Math.cos(4*fi),Math.sin(4*fi)],P4=P[4];reg.push({poli:[[4,0],[4+ABA,0],[4+ABA,NAND],[4,NAND]],de:[[4,0],[5,0],[4,NAND]],para:[L3(P4[0],P4[1],0),L3(P4[0]+t[0],P4[1]+t[1],0),L3(P4[0],P4[1],NAND)]});
     return {em:"uv",regioes:reg,escalaGap:.3};}
 // giro: phi = 90°·sen(π u) — a torre em pé (u = 0) desce até achatada (u = 0,5) e volta em pé (u = 1)
-function poseTorre(u){var phi=Math.sin(Math.PI*u)*Math.PI/2,h=Math.sqrt(Math.max(0,(Math.cos(phi)+1-Math.sin(phi))/2)),cx=.5,cy=.5;
+function poseTorre(u){var phi=Math.sin(Math.PI*u)*Math.PI/2,h=alturaTorcao(phi),cx=.5,cy=.5;
     var psi=[0];for(var k=0;k<NAND;k++)psi.push(psi[k]+(k%2?phi:-phi));
     var V=function(k,i){var t=-Math.PI*3/4+i*Math.PI/2+psi[k];return [cx+RTW*Math.cos(t),cy+RTW*Math.sin(t),k*Math.max(h,.012)];}; /* achatada, os andares ficam empilhados com a espessura do papel (antes caíam todos no mesmo plano e piscavam) */
     return {em:"uv",regioes:regTorre(V),escalaGap:.3};}

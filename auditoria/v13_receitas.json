@@ -1,0 +1,93 @@
+{
+  "passed": 7,
+  "failed": 0,
+  "tests": [
+    {
+      "name": "barquinho — primeira dobra material",
+      "ok": true,
+      "data": {
+        "steps": 21,
+        "supportedPrefix": 1,
+        "vertices": 6,
+        "faces": 4,
+        "components": 1,
+        "area": 0.7071067811865476,
+        "previewDegrees": 119.99999999999999,
+        "max": 0,
+        "fullRequested": 180,
+        "fullPreviewDegrees": 90,
+        "completed": 0
+      }
+    },
+    {
+      "name": "v04_livro — primeira dobra material",
+      "ok": true,
+      "data": {
+        "steps": 1,
+        "supportedPrefix": 1,
+        "vertices": 6,
+        "faces": 4,
+        "components": 1,
+        "area": 1,
+        "previewDegrees": 119.99999999999999,
+        "max": 0,
+        "fullRequested": 180,
+        "fullPreviewDegrees": 90,
+        "completed": 0
+      }
+    },
+    {
+      "name": "v04_portas — primeira dobra material",
+      "ok": true,
+      "data": {
+        "steps": 3,
+        "supportedPrefix": 3,
+        "vertices": 10,
+        "faces": 8,
+        "components": 1,
+        "area": 1,
+        "previewDegrees": 119.99999999999999,
+        "max": 0,
+        "fullRequested": 180,
+        "fullPreviewDegrees": 90,
+        "completed": 0
+      }
+    },
+    {
+      "name": "v04_carteira — primeira dobra material",
+      "ok": true,
+      "data": {
+        "steps": 3,
+        "supportedPrefix": 3,
+        "vertices": 8,
+        "faces": 6,
+        "components": 1,
+        "area": 0.6,
+        "previewDegrees": 119.99999999999999,
+        "max": 0,
+        "fullRequested": 180,
+        "fullPreviewDegrees": 90,
+        "completed": 0
+      }
+    },
+    {
+      "name": "rollback when path search budget exhausted",
+      "ok": true,
+      "data": {
+        "reason": "full_fold_blocked"
+      }
+    },
+    {
+      "name": "unsupported initial operation rejects",
+      "ok": true
+    },
+    {
+      "name": "120 previews with real recipe, persistent material IDs",
+      "ok": true,
+      "data": {
+        "count": 120,
+        "max": 2.220446049250313e-16
+      }
+    }
+  ]
+}

@@ -1,5 +1,11 @@
 # Histórico de versões
 
+## V07 — torção e contatos
+- Altura minimax de caixa e torre, aba da caixa acompanha ambos os painéis.
+- Auditoria de cruzamentos do barco e alerta de reprovação das duas malhas.
+- Registros em auditoria/RELATORIO_V07.md.
+
+
 ## V06 — continuidade material
 - Tigela: candidato fino com pontos compartilhados e painéis de comprimento fixo.
 - Barco: pontos intermediários opcionais e controle de abertura coerente com o candidato.
@@ -106,3 +112,28 @@ Primeira leva de correcoes fisicas, mascaras e montagem. Ver auditoria/RELATORIO
 
 ## V05
 Colapsos: paridade de cor material; candidato de barco com projeção adicional; candidato de tigela opcional; dez perfis de máscaras; indicação de conexões Sonobe sem certificar inserção. Ver auditoria/RELATORIO_V05.md.
+
+## V08
+Motor experimental de folha material indexada, auditoria de topologia/métrica/contato em trajetória e avanço transacional com redução de movimento. Regras de migração de 41 receitas / 342 passos; painel de auditoria no site. Não altera o motor de animação padrão nem certifica barco, atrito ou contato integral. Ver auditoria/RELATORIO_V08.md.
+
+## V09 — Contato de faces vizinhas
+- Novo módulo experimental de vinco angular, auditoria de características não incidentes e lei local de atrito.
+- 14 controles novos e 3000 verificações legadas; barco permanece não aprovado.
+- Reparado erro de sintaxe herdado no gerador de manuais embutido.
+
+## V10
+- Módulo experimental de pressão estimada, atrito e restrições de velocidade acopladas; descoberta de contatos próximos e raio ideal de vinco. 15 controles e 500 variantes; não substitui a animação.
+
+## V11 — integração física transacional (experimental)
+- Integração de velocidades, autocontato, impulsos, projeção material, auditoria de trajetória e retorno integral do estado em caso de falha.
+- Novo controle isolado no painel da folha única; 12 controles específicos e 3.000 verificações legadas aprovadas. Receitas legadas inalteradas.
+
+## V12 — experimental
+- BVH para descoberta estática de contatos, stencils de aresta-aresta e integração opcional com V11.
+- 11 novos controles, diagnóstico de dois quadros do barco; abertura física continua reprovada.
+
+
+## V13 — Migração material inicial
+- Novo adaptador de receitas ortogonais com prévia física e commit integral; preserva V08–V12.
+- 71 controles anteriores e 7 novos aprovados; 3000 verificações legadas.
+- Sem homologação de dobra fechada; não substitui o motor anterior.

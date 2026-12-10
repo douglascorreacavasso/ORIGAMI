@@ -1,0 +1,296 @@
+{
+  "frames": [
+    {
+      "candidate": false,
+      "step": 20,
+      "u": 0,
+      "status": "unsupported frame"
+    },
+    {
+      "candidate": false,
+      "step": 20,
+      "u": 0.5,
+      "metric": {
+        "max": 0.6456840369411769,
+        "maxStretch": 0.6456840369411769,
+        "maxCompression": 0.19362797276400256,
+        "bad": 3917,
+        "invalid": 0,
+        "rms": 0.04236119748630131,
+        "rupture": true,
+        "ok": false
+      },
+      "contact": {
+        "ok": false,
+        "blocked": 1,
+        "uncertain": 0,
+        "budgetExceeded": false,
+        "tested": 6,
+        "adjacent": 5,
+        "evaluations": 12,
+        "examples": [
+          {
+            "faces": [
+              21,
+              128
+            ],
+            "shared": 0,
+            "status": "blocked"
+          }
+        ],
+        "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+      }
+    },
+    {
+      "candidate": false,
+      "step": 20,
+      "u": 1,
+      "metric": {
+        "max": 0.7591855051575593,
+        "maxStretch": 0.7591855051575593,
+        "maxCompression": 0.20923321524060345,
+        "bad": 3917,
+        "invalid": 0,
+        "rms": 0.06638288293361758,
+        "rupture": true,
+        "ok": false
+      },
+      "contact": {
+        "ok": false,
+        "blocked": 1,
+        "uncertain": 0,
+        "budgetExceeded": false,
+        "tested": 55,
+        "adjacent": 23,
+        "evaluations": 110,
+        "examples": [
+          {
+            "faces": [
+              661,
+              811
+            ],
+            "shared": 0,
+            "status": "blocked"
+          }
+        ],
+        "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+      }
+    },
+    {
+      "candidate": false,
+      "step": 21,
+      "u": 0.5,
+      "metric": {
+        "max": 0.7912860016198433,
+        "maxStretch": 0.7912860016198433,
+        "maxCompression": 0.21906658439032556,
+        "bad": 3918,
+        "invalid": 0,
+        "rms": 0.08486170246445116,
+        "rupture": true,
+        "ok": false
+      },
+      "contact": {
+        "ok": false,
+        "blocked": 1,
+        "uncertain": 0,
+        "budgetExceeded": false,
+        "tested": 78,
+        "adjacent": 33,
+        "evaluations": 156,
+        "examples": [
+          {
+            "faces": [
+              533,
+              1173
+            ],
+            "shared": 1,
+            "status": "blocked"
+          }
+        ],
+        "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+      }
+    },
+    {
+      "candidate": false,
+      "step": 21,
+      "u": 1,
+      "metric": {
+        "max": 0.7518510595346262,
+        "maxStretch": 0.7518510595346262,
+        "maxCompression": 0.20287442182879123,
+        "bad": 3920,
+        "invalid": 0,
+        "rms": 0.07567275972631247,
+        "rupture": true,
+        "ok": false
+      },
+      "contact": {
+        "ok": false,
+        "blocked": 1,
+        "uncertain": 0,
+        "budgetExceeded": false,
+        "tested": 1,
+        "adjacent": 1,
+        "evaluations": 2,
+        "examples": [
+          {
+            "faces": [
+              533,
+              810
+            ],
+            "shared": 1,
+            "status": "blocked"
+          }
+        ],
+        "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+      }
+    },
+    {
+      "candidate": true,
+      "step": 20,
+      "u": 0,
+      "status": "unsupported frame"
+    },
+    {
+      "candidate": true,
+      "step": 20,
+      "u": 0.5,
+      "metric": {
+        "max": 0.011925062526565111,
+        "maxStretch": 0.0038067826109549063,
+        "maxCompression": 0.011925062526565111,
+        "bad": 3795,
+        "invalid": 0,
+        "rms": 0.0007918500911069966,
+        "rupture": false,
+        "ok": false
+      },
+      "contact": {
+        "ok": false,
+        "blocked": 1,
+        "uncertain": 0,
+        "budgetExceeded": false,
+        "tested": 4,
+        "adjacent": 4,
+        "evaluations": 8,
+        "examples": [
+          {
+            "faces": [
+              21,
+              490
+            ],
+            "shared": 1,
+            "status": "blocked"
+          }
+        ],
+        "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+      }
+    },
+    {
+      "candidate": true,
+      "step": 20,
+      "u": 1,
+      "metric": {
+        "max": 0.006872918500394065,
+        "maxStretch": 0.005220270461717025,
+        "maxCompression": 0.006872918500394065,
+        "bad": 3708,
+        "invalid": 0,
+        "rms": 0.0006079567896264071,
+        "rupture": true,
+        "ok": false
+      },
+      "contact": {
+        "ok": false,
+        "blocked": 1,
+        "uncertain": 0,
+        "budgetExceeded": false,
+        "tested": 65,
+        "adjacent": 25,
+        "evaluations": 130,
+        "examples": [
+          {
+            "faces": [
+              1130,
+              533
+            ],
+            "shared": 0,
+            "status": "blocked"
+          }
+        ],
+        "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+      }
+    },
+    {
+      "candidate": true,
+      "step": 21,
+      "u": 0.5,
+      "metric": {
+        "max": 0.028490692335477408,
+        "maxStretch": 0.014983313934066489,
+        "maxCompression": 0.028490692335477408,
+        "bad": 3778,
+        "invalid": 0,
+        "rms": 0.0015416975701538862,
+        "rupture": true,
+        "ok": false
+      },
+      "contact": {
+        "ok": false,
+        "blocked": 1,
+        "uncertain": 0,
+        "budgetExceeded": false,
+        "tested": 4,
+        "adjacent": 3,
+        "evaluations": 8,
+        "examples": [
+          {
+            "faces": [
+              469,
+              533
+            ],
+            "shared": 0,
+            "status": "blocked"
+          }
+        ],
+        "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+      }
+    },
+    {
+      "candidate": true,
+      "step": 21,
+      "u": 1,
+      "metric": {
+        "max": 0.015448811679748986,
+        "maxStretch": 0.007245998053965197,
+        "maxCompression": 0.015448811679748986,
+        "bad": 3718,
+        "invalid": 0,
+        "rms": 0.001074542348330779,
+        "rupture": true,
+        "ok": false
+      },
+      "contact": {
+        "ok": false,
+        "blocked": 1,
+        "uncertain": 0,
+        "budgetExceeded": false,
+        "tested": 23,
+        "adjacent": 9,
+        "evaluations": 46,
+        "examples": [
+          {
+            "faces": [
+              810,
+              1045
+            ],
+            "shared": 1,
+            "status": "blocked"
+          }
+        ],
+        "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+      }
+    }
+  ]
+}

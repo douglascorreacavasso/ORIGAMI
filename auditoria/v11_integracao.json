@@ -1,0 +1,92 @@
+{
+  "passed": 12,
+  "failed": 0,
+  "tests": [
+    {
+      "name": "demo integrado",
+      "ok": true,
+      "data": {
+        "substeps": 1,
+        "max": 9.99998999939855e-7
+      }
+    },
+    {
+      "name": "trajetoria linear encurta arestas apesar de extremos rigidos",
+      "ok": true,
+      "data": {
+        "ok": false,
+        "max": 1,
+        "bad": 9,
+        "maxStretch": 0,
+        "maxCompression": 1
+      }
+    },
+    {
+      "name": "translacao rigida conserva metrica de toda trajetoria",
+      "ok": true
+    },
+    {
+      "name": "passo com todos os vertices livres translada",
+      "ok": true,
+      "data": {
+        "max": 2.220446049250313e-16
+      }
+    },
+    {
+      "name": "folha em U: autocontato efetivo e impulso positivo",
+      "ok": true,
+      "data": {
+        "contacts": 6,
+        "positive": 2,
+        "finalGap": 0.010200000255999878,
+        "max": 1.599999741586089e-7
+      }
+    },
+    {
+      "name": "passo grande reduzido antes de encurtar material",
+      "ok": true,
+      "data": {
+        "requested": 0.02,
+        "accepted": 0.005,
+        "attempts": [
+          "metric",
+          "metric",
+          "accepted"
+        ],
+        "max": 0.000003124946976851284
+      }
+    },
+    {
+      "name": "rollback com limite de verificacoes de descoberta",
+      "ok": true
+    },
+    {
+      "name": "estado inicial esticado rejeitado",
+      "ok": true
+    },
+    {
+      "name": "estado inicial com sobreposicao rejeitado",
+      "ok": true
+    },
+    {
+      "name": "transacao integral: rollback se faltar orcamento de subpassos",
+      "ok": true,
+      "data": {
+        "attemptedTime": 0.005
+      }
+    },
+    {
+      "name": "entrada invalida rejeitada",
+      "ok": true
+    },
+    {
+      "name": "120 variacoes de velocidade com folha continua",
+      "ok": true,
+      "data": {
+        "cases": 120,
+        "max": 0.000009937827210815264,
+        "subdivided": 94
+      }
+    }
+  ]
+}

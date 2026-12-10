@@ -1,0 +1,244 @@
+{
+  "passed": 14,
+  "failed": 0,
+  "tests": [
+    {
+      "name": "contato material compartilhado em folha plana permitido",
+      "ok": true,
+      "details": {
+        "ok": true,
+        "blocked": 0,
+        "uncertain": 0,
+        "budgetExceeded": false,
+        "tested": 6,
+        "adjacent": 5,
+        "evaluations": 12,
+        "examples": [],
+        "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+      }
+    },
+    {
+      "name": "rotacao pelo vinco conserva a metrica em toda a amostragem",
+      "ok": true,
+      "details": {
+        "states": 361,
+        "max": 2.220446049250313e-16
+      }
+    },
+    {
+      "name": "vinco atravessando aresta material rejeitado",
+      "ok": true
+    },
+    {
+      "name": "dobrar 180 graus provoca sobreposicao e nao e aceito diretamente",
+      "ok": true,
+      "details": {
+        "ok": false,
+        "blocked": 4,
+        "uncertain": 0,
+        "budgetExceeded": false,
+        "tested": 6,
+        "adjacent": 5,
+        "evaluations": 12,
+        "examples": [
+          {
+            "faces": [
+              0,
+              2
+            ],
+            "shared": 1,
+            "status": "blocked"
+          },
+          {
+            "faces": [
+              0,
+              3
+            ],
+            "shared": 2,
+            "status": "blocked"
+          },
+          {
+            "faces": [
+              1,
+              2
+            ],
+            "shared": 0,
+            "status": "blocked"
+          },
+          {
+            "faces": [
+              1,
+              3
+            ],
+            "shared": 1,
+            "status": "blocked"
+          }
+        ],
+        "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+      }
+    },
+    {
+      "name": "transacao angular reduz movimento proibido sem distorcer papel",
+      "ok": true,
+      "details": {
+        "alpha": 0.5,
+        "angle": 1.5707963267948966,
+        "attempts": [
+          {
+            "alpha": 1,
+            "metric": {
+              "max": 0,
+              "maxStretch": 0,
+              "maxCompression": 0,
+              "bad": 0,
+              "invalid": 0,
+              "rms": 0,
+              "rupture": false,
+              "ok": true
+            },
+            "contact": {
+              "ok": false,
+              "blocked": 1,
+              "uncertain": 0,
+              "budgetExceeded": false,
+              "tested": 2,
+              "adjacent": 2,
+              "evaluations": 19,
+              "examples": [
+                {
+                  "faces": [
+                    2,
+                    0
+                  ],
+                  "shared": 1,
+                  "status": "blocked"
+                }
+              ],
+              "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+            }
+          },
+          {
+            "alpha": 0.5,
+            "metric": {
+              "max": 0,
+              "maxStretch": 0,
+              "maxCompression": 0,
+              "bad": 0,
+              "invalid": 0,
+              "rms": 0,
+              "rupture": false,
+              "ok": true
+            },
+            "contact": {
+              "ok": true,
+              "blocked": 0,
+              "uncertain": 0,
+              "budgetExceeded": false,
+              "tested": 6,
+              "adjacent": 5,
+              "evaluations": 31,
+              "examples": [],
+              "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "rollback quando nenhuma tentativa e permitida",
+      "ok": true,
+      "details": "no_safe_angular_step"
+    },
+    {
+      "name": "faces com aresta compartilhada: sobreposicao coplanar detectada",
+      "ok": true,
+      "details": {
+        "flat": 0.7071067811865476,
+        "overlap": 0
+      }
+    },
+    {
+      "name": "faces com apenas vertice comum: intersecao transversal detectada",
+      "ok": true
+    },
+    {
+      "name": "faces nao incidentes: cruzamento entre extremos validos",
+      "ok": true,
+      "details": {
+        "ok": false,
+        "blocked": 1,
+        "uncertain": 0,
+        "budgetExceeded": false,
+        "tested": 1,
+        "adjacent": 0,
+        "evaluations": 3,
+        "examples": [
+          {
+            "faces": [
+              1,
+              0
+            ],
+            "shared": 0,
+            "status": "blocked"
+          }
+        ],
+        "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+      }
+    },
+    {
+      "name": "orcamento excedido falha de modo seguro",
+      "ok": true,
+      "details": {
+        "ok": false,
+        "blocked": 0,
+        "uncertain": 0,
+        "budgetExceeded": true,
+        "tested": 1,
+        "adjacent": 1,
+        "evaluations": 2,
+        "examples": [],
+        "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+      }
+    },
+    {
+      "name": "atrito local: aderencia abaixo do limite",
+      "ok": true,
+      "details": {
+        "mode": "stick",
+        "impulse": [
+          0.2,
+          0,
+          0
+        ],
+        "limit": 0.6
+      }
+    },
+    {
+      "name": "atrito local: deslizamento limitado por Coulomb",
+      "ok": true,
+      "details": {
+        "mode": "slide",
+        "impulse": [
+          0.36,
+          0.48,
+          0
+        ],
+        "limit": 0.6
+      }
+    },
+    {
+      "name": "atrito nulo sem pressao normal",
+      "ok": true
+    },
+    {
+      "name": "dobras variadas rigidas em folha inteira",
+      "ok": true,
+      "details": {
+        "angles": 120,
+        "metricStates": 1080,
+        "accepted": 120,
+        "max": 3.3306690738754696e-16
+      }
+    }
+  ]
+}
