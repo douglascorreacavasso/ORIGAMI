@@ -3,3 +3,5 @@ Extraia o ZIP e abra index.html. Na aba Máscaras, grupo Máscaras · Porco (reg
 Fontes externas: fontes_papercraft.html. Relatório: auditoria/RELATORIO_V14.md.
 O barco final permanece não certificado. O painel V14 testa somente o primeiro vinco.
 Versão computador: download/OrigamiStudio_Computador.zip.
+
+V15: abra index.html e clique Mesa de máscaras, ou abra mesa_mascaras.html diretamente. Funciona com arquivos locais. Imprima a 100% sem ajuste automático. Referências de terceiros recuperadas para uso local; confira direitos antes de publicar.

@@ -1,0 +1,20 @@
+{
+  "base": "ORIGAMI_V15.zip",
+  "unchanged": 712,
+  "updated": [
+    "CHANGELOG.md",
+    "download/OrigamiStudio_Computador.zip",
+    "mesa_mascaras.html"
+  ],
+  "removed": [],
+  "added": [
+    "auditoria/RELATORIO_V16.md",
+    "auditoria/v16_mesa.cjs",
+    "auditoria/v16_mesa.json",
+    "auditoria/v16_regressao.json",
+    "js/geo_calculos_v16.js",
+    "js/mesa_papel_v16.js",
+    "js/mesa_ui_v16.js"
+  ],
+  "scope": "manifesto nao inclui a si mesmo"
+}

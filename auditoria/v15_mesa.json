@@ -1,0 +1,191 @@
+{
+  "passed": 21,
+  "failed": 0,
+  "tests": [
+    {
+      "name": "base connected and three boundary loops",
+      "ok": true,
+      "result": {
+        "V": 42,
+        "E": 99,
+        "F": 56,
+        "euler": -1,
+        "lacosDeBorda": 3,
+        "fechada": false
+      }
+    },
+    {
+      "name": "triangle on boundary preserves old vertices",
+      "ok": true
+    },
+    {
+      "name": "quad extension",
+      "ok": true
+    },
+    {
+      "name": "split no change of area",
+      "ok": true
+    },
+    {
+      "name": "print A4 15",
+      "ok": true,
+      "result": {
+        "pages": 2,
+        "pieces": 56,
+        "seams": 69,
+        "maxError": 1.7763568394002505e-15,
+        "fallback": true
+      }
+    },
+    {
+      "name": "print A4 22",
+      "ok": true,
+      "result": {
+        "pages": 5,
+        "pieces": 56,
+        "seams": 69,
+        "maxError": 2.6645352591003757e-15,
+        "fallback": true
+      }
+    },
+    {
+      "name": "print A4 28",
+      "ok": true,
+      "result": {
+        "pages": 5,
+        "pieces": 7,
+        "seams": 20,
+        "maxError": 3.552713678800501e-15,
+        "fallback": false
+      }
+    },
+    {
+      "name": "print A4 35",
+      "ok": true,
+      "result": {
+        "pages": 12,
+        "pieces": 56,
+        "seams": 69,
+        "maxError": 3.552713678800501e-15,
+        "fallback": true
+      }
+    },
+    {
+      "name": "print A3 15",
+      "ok": true,
+      "result": {
+        "pages": 1,
+        "pieces": 56,
+        "seams": 69,
+        "maxError": 1.7763568394002505e-15,
+        "fallback": true
+      }
+    },
+    {
+      "name": "print A3 22",
+      "ok": true,
+      "result": {
+        "pages": 2,
+        "pieces": 56,
+        "seams": 69,
+        "maxError": 2.6645352591003757e-15,
+        "fallback": true
+      }
+    },
+    {
+      "name": "print A3 28",
+      "ok": true,
+      "result": {
+        "pages": 3,
+        "pieces": 56,
+        "seams": 69,
+        "maxError": 3.552713678800501e-15,
+        "fallback": true
+      }
+    },
+    {
+      "name": "print A3 35",
+      "ok": true,
+      "result": {
+        "pages": 5,
+        "pieces": 56,
+        "seams": 69,
+        "maxError": 3.552713678800501e-15,
+        "fallback": true
+      }
+    },
+    {
+      "name": "print Carta 15",
+      "ok": true,
+      "result": {
+        "pages": 2,
+        "pieces": 56,
+        "seams": 69,
+        "maxError": 1.7763568394002505e-15,
+        "fallback": true
+      }
+    },
+    {
+      "name": "print Carta 22",
+      "ok": true,
+      "result": {
+        "pages": 5,
+        "pieces": 56,
+        "seams": 69,
+        "maxError": 2.6645352591003757e-15,
+        "fallback": true
+      }
+    },
+    {
+      "name": "print Carta 28",
+      "ok": true,
+      "result": {
+        "pages": 7,
+        "pieces": 56,
+        "seams": 69,
+        "maxError": 3.552713678800501e-15,
+        "fallback": true
+      }
+    },
+    {
+      "name": "print Carta 35",
+      "ok": true,
+      "result": {
+        "pages": 10,
+        "pieces": 12,
+        "seams": 25,
+        "maxError": 5.329070518200751e-15,
+        "fallback": false
+      }
+    },
+    {
+      "name": "oversized face rejected",
+      "ok": true
+    },
+    {
+      "name": "closed object not accepted as mask",
+      "ok": true,
+      "result": {
+        "pages": 2,
+        "pieces": 3,
+        "seams": 5,
+        "maxError": 1.7763568394002505e-15,
+        "fallback": false
+      }
+    },
+    {
+      "name": "SVG has A4 physical dimensions",
+      "ok": true
+    },
+    {
+      "name": "46 local refs and distinct four variants",
+      "ok": true,
+      "result": 46
+    },
+    {
+      "name": "36 frozen historical geometry entries",
+      "ok": true,
+      "result": 36
+    }
+  ]
+}

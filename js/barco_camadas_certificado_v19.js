@@ -1,0 +1,1 @@
+(function(r){const w=[[31, 0.14644660940672652], [207, 0.25000000000000033], [313, 0.10355339059327369], [890, 0.10355339059327373], [1543, 0.14644660940672646], [1573, 0.2500000000000002]];if(typeof module!=="undefined"&&module.exports)module.exports=w;else r.BARCO_CAMADAS_CERTIFICADO_V19=w;})(typeof window!=="undefined"?window:this);

@@ -1,0 +1,42 @@
+{
+  "base": "ORIGAMI_V17.zip",
+  "unchanged": 730,
+  "changed": [
+    "CHANGELOG.md",
+    "download/OrigamiStudio_Computador.zip",
+    "index.html",
+    "mesa_mascaras.html"
+  ],
+  "removed": [],
+  "added": [
+    "auditoria/RELATORIO_V18.md",
+    "auditoria/v18_barco_reparo.cjs",
+    "auditoria/v18_barco_reparo.json",
+    "auditoria/v18_fisica.cjs",
+    "auditoria/v18_fisica.json",
+    "auditoria/v18_regressao.json",
+    "js/barco_folha_v18.js",
+    "js/barco_reparo_v18.js",
+    "js/mesa_ui_colisao_v18.js",
+    "js/mesa_ui_v18.js",
+    "js/montagem_colisao_v18.js",
+    "auditoria/continuidade_v18.json"
+  ],
+  "hashes": {
+    "CHANGELOG.md": "96b0e5f614f205e8ea537373ac0e68c7215e4ea882a139514fc57a913a4162d4",
+    "download/OrigamiStudio_Computador.zip": "49e48b0357bbb1ec7996b459bc205f5172de99aa3adaef4d7cb1c515fc30203c",
+    "index.html": "4d6d140d368a0dc9950ea6b0b0a7dcd4a545cdf22c5243191324281a3a533b05",
+    "mesa_mascaras.html": "ac94b9d4cd2d6b7aad8ea04e4c2d9b3f299e85c9d0a52e0aed10a2df5ee57d82",
+    "auditoria/RELATORIO_V18.md": "7a5b0c52c1603dddfc4ae11c07609eceb74028a7d56075455372a6a4d4e2a003",
+    "auditoria/v18_barco_reparo.cjs": "1fed887697b2225326d1f58129730821fee0086609032ffbe2d38aaea9ddeb65",
+    "auditoria/v18_barco_reparo.json": "dbba449fa93bc090c0db521fe815e7480fd994556f2eb53eeebb3fbab6d7377d",
+    "auditoria/v18_fisica.cjs": "bf8867211fcf1944ff408d153b8d74ec1cb7f519bd8d251f1edaaeb51a0d1680",
+    "auditoria/v18_fisica.json": "9f03ad93e3969d9865cb6c7f601810db675c2253b2808b74d2fadf965ee5f411",
+    "auditoria/v18_regressao.json": "6021afd50edb5e628b88f600e79a1d2f16cd3a52b12a7db3bf6fc052eac9bcd7",
+    "js/barco_folha_v18.js": "909e99d47ef96b7357243270e711ed81f6e9a16a473beac89a0085cf13a0f2da",
+    "js/barco_reparo_v18.js": "e5af662ee12108936b7b2b8cdece853e0c1c146ae513900949469d498040a044",
+    "js/mesa_ui_colisao_v18.js": "ff70b2354fe2be9ec9a6c98dce917a737b43d3d19de3d2346e8b3b9a28fd86e1",
+    "js/mesa_ui_v18.js": "8274753acab7193ef1377db8edcab6302409b2bafd1f39a6d2d7893aec96d8ff",
+    "js/montagem_colisao_v18.js": "32e9e7699bf85e9a2a0b151c2f328d983352e266780a3da7f85c782d5989af6e"
+  }
+}

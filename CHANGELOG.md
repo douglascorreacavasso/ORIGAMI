@@ -143,3 +143,34 @@ Motor experimental de folha material indexada, auditoria de topologia/métrica/c
 - Importador OBJ experimental, auditoria de moldes e biblioteca separada de fontes externas.
 - Primeiro vinco com faixa de largura finita (180°), experimental.
 - Ver auditoria/RELATORIO_V14.md.
+
+## V15 — Acervo recuperado e mesa de máscaras
+- 42 fotografias históricas recuperadas do ZIP interno e 4 referências do usuário mantidas separadamente.
+- 36 registros de geometria histórica congelada, sem substituir o catálogo V14.
+- Mesa de superfícies indexadas, edição de vértices, extensões, recortes, OBJ, projeto local, fatiamento e impressão A4/A3/Carta.
+- Auditoria de abas, costuras, dimensões e distribuição; fallback de faces individuais.
+- Não houve importação dos moldes comerciais originais, homologação visual ou física.
+
+## V16 — Mesa: agrupamento, formas e guia de montagem
+- Mantém os motores e o catálogo V15. Novo fatiador experimental com dez limites de agrupamento, rotação de peças e empacotamento por retângulos livres.
+- Três critérios de seleção e opção explícita para retornar ao fatiador V15.
+- Cinco formas conectadas a uma aresta de borda e guia topológico de montagem exportável.
+- 32 controles da V16, 21 controles da V15 e 3.000 verificações de regressão executados. Sem homologação física ou visual integral.
+
+## V17 — encaixe por contorno e montagem geométrica
+- Encaixe com contornos e abas, 24 rotações, margem configurável e ocupação por folha; 22 cm em duas A4 com margem de 5 mm (15 peças, 28 costuras).
+- Preserva estratégias V15 e V16 e acervo; visualização geométrica das dobras das peças, perfis da base humanoide e biblioteca local de OBJ originais.
+- Testes em auditoria/RELATORIO_V17.md; homologação física/visual integral pendente.
+
+## V18 — contato contínuo, barco e montagem
+- Reconstrução material plana do passo 19; auditoria integral dos 117 quadros legados dos passos 20–21/miolo, todos ainda reprovados.
+- Busca experimental de reparo com restrições de contato + arestas; não promove estados/trajectórias inválidos.
+- Memória angular de vinco, manipulação suave e soltura testadas no primeiro vinco.
+- Auditoria de dobramento e aproximação translacional de peças de máscaras; prévia de movimentos aprovados, sem homologação de abas/cola.
+- Preservação da V17 e dos motores anteriores. Consulte `auditoria/RELATORIO_V18.md`.
+
+## V19 — ordem material das camadas do barco
+- Reconstrói as relações de empilhamento do passo 19 por coordenadas materiais e sobreposição de triângulos.
+- Verifica um certificado numérico de incompatibilidade do método de deslocamento somente em altura, com a projeção plana e ordem existentes. Não constitui prova de impossibilidade de dobrar o barco.
+- Mantém a geometria ideal do colapso e audita a identidade material, dimensões e contatos. Não promove nenhum estado inválido à animação.
+- Adiciona auditoria independente e preserva os motores anteriores; veja `auditoria/RELATORIO_V19.md`.

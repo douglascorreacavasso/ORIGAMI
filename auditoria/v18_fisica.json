@@ -1,0 +1,5063 @@
+{
+  "passed": 12,
+  "failed": 0,
+  "tests": [
+    {
+      "name": "sweep catches intersection between clear endpoints",
+      "ok": true,
+      "result": {
+        "enter": 0.5,
+        "exit": 0.5
+      }
+    },
+    {
+      "name": "sweep clear parallel translation",
+      "ok": true
+    },
+    {
+      "name": "coplanar separation and transit",
+      "ok": true
+    },
+    {
+      "name": "positive clearance",
+      "ok": true
+    },
+    {
+      "name": "barco step19 exact material reconstruction",
+      "ok": true,
+      "result": {
+        "topology": {
+          "vertices": 55,
+          "faces": 88,
+          "edges": 142,
+          "area": 0.7071067811865477,
+          "components": 1,
+          "boundaryEdges": 20,
+          "boundaryLoops": 1,
+          "boundaryBranches": 0,
+          "euler": 1,
+          "invalid": 0,
+          "degenerate": 0,
+          "duplicate": 0,
+          "nonManifold": 0,
+          "orientation": 0,
+          "ok": true,
+          "materialOrientationFlips": 0,
+          "expectedArea": 0.7071067811865476,
+          "areaOK": true
+        },
+        "metric": {
+          "max": 2.7755575615628914e-15,
+          "maxStretch": 1.7763568394002505e-15,
+          "maxCompression": 2.7755575615628914e-15,
+          "bad": 0,
+          "invalid": 0,
+          "rms": 7.522979103461615e-16,
+          "rupture": false,
+          "ok": true
+        },
+        "legacy": {
+          "seam": 3.925231146709438e-16,
+          "copyCount": 61,
+          "invalid": 0,
+          "nonConvex": 0,
+          "ok": true
+        },
+        "contact": {
+          "ok": false,
+          "blocked": 1,
+          "uncertain": 0,
+          "budgetExceeded": false,
+          "tested": 2,
+          "adjacent": 1,
+          "evaluations": 4,
+          "examples": [
+            {
+              "faces": [
+                0,
+                3
+              ],
+              "shared": 0,
+              "status": "blocked"
+            }
+          ],
+          "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+        }
+      }
+    },
+    {
+      "name": "all 117 legacy frames audited without visual offsets",
+      "ok": true,
+      "result": {
+        "frames": 117,
+        "metricPass": 0,
+        "contactPass": 0,
+        "initial": {
+          "max": 0.12084345962703313,
+          "maxStretch": 0.12084345962703313,
+          "maxCompression": 0.013544608213394538,
+          "bad": 3919,
+          "invalid": 0,
+          "rms": 0.006877219401715524,
+          "rupture": true,
+          "ok": false
+        }
+      }
+    },
+    {
+      "name": "invalid boat starting point rejected without changing vertices",
+      "ok": true,
+      "result": "initial_state_invalid"
+    },
+    {
+      "name": "soft grip on connected sheet and release",
+      "ok": true,
+      "result": {
+        "gripDt": 0.002,
+        "releaseDt": 0.002,
+        "metric": {
+          "max": 1.2404299809531949e-11,
+          "maxStretch": 1.2404299809531949e-11,
+          "maxCompression": 3.22608606495578e-12,
+          "bad": 0,
+          "invalid": 0,
+          "rms": 8.158526568280456e-12,
+          "rupture": false,
+          "ok": true
+        },
+        "maxDisplacement": 0.000015951999998746428
+      }
+    },
+    {
+      "name": "soft crease memory, elastic release and no material welding",
+      "ok": true,
+      "result": {
+        "before": 0.04499999999999998,
+        "after": 0.04499991279270016,
+        "metric": {
+          "max": 4.6629367034256575e-15,
+          "maxStretch": 4.6629367034256575e-15,
+          "maxCompression": 3.774758283725532e-15,
+          "bad": 0,
+          "invalid": 0,
+          "rms": 2.9693709899680805e-15,
+          "rupture": false,
+          "ok": true
+        }
+      }
+    },
+    {
+      "name": "actual first boat crease: soft grip and release",
+      "ok": true,
+      "result": {
+        "faces": 20,
+        "grip": 0.001,
+        "release": 0.001,
+        "metric": {
+          "max": 5.822009541134321e-13,
+          "maxStretch": 5.822009541134321e-13,
+          "maxCompression": 5.750955267558311e-14,
+          "bad": 0,
+          "invalid": 0,
+          "rms": 1.0254002944485874e-13,
+          "rupture": false,
+          "ok": true
+        },
+        "scope": "first crease only, not opening"
+      }
+    },
+    {
+      "name": "simple assembly terminal edge contact",
+      "ok": true,
+      "result": {
+        "good": {
+          "ok": true,
+          "checked": 1,
+          "seams": 1,
+          "blocks": [],
+          "budget": false,
+          "offset": [
+            0,
+            -4.01,
+            0
+          ],
+          "scope": "rigid translational neutral-panel approach; ideal terminal seam, no tabs or tools"
+        },
+        "bad": {
+          "ok": false,
+          "checked": 1,
+          "seams": 0,
+          "blocks": [
+            {
+              "faces": [
+                1,
+                0
+              ],
+              "reason": "premature_seam_contact",
+              "interval": {
+                "enter": 0.7506234413965087,
+                "exit": 1
+              }
+            }
+          ],
+          "budget": false,
+          "offset": [
+            0,
+            4.01,
+            0
+          ],
+          "scope": "rigid translational neutral-panel approach; ideal terminal seam, no tabs or tools"
+        }
+      }
+    },
+    {
+      "name": "real 22 cm mask: fold path and sequential approach audit",
+      "ok": true,
+      "result": {
+        "pieces": 15,
+        "foldsPassed": 15,
+        "foldsBlocked": 0,
+        "joinsPassed": 14,
+        "planPassed": true,
+        "reason": "translation_candidates_clear"
+      }
+    }
+  ],
+  "results": {
+    "reference19": {
+      "topology": {
+        "vertices": 55,
+        "faces": 88,
+        "edges": 142,
+        "area": 0.7071067811865477,
+        "components": 1,
+        "boundaryEdges": 20,
+        "boundaryLoops": 1,
+        "boundaryBranches": 0,
+        "euler": 1,
+        "invalid": 0,
+        "degenerate": 0,
+        "duplicate": 0,
+        "nonManifold": 0,
+        "orientation": 0,
+        "ok": true,
+        "materialOrientationFlips": 0,
+        "expectedArea": 0.7071067811865476,
+        "areaOK": true
+      },
+      "metric": {
+        "max": 2.7755575615628914e-15,
+        "maxStretch": 1.7763568394002505e-15,
+        "maxCompression": 2.7755575615628914e-15,
+        "bad": 0,
+        "invalid": 0,
+        "rms": 7.522979103461615e-16,
+        "rupture": false,
+        "ok": true
+      },
+      "legacy": {
+        "seam": 3.925231146709438e-16,
+        "copyCount": 61,
+        "invalid": 0,
+        "nonConvex": 0,
+        "ok": true
+      },
+      "contact": {
+        "ok": false,
+        "blocked": 1,
+        "uncertain": 0,
+        "budgetExceeded": false,
+        "tested": 2,
+        "adjacent": 1,
+        "evaluations": 4,
+        "examples": [
+          {
+            "faces": [
+              0,
+              3
+            ],
+            "shared": 0,
+            "status": "blocked"
+          }
+        ],
+        "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+      }
+    },
+    "boat": {
+      "topology": {
+        "vertices": 1361,
+        "faces": 2560,
+        "edges": 3920,
+        "area": 0.7071070000000121,
+        "components": 1,
+        "boundaryEdges": 160,
+        "boundaryLoops": 1,
+        "boundaryBranches": 0,
+        "euler": 1,
+        "invalid": 0,
+        "degenerate": 0,
+        "duplicate": 0,
+        "nonManifold": 0,
+        "orientation": 0,
+        "ok": true,
+        "materialOrientationFlips": 1280,
+        "areaOK": true
+      },
+      "frames": [
+        {
+          "key": "q20",
+          "i": 0,
+          "metric": {
+            "max": 0.12084345962703313,
+            "maxStretch": 0.12084345962703313,
+            "maxCompression": 0.013544608213394538,
+            "bad": 3919,
+            "invalid": 0,
+            "rms": 0.006877219401715524,
+            "rupture": true,
+            "ok": false
+          },
+          "contact": {
+            "ok": false,
+            "blocked": 1,
+            "uncertain": 0,
+            "budgetExceeded": false,
+            "tested": 38,
+            "adjacent": 24,
+            "evaluations": 76,
+            "examples": [
+              {
+                "faces": [
+                  554,
+                  832
+                ],
+                "shared": 1,
+                "status": "blocked"
+              }
+            ],
+            "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+          }
+        },
+        {
+          "key": "q20",
+          "i": 1,
+          "metric": {
+            "max": 0.01672388184564133,
+            "maxStretch": 0.01628521307825137,
+            "maxCompression": 0.01672388184564133,
+            "bad": 3918,
+            "invalid": 0,
+            "rms": 0.003837348516179698,
+            "rupture": true,
+            "ok": false
+          },
+          "contact": {
+            "ok": false,
+            "blocked": 1,
+            "uncertain": 0,
+            "budgetExceeded": false,
+            "tested": 6,
+            "adjacent": 5,
+            "evaluations": 12,
+            "examples": [
+              {
+                "faces": [
+                  21,
+                  128
+                ],
+                "shared": 0,
+                "status": "blocked"
+              }
+            ],
+            "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+          }
+        },
+        {
+          "key": "q20",
+          "i": 2,
+          "metric": {
+            "max": 0.01955855763409109,
+            "maxStretch": 0.018983166009955754,
+            "maxCompression": 0.01955855763409109,
+            "bad": 3917,
+            "invalid": 0,
+            "rms": 0.003978324535865869,
+            "rupture": true,
+            "ok": false
+          },
+          "contact": {
+            "ok": false,
+            "blocked": 1,
+            "uncertain": 0,
+            "budgetExceeded": false,
+            "tested": 7,
+            "adjacent": 5,
+            "evaluations": 14,
+            "examples": [
+              {
+                "faces": [
+                  21,
+                  554
+                ],
+                "shared": 0,
+                "status": "blocked"
+              }
+            ],
+            "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+          }
+        },
+        {
+          "key": "q20",
+          "i": 3,
+          "metric": {
+            "max": 0.018848788696752106,
+            "maxStretch": 0.018848788696752106,
+            "maxCompression": 0.016723881845649546,
+            "bad": 3920,
+            "invalid": 0,
+            "rms": 0.004065253924911027,
+            "rupture": true,
+            "ok": false
+          },
+          "contact": {
+            "ok": false,
+            "blocked": 1,
+            "uncertain": 0,
+            "budgetExceeded": false,
+            "tested": 4,
+            "adjacent": 4,
+            "evaluations": 8,
+            "examples": [
+              {
+                "faces": [
+                  21,
+                  490
+                ],
+                "shared": 1,
+                "status": "blocked"
+              }
+            ],
+            "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+          }
+        },
+        {
+          "key": "q20",
+          "i": 4,
+          "metric": {
+            "max": 0.017018076953675187,
+            "maxStretch": 0.017018076953675187,
+            "maxCompression": 0.013280131138584284,
+            "bad": 3919,
+            "invalid": 0,
+            "rms": 0.004059214979806863,
+            "rupture": true,
+            "ok": false
+          },
+          "contact": {
+            "ok": false,
+            "blocked": 1,
+            "uncertain": 0,
+            "budgetExceeded": false,
+            "tested": 6,
+            "adjacent": 5,
+            "evaluations": 12,
+            "examples": [
+              {
+                "faces": [
+                  21,
+                  128
+                ],
+                "shared": 0,
+                "status": "blocked"
+              }
+            ],
+            "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+          }
+        },
+        {
+          "key": "q20",
+          "i": 5,
+          "metric": {
+            "max": 0.017616549246130875,
+            "maxStretch": 0.017616549246130875,
+            "maxCompression": 0.012927605272087361,
+            "bad": 3917,
+            "invalid": 0,
+            "rms": 0.004070527297414965,
+            "rupture": true,
+            "ok": false
+          },
+          "contact": {
+            "ok": false,
+            "blocked": 1,
+            "uncertain": 0,
+            "budgetExceeded": false,
+            "tested": 6,
+            "adjacent": 5,
+            "evaluations": 12,
+            "examples": [
+              {
+                "faces": [
+                  21,
+                  128
+                ],
+                "shared": 0,
+                "status": "blocked"
+              }
+            ],
+            "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+          }
+        },
+        {
+          "key": "q20",
+          "i": 6,
+          "metric": {
+            "max": 0.01542924963734471,
+            "maxStretch": 0.01542924963734471,
+            "maxCompression": 0.014779773306086486,
+            "bad": 3917,
+            "invalid": 0,
+            "rms": 0.004053159246615392,
+            "rupture": true,
+            "ok": false
+          },
+          "contact": {
+            "ok": false,
+            "blocked": 1,
+            "uncertain": 0,
+            "budgetExceeded": false,
+            "tested": 7,
+            "adjacent": 5,
+            "evaluations": 14,
+            "examples": [
+              {
+                "faces": [
+                  21,
+                  917
+                ],
+                "shared": 0,
+                "status": "blocked"
+              }
+            ],
+            "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+          }
+        },
+        {
+          "key": "q20",
+          "i": 7,
+          "metric": {
+            "max": 0.018507351425537166,
+            "maxStretch": 0.018507351425537166,
+            "maxCompression": 0.017520307757123765,
+            "bad": 3914,
+            "invalid": 0,
+            "rms": 0.004150755332390063,
+            "rupture": true,
+            "ok": false
+          },
+          "contact": {
+            "ok": false,
+            "blocked": 1,
+            "uncertain": 0,
+            "budgetExceeded": false,
+            "tested": 7,
+            "adjacent": 5,
+            "evaluations": 14,
+            "examples": [
+              {
+                "faces": [
+                  21,
+                  554
+                ],
+                "shared": 0,
+                "status": "blocked"
+              }
+            ],
+            "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+          }
+        },
+        {
+          "key": "q20",
+          "i": 8,
+          "metric": {
+            "max": 0.02044607609458693,
+            "maxStretch": 0.01688395878449067,
+            "maxCompression": 0.02044607609458693,
+            "bad": 3915,
+            "invalid": 0,
+            "rms": 0.004273025609623882,
+            "rupture": true,
+            "ok": false
+          },
+          "contact": {
+            "ok": false,
+            "blocked": 1,
+            "uncertain": 0,
+            "budgetExceeded": false,
+            "tested": 6,
+            "adjacent": 5,
+            "evaluations": 12,
+            "examples": [
+              {
+                "faces": [
+                  21,
+                  128
+                ],
+                "shared": 0,
+                "status": "blocked"
+              }
+            ],
+            "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+          }
+        },
+        {
+          "key": "q20",
+          "i": 9,
+          "metric": {
+            "max": 0.017702016558189593,
+            "maxStretch": 0.017702016558189593,
+            "maxCompression": 0.017431784110299664,
+            "bad": 3917,
+            "invalid": 0,
+            "rms": 0.004435625918016378,
+            "rupture": true,
+            "ok": false
+          },
+          "contact": {
+            "ok": false,
+            "blocked": 1,
+            "uncertain": 0,
+            "budgetExceeded": false,
+            "tested": 4,
+            "adjacent": 4,
+            "evaluations": 8,
+            "examples": [
+              {
+                "faces": [
+                  21,
+                  490
+                ],
+                "shared": 1,
+                "status": "blocked"
+              }
+            ],
+            "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+          }
+        },
+        {
+          "key": "q20",
+          "i": 10,
+          "metric": {
+            "max": 0.021689954594947936,
+            "maxStretch": 0.01654186156411841,
+            "maxCompression": 0.021689954594947936,
+            "bad": 3919,
+            "invalid": 0,
+            "rms": 0.004480618211821927,
+            "rupture": true,
+            "ok": false
+          },
+          "contact": {
+            "ok": false,
+            "blocked": 1,
+            "uncertain": 0,
+            "budgetExceeded": false,
+            "tested": 6,
+            "adjacent": 5,
+            "evaluations": 12,
+            "examples": [
+              {
+                "faces": [
+                  21,
+                  128
+                ],
+                "shared": 0,
+                "status": "blocked"
+              }
+            ],
+            "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+          }
+        },
+        {
+          "key": "q20",
+          "i": 11,
+          "metric": {
+            "max": 0.020128160665370043,
+            "maxStretch": 0.020128160665370043,
+            "maxCompression": 0.018049662681351997,
+            "bad": 3913,
+            "invalid": 0,
+            "rms": 0.004748708840330235,
+            "rupture": true,
+            "ok": false
+          },
+          "contact": {
+            "ok": false,
+            "blocked": 1,
+            "uncertain": 0,
+            "budgetExceeded": false,
+            "tested": 6,
+            "adjacent": 5,
+            "evaluations": 12,
+            "examples": [
+              {
+                "faces": [
+                  21,
+                  128
+                ],
+                "shared": 0,
+                "status": "blocked"
+              }
+            ],
+            "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+          }
+        },
+        {
+          "key": "q20",
+          "i": 12,
+          "metric": {
+            "max": 0.020978973363455777,
+            "maxStretch": 0.01687417809915792,
+            "maxCompression": 0.020978973363455777,
+            "bad": 3917,
+            "invalid": 0,
+            "rms": 0.004919789382663045,
+            "rupture": true,
+            "ok": false
+          },
+          "contact": {
+            "ok": false,
+            "blocked": 1,
+            "uncertain": 0,
+            "budgetExceeded": false,
+            "tested": 4,
+            "adjacent": 4,
+            "evaluations": 8,
+            "examples": [
+              {
+                "faces": [
+                  21,
+                  490
+                ],
+                "shared": 1,
+                "status": "blocked"
+              }
+            ],
+            "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+          }
+        },
+        {
+          "key": "q20",
+          "i": 13,
+          "metric": {
+            "max": 0.024271604421961634,
+            "maxStretch": 0.02102966145934726,
+            "maxCompression": 0.024271604421961634,
+            "bad": 3918,
+            "invalid": 0,
+            "rms": 0.005284348697451611,
+            "rupture": true,
+            "ok": false
+          },
+          "contact": {
+            "ok": false,
+            "blocked": 1,
+            "uncertain": 0,
+            "budgetExceeded": false,
+            "tested": 6,
+            "adjacent": 5,
+            "evaluations": 12,
+            "examples": [
+              {
+                "faces": [
+                  21,
+                  128
+                ],
+                "shared": 0,
+                "status": "blocked"
+              }
+            ],
+            "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+          }
+        },
+        {
+          "key": "q20",
+          "i": 14,
+          "metric": {
+            "max": 0.025113565698199447,
+            "maxStretch": 0.020895014266752776,
+            "maxCompression": 0.025113565698199447,
+            "bad": 3917,
+            "invalid": 0,
+            "rms": 0.005608602303525558,
+            "rupture": true,
+            "ok": false
+          },
+          "contact": {
+            "ok": false,
+            "blocked": 1,
+            "uncertain": 0,
+            "budgetExceeded": false,
+            "tested": 6,
+            "adjacent": 5,
+            "evaluations": 12,
+            "examples": [
+              {
+                "faces": [
+                  21,
+                  128
+                ],
+                "shared": 0,
+                "status": "blocked"
+              }
+            ],
+            "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+          }
+        },
+        {
+          "key": "q20",
+          "i": 15,
+          "metric": {
+            "max": 0.023242295284652048,
+            "maxStretch": 0.022773283154057022,
+            "maxCompression": 0.023242295284652048,
+            "bad": 3917,
+            "invalid": 0,
+            "rms": 0.005842789364032204,
+            "rupture": true,
+            "ok": false
+          },
+          "contact": {
+            "ok": false,
+            "blocked": 1,
+            "uncertain": 0,
+            "budgetExceeded": false,
+            "tested": 6,
+            "adjacent": 5,
+            "evaluations": 12,
+            "examples": [
+              {
+                "faces": [
+                  21,
+                  128
+                ],
+                "shared": 0,
+                "status": "blocked"
+              }
+            ],
+            "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+          }
+        },
+        {
+          "key": "q20",
+          "i": 16,
+          "metric": {
+            "max": 0.032212862206440374,
+            "maxStretch": 0.032212862206440374,
+            "maxCompression": 0.025450365009895726,
+            "bad": 3917,
+            "invalid": 0,
+            "rms": 0.006212640412181551,
+            "rupture": true,
+            "ok": false
+          },
+          "contact": {
+            "ok": false,
+            "blocked": 1,
+            "uncertain": 0,
+            "budgetExceeded": false,
+            "tested": 8,
+            "adjacent": 5,
+            "evaluations": 16,
+            "examples": [
+              {
+                "faces": [
+                  21,
+                  554
+                ],
+                "shared": 0,
+                "status": "blocked"
+              }
+            ],
+            "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+          }
+        },
+        {
+          "key": "q20",
+          "i": 17,
+          "metric": {
+            "max": 0.028966212096382726,
+            "maxStretch": 0.025647714886191997,
+            "maxCompression": 0.028966212096382726,
+            "bad": 3917,
+            "invalid": 0,
+            "rms": 0.0064164099813031955,
+            "rupture": true,
+            "ok": false
+          },
+          "contact": {
+            "ok": false,
+            "blocked": 1,
+            "uncertain": 0,
+            "budgetExceeded": false,
+            "tested": 8,
+            "adjacent": 5,
+            "evaluations": 16,
+            "examples": [
+              {
+                "faces": [
+                  21,
+                  917
+                ],
+                "shared": 0,
+                "status": "blocked"
+              }
+            ],
+            "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+          }
+        },
+        {
+          "key": "q20",
+          "i": 18,
+          "metric": {
+            "max": 0.030950493883874497,
+            "maxStretch": 0.030950493883874497,
+            "maxCompression": 0.030538771664446962,
+            "bad": 3919,
+            "invalid": 0,
+            "rms": 0.0068091950600480495,
+            "rupture": true,
+            "ok": false
+          },
+          "contact": {
+            "ok": false,
+            "blocked": 1,
+            "uncertain": 0,
+            "budgetExceeded": false,
+            "tested": 6,
+            "adjacent": 5,
+            "evaluations": 12,
+            "examples": [
+              {
+                "faces": [
+                  21,
+                  128
+                ],
+                "shared": 0,
+                "status": "blocked"
+              }
+            ],
+            "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+          }
+        },
+        {
+          "key": "q20",
+          "i": 19,
+          "metric": {
+            "max": 0.03312841225175811,
+            "maxStretch": 0.03312841225175811,
+            "maxCompression": 0.029303728195530954,
+            "bad": 3920,
+            "invalid": 0,
+            "rms": 0.007045015249615415,
+            "rupture": true,
+            "ok": false
+          },
+          "contact": {
+            "ok": false,
+            "blocked": 1,
+            "uncertain": 0,
+            "budgetExceeded": false,
+            "tested": 2,
+            "adjacent": 2,
+            "evaluations": 4,
+            "examples": [
+              {
+                "faces": [
+                  21,
+                  256
+                ],
+                "shared": 2,
+                "status": "blocked"
+              }
+            ],
+            "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+          }
+        },
+        {
+          "key": "q20",
+          "i": 20,
+          "metric": {
+            "max": 0.03563304165195236,
+            "maxStretch": 0.03563304165195236,
+            "maxCompression": 0.031521596387837025,
+            "bad": 3917,
+            "invalid": 0,
+            "rms": 0.007158289766745959,
+            "rupture": true,
+            "ok": false
+          },
+          "contact": {
+            "ok": false,
+            "blocked": 1,
+            "uncertain": 0,
+            "budgetExceeded": false,
+            "tested": 6,
+            "adjacent": 5,
+            "evaluations": 12,
+            "examples": [
+              {
+                "faces": [
+                  21,
+                  128
+                ],
+                "shared": 0,
+                "status": "blocked"
+              }
+            ],
+            "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+          }
+        },
+        {
+          "key": "q20",
+          "i": 21,
+          "metric": {
+            "max": 0.03671518489998715,
+            "maxStretch": 0.03671518489998715,
+            "maxCompression": 0.031035343434050566,
+            "bad": 3916,
+            "invalid": 0,
+            "rms": 0.007264338486804636,
+            "rupture": true,
+            "ok": false
+          },
+          "contact": {
+            "ok": false,
+            "blocked": 1,
+            "uncertain": 0,
+            "budgetExceeded": false,
+            "tested": 2,
+            "adjacent": 2,
+            "evaluations": 4,
+            "examples": [
+              {
+                "faces": [
+                  21,
+                  256
+                ],
+                "shared": 2,
+                "status": "blocked"
+              }
+            ],
+            "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+          }
+        },
+        {
+          "key": "q20",
+          "i": 22,
+          "metric": {
+            "max": 0.03987115844014566,
+            "maxStretch": 0.03987115844014566,
+            "maxCompression": 0.03308772144537331,
+            "bad": 3916,
+            "invalid": 0,
+            "rms": 0.007291275966977297,
+            "rupture": true,
+            "ok": false
+          },
+          "contact": {
+            "ok": false,
+            "blocked": 1,
+            "uncertain": 0,
+            "budgetExceeded": false,
+            "tested": 8,
+            "adjacent": 5,
+            "evaluations": 16,
+            "examples": [
+              {
+                "faces": [
+                  21,
+                  554
+                ],
+                "shared": 0,
+                "status": "blocked"
+              }
+            ],
+            "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+          }
+        },
+        {
+          "key": "q20",
+          "i": 23,
+          "metric": {
+            "max": 0.04374874836397735,
+            "maxStretch": 0.04374874836397735,
+            "maxCompression": 0.031197718144174713,
+            "bad": 3918,
+            "invalid": 0,
+            "rms": 0.007259352252570018,
+            "rupture": true,
+            "ok": false
+          },
+          "contact": {
+            "ok": false,
+            "blocked": 1,
+            "uncertain": 0,
+            "budgetExceeded": false,
+            "tested": 6,
+            "adjacent": 5,
+            "evaluations": 12,
+            "examples": [
+              {
+                "faces": [
+                  21,
+                  128
+                ],
+                "shared": 0,
+                "status": "blocked"
+              }
+            ],
+            "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+          }
+        },
+        {
+          "key": "q20",
+          "i": 24,
+          "metric": {
+            "max": 0.04695687708381113,
+            "maxStretch": 0.04695687708381113,
+            "maxCompression": 0.03065934506464174,
+            "bad": 3920,
+            "invalid": 0,
+            "rms": 0.00705562591858346,
+            "rupture": true,
+            "ok": false
+          },
+          "contact": {
+            "ok": false,
+            "blocked": 1,
+            "uncertain": 0,
+            "budgetExceeded": false,
+            "tested": 6,
+            "adjacent": 5,
+            "evaluations": 12,
+            "examples": [
+              {
+                "faces": [
+                  21,
+                  128
+                ],
+                "shared": 0,
+                "status": "blocked"
+              }
+            ],
+            "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+          }
+        },
+        {
+          "key": "q20",
+          "i": 25,
+          "metric": {
+            "max": 0.05399010370589896,
+            "maxStretch": 0.05399010370589896,
+            "maxCompression": 0.032147728358886685,
+            "bad": 3919,
+            "invalid": 0,
+            "rms": 0.006967545083895866,
+            "rupture": true,
+            "ok": false
+          },
+          "contact": {
+            "ok": false,
+            "blocked": 1,
+            "uncertain": 0,
+            "budgetExceeded": false,
+            "tested": 10,
+            "adjacent": 5,
+            "evaluations": 20,
+            "examples": [
+              {
+                "faces": [
+                  21,
+                  917
+                ],
+                "shared": 0,
+                "status": "blocked"
+              }
+            ],
+            "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+          }
+        },
+        {
+          "key": "q20",
+          "i": 26,
+          "metric": {
+            "max": 0.05138311548834129,
+            "maxStretch": 0.05138311548834129,
+            "maxCompression": 0.03223027146477053,
+            "bad": 3916,
+            "invalid": 0,
+            "rms": 0.006905282021046,
+            "rupture": true,
+            "ok": false
+          },
+          "contact": {
+            "ok": false,
+            "blocked": 1,
+            "uncertain": 0,
+            "budgetExceeded": false,
+            "tested": 10,
+            "adjacent": 5,
+            "evaluations": 20,
+            "examples": [
+              {
+                "faces": [
+                  21,
+                  917
+                ],
+                "shared": 0,
+                "status": "blocked"
+              }
+            ],
+            "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+          }
+        },
+        {
+          "key": "q20",
+          "i": 27,
+          "metric": {
+            "max": 0.04956998126305834,
+            "maxStretch": 0.04956998126305834,
+            "maxCompression": 0.0254293502359364,
+            "bad": 3918,
+            "invalid": 0,
+            "rms": 0.0068312649747834095,
+            "rupture": true,
+            "ok": false
+          },
+          "contact": {
+            "ok": false,
+            "blocked": 1,
+            "uncertain": 0,
+            "budgetExceeded": false,
+            "tested": 6,
+            "adjacent": 5,
+            "evaluations": 12,
+            "examples": [
+              {
+                "faces": [
+                  21,
+                  128
+                ],
+                "shared": 0,
+                "status": "blocked"
+              }
+            ],
+            "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+          }
+        },
+        {
+          "key": "q20",
+          "i": 28,
+          "metric": {
+            "max": 0.04155862714734626,
+            "maxStretch": 0.04155862714734626,
+            "maxCompression": 0.028776410835116506,
+            "bad": 3920,
+            "invalid": 0,
+            "rms": 0.0065732905862622,
+            "rupture": true,
+            "ok": false
+          },
+          "contact": {
+            "ok": false,
+            "blocked": 1,
+            "uncertain": 0,
+            "budgetExceeded": false,
+            "tested": 6,
+            "adjacent": 5,
+            "evaluations": 12,
+            "examples": [
+              {
+                "faces": [
+                  21,
+                  128
+                ],
+                "shared": 0,
+                "status": "blocked"
+              }
+            ],
+            "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+          }
+        },
+        {
+          "key": "q20",
+          "i": 29,
+          "metric": {
+            "max": 0.036117428120672646,
+            "maxStretch": 0.036117428120672646,
+            "maxCompression": 0.02391510883258352,
+            "bad": 3920,
+            "invalid": 0,
+            "rms": 0.005776426138577687,
+            "rupture": true,
+            "ok": false
+          },
+          "contact": {
+            "ok": false,
+            "blocked": 1,
+            "uncertain": 0,
+            "budgetExceeded": false,
+            "tested": 8,
+            "adjacent": 5,
+            "evaluations": 16,
+            "examples": [
+              {
+                "faces": [
+                  21,
+                  554
+                ],
+                "shared": 0,
+                "status": "blocked"
+              }
+            ],
+            "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+          }
+        },
+        {
+          "key": "q20",
+          "i": 30,
+          "metric": {
+            "max": 0.026859388643482696,
+            "maxStretch": 0.023493898532501056,
+            "maxCompression": 0.026859388643482696,
+            "bad": 3916,
+            "invalid": 0,
+            "rms": 0.005346030810301312,
+            "rupture": true,
+            "ok": false
+          },
+          "contact": {
+            "ok": false,
+            "blocked": 1,
+            "uncertain": 0,
+            "budgetExceeded": false,
+            "tested": 10,
+            "adjacent": 5,
+            "evaluations": 20,
+            "examples": [
+              {
+                "faces": [
+                  21,
+                  554
+                ],
+                "shared": 0,
+                "status": "blocked"
+              }
+            ],
+            "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+          }
+        },
+        {
+          "key": "q20",
+          "i": 31,
+          "metric": {
+            "max": 0.025958505781824126,
+            "maxStretch": 0.025958505781824126,
+            "maxCompression": 0.018583214334705556,
+            "bad": 3917,
+            "invalid": 0,
+            "rms": 0.004991257746991078,
+            "rupture": true,
+            "ok": false
+          },
+          "contact": {
+            "ok": false,
+            "blocked": 1,
+            "uncertain": 0,
+            "budgetExceeded": false,
+            "tested": 3,
+            "adjacent": 3,
+            "evaluations": 6,
+            "examples": [
+              {
+                "faces": [
+                  469,
+                  597
+                ],
+                "shared": 2,
+                "status": "blocked"
+              }
+            ],
+            "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+          }
+        },
+        {
+          "key": "q20",
+          "i": 32,
+          "metric": {
+            "max": 0.023157074820341572,
+            "maxStretch": 0.023157074820341572,
+            "maxCompression": 0.01875382595107522,
+            "bad": 3915,
+            "invalid": 0,
+            "rms": 0.004945471580130199,
+            "rupture": true,
+            "ok": false
+          },
+          "contact": {
+            "ok": false,
+            "blocked": 1,
+            "uncertain": 0,
+            "budgetExceeded": false,
+            "tested": 8,
+            "adjacent": 7,
+            "evaluations": 16,
+            "examples": [
+              {
+                "faces": [
+                  469,
+                  533
+                ],
+                "shared": 0,
+                "status": "blocked"
+              }
+            ],
+            "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+          }
+        },
+        {
+          "key": "q20",
+          "i": 33,
+          "metric": {
+            "max": 0.02951293837439284,
+            "maxStretch": 0.02951293837439284,
+            "maxCompression": 0.019703942971743604,
+            "bad": 3915,
+            "invalid": 0,
+            "rms": 0.005122141029116642,
+            "rupture": true,
+            "ok": false
+          },
+          "contact": {
+            "ok": false,
+            "blocked": 1,
+            "uncertain": 0,
+            "budgetExceeded": false,
+            "tested": 3,
+            "adjacent": 3,
+            "evaluations": 6,
+            "examples": [
+              {
+                "faces": [
+                  469,
+                  1130
+                ],
+                "shared": 1,
+                "status": "blocked"
+              }
+            ],
+            "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+          }
+        },
+        {
+          "key": "q20",
+          "i": 34,
+          "metric": {
+            "max": 0.030104151398928414,
+            "maxStretch": 0.030104151398928414,
+            "maxCompression": 0.021188385567315504,
+            "bad": 3917,
+            "invalid": 0,
+            "rms": 0.005336727759619867,
+            "rupture": true,
+            "ok": false
+          },
+          "contact": {
+            "ok": false,
+            "blocked": 1,
+            "uncertain": 0,
+            "budgetExceeded": false,
+            "tested": 4,
+            "adjacent": 3,
+            "evaluations": 8,
+            "examples": [
+              {
+                "faces": [
+                  469,
+                  533
+                ],
+                "shared": 0,
+                "status": "blocked"
+              }
+            ],
+            "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+          }
+        },
+        {
+          "key": "q20",
+          "i": 35,
+          "metric": {
+            "max": 0.03448544189541969,
+            "maxStretch": 0.03448544189541969,
+            "maxCompression": 0.021549382446816145,
+            "bad": 3920,
+            "invalid": 0,
+            "rms": 0.005656147630052914,
+            "rupture": true,
+            "ok": false
+          },
+          "contact": {
+            "ok": false,
+            "blocked": 1,
+            "uncertain": 0,
+            "budgetExceeded": false,
+            "tested": 4,
+            "adjacent": 3,
+            "evaluations": 8,
+            "examples": [
+              {
+                "faces": [
+                  469,
+                  533
+                ],
+                "shared": 0,
+                "status": "blocked"
+              }
+            ],
+            "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+          }
+        },
+        {
+          "key": "q20",
+          "i": 36,
+          "metric": {
+            "max": 0.03148681350526816,
+            "maxStretch": 0.03148681350526816,
+            "maxCompression": 0.02138194704579477,
+            "bad": 3918,
+            "invalid": 0,
+            "rms": 0.005869924235421965,
+            "rupture": true,
+            "ok": false
+          },
+          "contact": {
+            "ok": false,
+            "blocked": 1,
+            "uncertain": 0,
+            "budgetExceeded": false,
+            "tested": 89,
+            "adjacent": 31,
+            "evaluations": 178,
+            "examples": [
+              {
+                "faces": [
+                  533,
+                  810
+                ],
+                "shared": 1,
+                "status": "blocked"
+              }
+            ],
+            "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+          }
+        },
+        {
+          "key": "q20",
+          "i": 37,
+          "metric": {
+            "max": 0.039015689328997905,
+            "maxStretch": 0.039015689328997905,
+            "maxCompression": 0.01892603162277584,
+            "bad": 3918,
+            "invalid": 0,
+            "rms": 0.005696466811049103,
+            "rupture": true,
+            "ok": false
+          },
+          "contact": {
+            "ok": false,
+            "blocked": 1,
+            "uncertain": 0,
+            "budgetExceeded": false,
+            "tested": 79,
+            "adjacent": 25,
+            "evaluations": 158,
+            "examples": [
+              {
+                "faces": [
+                  1130,
+                  1045
+                ],
+                "shared": 0,
+                "status": "blocked"
+              }
+            ],
+            "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+          }
+        },
+        {
+          "key": "q20",
+          "i": 38,
+          "metric": {
+            "max": 0.034485441895416136,
+            "maxStretch": 0.034485441895416136,
+            "maxCompression": 0.020664038086068204,
+            "bad": 3917,
+            "invalid": 0,
+            "rms": 0.00555768718307593,
+            "rupture": true,
+            "ok": false
+          },
+          "contact": {
+            "ok": false,
+            "blocked": 1,
+            "uncertain": 0,
+            "budgetExceeded": false,
+            "tested": 83,
+            "adjacent": 25,
+            "evaluations": 166,
+            "examples": [
+              {
+                "faces": [
+                  1130,
+                  533
+                ],
+                "shared": 0,
+                "status": "blocked"
+              }
+            ],
+            "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+          }
+        },
+        {
+          "key": "q21",
+          "i": 0,
+          "metric": {
+            "max": 0.034485441895416136,
+            "maxStretch": 0.034485441895416136,
+            "maxCompression": 0.020664038086068204,
+            "bad": 3917,
+            "invalid": 0,
+            "rms": 0.00555768718307593,
+            "rupture": true,
+            "ok": false
+          },
+          "contact": {
+            "ok": false,
+            "blocked": 1,
+            "uncertain": 0,
+            "budgetExceeded": false,
+            "tested": 83,
+            "adjacent": 25,
+            "evaluations": 166,
+            "examples": [
+              {
+                "faces": [
+                  1130,
+                  533
+                ],
+                "shared": 0,
+                "status": "blocked"
+              }
+            ],
+            "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+          }
+        },
+        {
+          "key": "q21",
+          "i": 1,
+          "metric": {
+            "max": 0.019920669078867803,
+            "maxStretch": 0.019751083095633337,
+            "maxCompression": 0.019920669078867803,
+            "bad": 3918,
+            "invalid": 0,
+            "rms": 0.0053646321501632215,
+            "rupture": true,
+            "ok": false
+          },
+          "contact": {
+            "ok": false,
+            "blocked": 1,
+            "uncertain": 0,
+            "budgetExceeded": false,
+            "tested": 1,
+            "adjacent": 1,
+            "evaluations": 2,
+            "examples": [
+              {
+                "faces": [
+                  469,
+                  597
+                ],
+                "shared": 2,
+                "status": "blocked"
+              }
+            ],
+            "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+          }
+        },
+        {
+          "key": "q21",
+          "i": 2,
+          "metric": {
+            "max": 0.022306640732056682,
+            "maxStretch": 0.022306640732056682,
+            "maxCompression": 0.02044607609457616,
+            "bad": 3918,
+            "invalid": 0,
+            "rms": 0.0053534293929635565,
+            "rupture": true,
+            "ok": false
+          },
+          "contact": {
+            "ok": false,
+            "blocked": 1,
+            "uncertain": 0,
+            "budgetExceeded": false,
+            "tested": 100,
+            "adjacent": 31,
+            "evaluations": 200,
+            "examples": [
+              {
+                "faces": [
+                  533,
+                  810
+                ],
+                "shared": 1,
+                "status": "blocked"
+              }
+            ],
+            "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+          }
+        },
+        {
+          "key": "q21",
+          "i": 3,
+          "metric": {
+            "max": 0.026501102751883332,
+            "maxStretch": 0.026501102751883332,
+            "maxCompression": 0.01743178411030699,
+            "bad": 3917,
+            "invalid": 0,
+            "rms": 0.005492977012882708,
+            "rupture": true,
+            "ok": false
+          },
+          "contact": {
+            "ok": false,
+            "blocked": 1,
+            "uncertain": 0,
+            "budgetExceeded": false,
+            "tested": 96,
+            "adjacent": 31,
+            "evaluations": 192,
+            "examples": [
+              {
+                "faces": [
+                  533,
+                  810
+                ],
+                "shared": 1,
+                "status": "blocked"
+              }
+            ],
+            "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+          }
+        },
+        {
+          "key": "q21",
+          "i": 4,
+          "metric": {
+            "max": 0.027009229721089545,
+            "maxStretch": 0.027009229721089545,
+            "maxCompression": 0.01938115033283694,
+            "bad": 3919,
+            "invalid": 0,
+            "rms": 0.005464965422841342,
+            "rupture": true,
+            "ok": false
+          },
+          "contact": {
+            "ok": false,
+            "blocked": 1,
+            "uncertain": 0,
+            "budgetExceeded": false,
+            "tested": 85,
+            "adjacent": 25,
+            "evaluations": 170,
+            "examples": [
+              {
+                "faces": [
+                  1130,
+                  1045
+                ],
+                "shared": 0,
+                "status": "blocked"
+              }
+            ],
+            "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+          }
+        },
+        {
+          "key": "q21",
+          "i": 5,
+          "metric": {
+            "max": 0.020978973363459774,
+            "maxStretch": 0.018300086887769407,
+            "maxCompression": 0.020978973363459774,
+            "bad": 3918,
+            "invalid": 0,
+            "rms": 0.005451818330280999,
+            "rupture": true,
+            "ok": false
+          },
+          "contact": {
+            "ok": false,
+            "blocked": 1,
+            "uncertain": 0,
+            "budgetExceeded": false,
+            "tested": 85,
+            "adjacent": 25,
+            "evaluations": 170,
+            "examples": [
+              {
+                "faces": [
+                  1130,
+                  1045
+                ],
+                "shared": 0,
+                "status": "blocked"
+              }
+            ],
+            "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+          }
+        },
+        {
+          "key": "q21",
+          "i": 6,
+          "metric": {
+            "max": 0.021029661459348148,
+            "maxStretch": 0.021029661459348148,
+            "maxCompression": 0.016049464712645456,
+            "bad": 3919,
+            "invalid": 0,
+            "rms": 0.0054604280460037674,
+            "rupture": true,
+            "ok": false
+          },
+          "contact": {
+            "ok": false,
+            "blocked": 1,
+            "uncertain": 0,
+            "budgetExceeded": false,
+            "tested": 64,
+            "adjacent": 18,
+            "evaluations": 128,
+            "examples": [
+              {
+                "faces": [
+                  661,
+                  533
+                ],
+                "shared": 0,
+                "status": "blocked"
+              }
+            ],
+            "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+          }
+        },
+        {
+          "key": "q21",
+          "i": 7,
+          "metric": {
+            "max": 0.020347952378856338,
+            "maxStretch": 0.020347952378856338,
+            "maxCompression": 0.018494594822521915,
+            "bad": 3917,
+            "invalid": 0,
+            "rms": 0.00550478966406373,
+            "rupture": true,
+            "ok": false
+          },
+          "contact": {
+            "ok": false,
+            "blocked": 1,
+            "uncertain": 0,
+            "budgetExceeded": false,
+            "tested": 85,
+            "adjacent": 25,
+            "evaluations": 170,
+            "examples": [
+              {
+                "faces": [
+                  1130,
+                  533
+                ],
+                "shared": 0,
+                "status": "blocked"
+              }
+            ],
+            "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+          }
+        },
+        {
+          "key": "q21",
+          "i": 8,
+          "metric": {
+            "max": 0.021114843093941182,
+            "maxStretch": 0.021114843093941182,
+            "maxCompression": 0.017049054923779283,
+            "bad": 3919,
+            "invalid": 0,
+            "rms": 0.005448190567169164,
+            "rupture": true,
+            "ok": false
+          },
+          "contact": {
+            "ok": false,
+            "blocked": 1,
+            "uncertain": 0,
+            "budgetExceeded": false,
+            "tested": 1,
+            "adjacent": 1,
+            "evaluations": 2,
+            "examples": [
+              {
+                "faces": [
+                  469,
+                  597
+                ],
+                "shared": 2,
+                "status": "blocked"
+              }
+            ],
+            "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+          }
+        },
+        {
+          "key": "q21",
+          "i": 9,
+          "metric": {
+            "max": 0.023956685628597985,
+            "maxStretch": 0.023956685628597985,
+            "maxCompression": 0.01862402979616984,
+            "bad": 3918,
+            "invalid": 0,
+            "rms": 0.005509378111385295,
+            "rupture": true,
+            "ok": false
+          },
+          "contact": {
+            "ok": false,
+            "blocked": 1,
+            "uncertain": 0,
+            "budgetExceeded": false,
+            "tested": 95,
+            "adjacent": 31,
+            "evaluations": 190,
+            "examples": [
+              {
+                "faces": [
+                  533,
+                  810
+                ],
+                "shared": 1,
+                "status": "blocked"
+              }
+            ],
+            "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+          }
+        },
+        {
+          "key": "q21",
+          "i": 10,
+          "metric": {
+            "max": 0.030273007092447957,
+            "maxStretch": 0.030273007092447957,
+            "maxCompression": 0.014271455500482477,
+            "bad": 3917,
+            "invalid": 0,
+            "rms": 0.005526366498642759,
+            "rupture": true,
+            "ok": false
+          },
+          "contact": {
+            "ok": false,
+            "blocked": 1,
+            "uncertain": 0,
+            "budgetExceeded": false,
+            "tested": 95,
+            "adjacent": 33,
+            "evaluations": 190,
+            "examples": [
+              {
+                "faces": [
+                  533,
+                  1173
+                ],
+                "shared": 1,
+                "status": "blocked"
+              }
+            ],
+            "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+          }
+        },
+        {
+          "key": "q21",
+          "i": 11,
+          "metric": {
+            "max": 0.02514486618571543,
+            "maxStretch": 0.02514486618571543,
+            "maxCompression": 0.017785926567614574,
+            "bad": 3918,
+            "invalid": 0,
+            "rms": 0.005552827926050227,
+            "rupture": true,
+            "ok": false
+          },
+          "contact": {
+            "ok": false,
+            "blocked": 1,
+            "uncertain": 0,
+            "budgetExceeded": false,
+            "tested": 4,
+            "adjacent": 3,
+            "evaluations": 8,
+            "examples": [
+              {
+                "faces": [
+                  469,
+                  533
+                ],
+                "shared": 0,
+                "status": "blocked"
+              }
+            ],
+            "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+          }
+        },
+        {
+          "key": "q21",
+          "i": 12,
+          "metric": {
+            "max": 0.023956685628595098,
+            "maxStretch": 0.023956685628595098,
+            "maxCompression": 0.01858321433470378,
+            "bad": 3918,
+            "invalid": 0,
+            "rms": 0.005577889694589553,
+            "rupture": true,
+            "ok": false
+          },
+          "contact": {
+            "ok": false,
+            "blocked": 1,
+            "uncertain": 0,
+            "budgetExceeded": false,
+            "tested": 94,
+            "adjacent": 31,
+            "evaluations": 188,
+            "examples": [
+              {
+                "faces": [
+                  533,
+                  810
+                ],
+                "shared": 1,
+                "status": "blocked"
+              }
+            ],
+            "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+          }
+        },
+        {
+          "key": "q21",
+          "i": 13,
+          "metric": {
+            "max": 0.03027300709243219,
+            "maxStretch": 0.03027300709243219,
+            "maxCompression": 0.018167096410676375,
+            "bad": 3920,
+            "invalid": 0,
+            "rms": 0.0057176160045409805,
+            "rupture": true,
+            "ok": false
+          },
+          "contact": {
+            "ok": false,
+            "blocked": 1,
+            "uncertain": 0,
+            "budgetExceeded": false,
+            "tested": 83,
+            "adjacent": 25,
+            "evaluations": 166,
+            "examples": [
+              {
+                "faces": [
+                  1130,
+                  1045
+                ],
+                "shared": 0,
+                "status": "blocked"
+              }
+            ],
+            "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+          }
+        },
+        {
+          "key": "q21",
+          "i": 14,
+          "metric": {
+            "max": 0.03406497061767344,
+            "maxStretch": 0.03406497061767344,
+            "maxCompression": 0.026145347297561794,
+            "bad": 3918,
+            "invalid": 0,
+            "rms": 0.005571069812033109,
+            "rupture": true,
+            "ok": false
+          },
+          "contact": {
+            "ok": false,
+            "blocked": 1,
+            "uncertain": 0,
+            "budgetExceeded": false,
+            "tested": 4,
+            "adjacent": 3,
+            "evaluations": 8,
+            "examples": [
+              {
+                "faces": [
+                  469,
+                  533
+                ],
+                "shared": 0,
+                "status": "blocked"
+              }
+            ],
+            "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+          }
+        },
+        {
+          "key": "q21",
+          "i": 15,
+          "metric": {
+            "max": 0.032297121041919175,
+            "maxStretch": 0.032297121041919175,
+            "maxCompression": 0.02044607609458171,
+            "bad": 3917,
+            "invalid": 0,
+            "rms": 0.005799180456158612,
+            "rupture": true,
+            "ok": false
+          },
+          "contact": {
+            "ok": false,
+            "blocked": 1,
+            "uncertain": 0,
+            "budgetExceeded": false,
+            "tested": 2,
+            "adjacent": 2,
+            "evaluations": 4,
+            "examples": [
+              {
+                "faces": [
+                  469,
+                  661
+                ],
+                "shared": 2,
+                "status": "blocked"
+              }
+            ],
+            "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+          }
+        },
+        {
+          "key": "q21",
+          "i": 16,
+          "metric": {
+            "max": 0.03330769115278143,
+            "maxStretch": 0.03330769115278143,
+            "maxCompression": 0.021797122332252616,
+            "bad": 3919,
+            "invalid": 0,
+            "rms": 0.005919833868195783,
+            "rupture": true,
+            "ok": false
+          },
+          "contact": {
+            "ok": false,
+            "blocked": 1,
+            "uncertain": 0,
+            "budgetExceeded": false,
+            "tested": 113,
+            "adjacent": 39,
+            "evaluations": 226,
+            "examples": [
+              {
+                "faces": [
+                  810,
+                  1045
+                ],
+                "shared": 1,
+                "status": "blocked"
+              }
+            ],
+            "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+          }
+        },
+        {
+          "key": "q21",
+          "i": 17,
+          "metric": {
+            "max": 0.03753861335994246,
+            "maxStretch": 0.03753861335994246,
+            "maxCompression": 0.02115667025696144,
+            "bad": 3920,
+            "invalid": 0,
+            "rms": 0.005849736116058849,
+            "rupture": true,
+            "ok": false
+          },
+          "contact": {
+            "ok": false,
+            "blocked": 1,
+            "uncertain": 0,
+            "budgetExceeded": false,
+            "tested": 32,
+            "adjacent": 11,
+            "evaluations": 64,
+            "examples": [
+              {
+                "faces": [
+                  597,
+                  661
+                ],
+                "shared": 1,
+                "status": "blocked"
+              }
+            ],
+            "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+          }
+        },
+        {
+          "key": "q21",
+          "i": 18,
+          "metric": {
+            "max": 0.03485329377889568,
+            "maxStretch": 0.03485329377889568,
+            "maxCompression": 0.02431115320617394,
+            "bad": 3919,
+            "invalid": 0,
+            "rms": 0.005955027078222447,
+            "rupture": true,
+            "ok": false
+          },
+          "contact": {
+            "ok": false,
+            "blocked": 1,
+            "uncertain": 0,
+            "budgetExceeded": false,
+            "tested": 4,
+            "adjacent": 3,
+            "evaluations": 8,
+            "examples": [
+              {
+                "faces": [
+                  469,
+                  533
+                ],
+                "shared": 0,
+                "status": "blocked"
+              }
+            ],
+            "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+          }
+        },
+        {
+          "key": "q21",
+          "i": 19,
+          "metric": {
+            "max": 0.03795756698627861,
+            "maxStretch": 0.03795756698627861,
+            "maxCompression": 0.022619334633374177,
+            "bad": 3919,
+            "invalid": 0,
+            "rms": 0.005970136271317333,
+            "rupture": true,
+            "ok": false
+          },
+          "contact": {
+            "ok": false,
+            "blocked": 1,
+            "uncertain": 0,
+            "budgetExceeded": false,
+            "tested": 32,
+            "adjacent": 11,
+            "evaluations": 64,
+            "examples": [
+              {
+                "faces": [
+                  597,
+                  661
+                ],
+                "shared": 1,
+                "status": "blocked"
+              }
+            ],
+            "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+          }
+        },
+        {
+          "key": "q21",
+          "i": 20,
+          "metric": {
+            "max": 0.04302605749235644,
+            "maxStretch": 0.04302605749235644,
+            "maxCompression": 0.024515927649963465,
+            "bad": 3918,
+            "invalid": 0,
+            "rms": 0.00612381627656958,
+            "rupture": true,
+            "ok": false
+          },
+          "contact": {
+            "ok": false,
+            "blocked": 1,
+            "uncertain": 0,
+            "budgetExceeded": false,
+            "tested": 32,
+            "adjacent": 11,
+            "evaluations": 64,
+            "examples": [
+              {
+                "faces": [
+                  597,
+                  661
+                ],
+                "shared": 1,
+                "status": "blocked"
+              }
+            ],
+            "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+          }
+        },
+        {
+          "key": "q21",
+          "i": 21,
+          "metric": {
+            "max": 0.03624955818599096,
+            "maxStretch": 0.03624955818599096,
+            "maxCompression": 0.026899073486839842,
+            "bad": 3917,
+            "invalid": 0,
+            "rms": 0.006378094351669648,
+            "rupture": true,
+            "ok": false
+          },
+          "contact": {
+            "ok": false,
+            "blocked": 1,
+            "uncertain": 0,
+            "budgetExceeded": false,
+            "tested": 70,
+            "adjacent": 23,
+            "evaluations": 140,
+            "examples": [
+              {
+                "faces": [
+                  661,
+                  808
+                ],
+                "shared": 0,
+                "status": "blocked"
+              }
+            ],
+            "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+          }
+        },
+        {
+          "key": "q21",
+          "i": 22,
+          "metric": {
+            "max": 0.03926679071970174,
+            "maxStretch": 0.03926679071970174,
+            "maxCompression": 0.02604667596829735,
+            "bad": 3918,
+            "invalid": 0,
+            "rms": 0.006324856063090284,
+            "rupture": true,
+            "ok": false
+          },
+          "contact": {
+            "ok": false,
+            "blocked": 1,
+            "uncertain": 0,
+            "budgetExceeded": false,
+            "tested": 31,
+            "adjacent": 11,
+            "evaluations": 62,
+            "examples": [
+              {
+                "faces": [
+                  597,
+                  661
+                ],
+                "shared": 1,
+                "status": "blocked"
+              }
+            ],
+            "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+          }
+        },
+        {
+          "key": "q21",
+          "i": 23,
+          "metric": {
+            "max": 0.038513304406714965,
+            "maxStretch": 0.038513304406714965,
+            "maxCompression": 0.03039179046042917,
+            "bad": 3919,
+            "invalid": 0,
+            "rms": 0.006536332509810674,
+            "rupture": true,
+            "ok": false
+          },
+          "contact": {
+            "ok": false,
+            "blocked": 1,
+            "uncertain": 0,
+            "budgetExceeded": false,
+            "tested": 15,
+            "adjacent": 8,
+            "evaluations": 30,
+            "examples": [
+              {
+                "faces": [
+                  469,
+                  599
+                ],
+                "shared": 1,
+                "status": "blocked"
+              }
+            ],
+            "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+          }
+        },
+        {
+          "key": "q21",
+          "i": 24,
+          "metric": {
+            "max": 0.0445547328662943,
+            "maxStretch": 0.0445547328662943,
+            "maxCompression": 0.03025330687442418,
+            "bad": 3916,
+            "invalid": 0,
+            "rms": 0.006604621370623257,
+            "rupture": true,
+            "ok": false
+          },
+          "contact": {
+            "ok": false,
+            "blocked": 1,
+            "uncertain": 0,
+            "budgetExceeded": false,
+            "tested": 1,
+            "adjacent": 1,
+            "evaluations": 2,
+            "examples": [
+              {
+                "faces": [
+                  469,
+                  597
+                ],
+                "shared": 2,
+                "status": "blocked"
+              }
+            ],
+            "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+          }
+        },
+        {
+          "key": "q21",
+          "i": 25,
+          "metric": {
+            "max": 0.045025470300187775,
+            "maxStretch": 0.045025470300187775,
+            "maxCompression": 0.03021092913885004,
+            "bad": 3918,
+            "invalid": 0,
+            "rms": 0.0066704471302169895,
+            "rupture": true,
+            "ok": false
+          },
+          "contact": {
+            "ok": false,
+            "blocked": 1,
+            "uncertain": 0,
+            "budgetExceeded": false,
+            "tested": 4,
+            "adjacent": 3,
+            "evaluations": 8,
+            "examples": [
+              {
+                "faces": [
+                  469,
+                  533
+                ],
+                "shared": 0,
+                "status": "blocked"
+              }
+            ],
+            "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+          }
+        },
+        {
+          "key": "q21",
+          "i": 26,
+          "metric": {
+            "max": 0.04435942468104481,
+            "maxStretch": 0.04435942468104481,
+            "maxCompression": 0.02450063229709143,
+            "bad": 3919,
+            "invalid": 0,
+            "rms": 0.007000127108068699,
+            "rupture": true,
+            "ok": false
+          },
+          "contact": {
+            "ok": false,
+            "blocked": 1,
+            "uncertain": 0,
+            "budgetExceeded": false,
+            "tested": 4,
+            "adjacent": 3,
+            "evaluations": 8,
+            "examples": [
+              {
+                "faces": [
+                  469,
+                  533
+                ],
+                "shared": 0,
+                "status": "blocked"
+              }
+            ],
+            "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+          }
+        },
+        {
+          "key": "q21",
+          "i": 27,
+          "metric": {
+            "max": 0.0481281434795513,
+            "maxStretch": 0.0481281434795513,
+            "maxCompression": 0.03429284354649109,
+            "bad": 3920,
+            "invalid": 0,
+            "rms": 0.007153198327146384,
+            "rupture": true,
+            "ok": false
+          },
+          "contact": {
+            "ok": false,
+            "blocked": 1,
+            "uncertain": 0,
+            "budgetExceeded": false,
+            "tested": 5,
+            "adjacent": 3,
+            "evaluations": 10,
+            "examples": [
+              {
+                "faces": [
+                  469,
+                  810
+                ],
+                "shared": 0,
+                "status": "blocked"
+              }
+            ],
+            "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+          }
+        },
+        {
+          "key": "q21",
+          "i": 28,
+          "metric": {
+            "max": 0.04812491797831586,
+            "maxStretch": 0.04812491797831586,
+            "maxCompression": 0.032826176356637427,
+            "bad": 3920,
+            "invalid": 0,
+            "rms": 0.007281946010483993,
+            "rupture": true,
+            "ok": false
+          },
+          "contact": {
+            "ok": false,
+            "blocked": 1,
+            "uncertain": 0,
+            "budgetExceeded": false,
+            "tested": 115,
+            "adjacent": 39,
+            "evaluations": 230,
+            "examples": [
+              {
+                "faces": [
+                  810,
+                  1045
+                ],
+                "shared": 1,
+                "status": "blocked"
+              }
+            ],
+            "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+          }
+        },
+        {
+          "key": "q21",
+          "i": 29,
+          "metric": {
+            "max": 0.05581531854137256,
+            "maxStretch": 0.05581531854137256,
+            "maxCompression": 0.02748594535343718,
+            "bad": 3917,
+            "invalid": 0,
+            "rms": 0.0072603391991953314,
+            "rupture": true,
+            "ok": false
+          },
+          "contact": {
+            "ok": false,
+            "blocked": 1,
+            "uncertain": 0,
+            "budgetExceeded": false,
+            "tested": 61,
+            "adjacent": 18,
+            "evaluations": 122,
+            "examples": [
+              {
+                "faces": [
+                  661,
+                  810
+                ],
+                "shared": 0,
+                "status": "blocked"
+              }
+            ],
+            "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+          }
+        },
+        {
+          "key": "q21",
+          "i": 30,
+          "metric": {
+            "max": 0.04997389067925195,
+            "maxStretch": 0.04997389067925195,
+            "maxCompression": 0.030992114696576478,
+            "bad": 3917,
+            "invalid": 0,
+            "rms": 0.007424173494484416,
+            "rupture": true,
+            "ok": false
+          },
+          "contact": {
+            "ok": false,
+            "blocked": 1,
+            "uncertain": 0,
+            "budgetExceeded": false,
+            "tested": 2,
+            "adjacent": 2,
+            "evaluations": 4,
+            "examples": [
+              {
+                "faces": [
+                  469,
+                  661
+                ],
+                "shared": 2,
+                "status": "blocked"
+              }
+            ],
+            "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+          }
+        },
+        {
+          "key": "q21",
+          "i": 31,
+          "metric": {
+            "max": 0.05569925977695189,
+            "maxStretch": 0.05569925977695189,
+            "maxCompression": 0.03355151245743826,
+            "bad": 3919,
+            "invalid": 0,
+            "rms": 0.007475047933411403,
+            "rupture": true,
+            "ok": false
+          },
+          "contact": {
+            "ok": false,
+            "blocked": 1,
+            "uncertain": 0,
+            "budgetExceeded": false,
+            "tested": 2,
+            "adjacent": 2,
+            "evaluations": 4,
+            "examples": [
+              {
+                "faces": [
+                  469,
+                  661
+                ],
+                "shared": 2,
+                "status": "blocked"
+              }
+            ],
+            "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+          }
+        },
+        {
+          "key": "q21",
+          "i": 32,
+          "metric": {
+            "max": 0.05397358957131182,
+            "maxStretch": 0.05397358957131182,
+            "maxCompression": 0.035515521391188076,
+            "bad": 3920,
+            "invalid": 0,
+            "rms": 0.007777690541088804,
+            "rupture": true,
+            "ok": false
+          },
+          "contact": {
+            "ok": false,
+            "blocked": 1,
+            "uncertain": 0,
+            "budgetExceeded": false,
+            "tested": 92,
+            "adjacent": 31,
+            "evaluations": 184,
+            "examples": [
+              {
+                "faces": [
+                  533,
+                  810
+                ],
+                "shared": 1,
+                "status": "blocked"
+              }
+            ],
+            "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+          }
+        },
+        {
+          "key": "q21",
+          "i": 33,
+          "metric": {
+            "max": 0.05208910133708344,
+            "maxStretch": 0.05208910133708344,
+            "maxCompression": 0.04311855816053034,
+            "bad": 3919,
+            "invalid": 0,
+            "rms": 0.007771823142022479,
+            "rupture": true,
+            "ok": false
+          },
+          "contact": {
+            "ok": false,
+            "blocked": 1,
+            "uncertain": 0,
+            "budgetExceeded": false,
+            "tested": 115,
+            "adjacent": 39,
+            "evaluations": 230,
+            "examples": [
+              {
+                "faces": [
+                  810,
+                  1045
+                ],
+                "shared": 1,
+                "status": "blocked"
+              }
+            ],
+            "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+          }
+        },
+        {
+          "key": "q21",
+          "i": 34,
+          "metric": {
+            "max": 0.05601014609575361,
+            "maxStretch": 0.05601014609575361,
+            "maxCompression": 0.030443712466463824,
+            "bad": 3916,
+            "invalid": 0,
+            "rms": 0.00787964144146627,
+            "rupture": true,
+            "ok": false
+          },
+          "contact": {
+            "ok": false,
+            "blocked": 1,
+            "uncertain": 0,
+            "budgetExceeded": false,
+            "tested": 96,
+            "adjacent": 31,
+            "evaluations": 192,
+            "examples": [
+              {
+                "faces": [
+                  533,
+                  810
+                ],
+                "shared": 1,
+                "status": "blocked"
+              }
+            ],
+            "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+          }
+        },
+        {
+          "key": "q21",
+          "i": 35,
+          "metric": {
+            "max": 0.059104470803704956,
+            "maxStretch": 0.059104470803704956,
+            "maxCompression": 0.03481829757293131,
+            "bad": 3919,
+            "invalid": 0,
+            "rms": 0.007820698487269274,
+            "rupture": true,
+            "ok": false
+          },
+          "contact": {
+            "ok": false,
+            "blocked": 1,
+            "uncertain": 0,
+            "budgetExceeded": false,
+            "tested": 96,
+            "adjacent": 31,
+            "evaluations": 192,
+            "examples": [
+              {
+                "faces": [
+                  533,
+                  810
+                ],
+                "shared": 1,
+                "status": "blocked"
+              }
+            ],
+            "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+          }
+        },
+        {
+          "key": "q21",
+          "i": 36,
+          "metric": {
+            "max": 0.05769017452960301,
+            "maxStretch": 0.05769017452960301,
+            "maxCompression": 0.03647093153105674,
+            "bad": 3917,
+            "invalid": 0,
+            "rms": 0.007805198519831741,
+            "rupture": true,
+            "ok": false
+          },
+          "contact": {
+            "ok": false,
+            "blocked": 1,
+            "uncertain": 0,
+            "budgetExceeded": false,
+            "tested": 96,
+            "adjacent": 31,
+            "evaluations": 192,
+            "examples": [
+              {
+                "faces": [
+                  533,
+                  810
+                ],
+                "shared": 1,
+                "status": "blocked"
+              }
+            ],
+            "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+          }
+        },
+        {
+          "key": "q21",
+          "i": 37,
+          "metric": {
+            "max": 0.05575579137140041,
+            "maxStretch": 0.05575579137140041,
+            "maxCompression": 0.03463281055239886,
+            "bad": 3919,
+            "invalid": 0,
+            "rms": 0.007888522504840952,
+            "rupture": true,
+            "ok": false
+          },
+          "contact": {
+            "ok": false,
+            "blocked": 1,
+            "uncertain": 0,
+            "budgetExceeded": false,
+            "tested": 4,
+            "adjacent": 3,
+            "evaluations": 8,
+            "examples": [
+              {
+                "faces": [
+                  469,
+                  533
+                ],
+                "shared": 0,
+                "status": "blocked"
+              }
+            ],
+            "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+          }
+        },
+        {
+          "key": "q21",
+          "i": 38,
+          "metric": {
+            "max": 0.06350540757686596,
+            "maxStretch": 0.06350540757686596,
+            "maxCompression": 0.030749053144508598,
+            "bad": 3920,
+            "invalid": 0,
+            "rms": 0.008006724941382524,
+            "rupture": true,
+            "ok": false
+          },
+          "contact": {
+            "ok": false,
+            "blocked": 1,
+            "uncertain": 0,
+            "budgetExceeded": false,
+            "tested": 115,
+            "adjacent": 39,
+            "evaluations": 230,
+            "examples": [
+              {
+                "faces": [
+                  810,
+                  1045
+                ],
+                "shared": 1,
+                "status": "blocked"
+              }
+            ],
+            "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+          }
+        },
+        {
+          "key": "q21",
+          "i": 39,
+          "metric": {
+            "max": 0.06172845617145373,
+            "maxStretch": 0.06172845617145373,
+            "maxCompression": 0.03940003420945759,
+            "bad": 3919,
+            "invalid": 0,
+            "rms": 0.007976099148400423,
+            "rupture": true,
+            "ok": false
+          },
+          "contact": {
+            "ok": false,
+            "blocked": 1,
+            "uncertain": 0,
+            "budgetExceeded": false,
+            "tested": 96,
+            "adjacent": 31,
+            "evaluations": 192,
+            "examples": [
+              {
+                "faces": [
+                  533,
+                  810
+                ],
+                "shared": 1,
+                "status": "blocked"
+              }
+            ],
+            "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+          }
+        },
+        {
+          "key": "q21",
+          "i": 40,
+          "metric": {
+            "max": 0.06113105172834343,
+            "maxStretch": 0.06113105172834343,
+            "maxCompression": 0.03382944495788487,
+            "bad": 3918,
+            "invalid": 0,
+            "rms": 0.008208325594538981,
+            "rupture": true,
+            "ok": false
+          },
+          "contact": {
+            "ok": false,
+            "blocked": 1,
+            "uncertain": 0,
+            "budgetExceeded": false,
+            "tested": 96,
+            "adjacent": 31,
+            "evaluations": 192,
+            "examples": [
+              {
+                "faces": [
+                  533,
+                  810
+                ],
+                "shared": 1,
+                "status": "blocked"
+              }
+            ],
+            "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+          }
+        },
+        {
+          "key": "quadros",
+          "i": 0,
+          "metric": {
+            "max": 0.06113105172834343,
+            "maxStretch": 0.06113105172834343,
+            "maxCompression": 0.03382944495788487,
+            "bad": 3918,
+            "invalid": 0,
+            "rms": 0.008208325594538981,
+            "rupture": true,
+            "ok": false
+          },
+          "contact": {
+            "ok": false,
+            "blocked": 1,
+            "uncertain": 0,
+            "budgetExceeded": false,
+            "tested": 96,
+            "adjacent": 31,
+            "evaluations": 192,
+            "examples": [
+              {
+                "faces": [
+                  533,
+                  810
+                ],
+                "shared": 1,
+                "status": "blocked"
+              }
+            ],
+            "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+          }
+        },
+        {
+          "key": "quadros",
+          "i": 1,
+          "metric": {
+            "max": 0.06264412213756221,
+            "maxStretch": 0.06264412213756221,
+            "maxCompression": 0.03839589628445783,
+            "bad": 3920,
+            "invalid": 0,
+            "rms": 0.009162293548022605,
+            "rupture": true,
+            "ok": false
+          },
+          "contact": {
+            "ok": false,
+            "blocked": 1,
+            "uncertain": 0,
+            "budgetExceeded": false,
+            "tested": 96,
+            "adjacent": 31,
+            "evaluations": 192,
+            "examples": [
+              {
+                "faces": [
+                  533,
+                  810
+                ],
+                "shared": 1,
+                "status": "blocked"
+              }
+            ],
+            "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+          }
+        },
+        {
+          "key": "quadros",
+          "i": 2,
+          "metric": {
+            "max": 0.06617656010360795,
+            "maxStretch": 0.06617656010360795,
+            "maxCompression": 0.03983999191410892,
+            "bad": 3919,
+            "invalid": 0,
+            "rms": 0.009370897229266663,
+            "rupture": true,
+            "ok": false
+          },
+          "contact": {
+            "ok": false,
+            "blocked": 1,
+            "uncertain": 0,
+            "budgetExceeded": false,
+            "tested": 98,
+            "adjacent": 31,
+            "evaluations": 196,
+            "examples": [
+              {
+                "faces": [
+                  533,
+                  810
+                ],
+                "shared": 1,
+                "status": "blocked"
+              }
+            ],
+            "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+          }
+        },
+        {
+          "key": "quadros",
+          "i": 3,
+          "metric": {
+            "max": 0.0644863505133848,
+            "maxStretch": 0.0644863505133848,
+            "maxCompression": 0.036628667635865475,
+            "bad": 3918,
+            "invalid": 0,
+            "rms": 0.009575647951849942,
+            "rupture": true,
+            "ok": false
+          },
+          "contact": {
+            "ok": false,
+            "blocked": 1,
+            "uncertain": 0,
+            "budgetExceeded": false,
+            "tested": 96,
+            "adjacent": 31,
+            "evaluations": 192,
+            "examples": [
+              {
+                "faces": [
+                  533,
+                  810
+                ],
+                "shared": 1,
+                "status": "blocked"
+              }
+            ],
+            "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+          }
+        },
+        {
+          "key": "quadros",
+          "i": 4,
+          "metric": {
+            "max": 0.06080316831742216,
+            "maxStretch": 0.06080316831742216,
+            "maxCompression": 0.03731037146237337,
+            "bad": 3919,
+            "invalid": 0,
+            "rms": 0.009375141799941616,
+            "rupture": true,
+            "ok": false
+          },
+          "contact": {
+            "ok": false,
+            "blocked": 1,
+            "uncertain": 0,
+            "budgetExceeded": false,
+            "tested": 96,
+            "adjacent": 31,
+            "evaluations": 192,
+            "examples": [
+              {
+                "faces": [
+                  533,
+                  810
+                ],
+                "shared": 1,
+                "status": "blocked"
+              }
+            ],
+            "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+          }
+        },
+        {
+          "key": "quadros",
+          "i": 5,
+          "metric": {
+            "max": 0.06243348761749856,
+            "maxStretch": 0.06243348761749856,
+            "maxCompression": 0.037868488402920564,
+            "bad": 3918,
+            "invalid": 0,
+            "rms": 0.009336512062935856,
+            "rupture": true,
+            "ok": false
+          },
+          "contact": {
+            "ok": false,
+            "blocked": 1,
+            "uncertain": 0,
+            "budgetExceeded": false,
+            "tested": 96,
+            "adjacent": 31,
+            "evaluations": 192,
+            "examples": [
+              {
+                "faces": [
+                  533,
+                  810
+                ],
+                "shared": 1,
+                "status": "blocked"
+              }
+            ],
+            "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+          }
+        },
+        {
+          "key": "quadros",
+          "i": 6,
+          "metric": {
+            "max": 0.065210509562863,
+            "maxStretch": 0.065210509562863,
+            "maxCompression": 0.03797704874210717,
+            "bad": 3919,
+            "invalid": 0,
+            "rms": 0.009417080589139528,
+            "rupture": true,
+            "ok": false
+          },
+          "contact": {
+            "ok": false,
+            "blocked": 1,
+            "uncertain": 0,
+            "budgetExceeded": false,
+            "tested": 96,
+            "adjacent": 31,
+            "evaluations": 192,
+            "examples": [
+              {
+                "faces": [
+                  533,
+                  810
+                ],
+                "shared": 1,
+                "status": "blocked"
+              }
+            ],
+            "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+          }
+        },
+        {
+          "key": "quadros",
+          "i": 7,
+          "metric": {
+            "max": 0.06076097164808458,
+            "maxStretch": 0.06076097164808458,
+            "maxCompression": 0.037558383479119994,
+            "bad": 3918,
+            "invalid": 0,
+            "rms": 0.009312292522305834,
+            "rupture": true,
+            "ok": false
+          },
+          "contact": {
+            "ok": false,
+            "blocked": 1,
+            "uncertain": 0,
+            "budgetExceeded": false,
+            "tested": 98,
+            "adjacent": 31,
+            "evaluations": 196,
+            "examples": [
+              {
+                "faces": [
+                  533,
+                  810
+                ],
+                "shared": 1,
+                "status": "blocked"
+              }
+            ],
+            "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+          }
+        },
+        {
+          "key": "quadros",
+          "i": 8,
+          "metric": {
+            "max": 0.06076097164808458,
+            "maxStretch": 0.06076097164808458,
+            "maxCompression": 0.03700044626325927,
+            "bad": 3918,
+            "invalid": 0,
+            "rms": 0.009342697322247146,
+            "rupture": true,
+            "ok": false
+          },
+          "contact": {
+            "ok": false,
+            "blocked": 1,
+            "uncertain": 0,
+            "budgetExceeded": false,
+            "tested": 98,
+            "adjacent": 31,
+            "evaluations": 196,
+            "examples": [
+              {
+                "faces": [
+                  533,
+                  810
+                ],
+                "shared": 1,
+                "status": "blocked"
+              }
+            ],
+            "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+          }
+        },
+        {
+          "key": "quadros",
+          "i": 9,
+          "metric": {
+            "max": 0.0651684874904479,
+            "maxStretch": 0.0651684874904479,
+            "maxCompression": 0.031828272675179625,
+            "bad": 3919,
+            "invalid": 0,
+            "rms": 0.009501928047756148,
+            "rupture": true,
+            "ok": false
+          },
+          "contact": {
+            "ok": false,
+            "blocked": 1,
+            "uncertain": 0,
+            "budgetExceeded": false,
+            "tested": 98,
+            "adjacent": 31,
+            "evaluations": 196,
+            "examples": [
+              {
+                "faces": [
+                  533,
+                  810
+                ],
+                "shared": 1,
+                "status": "blocked"
+              }
+            ],
+            "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+          }
+        },
+        {
+          "key": "quadros",
+          "i": 10,
+          "metric": {
+            "max": 0.06076097164808458,
+            "maxStretch": 0.06076097164808458,
+            "maxCompression": 0.031384152329978265,
+            "bad": 3918,
+            "invalid": 0,
+            "rms": 0.009472167912260597,
+            "rupture": true,
+            "ok": false
+          },
+          "contact": {
+            "ok": false,
+            "blocked": 1,
+            "uncertain": 0,
+            "budgetExceeded": false,
+            "tested": 98,
+            "adjacent": 31,
+            "evaluations": 196,
+            "examples": [
+              {
+                "faces": [
+                  533,
+                  810
+                ],
+                "shared": 1,
+                "status": "blocked"
+              }
+            ],
+            "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+          }
+        },
+        {
+          "key": "quadros",
+          "i": 11,
+          "metric": {
+            "max": 0.06427162135063758,
+            "maxStretch": 0.06427162135063758,
+            "maxCompression": 0.03354322005989263,
+            "bad": 3917,
+            "invalid": 0,
+            "rms": 0.00962329749579382,
+            "rupture": true,
+            "ok": false
+          },
+          "contact": {
+            "ok": false,
+            "blocked": 1,
+            "uncertain": 0,
+            "budgetExceeded": false,
+            "tested": 98,
+            "adjacent": 31,
+            "evaluations": 196,
+            "examples": [
+              {
+                "faces": [
+                  533,
+                  810
+                ],
+                "shared": 1,
+                "status": "blocked"
+              }
+            ],
+            "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+          }
+        },
+        {
+          "key": "quadros",
+          "i": 12,
+          "metric": {
+            "max": 0.060803168317419276,
+            "maxStretch": 0.060803168317419276,
+            "maxCompression": 0.03318304060708821,
+            "bad": 3917,
+            "invalid": 0,
+            "rms": 0.009818613804789555,
+            "rupture": true,
+            "ok": false
+          },
+          "contact": {
+            "ok": false,
+            "blocked": 1,
+            "uncertain": 0,
+            "budgetExceeded": false,
+            "tested": 98,
+            "adjacent": 31,
+            "evaluations": 196,
+            "examples": [
+              {
+                "faces": [
+                  533,
+                  810
+                ],
+                "shared": 1,
+                "status": "blocked"
+              }
+            ],
+            "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+          }
+        },
+        {
+          "key": "quadros",
+          "i": 13,
+          "metric": {
+            "max": 0.06276910619484655,
+            "maxStretch": 0.06276910619484655,
+            "maxCompression": 0.03589943350578706,
+            "bad": 3916,
+            "invalid": 0,
+            "rms": 0.01013679799571829,
+            "rupture": true,
+            "ok": false
+          },
+          "contact": {
+            "ok": false,
+            "blocked": 1,
+            "uncertain": 0,
+            "budgetExceeded": false,
+            "tested": 98,
+            "adjacent": 31,
+            "evaluations": 196,
+            "examples": [
+              {
+                "faces": [
+                  533,
+                  810
+                ],
+                "shared": 1,
+                "status": "blocked"
+              }
+            ],
+            "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+          }
+        },
+        {
+          "key": "quadros",
+          "i": 14,
+          "metric": {
+            "max": 0.06872669901782769,
+            "maxStretch": 0.06872669901782769,
+            "maxCompression": 0.037599207216510666,
+            "bad": 3915,
+            "invalid": 0,
+            "rms": 0.010565057976307591,
+            "rupture": true,
+            "ok": false
+          },
+          "contact": {
+            "ok": false,
+            "blocked": 1,
+            "uncertain": 0,
+            "budgetExceeded": false,
+            "tested": 92,
+            "adjacent": 31,
+            "evaluations": 184,
+            "examples": [
+              {
+                "faces": [
+                  533,
+                  810
+                ],
+                "shared": 1,
+                "status": "blocked"
+              }
+            ],
+            "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+          }
+        },
+        {
+          "key": "quadros",
+          "i": 15,
+          "metric": {
+            "max": 0.06426427257603073,
+            "maxStretch": 0.06426427257603073,
+            "maxCompression": 0.0436244278491803,
+            "bad": 3917,
+            "invalid": 0,
+            "rms": 0.010947885286996308,
+            "rupture": true,
+            "ok": false
+          },
+          "contact": {
+            "ok": false,
+            "blocked": 1,
+            "uncertain": 0,
+            "budgetExceeded": false,
+            "tested": 102,
+            "adjacent": 39,
+            "evaluations": 204,
+            "examples": [
+              {
+                "faces": [
+                  810,
+                  1045
+                ],
+                "shared": 1,
+                "status": "blocked"
+              }
+            ],
+            "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+          }
+        },
+        {
+          "key": "quadros",
+          "i": 16,
+          "metric": {
+            "max": 0.06807543344911027,
+            "maxStretch": 0.06807543344911027,
+            "maxCompression": 0.04690645490128542,
+            "bad": 3916,
+            "invalid": 0,
+            "rms": 0.011513758018774484,
+            "rupture": true,
+            "ok": false
+          },
+          "contact": {
+            "ok": false,
+            "blocked": 1,
+            "uncertain": 0,
+            "budgetExceeded": false,
+            "tested": 99,
+            "adjacent": 39,
+            "evaluations": 198,
+            "examples": [
+              {
+                "faces": [
+                  810,
+                  1045
+                ],
+                "shared": 1,
+                "status": "blocked"
+              }
+            ],
+            "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+          }
+        },
+        {
+          "key": "quadros",
+          "i": 17,
+          "metric": {
+            "max": 0.07683428525192526,
+            "maxStretch": 0.07683428525192526,
+            "maxCompression": 0.04853557013333143,
+            "bad": 3920,
+            "invalid": 0,
+            "rms": 0.012162915093824618,
+            "rupture": true,
+            "ok": false
+          },
+          "contact": {
+            "ok": false,
+            "blocked": 1,
+            "uncertain": 0,
+            "budgetExceeded": false,
+            "tested": 99,
+            "adjacent": 39,
+            "evaluations": 198,
+            "examples": [
+              {
+                "faces": [
+                  810,
+                  1045
+                ],
+                "shared": 1,
+                "status": "blocked"
+              }
+            ],
+            "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+          }
+        },
+        {
+          "key": "quadros",
+          "i": 18,
+          "metric": {
+            "max": 0.07925111937246299,
+            "maxStretch": 0.07925111937246299,
+            "maxCompression": 0.050404689696775695,
+            "bad": 3920,
+            "invalid": 0,
+            "rms": 0.01278287151157855,
+            "rupture": true,
+            "ok": false
+          },
+          "contact": {
+            "ok": false,
+            "blocked": 1,
+            "uncertain": 0,
+            "budgetExceeded": false,
+            "tested": 62,
+            "adjacent": 25,
+            "evaluations": 124,
+            "examples": [
+              {
+                "faces": [
+                  1130,
+                  533
+                ],
+                "shared": 0,
+                "status": "blocked"
+              }
+            ],
+            "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+          }
+        },
+        {
+          "key": "quadros",
+          "i": 19,
+          "metric": {
+            "max": 0.09054226116175723,
+            "maxStretch": 0.09054226116175723,
+            "maxCompression": 0.05222347243468195,
+            "bad": 3918,
+            "invalid": 0,
+            "rms": 0.013527688738137608,
+            "rupture": true,
+            "ok": false
+          },
+          "contact": {
+            "ok": false,
+            "blocked": 1,
+            "uncertain": 0,
+            "budgetExceeded": false,
+            "tested": 62,
+            "adjacent": 25,
+            "evaluations": 124,
+            "examples": [
+              {
+                "faces": [
+                  1130,
+                  533
+                ],
+                "shared": 0,
+                "status": "blocked"
+              }
+            ],
+            "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+          }
+        },
+        {
+          "key": "quadros",
+          "i": 20,
+          "metric": {
+            "max": 0.10215366521967106,
+            "maxStretch": 0.10215366521967106,
+            "maxCompression": 0.05744554080339159,
+            "bad": 3919,
+            "invalid": 0,
+            "rms": 0.014138016328023043,
+            "rupture": true,
+            "ok": false
+          },
+          "contact": {
+            "ok": false,
+            "blocked": 1,
+            "uncertain": 0,
+            "budgetExceeded": false,
+            "tested": 1,
+            "adjacent": 1,
+            "evaluations": 2,
+            "examples": [
+              {
+                "faces": [
+                  533,
+                  810
+                ],
+                "shared": 1,
+                "status": "blocked"
+              }
+            ],
+            "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+          }
+        },
+        {
+          "key": "quadros",
+          "i": 21,
+          "metric": {
+            "max": 0.1063531643595832,
+            "maxStretch": 0.1063531643595832,
+            "maxCompression": 0.05880998287657235,
+            "bad": 3918,
+            "invalid": 0,
+            "rms": 0.01464306734124074,
+            "rupture": true,
+            "ok": false
+          },
+          "contact": {
+            "ok": false,
+            "blocked": 1,
+            "uncertain": 0,
+            "budgetExceeded": false,
+            "tested": 1,
+            "adjacent": 1,
+            "evaluations": 2,
+            "examples": [
+              {
+                "faces": [
+                  533,
+                  810
+                ],
+                "shared": 1,
+                "status": "blocked"
+              }
+            ],
+            "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+          }
+        },
+        {
+          "key": "quadros",
+          "i": 22,
+          "metric": {
+            "max": 0.11714344304515523,
+            "maxStretch": 0.11714344304515523,
+            "maxCompression": 0.06530048007063827,
+            "bad": 3916,
+            "invalid": 0,
+            "rms": 0.015055695072439288,
+            "rupture": true,
+            "ok": false
+          },
+          "contact": {
+            "ok": false,
+            "blocked": 1,
+            "uncertain": 0,
+            "budgetExceeded": false,
+            "tested": 7,
+            "adjacent": 3,
+            "evaluations": 14,
+            "examples": [
+              {
+                "faces": [
+                  533,
+                  1130
+                ],
+                "shared": 0,
+                "status": "blocked"
+              }
+            ],
+            "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+          }
+        },
+        {
+          "key": "quadros",
+          "i": 23,
+          "metric": {
+            "max": 0.11937585931219696,
+            "maxStretch": 0.11937585931219696,
+            "maxCompression": 0.0647419175583096,
+            "bad": 3919,
+            "invalid": 0,
+            "rms": 0.015380575475006925,
+            "rupture": true,
+            "ok": false
+          },
+          "contact": {
+            "ok": false,
+            "blocked": 1,
+            "uncertain": 0,
+            "budgetExceeded": false,
+            "tested": 7,
+            "adjacent": 3,
+            "evaluations": 14,
+            "examples": [
+              {
+                "faces": [
+                  533,
+                  1130
+                ],
+                "shared": 0,
+                "status": "blocked"
+              }
+            ],
+            "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+          }
+        },
+        {
+          "key": "quadros",
+          "i": 24,
+          "metric": {
+            "max": 0.12212744326097091,
+            "maxStretch": 0.12212744326097091,
+            "maxCompression": 0.06522379486643393,
+            "bad": 3920,
+            "invalid": 0,
+            "rms": 0.01542639805150704,
+            "rupture": true,
+            "ok": false
+          },
+          "contact": {
+            "ok": false,
+            "blocked": 1,
+            "uncertain": 0,
+            "budgetExceeded": false,
+            "tested": 7,
+            "adjacent": 3,
+            "evaluations": 14,
+            "examples": [
+              {
+                "faces": [
+                  533,
+                  1130
+                ],
+                "shared": 0,
+                "status": "blocked"
+              }
+            ],
+            "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+          }
+        },
+        {
+          "key": "quadros",
+          "i": 25,
+          "metric": {
+            "max": 0.07693989385650157,
+            "maxStretch": 0.07693989385650157,
+            "maxCompression": 0.0600674546940988,
+            "bad": 3918,
+            "invalid": 0,
+            "rms": 0.012017991358945143,
+            "rupture": true,
+            "ok": false
+          },
+          "contact": {
+            "ok": false,
+            "blocked": 1,
+            "uncertain": 0,
+            "budgetExceeded": false,
+            "tested": 1,
+            "adjacent": 1,
+            "evaluations": 2,
+            "examples": [
+              {
+                "faces": [
+                  533,
+                  810
+                ],
+                "shared": 1,
+                "status": "blocked"
+              }
+            ],
+            "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+          }
+        },
+        {
+          "key": "quadros",
+          "i": 26,
+          "metric": {
+            "max": 0.08019080042265836,
+            "maxStretch": 0.08019080042265836,
+            "maxCompression": 0.060677743953983065,
+            "bad": 3918,
+            "invalid": 0,
+            "rms": 0.0118868578791787,
+            "rupture": true,
+            "ok": false
+          },
+          "contact": {
+            "ok": false,
+            "blocked": 1,
+            "uncertain": 0,
+            "budgetExceeded": false,
+            "tested": 7,
+            "adjacent": 3,
+            "evaluations": 14,
+            "examples": [
+              {
+                "faces": [
+                  533,
+                  1130
+                ],
+                "shared": 0,
+                "status": "blocked"
+              }
+            ],
+            "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+          }
+        },
+        {
+          "key": "quadros",
+          "i": 27,
+          "metric": {
+            "max": 0.07377641597433993,
+            "maxStretch": 0.07377641597433993,
+            "maxCompression": 0.0565985154148001,
+            "bad": 3918,
+            "invalid": 0,
+            "rms": 0.01161997134796416,
+            "rupture": true,
+            "ok": false
+          },
+          "contact": {
+            "ok": false,
+            "blocked": 1,
+            "uncertain": 0,
+            "budgetExceeded": false,
+            "tested": 7,
+            "adjacent": 3,
+            "evaluations": 14,
+            "examples": [
+              {
+                "faces": [
+                  533,
+                  1130
+                ],
+                "shared": 0,
+                "status": "blocked"
+              }
+            ],
+            "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+          }
+        },
+        {
+          "key": "quadros",
+          "i": 28,
+          "metric": {
+            "max": 0.06835745432867535,
+            "maxStretch": 0.06835745432867535,
+            "maxCompression": 0.06128361985720632,
+            "bad": 3918,
+            "invalid": 0,
+            "rms": 0.011506689249742429,
+            "rupture": true,
+            "ok": false
+          },
+          "contact": {
+            "ok": false,
+            "blocked": 1,
+            "uncertain": 0,
+            "budgetExceeded": false,
+            "tested": 7,
+            "adjacent": 3,
+            "evaluations": 14,
+            "examples": [
+              {
+                "faces": [
+                  533,
+                  1130
+                ],
+                "shared": 0,
+                "status": "blocked"
+              }
+            ],
+            "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+          }
+        },
+        {
+          "key": "quadros",
+          "i": 29,
+          "metric": {
+            "max": 0.06571125945742784,
+            "maxStretch": 0.06571125945742784,
+            "maxCompression": 0.04994649613991753,
+            "bad": 3919,
+            "invalid": 0,
+            "rms": 0.011152700275912523,
+            "rupture": true,
+            "ok": false
+          },
+          "contact": {
+            "ok": false,
+            "blocked": 1,
+            "uncertain": 0,
+            "budgetExceeded": false,
+            "tested": 7,
+            "adjacent": 3,
+            "evaluations": 14,
+            "examples": [
+              {
+                "faces": [
+                  533,
+                  1130
+                ],
+                "shared": 0,
+                "status": "blocked"
+              }
+            ],
+            "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+          }
+        },
+        {
+          "key": "quadros",
+          "i": 30,
+          "metric": {
+            "max": 0.06842300411600033,
+            "maxStretch": 0.06842300411600033,
+            "maxCompression": 0.05294763850684081,
+            "bad": 3917,
+            "invalid": 0,
+            "rms": 0.010914936951670454,
+            "rupture": true,
+            "ok": false
+          },
+          "contact": {
+            "ok": false,
+            "blocked": 1,
+            "uncertain": 0,
+            "budgetExceeded": false,
+            "tested": 7,
+            "adjacent": 3,
+            "evaluations": 14,
+            "examples": [
+              {
+                "faces": [
+                  533,
+                  1130
+                ],
+                "shared": 0,
+                "status": "blocked"
+              }
+            ],
+            "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+          }
+        },
+        {
+          "key": "quadros",
+          "i": 31,
+          "metric": {
+            "max": 0.06243348761749856,
+            "maxStretch": 0.06243348761749856,
+            "maxCompression": 0.04382788581457697,
+            "bad": 3919,
+            "invalid": 0,
+            "rms": 0.009780779582494082,
+            "rupture": true,
+            "ok": false
+          },
+          "contact": {
+            "ok": false,
+            "blocked": 1,
+            "uncertain": 0,
+            "budgetExceeded": false,
+            "tested": 7,
+            "adjacent": 3,
+            "evaluations": 14,
+            "examples": [
+              {
+                "faces": [
+                  533,
+                  1130
+                ],
+                "shared": 0,
+                "status": "blocked"
+              }
+            ],
+            "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+          }
+        },
+        {
+          "key": "quadros",
+          "i": 32,
+          "metric": {
+            "max": 0.05078356809447815,
+            "maxStretch": 0.05078356809447815,
+            "maxCompression": 0.04822099033279126,
+            "bad": 3919,
+            "invalid": 0,
+            "rms": 0.009568895681009895,
+            "rupture": true,
+            "ok": false
+          },
+          "contact": {
+            "ok": false,
+            "blocked": 1,
+            "uncertain": 0,
+            "budgetExceeded": false,
+            "tested": 7,
+            "adjacent": 3,
+            "evaluations": 14,
+            "examples": [
+              {
+                "faces": [
+                  533,
+                  1130
+                ],
+                "shared": 0,
+                "status": "blocked"
+              }
+            ],
+            "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+          }
+        },
+        {
+          "key": "quadros",
+          "i": 33,
+          "metric": {
+            "max": 0.04731870432736529,
+            "maxStretch": 0.04731870432736529,
+            "maxCompression": 0.04176319052178634,
+            "bad": 3918,
+            "invalid": 0,
+            "rms": 0.009403415363968484,
+            "rupture": true,
+            "ok": false
+          },
+          "contact": {
+            "ok": false,
+            "blocked": 1,
+            "uncertain": 0,
+            "budgetExceeded": false,
+            "tested": 7,
+            "adjacent": 3,
+            "evaluations": 14,
+            "examples": [
+              {
+                "faces": [
+                  533,
+                  1130
+                ],
+                "shared": 0,
+                "status": "blocked"
+              }
+            ],
+            "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+          }
+        },
+        {
+          "key": "quadros",
+          "i": 34,
+          "metric": {
+            "max": 0.04724048200263775,
+            "maxStretch": 0.04724048200263775,
+            "maxCompression": 0.044573615367015096,
+            "bad": 3919,
+            "invalid": 0,
+            "rms": 0.008974144738525118,
+            "rupture": true,
+            "ok": false
+          },
+          "contact": {
+            "ok": false,
+            "blocked": 1,
+            "uncertain": 0,
+            "budgetExceeded": false,
+            "tested": 7,
+            "adjacent": 3,
+            "evaluations": 14,
+            "examples": [
+              {
+                "faces": [
+                  533,
+                  1130
+                ],
+                "shared": 0,
+                "status": "blocked"
+              }
+            ],
+            "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+          }
+        },
+        {
+          "key": "quadros",
+          "i": 35,
+          "metric": {
+            "max": 0.04720136864917035,
+            "maxStretch": 0.04720136864917035,
+            "maxCompression": 0.035887666354117775,
+            "bad": 3915,
+            "invalid": 0,
+            "rms": 0.008235214458883845,
+            "rupture": true,
+            "ok": false
+          },
+          "contact": {
+            "ok": false,
+            "blocked": 1,
+            "uncertain": 0,
+            "budgetExceeded": false,
+            "tested": 4,
+            "adjacent": 3,
+            "evaluations": 8,
+            "examples": [
+              {
+                "faces": [
+                  533,
+                  469
+                ],
+                "shared": 0,
+                "status": "blocked"
+              }
+            ],
+            "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+          }
+        },
+        {
+          "key": "quadros",
+          "i": 36,
+          "metric": {
+            "max": 0.042221274349422355,
+            "maxStretch": 0.042221274349422355,
+            "maxCompression": 0.033496652041083874,
+            "bad": 3918,
+            "invalid": 0,
+            "rms": 0.006177084419390161,
+            "rupture": true,
+            "ok": false
+          },
+          "contact": {
+            "ok": false,
+            "blocked": 1,
+            "uncertain": 0,
+            "budgetExceeded": false,
+            "tested": 24,
+            "adjacent": 9,
+            "evaluations": 48,
+            "examples": [
+              {
+                "faces": [
+                  810,
+                  1045
+                ],
+                "shared": 1,
+                "status": "blocked"
+              }
+            ],
+            "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+          }
+        }
+      ],
+      "scope": "quadros legados, sem offsets artificiais de renderização"
+    },
+    "mask": {
+      "pieces": 15,
+      "folds": [
+        {
+          "ok": true,
+          "blocked": 0,
+          "uncertain": 0,
+          "budgetExceeded": false,
+          "tested": 10,
+          "adjacent": 9,
+          "evaluations": 314,
+          "examples": [],
+          "scope": "neutral panels, continuous conservative fold audit; no glue tabs or solid crease model",
+          "piece": 0,
+          "faces": 5
+        },
+        {
+          "ok": true,
+          "blocked": 0,
+          "uncertain": 0,
+          "budgetExceeded": false,
+          "tested": 10,
+          "adjacent": 7,
+          "evaluations": 170,
+          "examples": [],
+          "scope": "neutral panels, continuous conservative fold audit; no glue tabs or solid crease model",
+          "piece": 1,
+          "faces": 5
+        },
+        {
+          "ok": true,
+          "blocked": 0,
+          "uncertain": 0,
+          "budgetExceeded": false,
+          "tested": 10,
+          "adjacent": 9,
+          "evaluations": 298,
+          "examples": [],
+          "scope": "neutral panels, continuous conservative fold audit; no glue tabs or solid crease model",
+          "piece": 2,
+          "faces": 5
+        },
+        {
+          "ok": true,
+          "blocked": 0,
+          "uncertain": 0,
+          "budgetExceeded": false,
+          "tested": 10,
+          "adjacent": 8,
+          "evaluations": 234,
+          "examples": [],
+          "scope": "neutral panels, continuous conservative fold audit; no glue tabs or solid crease model",
+          "piece": 3,
+          "faces": 5
+        },
+        {
+          "ok": true,
+          "blocked": 0,
+          "uncertain": 0,
+          "budgetExceeded": false,
+          "tested": 10,
+          "adjacent": 9,
+          "evaluations": 618,
+          "examples": [],
+          "scope": "neutral panels, continuous conservative fold audit; no glue tabs or solid crease model",
+          "piece": 4,
+          "faces": 5
+        },
+        {
+          "ok": true,
+          "blocked": 0,
+          "uncertain": 0,
+          "budgetExceeded": false,
+          "tested": 10,
+          "adjacent": 9,
+          "evaluations": 586,
+          "examples": [],
+          "scope": "neutral panels, continuous conservative fold audit; no glue tabs or solid crease model",
+          "piece": 5,
+          "faces": 5
+        },
+        {
+          "ok": true,
+          "blocked": 0,
+          "uncertain": 0,
+          "budgetExceeded": false,
+          "tested": 10,
+          "adjacent": 8,
+          "evaluations": 330,
+          "examples": [],
+          "scope": "neutral panels, continuous conservative fold audit; no glue tabs or solid crease model",
+          "piece": 6,
+          "faces": 5
+        },
+        {
+          "ok": true,
+          "blocked": 0,
+          "uncertain": 0,
+          "budgetExceeded": false,
+          "tested": 10,
+          "adjacent": 10,
+          "evaluations": 314,
+          "examples": [],
+          "scope": "neutral panels, continuous conservative fold audit; no glue tabs or solid crease model",
+          "piece": 7,
+          "faces": 5
+        },
+        {
+          "ok": true,
+          "blocked": 0,
+          "uncertain": 0,
+          "budgetExceeded": false,
+          "tested": 1,
+          "adjacent": 1,
+          "evaluations": 5,
+          "examples": [],
+          "scope": "neutral panels, continuous conservative fold audit; no glue tabs or solid crease model",
+          "piece": 8,
+          "faces": 2
+        },
+        {
+          "ok": true,
+          "blocked": 0,
+          "uncertain": 0,
+          "budgetExceeded": false,
+          "tested": 10,
+          "adjacent": 8,
+          "evaluations": 618,
+          "examples": [],
+          "scope": "neutral panels, continuous conservative fold audit; no glue tabs or solid crease model",
+          "piece": 9,
+          "faces": 5
+        },
+        {
+          "ok": true,
+          "blocked": 0,
+          "uncertain": 0,
+          "budgetExceeded": false,
+          "tested": 10,
+          "adjacent": 7,
+          "evaluations": 330,
+          "examples": [],
+          "scope": "neutral panels, continuous conservative fold audit; no glue tabs or solid crease model",
+          "piece": 10,
+          "faces": 5
+        },
+        {
+          "ok": true,
+          "blocked": 0,
+          "uncertain": 0,
+          "budgetExceeded": false,
+          "tested": 0,
+          "adjacent": 0,
+          "evaluations": 0,
+          "examples": [],
+          "scope": "neutral panels, continuous conservative fold audit; no glue tabs or solid crease model",
+          "piece": 11,
+          "faces": 1
+        },
+        {
+          "ok": true,
+          "blocked": 0,
+          "uncertain": 0,
+          "budgetExceeded": false,
+          "tested": 0,
+          "adjacent": 0,
+          "evaluations": 0,
+          "examples": [],
+          "scope": "neutral panels, continuous conservative fold audit; no glue tabs or solid crease model",
+          "piece": 12,
+          "faces": 1
+        },
+        {
+          "ok": true,
+          "blocked": 0,
+          "uncertain": 0,
+          "budgetExceeded": false,
+          "tested": 0,
+          "adjacent": 0,
+          "evaluations": 0,
+          "examples": [],
+          "scope": "neutral panels, continuous conservative fold audit; no glue tabs or solid crease model",
+          "piece": 13,
+          "faces": 1
+        },
+        {
+          "ok": true,
+          "blocked": 0,
+          "uncertain": 0,
+          "budgetExceeded": false,
+          "tested": 0,
+          "adjacent": 0,
+          "evaluations": 0,
+          "examples": [],
+          "scope": "neutral panels, continuous conservative fold audit; no glue tabs or solid crease model",
+          "piece": 14,
+          "faces": 1
+        }
+      ],
+      "plan": {
+        "ok": true,
+        "shown": [
+          0,
+          8,
+          4,
+          14,
+          7,
+          2,
+          13,
+          11,
+          1,
+          5,
+          6,
+          3,
+          9,
+          10,
+          12
+        ],
+        "steps": [
+          {
+            "seam": 7,
+            "piece": 8,
+            "ok": true,
+            "offset": [
+              55.24012552301256,
+              0,
+              0
+            ],
+            "attempts": [
+              {
+                "ok": true,
+                "checked": 10,
+                "seams": 8,
+                "blocks": [],
+                "budget": false,
+                "offset": [
+                  55.24012552301256,
+                  0,
+                  0
+                ],
+                "scope": "rigid translational neutral-panel approach; ideal terminal seam, no tabs or tools"
+              }
+            ]
+          },
+          {
+            "seam": 6,
+            "piece": 4,
+            "ok": true,
+            "offset": [
+              55.24012552301256,
+              0,
+              0
+            ],
+            "attempts": [
+              {
+                "ok": true,
+                "checked": 35,
+                "seams": 11,
+                "blocks": [],
+                "budget": false,
+                "offset": [
+                  55.24012552301256,
+                  0,
+                  0
+                ],
+                "scope": "rigid translational neutral-panel approach; ideal terminal seam, no tabs or tools"
+              }
+            ]
+          },
+          {
+            "seam": 4,
+            "piece": 14,
+            "ok": true,
+            "offset": [
+              -55.24012552301256,
+              0,
+              0
+            ],
+            "attempts": [
+              {
+                "ok": false,
+                "checked": 1,
+                "seams": 0,
+                "blocks": [
+                  {
+                    "faces": [
+                      4,
+                      6
+                    ],
+                    "reason": "premature_seam_contact",
+                    "interval": {
+                      "enter": 0.8916862780148143,
+                      "exit": 0.9999999999999999
+                    }
+                  }
+                ],
+                "budget": false,
+                "offset": [
+                  55.24012552301256,
+                  0,
+                  0
+                ],
+                "scope": "rigid translational neutral-panel approach; ideal terminal seam, no tabs or tools"
+              },
+              {
+                "ok": true,
+                "checked": 12,
+                "seams": 4,
+                "blocks": [],
+                "budget": false,
+                "offset": [
+                  -55.24012552301256,
+                  0,
+                  0
+                ],
+                "scope": "rigid translational neutral-panel approach; ideal terminal seam, no tabs or tools"
+              }
+            ]
+          },
+          {
+            "seam": 5,
+            "piece": 7,
+            "ok": true,
+            "offset": [
+              -55.24012552301256,
+              0,
+              0
+            ],
+            "attempts": [
+              {
+                "ok": false,
+                "checked": 2,
+                "seams": 0,
+                "blocks": [
+                  {
+                    "faces": [
+                      17,
+                      6
+                    ],
+                    "reason": "swept_contact",
+                    "interval": {
+                      "enter": 0.8794461705811001,
+                      "exit": 0.8794874055618654
+                    }
+                  }
+                ],
+                "budget": false,
+                "offset": [
+                  55.24012552301256,
+                  0,
+                  0
+                ],
+                "scope": "rigid translational neutral-panel approach; ideal terminal seam, no tabs or tools"
+              },
+              {
+                "ok": true,
+                "checked": 65,
+                "seams": 9,
+                "blocks": [],
+                "budget": false,
+                "offset": [
+                  -55.24012552301256,
+                  0,
+                  0
+                ],
+                "scope": "rigid translational neutral-panel approach; ideal terminal seam, no tabs or tools"
+              }
+            ]
+          },
+          {
+            "seam": 1,
+            "piece": 2,
+            "ok": true,
+            "offset": [
+              -55.24012552301256,
+              0,
+              0
+            ],
+            "attempts": [
+              {
+                "ok": false,
+                "checked": 8,
+                "seams": 0,
+                "blocks": [
+                  {
+                    "faces": [
+                      13,
+                      11
+                    ],
+                    "reason": "swept_contact",
+                    "interval": {
+                      "enter": 0.6383743815459197,
+                      "exit": 0.6384348066198093
+                    }
+                  }
+                ],
+                "budget": false,
+                "offset": [
+                  55.24012552301256,
+                  0,
+                  0
+                ],
+                "scope": "rigid translational neutral-panel approach; ideal terminal seam, no tabs or tools"
+              },
+              {
+                "ok": true,
+                "checked": 90,
+                "seams": 9,
+                "blocks": [],
+                "budget": false,
+                "offset": [
+                  -55.24012552301256,
+                  0,
+                  0
+                ],
+                "scope": "rigid translational neutral-panel approach; ideal terminal seam, no tabs or tools"
+              }
+            ]
+          },
+          {
+            "seam": 2,
+            "piece": 13,
+            "ok": true,
+            "offset": [
+              -55.24012552301256,
+              0,
+              0
+            ],
+            "attempts": [
+              {
+                "ok": false,
+                "checked": 6,
+                "seams": 4,
+                "blocks": [
+                  {
+                    "faces": [
+                      2,
+                      6
+                    ],
+                    "reason": "swept_contact",
+                    "interval": {
+                      "enter": 0.8794214764831849,
+                      "exit": 0.8918453953263075
+                    }
+                  }
+                ],
+                "budget": false,
+                "offset": [
+                  55.24012552301256,
+                  0,
+                  0
+                ],
+                "scope": "rigid translational neutral-panel approach; ideal terminal seam, no tabs or tools"
+              },
+              {
+                "ok": true,
+                "checked": 23,
+                "seams": 7,
+                "blocks": [],
+                "budget": false,
+                "offset": [
+                  -55.24012552301256,
+                  0,
+                  0
+                ],
+                "scope": "rigid translational neutral-panel approach; ideal terminal seam, no tabs or tools"
+              }
+            ]
+          },
+          {
+            "seam": 9,
+            "piece": 11,
+            "ok": true,
+            "offset": [
+              55.24012552301256,
+              0,
+              0
+            ],
+            "attempts": [
+              {
+                "ok": true,
+                "checked": 24,
+                "seams": 3,
+                "blocks": [],
+                "budget": false,
+                "offset": [
+                  55.24012552301256,
+                  0,
+                  0
+                ],
+                "scope": "rigid translational neutral-panel approach; ideal terminal seam, no tabs or tools"
+              }
+            ]
+          },
+          {
+            "seam": 10,
+            "piece": 1,
+            "ok": true,
+            "offset": [
+              -55.24012552301256,
+              0,
+              0
+            ],
+            "attempts": [
+              {
+                "ok": false,
+                "checked": 25,
+                "seams": 0,
+                "blocks": [
+                  {
+                    "faces": [
+                      36,
+                      34
+                    ],
+                    "reason": "swept_contact",
+                    "interval": {
+                      "enter": 0.6017149223431261,
+                      "exit": 0.6017755557551916
+                    }
+                  }
+                ],
+                "budget": false,
+                "offset": [
+                  55.24012552301256,
+                  0,
+                  0
+                ],
+                "scope": "rigid translational neutral-panel approach; ideal terminal seam, no tabs or tools"
+              },
+              {
+                "ok": true,
+                "checked": 125,
+                "seams": 4,
+                "blocks": [],
+                "budget": false,
+                "offset": [
+                  -55.24012552301256,
+                  0,
+                  0
+                ],
+                "scope": "rigid translational neutral-panel approach; ideal terminal seam, no tabs or tools"
+              }
+            ]
+          },
+          {
+            "seam": 12,
+            "piece": 5,
+            "ok": true,
+            "offset": [
+              -55.24012552301256,
+              0,
+              0
+            ],
+            "attempts": [
+              {
+                "ok": false,
+                "checked": 19,
+                "seams": 5,
+                "blocks": [
+                  {
+                    "faces": [
+                      26,
+                      18
+                    ],
+                    "reason": "swept_contact",
+                    "interval": {
+                      "enter": 0.8672118088750566,
+                      "exit": 0.8672679876793122
+                    }
+                  }
+                ],
+                "budget": false,
+                "offset": [
+                  55.24012552301256,
+                  0,
+                  0
+                ],
+                "scope": "rigid translational neutral-panel approach; ideal terminal seam, no tabs or tools"
+              },
+              {
+                "ok": true,
+                "checked": 150,
+                "seams": 20,
+                "blocks": [],
+                "budget": false,
+                "offset": [
+                  -55.24012552301256,
+                  0,
+                  0
+                ],
+                "scope": "rigid translational neutral-panel approach; ideal terminal seam, no tabs or tools"
+              }
+            ]
+          },
+          {
+            "seam": 15,
+            "piece": 6,
+            "ok": true,
+            "offset": [
+              55.24012552301256,
+              0,
+              0
+            ],
+            "attempts": [
+              {
+                "ok": true,
+                "checked": 175,
+                "seams": 21,
+                "blocks": [],
+                "budget": false,
+                "offset": [
+                  55.24012552301256,
+                  0,
+                  0
+                ],
+                "scope": "rigid translational neutral-panel approach; ideal terminal seam, no tabs or tools"
+              }
+            ]
+          },
+          {
+            "seam": 17,
+            "piece": 3,
+            "ok": true,
+            "offset": [
+              55.24012552301256,
+              0,
+              0
+            ],
+            "attempts": [
+              {
+                "ok": true,
+                "checked": 200,
+                "seams": 16,
+                "blocks": [],
+                "budget": false,
+                "offset": [
+                  55.24012552301256,
+                  0,
+                  0
+                ],
+                "scope": "rigid translational neutral-panel approach; ideal terminal seam, no tabs or tools"
+              }
+            ]
+          },
+          {
+            "seam": 23,
+            "piece": 9,
+            "ok": true,
+            "offset": [
+              -55.24012552301256,
+              0,
+              0
+            ],
+            "attempts": [
+              {
+                "ok": false,
+                "checked": 40,
+                "seams": 2,
+                "blocks": [
+                  {
+                    "faces": [
+                      46,
+                      40
+                    ],
+                    "reason": "swept_contact",
+                    "interval": {
+                      "enter": 0.8794244318819298,
+                      "exit": 0.8794881529069254
+                    }
+                  }
+                ],
+                "budget": false,
+                "offset": [
+                  55.24012552301256,
+                  0,
+                  0
+                ],
+                "scope": "rigid translational neutral-panel approach; ideal terminal seam, no tabs or tools"
+              },
+              {
+                "ok": true,
+                "checked": 225,
+                "seams": 13,
+                "blocks": [],
+                "budget": false,
+                "offset": [
+                  -55.24012552301256,
+                  0,
+                  0
+                ],
+                "scope": "rigid translational neutral-panel approach; ideal terminal seam, no tabs or tools"
+              }
+            ]
+          },
+          {
+            "seam": 24,
+            "piece": 10,
+            "ok": true,
+            "offset": [
+              55.24012552301256,
+              0,
+              0
+            ],
+            "attempts": [
+              {
+                "ok": true,
+                "checked": 250,
+                "seams": 18,
+                "blocks": [],
+                "budget": false,
+                "offset": [
+                  55.24012552301256,
+                  0,
+                  0
+                ],
+                "scope": "rigid translational neutral-panel approach; ideal terminal seam, no tabs or tools"
+              }
+            ]
+          },
+          {
+            "seam": 26,
+            "piece": 12,
+            "ok": true,
+            "offset": [
+              -55.24012552301256,
+              0,
+              0
+            ],
+            "attempts": [
+              {
+                "ok": false,
+                "checked": 43,
+                "seams": 1,
+                "blocks": [
+                  {
+                    "faces": [
+                      45,
+                      42
+                    ],
+                    "reason": "swept_contact",
+                    "interval": {
+                      "enter": 0.6383743972994675,
+                      "exit": 0.6384208434803611
+                    }
+                  }
+                ],
+                "budget": false,
+                "offset": [
+                  55.24012552301256,
+                  0,
+                  0
+                ],
+                "scope": "rigid translational neutral-panel approach; ideal terminal seam, no tabs or tools"
+              },
+              {
+                "ok": true,
+                "checked": 55,
+                "seams": 3,
+                "blocks": [],
+                "budget": false,
+                "offset": [
+                  -55.24012552301256,
+                  0,
+                  0
+                ],
+                "scope": "rigid translational neutral-panel approach; ideal terminal seam, no tabs or tools"
+              }
+            ]
+          }
+        ],
+        "reason": "translation_candidates_clear",
+        "scope": "not a certification of glue tabs, closure or full physical assembly"
+      }
+    }
+  }
+}

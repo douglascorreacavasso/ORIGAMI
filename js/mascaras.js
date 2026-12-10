@@ -363,7 +363,7 @@ var REF={gato:[1,3],enc001:[1,2,3],raposa:[4],enc021:[4],enc002:[5],lobo:[6],enc
     caveira:[12,24],enc121:[12,24],enc161:[13],colombina:[13],medico_peste:[14],enc150:[14],enc181:[15],enc182:[16],enc184:[17],borboleta:[18],enc101:[18],enc201:[19,23],enc210:[19,23],
     oni:[21,20],enc202:[21],enc203:[20],enc204:[22],dragao:[25],enc164:[25],unicornio:[26],enc165:[26],coelho:[27],enc004:[27],leao:[28],enc024:[28],tigre:[29],enc023:[29],
     coruja:[30],enc041:[30],enc042:[31],batman:[32],morcego:[32],enc059:[32],enc197:[32],enc013:[33],enc015:[33],enc146:[33],cervo:[34],enc027:[34],panda:[35],enc026:[35],
-    enc061:[36],enc062:[36],enc074:[37],enc221:[38],enc222:[39],enc149:[40],enc147:[41],enc136:[42]},REF_IDX=null,REF_BASE="assets/referencias_mascaras_gpt/";
+    enc061:[36],enc062:[36],enc074:[37],enc221:[38],enc222:[39],enc149:[40],enc147:[41],enc136:[42]},REF_IDX=window.REFERENCIAS_V15||null,REF_BASE="assets/referencias_mascaras_gpt/";
 function refFotos(){var pn=$("mcRefPn");if(!pn)return;var L=REF[st.id]||REF[st.id.replace(/_v[0-9]+$/,"")]||REF[st.id.split("_")[0]];if(!L){pn.hidden=true;return;}
     if(REF_IDX===null){REF_IDX=false;fetch(REF_BASE+"indice.json").then(function(r){return r.ok?r.json():null;}).then(function(j){REF_IDX=j||{};refFotos();}).catch(function(){REF_IDX={};});return;}
     if(!REF_IDX||!REF_IDX.length){pn.hidden=true;return;}

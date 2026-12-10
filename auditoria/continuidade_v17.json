@@ -1,0 +1,23 @@
+{
+  "base": "ORIGAMI_V16.zip",
+  "unchanged": 720,
+  "updated": [
+    "CHANGELOG.md",
+    "download/OrigamiStudio_Computador.zip",
+    "mesa_mascaras.html"
+  ],
+  "removed": [],
+  "added": [
+    "auditoria/RELATORIO_V17.md",
+    "auditoria/v17_exemplo_A4_1.svg",
+    "auditoria/v17_exemplo_A4_2.svg",
+    "auditoria/v17_mesa.cjs",
+    "auditoria/v17_mesa.json",
+    "auditoria/v17_regressao.json",
+    "js/mesa_montagem_v17.js",
+    "js/mesa_nesting_v17.js",
+    "js/mesa_papel_v17.js",
+    "js/mesa_ui_v17.js"
+  ],
+  "scope": "manifesto nao inclui a si mesmo"
+}

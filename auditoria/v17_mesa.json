@@ -1,0 +1,479 @@
+{
+  "passed": 16,
+  "failed": 0,
+  "tests": [
+    {
+      "name": "A4 22cm margem 0.5",
+      "ok": true,
+      "result": {
+        "before": {
+          "pages": 4,
+          "pieces": 9,
+          "seams": 22,
+          "method": "V16",
+          "ok": true,
+          "outside": 0,
+          "overlaps": 0,
+          "placed": 9,
+          "minDistance": 0.34999999999999787,
+          "areas": [
+            210.63332216418408,
+            223.05851669421753,
+            176.99241658080112,
+            91.33391836852266
+          ],
+          "utilization": [
+            0.3669570072546761,
+            0.38860368762058806,
+            0.30834915780627375,
+            0.15911832468383738
+          ],
+          "lowerBound": 2
+        },
+        "after": {
+          "pages": 2,
+          "pieces": 15,
+          "seams": 28,
+          "method": "contorno raster conservador",
+          "ok": true,
+          "outside": 0,
+          "overlaps": 0,
+          "placed": 15,
+          "minDistance": 0.23681316928421556,
+          "areas": [
+            400.46761707890005,
+            334.422381864307
+          ],
+          "utilization": [
+            0.6976787753987805,
+            0.5826173900075035
+          ],
+          "lowerBound": 2
+        }
+      }
+    },
+    {
+      "name": "A4 22cm margem 1",
+      "ok": true,
+      "result": {
+        "before": {
+          "pages": 4,
+          "pieces": 9,
+          "seams": 22,
+          "method": "V16",
+          "ok": true,
+          "outside": 0,
+          "overlaps": 0,
+          "placed": 9,
+          "minDistance": 0.46860157780142403,
+          "areas": [
+            225.73532082024508,
+            186.812538604417,
+            185.11792256805788,
+            104.3523918150054
+          ],
+          "utilization": [
+            0.42890997685777144,
+            0.3549544719825518,
+            0.3517346049174575,
+            0.19827549271329167
+          ],
+          "lowerBound": 2
+        },
+        "after": {
+          "pages": 3,
+          "pieces": 9,
+          "seams": 22,
+          "method": "contorno raster conservador",
+          "ok": true,
+          "outside": 0,
+          "overlaps": 0,
+          "placed": 9,
+          "minDistance": 0.1824002066344037,
+          "areas": [
+            298.068383004684,
+            246.87930025398452,
+            157.07049054905696
+          ],
+          "utilization": [
+            0.5663469181164431,
+            0.46908474302486136,
+            0.29844288532976815
+          ],
+          "lowerBound": 2
+        }
+      }
+    },
+    {
+      "name": "A4 15cm, margem 5mm",
+      "ok": true,
+      "result": {
+        "before": {
+          "pages": 2,
+          "pieces": 12,
+          "seams": 25,
+          "method": "V16",
+          "ok": true,
+          "outside": 0,
+          "overlaps": 0,
+          "placed": 12,
+          "minDistance": 0.34999999999999964,
+          "areas": [
+            202.92603778788808,
+            134.22251219057557
+          ],
+          "utilization": [
+            0.3535296825572963,
+            0.2338371292518738
+          ],
+          "lowerBound": 1
+        },
+        "after": {
+          "pages": 1,
+          "pieces": 12,
+          "seams": 25,
+          "method": "contorno raster conservador",
+          "ok": true,
+          "outside": 0,
+          "overlaps": 0,
+          "placed": 12,
+          "minDistance": 0.16039996808173373,
+          "areas": [
+            337.1485499784637
+          ],
+          "utilization": [
+            0.5873668118091702
+          ],
+          "lowerBound": 1
+        }
+      }
+    },
+    {
+      "name": "A4 28cm, margem 5mm",
+      "ok": true,
+      "result": {
+        "before": {
+          "pages": 5,
+          "pieces": 15,
+          "seams": 28,
+          "method": "V16",
+          "ok": true,
+          "outside": 0,
+          "overlaps": 0,
+          "placed": 15,
+          "minDistance": 0.34999999999999787,
+          "areas": [
+            287.0960440860183,
+            212.3159798452257,
+            228.65971692668893,
+            247.9743392308854,
+            207.81055843765301
+          ],
+          "utilization": [
+            0.5001673241916695,
+            0.3698884666293131,
+            0.39836187617890056,
+            0.43201104395624634,
+            0.36203930041402965
+          ],
+          "lowerBound": 3
+        },
+        "after": {
+          "pages": 4,
+          "pieces": 15,
+          "seams": 28,
+          "method": "contorno raster conservador",
+          "ok": true,
+          "outside": 0,
+          "overlaps": 0,
+          "placed": 15,
+          "minDistance": 0.17701476170027244,
+          "areas": [
+            366.9346684296555,
+            345.8045072727283,
+            310.9416589572115,
+            160.17580386687627
+          ],
+          "utilization": [
+            0.6392590042328493,
+            0.6024468767817566,
+            0.5417102072425287,
+            0.27905192311302485
+          ],
+          "lowerBound": 3
+        }
+      }
+    },
+    {
+      "name": "A4 35cm, margem 5mm",
+      "ok": true,
+      "result": {
+        "before": {
+          "pages": 7,
+          "pieces": 11,
+          "seams": 24,
+          "method": "V16",
+          "ok": true,
+          "outside": 0,
+          "overlaps": 0,
+          "placed": 11,
+          "minDistance": 0.34999999999999964,
+          "areas": [
+            257.8440916738149,
+            250.67270108644607,
+            192.24156069877256,
+            312.61336037060676,
+            297.8537740732295,
+            240.98007973596492,
+            164.6742594724637
+          ],
+          "utilization": [
+            0.4492057346233709,
+            0.43671202279868654,
+            0.33491561097347133,
+            0.5446225790428689,
+            0.5189090140648598,
+            0.4198259228849563,
+            0.28688895378477997
+          ],
+          "lowerBound": 3
+        },
+        "after": {
+          "pages": 6,
+          "pieces": 11,
+          "seams": 24,
+          "method": "contorno raster conservador",
+          "ok": true,
+          "outside": 0,
+          "overlaps": 0,
+          "placed": 11,
+          "minDistance": 0.2200903945339151,
+          "areas": [
+            422.5183511462784,
+            250.67270108644593,
+            329.80112056874714,
+            381.30192310090155,
+            240.98007973596492,
+            91.6056514729601
+          ],
+          "utilization": [
+            0.7360946884081505,
+            0.43671202279868626,
+            0.5745664121406745,
+            0.664289064635717,
+            0.4198259228849563,
+            0.15959172730480856
+          ],
+          "lowerBound": 3
+        }
+      }
+    },
+    {
+      "name": "Formato A3",
+      "ok": true,
+      "result": {
+        "pages": 1,
+        "pieces": 12,
+        "seams": 25,
+        "method": "contorno raster conservador",
+        "ok": true,
+        "outside": 0,
+        "overlaps": 0,
+        "placed": 12,
+        "minDistance": 0.17381684958177068,
+        "areas": [
+          724.8643034174945
+        ],
+        "utilization": [
+          0.630876345469455
+        ],
+        "lowerBound": 1
+      }
+    },
+    {
+      "name": "Formato Carta",
+      "ok": true,
+      "result": {
+        "pages": 3,
+        "pieces": 9,
+        "seams": 22,
+        "method": "contorno raster conservador",
+        "ok": true,
+        "outside": 0,
+        "overlaps": 0,
+        "placed": 9,
+        "minDistance": 0.22669596346215728,
+        "areas": [
+          247.88231669350716,
+          218.83186823498352,
+          235.3039888792346
+        ],
+        "utilization": [
+          0.4626028551920044,
+          0.4083883368641901,
+          0.4391289324126797
+        ],
+        "lowerBound": 2
+      }
+    },
+    {
+      "name": "conserva as geometrias e as costuras da peça escolhida",
+      "ok": true,
+      "result": {
+        "pages": 2,
+        "pieces": 15,
+        "seams": 28,
+        "method": "contorno raster conservador",
+        "ok": true,
+        "outside": 0,
+        "overlaps": 0,
+        "placed": 15,
+        "minDistance": 0.23681316928421556,
+        "areas": [
+          400.46761707890005,
+          334.422381864307
+        ],
+        "utilization": [
+          0.6976787753987805,
+          0.5826173900075035
+        ],
+        "lowerBound": 2
+      }
+    },
+    {
+      "name": "auditor detecta peça repetida",
+      "ok": true
+    },
+    {
+      "name": "auditor detecta margem violada",
+      "ok": true
+    },
+    {
+      "name": "auditor detecta sobreposição",
+      "ok": true
+    },
+    {
+      "name": "SVG físico sem texto no rodapé ou régua fora da margem",
+      "ok": true
+    },
+    {
+      "name": "montagem geométrica nos 41 estados, 15 peças",
+      "ok": true,
+      "result": {
+        "states": 41,
+        "maxMetric": 5.329070518200751e-15,
+        "maxHinge": 1.7763568394002505e-15,
+        "pieces": 15
+      }
+    },
+    {
+      "name": "montagem cobre todas as peças e costuras",
+      "ok": true
+    },
+    {
+      "name": "perfils anatômicos extremos preservam topologia e faces",
+      "ok": true,
+      "result": 16
+    },
+    {
+      "name": "originais persistem distintos com mesmo nome",
+      "ok": true
+    }
+  ],
+  "results": {
+    "margin0.5": {
+      "before": {
+        "pages": 4,
+        "pieces": 9,
+        "seams": 22,
+        "method": "V16",
+        "ok": true,
+        "outside": 0,
+        "overlaps": 0,
+        "placed": 9,
+        "minDistance": 0.34999999999999787,
+        "areas": [
+          210.63332216418408,
+          223.05851669421753,
+          176.99241658080112,
+          91.33391836852266
+        ],
+        "utilization": [
+          0.3669570072546761,
+          0.38860368762058806,
+          0.30834915780627375,
+          0.15911832468383738
+        ],
+        "lowerBound": 2
+      },
+      "after": {
+        "pages": 2,
+        "pieces": 15,
+        "seams": 28,
+        "method": "contorno raster conservador",
+        "ok": true,
+        "outside": 0,
+        "overlaps": 0,
+        "placed": 15,
+        "minDistance": 0.23681316928421556,
+        "areas": [
+          400.46761707890005,
+          334.422381864307
+        ],
+        "utilization": [
+          0.6976787753987805,
+          0.5826173900075035
+        ],
+        "lowerBound": 2
+      }
+    },
+    "margin1": {
+      "before": {
+        "pages": 4,
+        "pieces": 9,
+        "seams": 22,
+        "method": "V16",
+        "ok": true,
+        "outside": 0,
+        "overlaps": 0,
+        "placed": 9,
+        "minDistance": 0.46860157780142403,
+        "areas": [
+          225.73532082024508,
+          186.812538604417,
+          185.11792256805788,
+          104.3523918150054
+        ],
+        "utilization": [
+          0.42890997685777144,
+          0.3549544719825518,
+          0.3517346049174575,
+          0.19827549271329167
+        ],
+        "lowerBound": 2
+      },
+      "after": {
+        "pages": 3,
+        "pieces": 9,
+        "seams": 22,
+        "method": "contorno raster conservador",
+        "ok": true,
+        "outside": 0,
+        "overlaps": 0,
+        "placed": 9,
+        "minDistance": 0.1824002066344037,
+        "areas": [
+          298.068383004684,
+          246.87930025398452,
+          157.07049054905696
+        ],
+        "utilization": [
+          0.5663469181164431,
+          0.46908474302486136,
+          0.29844288532976815
+        ],
+        "lowerBound": 2
+      }
+    }
+  }
+}

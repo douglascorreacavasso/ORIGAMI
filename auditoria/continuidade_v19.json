@@ -1,0 +1,20 @@
+{
+  "base": "ORIGAMI_V18.zip",
+  "unchanged": 743,
+  "changed": [
+    "CHANGELOG.md",
+    "download/OrigamiStudio_Computador.zip",
+    "index.html"
+  ],
+  "removed": [],
+  "added": [
+    "auditoria/RELATORIO_V19.md",
+    "auditoria/v19_camadas.cjs",
+    "auditoria/v19_camadas.json",
+    "auditoria/v19_certificado.py",
+    "auditoria/v19_regressao.json",
+    "js/barco_camadas_certificado_v19.js",
+    "js/barco_camadas_v19.js",
+    "auditoria/continuidade_v19.json"
+  ]
+}
