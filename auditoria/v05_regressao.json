@@ -1,0 +1,228 @@
+{
+  "seed": 20261209,
+  "requested": 20,
+  "completed": 20,
+  "attacks": 600,
+  "durationSeconds": 0.035,
+  "sourceSha256": "2cac5f85f34019dc98e8e5fe7ae2c5029db70f83aa89a09901de010a20664917",
+  "recipeCount": 41,
+  "recipeStates": 383,
+  "recipeErrors": [],
+  "popupCount": 66,
+  "popupFrames": 396,
+  "popupErrors": [],
+  "recipeFindings": [],
+  "popupFindings": [],
+  "agents": [
+    {
+      "name": "Reflexão: eixo nulo rejeitado",
+      "executed": 20,
+      "passed": 20,
+      "failed": 0,
+      "examples": []
+    },
+    {
+      "name": "Corte: eixo nulo não duplica folha",
+      "executed": 20,
+      "passed": 20,
+      "failed": 0,
+      "examples": []
+    },
+    {
+      "name": "Reflexão dupla conserva ponto",
+      "executed": 20,
+      "passed": 20,
+      "failed": 0,
+      "examples": []
+    },
+    {
+      "name": "Corte invariável à escala do eixo",
+      "executed": 20,
+      "passed": 20,
+      "failed": 0,
+      "examples": []
+    },
+    {
+      "name": "Corte conserva área UV",
+      "executed": 20,
+      "passed": 20,
+      "failed": 0,
+      "examples": []
+    },
+    {
+      "name": "Dobra simples conserva área material",
+      "executed": 20,
+      "passed": 20,
+      "failed": 0,
+      "examples": []
+    },
+    {
+      "name": "Dobra simples vira apenas a aba",
+      "executed": 20,
+      "passed": 20,
+      "failed": 0,
+      "examples": []
+    },
+    {
+      "name": "Vinco não altera estado final",
+      "executed": 20,
+      "passed": 20,
+      "failed": 0,
+      "examples": []
+    },
+    {
+      "name": "Virar duas vezes conserva papel",
+      "executed": 20,
+      "passed": 20,
+      "failed": 0,
+      "examples": []
+    },
+    {
+      "name": "Camadas: folha plana",
+      "executed": 20,
+      "passed": 20,
+      "failed": 0,
+      "examples": []
+    },
+    {
+      "name": "Animação: pontos finitos em dobra simples",
+      "executed": 20,
+      "passed": 20,
+      "failed": 0,
+      "examples": []
+    },
+    {
+      "name": "Papel: espessuras e retorno de estado",
+      "executed": 20,
+      "passed": 20,
+      "failed": 0,
+      "examples": []
+    },
+    {
+      "name": "Receitas: coordenadas finitas",
+      "executed": 20,
+      "passed": 20,
+      "failed": 0,
+      "examples": []
+    },
+    {
+      "name": "Receitas: conservação área UV",
+      "executed": 20,
+      "passed": 20,
+      "failed": 0,
+      "examples": []
+    },
+    {
+      "name": "Receitas: isometria (tolerância 1% folha)",
+      "executed": 20,
+      "passed": 20,
+      "failed": 0,
+      "examples": []
+    },
+    {
+      "name": "Receitas: instrução textual presente",
+      "executed": 20,
+      "passed": 20,
+      "failed": 0,
+      "examples": []
+    },
+    {
+      "name": "Receitas: continuidade plana (1 mm/folha 20 cm)",
+      "executed": 20,
+      "passed": 20,
+      "failed": 0,
+      "examples": []
+    },
+    {
+      "name": "Receitas: ordenação das camadas planas",
+      "executed": 20,
+      "passed": 20,
+      "failed": 0,
+      "examples": []
+    },
+    {
+      "name": "Huzita 2: ponto sobre ponto",
+      "executed": 20,
+      "passed": 20,
+      "failed": 0,
+      "examples": []
+    },
+    {
+      "name": "Huzita 4: perpendicular pelo ponto",
+      "executed": 20,
+      "passed": 20,
+      "failed": 0,
+      "examples": []
+    },
+    {
+      "name": "Pop-up: página com vetores unitários",
+      "executed": 20,
+      "passed": 20,
+      "failed": 0,
+      "examples": []
+    },
+    {
+      "name": "Pop-up V: vínculo e ângulo da cola",
+      "executed": 20,
+      "passed": 20,
+      "failed": 0,
+      "examples": []
+    },
+    {
+      "name": "Pop-up hierarquia: ordem filho/pai não muda geometria",
+      "executed": 20,
+      "passed": 20,
+      "failed": 0,
+      "examples": []
+    },
+    {
+      "name": "Pop-up hierarquia: pai ausente detectado",
+      "executed": 20,
+      "passed": 20,
+      "failed": 0,
+      "examples": []
+    },
+    {
+      "name": "Pop-up hierarquia: ciclo detectado",
+      "executed": 20,
+      "passed": 20,
+      "failed": 0,
+      "examples": []
+    },
+    {
+      "name": "Pop-up tenda: comprimento painel constante",
+      "executed": 20,
+      "passed": 20,
+      "failed": 0,
+      "examples": []
+    },
+    {
+      "name": "Pop-up plataforma: seis painéis e altura pernas",
+      "executed": 20,
+      "passed": 20,
+      "failed": 0,
+      "examples": []
+    },
+    {
+      "name": "Colagem: instruções incluem secagem e folga",
+      "executed": 20,
+      "passed": 20,
+      "failed": 0,
+      "examples": []
+    },
+    {
+      "name": "Topologia: tetraedro fechado / triângulo aberto",
+      "executed": 20,
+      "passed": 20,
+      "failed": 0,
+      "examples": []
+    },
+    {
+      "name": "Catálogo pop-up: geometria finita e solução angular",
+      "executed": 20,
+      "passed": 20,
+      "failed": 0,
+      "examples": []
+    }
+  ]
+}

@@ -1,0 +1,505 @@
+{
+  "sourceSha256": "9e7f3970d2408d67ad9ba46a0ef7cc7ec2c76b19d77a7141b9172556fd6d7334",
+  "book": {
+    "largura": 20,
+    "altura": 28
+  },
+  "cases": [
+    "pai ausente",
+    "ciclo",
+    "id duplicado",
+    "filho válido não rejeitado",
+    "validação cruzada de filho não declarada como aprovada"
+  ],
+  "models": [
+    {
+      "id": "heroi",
+      "before": [
+        {
+          "id": 1,
+          "grave": true,
+          "t": "Herói: com o livro fechado ela sai 7.1 cm por cima ou por baixo da página.",
+          "corrige": "tam"
+        }
+      ],
+      "adjustments": [
+        "Peças redimensionadas para caber no livro fechado (7 ajuste(s) de 6%)."
+      ],
+      "after": []
+    },
+    {
+      "id": "globo",
+      "before": [],
+      "adjustments": [],
+      "after": []
+    },
+    {
+      "id": "castelo",
+      "before": [
+        {
+          "id": 3,
+          "grave": true,
+          "t": "Torre da frente: com o livro fechado ela sai 2.4 cm por cima ou por baixo da página.",
+          "corrige": "tam"
+        }
+      ],
+      "adjustments": [
+        "Peças redimensionadas para caber no livro fechado (3 ajuste(s) de 6%)."
+      ],
+      "after": []
+    },
+    {
+      "id": "dragao",
+      "before": [],
+      "adjustments": [],
+      "after": []
+    },
+    {
+      "id": "coracao",
+      "before": [
+        {
+          "id": 1,
+          "grave": true,
+          "t": "Coração: com o livro fechado ela sai 2.7 cm por cima ou por baixo da página.",
+          "corrige": "tam"
+        }
+      ],
+      "adjustments": [
+        "Peças redimensionadas para caber no livro fechado (3 ajuste(s) de 6%)."
+      ],
+      "after": []
+    },
+    {
+      "id": "arvore",
+      "before": [
+        {
+          "id": 1,
+          "grave": true,
+          "t": "Árvore: com o livro fechado ela sai 6.1 cm por cima ou por baixo da página.",
+          "corrige": "tam"
+        }
+      ],
+      "adjustments": [
+        "Peças redimensionadas para caber no livro fechado (6 ajuste(s) de 6%)."
+      ],
+      "after": []
+    },
+    {
+      "id": "balao",
+      "before": [
+        {
+          "id": 1,
+          "grave": true,
+          "t": "Balão: com o livro fechado ela sai 6.0 cm por cima ou por baixo da página.",
+          "corrige": "tam"
+        }
+      ],
+      "adjustments": [
+        "Peças redimensionadas para caber no livro fechado (6 ajuste(s) de 6%)."
+      ],
+      "after": []
+    },
+    {
+      "id": "estrela",
+      "before": [
+        {
+          "id": 1,
+          "grave": true,
+          "t": "Estrela: com o livro fechado ela sai 4.7 cm por cima ou por baixo da página.",
+          "corrige": "tam"
+        }
+      ],
+      "adjustments": [
+        "Peças redimensionadas para caber no livro fechado (5 ajuste(s) de 6%)."
+      ],
+      "after": []
+    },
+    {
+      "id": "casa",
+      "before": [
+        {
+          "id": 1,
+          "grave": true,
+          "t": "Casa: com o livro fechado ela sai 3.0 cm por cima ou por baixo da página.",
+          "corrige": "tam"
+        }
+      ],
+      "adjustments": [
+        "Peças redimensionadas para caber no livro fechado (4 ajuste(s) de 6%)."
+      ],
+      "after": []
+    },
+    {
+      "id": "castelo_grande",
+      "before": [],
+      "adjustments": [],
+      "after": []
+    },
+    {
+      "id": "cubo_dois_v",
+      "before": [],
+      "adjustments": [],
+      "after": []
+    },
+    {
+      "id": "torre_eiffel_diagonal",
+      "before": [],
+      "adjustments": [],
+      "after": []
+    },
+    {
+      "id": "eiffel_fatias",
+      "before": [],
+      "adjustments": [],
+      "after": []
+    },
+    {
+      "id": "esfera_fatias",
+      "before": [],
+      "adjustments": [],
+      "after": []
+    },
+    {
+      "id": "pera_fatias",
+      "before": [],
+      "adjustments": [],
+      "after": []
+    },
+    {
+      "id": "x_dois_v",
+      "before": [
+        {
+          "id": 2,
+          "grave": true,
+          "t": "V oposto (puxado pelo cume): a aba de cola do lado esquerdo fica só 52% sobre o papel de V grande (perto da ponta da folha): a peça fica solta no ar.",
+          "corrige": "solta"
+        },
+        {
+          "id": 2,
+          "grave": true,
+          "t": "V oposto (puxado pelo cume): a aba de cola do lado direito fica só 48% sobre o papel de V grande (perto da ponta da folha): a peça fica solta no ar.",
+          "corrige": "solta"
+        }
+      ],
+      "adjustments": [
+        "Peças presas no pai: a linha de cola foi descida até cair sobre o papel."
+      ],
+      "after": []
+    },
+    {
+      "id": "x_torre",
+      "before": [
+        {
+          "id": 2,
+          "grave": true,
+          "t": "Prédio de cima (V oposto): a aba de cola do lado esquerdo fica só 81% sobre o papel de Prédio de baixo (V grande): a peça fica solta no ar.",
+          "corrige": "solta"
+        },
+        {
+          "id": 2,
+          "grave": true,
+          "t": "Prédio de cima (V oposto): a aba de cola do lado direito fica só 71% sobre o papel de Prédio de baixo (V grande): a peça fica solta no ar.",
+          "corrige": "solta"
+        }
+      ],
+      "adjustments": [
+        "Peças presas no pai: a linha de cola foi descida até cair sobre o papel."
+      ],
+      "after": []
+    },
+    {
+      "id": "alavanca",
+      "before": [],
+      "adjustments": [],
+      "after": []
+    },
+    {
+      "id": "giro_disco",
+      "before": [],
+      "adjustments": [],
+      "after": []
+    },
+    {
+      "id": "giro_caixa",
+      "before": [],
+      "adjustments": [],
+      "after": []
+    },
+    {
+      "id": "flor_rosa_vermelha",
+      "before": [],
+      "adjustments": [],
+      "after": []
+    },
+    {
+      "id": "flor_rosa_branca",
+      "before": [],
+      "adjustments": [],
+      "after": []
+    },
+    {
+      "id": "flor_lirio_rosa",
+      "before": [],
+      "adjustments": [],
+      "after": []
+    },
+    {
+      "id": "flor_lirio_laranja",
+      "before": [],
+      "adjustments": [],
+      "after": []
+    },
+    {
+      "id": "flor_margarida",
+      "before": [],
+      "adjustments": [],
+      "after": []
+    },
+    {
+      "id": "flor_gerbera",
+      "before": [],
+      "adjustments": [],
+      "after": []
+    },
+    {
+      "id": "flor_cravo",
+      "before": [],
+      "adjustments": [],
+      "after": []
+    },
+    {
+      "id": "flor_tulipa",
+      "before": [],
+      "adjustments": [],
+      "after": []
+    },
+    {
+      "id": "flor_narciso",
+      "before": [],
+      "adjustments": [],
+      "after": []
+    },
+    {
+      "id": "flor_orquidea",
+      "before": [],
+      "adjustments": [],
+      "after": []
+    },
+    {
+      "id": "flor_orquidea_roxa",
+      "before": [],
+      "adjustments": [],
+      "after": []
+    },
+    {
+      "id": "flor_fresia",
+      "before": [],
+      "adjustments": [],
+      "after": []
+    },
+    {
+      "id": "castelo_mecanismo",
+      "before": [],
+      "adjustments": [],
+      "after": []
+    },
+    {
+      "id": "castelo_foto",
+      "before": [],
+      "adjustments": [],
+      "after": []
+    },
+    {
+      "id": "sistema_solar",
+      "before": [],
+      "adjustments": [],
+      "after": []
+    },
+    {
+      "id": "galaxia",
+      "before": [],
+      "adjustments": [],
+      "after": []
+    },
+    {
+      "id": "gigante",
+      "before": [],
+      "adjustments": [],
+      "after": []
+    },
+    {
+      "id": "heroina",
+      "before": [],
+      "adjustments": [],
+      "after": []
+    },
+    {
+      "id": "louva_deus",
+      "before": [],
+      "adjustments": [],
+      "after": []
+    },
+    {
+      "id": "oceano",
+      "before": [],
+      "adjustments": [],
+      "after": []
+    },
+    {
+      "id": "natal_arvore",
+      "before": [],
+      "adjustments": [],
+      "after": []
+    },
+    {
+      "id": "natal_presepio",
+      "before": [],
+      "adjustments": [],
+      "after": []
+    },
+    {
+      "id": "natal_treno",
+      "before": [],
+      "adjustments": [],
+      "after": []
+    },
+    {
+      "id": "natal_boneco",
+      "before": [],
+      "adjustments": [],
+      "after": []
+    },
+    {
+      "id": "natal_lareira",
+      "before": [],
+      "adjustments": [],
+      "after": []
+    },
+    {
+      "id": "natal_sinos",
+      "before": [],
+      "adjustments": [],
+      "after": []
+    },
+    {
+      "id": "natal_guirlanda",
+      "before": [],
+      "adjustments": [],
+      "after": []
+    },
+    {
+      "id": "natal_vila",
+      "before": [],
+      "adjustments": [],
+      "after": []
+    },
+    {
+      "id": "natal_anjo",
+      "before": [],
+      "adjustments": [],
+      "after": []
+    },
+    {
+      "id": "natal_renas",
+      "before": [],
+      "adjustments": [],
+      "after": []
+    },
+    {
+      "id": "ano_fogos",
+      "before": [],
+      "adjustments": [],
+      "after": []
+    },
+    {
+      "id": "ano_brinde",
+      "before": [],
+      "adjustments": [],
+      "after": []
+    },
+    {
+      "id": "ano_relogio",
+      "before": [],
+      "adjustments": [],
+      "after": []
+    },
+    {
+      "id": "ano_2027",
+      "before": [],
+      "adjustments": [],
+      "after": []
+    },
+    {
+      "id": "ano_praia",
+      "before": [],
+      "adjustments": [],
+      "after": []
+    },
+    {
+      "id": "ano_champanhe",
+      "before": [],
+      "adjustments": [],
+      "after": []
+    },
+    {
+      "id": "ano_baloes",
+      "before": [],
+      "adjustments": [],
+      "after": []
+    },
+    {
+      "id": "ano_chapeus",
+      "before": [],
+      "adjustments": [],
+      "after": []
+    },
+    {
+      "id": "ano_estrela_cadente",
+      "before": [],
+      "adjustments": [],
+      "after": []
+    },
+    {
+      "id": "ano_calendario",
+      "before": [],
+      "adjustments": [],
+      "after": []
+    },
+    {
+      "id": "dragao_tabuleiro",
+      "before": [],
+      "adjustments": [],
+      "after": []
+    },
+    {
+      "id": "heroi_cidade",
+      "before": [],
+      "adjustments": [],
+      "after": []
+    },
+    {
+      "id": "cidade_grande",
+      "before": [],
+      "adjustments": [],
+      "after": []
+    },
+    {
+      "id": "floresta_grande",
+      "before": [],
+      "adjustments": [],
+      "after": []
+    },
+    {
+      "id": "floresta_explode",
+      "before": [],
+      "adjustments": [],
+      "after": []
+    },
+    {
+      "id": "navio_pirata",
+      "before": [],
+      "adjustments": [],
+      "after": []
+    }
+  ]
+}

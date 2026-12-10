@@ -1,0 +1,150 @@
+barco_21_passos: 21 mapeados; 19 aprovados; 20–21 pendentes conhecidos
+[
+  {
+    "passo": 1,
+    "tipo": "dobra",
+    "ok": true,
+    "mov": 1.000002,
+    "pendencia": ""
+  },
+  {
+    "passo": 2,
+    "tipo": "vinco",
+    "ok": true,
+    "mov": 0.701632,
+    "pendencia": ""
+  },
+  {
+    "passo": 3,
+    "tipo": "dobra",
+    "ok": true,
+    "mov": 0.500016,
+    "pendencia": ""
+  },
+  {
+    "passo": 4,
+    "tipo": "dobra",
+    "ok": true,
+    "mov": 0.5001,
+    "pendencia": ""
+  },
+  {
+    "passo": 5,
+    "tipo": "dobra",
+    "ok": true,
+    "mov": 0.293228,
+    "pendencia": ""
+  },
+  {
+    "passo": 6,
+    "tipo": "nada",
+    "ok": true,
+    "mov": 0,
+    "pendencia": ""
+  },
+  {
+    "passo": 7,
+    "tipo": "dobra",
+    "ok": true,
+    "mov": 0.208272,
+    "pendencia": ""
+  },
+  {
+    "passo": 8,
+    "tipo": "dobra",
+    "ok": true,
+    "mov": 0.208493,
+    "pendencia": ""
+  },
+  {
+    "passo": 9,
+    "tipo": "virar",
+    "ok": true,
+    "mov": 0.741552,
+    "pendencia": ""
+  },
+  {
+    "passo": 10,
+    "tipo": "dobra",
+    "ok": true,
+    "mov": 0.292955,
+    "pendencia": ""
+  },
+  {
+    "passo": 11,
+    "tipo": "dobra",
+    "ok": true,
+    "mov": 0.209556,
+    "pendencia": ""
+  },
+  {
+    "passo": 12,
+    "tipo": "dobra",
+    "ok": true,
+    "mov": 0.210255,
+    "pendencia": ""
+  },
+  {
+    "passo": 13,
+    "tipo": "nada",
+    "ok": true,
+    "mov": 0,
+    "pendencia": ""
+  },
+  {
+    "passo": 14,
+    "tipo": "colapso",
+    "ok": true,
+    "mov": 0.38273,
+    "pendencia": ""
+  },
+  {
+    "passo": 15,
+    "tipo": "nada",
+    "ok": true,
+    "mov": 0,
+    "pendencia": ""
+  },
+  {
+    "passo": 16,
+    "tipo": "dobra",
+    "ok": true,
+    "mov": 0.5001,
+    "pendencia": ""
+  },
+  {
+    "passo": 17,
+    "tipo": "virar",
+    "ok": true,
+    "mov": 0.527269,
+    "pendencia": ""
+  },
+  {
+    "passo": 18,
+    "tipo": "dobra",
+    "ok": true,
+    "mov": 0.5001,
+    "pendencia": ""
+  },
+  {
+    "passo": 19,
+    "tipo": "colapso",
+    "ok": true,
+    "mov": 0.282967,
+    "pendencia": ""
+  },
+  {
+    "passo": 20,
+    "tipo": "pose3d",
+    "ok": false,
+    "mov": 0.417262,
+    "pendencia": "Forro salta 105,1 mm: placas rígidas não têm caminho simétrico sem atravessar; precisa curvatura real das abas."
+  },
+  {
+    "passo": 21,
+    "tipo": "pose3d",
+    "ok": false,
+    "mov": 0.050544,
+    "pendencia": "Fundo termina 74% tampado na medida atual; depende da correção física iniciada no passo 20."
+  }
+]

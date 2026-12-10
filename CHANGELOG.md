@@ -1,5 +1,11 @@
 # Histórico de versões
 
+## V06 — continuidade material
+- Tigela: candidato fino com pontos compartilhados e painéis de comprimento fixo.
+- Barco: pontos intermediários opcionais e controle de abertura coerente com o candidato.
+- Registros reproduzíveis em auditoria/RELATORIO_V06.md.
+
+
 ## 2026-12-07 (madrugada) — modular de verdade, Guiado no site publicado e botões do voo
 
 ### Site publicado (GitHub)
@@ -77,3 +83,26 @@
 - o Tsuru ainda precisa de refinamento no posicionamento interno do pescoço e na abertura das asas;
 - a primeira execução de certos cálculos no site pode baixar o ambiente Pyodide;
 - no celular é exibida uma página de orientação; a experiência completa é destinada a tablet e computador.
+
+
+## 09/12/2026 — revisão adversarial parcial
+
+- Eixos de dobra inválidos e escala da direção corrigidos; hierarquia pop-up validada por dependência; relatórios de validação cruzada corrigidos.
+- 1.000.020 verificações na regressão final (33.334 rodadas de 30 perfis); veja `auditoria/RELATORIO.md`.
+- Barco 19–21 e encaixes múltiplos Sonobe continuam em validação física.
+
+## V02 - 09/12/2026
+Primeira leva de correcoes fisicas, mascaras e montagem. Ver auditoria/RELATORIO_V02.md.
+
+## V03 — auditoria local de 200 milhões
+- Regra de papel inextensível aplicada à animação rígida das máscaras. Executor local CPU/CUDA opcional sem instalação automática; ver `auditoria/RELATORIO_V03.md`.
+
+## V04 - 10/12/2026
+- Dobra elastica desativada por padrao; projecao angular de vincos compartilhados.
+- Quatro receitas complementares, reparo topologico, seis perfis anatomicos e 15 variantes.
+- Limpeza de contornos dos pop-ups.
+- Candidato experimental do barco, sem homologacao fisica.
+- Resultados reproduziveis em auditoria/RELATORIO_V04.md.
+
+## V05
+Colapsos: paridade de cor material; candidato de barco com projeção adicional; candidato de tigela opcional; dez perfis de máscaras; indicação de conexões Sonobe sem certificar inserção. Ver auditoria/RELATORIO_V05.md.

@@ -1,0 +1,2346 @@
+{
+  "config": {
+    "bankSha256": "c93969b9fd08434a8460d5d9cb21312c84b715cfa69f0f3c352c3c2753959e94",
+    "sourceSha256": "d7bfa2f7af5630256f535cf037c7fc2893ce1bfe22602b2ee9ff29362bf8d52a",
+    "cases": 20000,
+    "batch": 4096,
+    "seed": 20261209,
+    "tolerance": 1e-05,
+    "ruptureThreshold": 0.005,
+    "backend": "numpy",
+    "device": "CPU",
+    "runnerSha256": "b9c574efbf4c493b993c83ba1fcb8e9436bcd0a86030fb014804b18aa1757f1e"
+  },
+  "completed": 20000,
+  "stats": {
+    "barco": {
+      "original": {
+        "cases": 511,
+        "invalid": 511,
+        "rupture": 265,
+        "compression": 472,
+        "regenerated": 511,
+        "regeneration_pass": 511,
+        "oracle_mismatch": 0
+      },
+      "rigid": {
+        "cases": 473,
+        "invalid": 0,
+        "rupture": 0,
+        "compression": 0,
+        "regenerated": 0,
+        "regeneration_pass": 0,
+        "oracle_mismatch": 0
+      },
+      "tensile": {
+        "cases": 508,
+        "invalid": 508,
+        "rupture": 508,
+        "compression": 0,
+        "regenerated": 508,
+        "regeneration_pass": 508,
+        "oracle_mismatch": 0
+      },
+      "shear": {
+        "cases": 504,
+        "invalid": 504,
+        "rupture": 476,
+        "compression": 475,
+        "regenerated": 504,
+        "regeneration_pass": 504,
+        "oracle_mismatch": 0
+      },
+      "collapse": {
+        "cases": 514,
+        "invalid": 514,
+        "rupture": 210,
+        "compression": 514,
+        "regenerated": 514,
+        "regeneration_pass": 514,
+        "oracle_mismatch": 0
+      },
+      "near_limit": {
+        "cases": 474,
+        "invalid": 474,
+        "rupture": 118,
+        "compression": 232,
+        "regenerated": 474,
+        "regeneration_pass": 474,
+        "oracle_mismatch": 0
+      },
+      "pull_original": {
+        "cases": 539,
+        "invalid": 539,
+        "rupture": 539,
+        "compression": 332,
+        "regenerated": 539,
+        "regeneration_pass": 539,
+        "oracle_mismatch": 0
+      },
+      "rotate_original": {
+        "cases": 499,
+        "invalid": 499,
+        "rupture": 261,
+        "compression": 450,
+        "regenerated": 499,
+        "regeneration_pass": 499,
+        "oracle_mismatch": 0
+      }
+    },
+    "mascara": {
+      "original": {
+        "cases": 499,
+        "invalid": 0,
+        "rupture": 0,
+        "compression": 0,
+        "regenerated": 0,
+        "regeneration_pass": 0,
+        "oracle_mismatch": 0
+      },
+      "rigid": {
+        "cases": 492,
+        "invalid": 0,
+        "rupture": 0,
+        "compression": 0,
+        "regenerated": 0,
+        "regeneration_pass": 0,
+        "oracle_mismatch": 0
+      },
+      "tensile": {
+        "cases": 502,
+        "invalid": 502,
+        "rupture": 502,
+        "compression": 0,
+        "regenerated": 502,
+        "regeneration_pass": 502,
+        "oracle_mismatch": 0
+      },
+      "shear": {
+        "cases": 513,
+        "invalid": 513,
+        "rupture": 427,
+        "compression": 412,
+        "regenerated": 513,
+        "regeneration_pass": 513,
+        "oracle_mismatch": 0
+      },
+      "collapse": {
+        "cases": 516,
+        "invalid": 516,
+        "rupture": 277,
+        "compression": 516,
+        "regenerated": 516,
+        "regeneration_pass": 516,
+        "oracle_mismatch": 0
+      },
+      "near_limit": {
+        "cases": 509,
+        "invalid": 508,
+        "rupture": 157,
+        "compression": 241,
+        "regenerated": 508,
+        "regeneration_pass": 508,
+        "oracle_mismatch": 0
+      },
+      "pull_original": {
+        "cases": 488,
+        "invalid": 488,
+        "rupture": 488,
+        "compression": 35,
+        "regenerated": 488,
+        "regeneration_pass": 488,
+        "oracle_mismatch": 0
+      },
+      "rotate_original": {
+        "cases": 515,
+        "invalid": 0,
+        "rupture": 0,
+        "compression": 0,
+        "regenerated": 0,
+        "regeneration_pass": 0,
+        "oracle_mismatch": 0
+      }
+    },
+    "montagem": {
+      "original": {
+        "cases": 496,
+        "invalid": 0,
+        "rupture": 0,
+        "compression": 0,
+        "regenerated": 0,
+        "regeneration_pass": 0,
+        "oracle_mismatch": 0
+      },
+      "rigid": {
+        "cases": 516,
+        "invalid": 0,
+        "rupture": 0,
+        "compression": 0,
+        "regenerated": 0,
+        "regeneration_pass": 0,
+        "oracle_mismatch": 0
+      },
+      "tensile": {
+        "cases": 510,
+        "invalid": 510,
+        "rupture": 510,
+        "compression": 0,
+        "regenerated": 510,
+        "regeneration_pass": 510,
+        "oracle_mismatch": 0
+      },
+      "shear": {
+        "cases": 546,
+        "invalid": 546,
+        "rupture": 415,
+        "compression": 405,
+        "regenerated": 546,
+        "regeneration_pass": 546,
+        "oracle_mismatch": 0
+      },
+      "collapse": {
+        "cases": 511,
+        "invalid": 511,
+        "rupture": 273,
+        "compression": 511,
+        "regenerated": 511,
+        "regeneration_pass": 511,
+        "oracle_mismatch": 0
+      },
+      "near_limit": {
+        "cases": 473,
+        "invalid": 473,
+        "rupture": 132,
+        "compression": 228,
+        "regenerated": 473,
+        "regeneration_pass": 473,
+        "oracle_mismatch": 0
+      },
+      "pull_original": {
+        "cases": 493,
+        "invalid": 493,
+        "rupture": 493,
+        "compression": 6,
+        "regenerated": 493,
+        "regeneration_pass": 493,
+        "oracle_mismatch": 0
+      },
+      "rotate_original": {
+        "cases": 473,
+        "invalid": 0,
+        "rupture": 0,
+        "compression": 0,
+        "regenerated": 0,
+        "regeneration_pass": 0,
+        "oracle_mismatch": 0
+      }
+    },
+    "origami": {
+      "original": {
+        "cases": 461,
+        "invalid": 301,
+        "rupture": 24,
+        "compression": 289,
+        "regenerated": 301,
+        "regeneration_pass": 301,
+        "oracle_mismatch": 0
+      },
+      "rigid": {
+        "cases": 501,
+        "invalid": 0,
+        "rupture": 0,
+        "compression": 0,
+        "regenerated": 0,
+        "regeneration_pass": 0,
+        "oracle_mismatch": 0
+      },
+      "tensile": {
+        "cases": 486,
+        "invalid": 486,
+        "rupture": 486,
+        "compression": 0,
+        "regenerated": 486,
+        "regeneration_pass": 486,
+        "oracle_mismatch": 0
+      },
+      "shear": {
+        "cases": 505,
+        "invalid": 505,
+        "rupture": 478,
+        "compression": 449,
+        "regenerated": 505,
+        "regeneration_pass": 505,
+        "oracle_mismatch": 0
+      },
+      "collapse": {
+        "cases": 534,
+        "invalid": 534,
+        "rupture": 297,
+        "compression": 534,
+        "regenerated": 534,
+        "regeneration_pass": 534,
+        "oracle_mismatch": 0
+      },
+      "near_limit": {
+        "cases": 490,
+        "invalid": 489,
+        "rupture": 127,
+        "compression": 242,
+        "regenerated": 489,
+        "regeneration_pass": 489,
+        "oracle_mismatch": 0
+      },
+      "pull_original": {
+        "cases": 452,
+        "invalid": 452,
+        "rupture": 450,
+        "compression": 156,
+        "regenerated": 452,
+        "regeneration_pass": 452,
+        "oracle_mismatch": 0
+      },
+      "rotate_original": {
+        "cases": 503,
+        "invalid": 353,
+        "rupture": 26,
+        "compression": 341,
+        "regenerated": 353,
+        "regeneration_pass": 353,
+        "oracle_mismatch": 0
+      }
+    },
+    "popup": {
+      "original": {
+        "cases": 497,
+        "invalid": 0,
+        "rupture": 0,
+        "compression": 0,
+        "regenerated": 0,
+        "regeneration_pass": 0,
+        "oracle_mismatch": 0
+      },
+      "rigid": {
+        "cases": 528,
+        "invalid": 0,
+        "rupture": 0,
+        "compression": 0,
+        "regenerated": 0,
+        "regeneration_pass": 0,
+        "oracle_mismatch": 0
+      },
+      "tensile": {
+        "cases": 495,
+        "invalid": 495,
+        "rupture": 495,
+        "compression": 0,
+        "regenerated": 495,
+        "regeneration_pass": 495,
+        "oracle_mismatch": 0
+      },
+      "shear": {
+        "cases": 506,
+        "invalid": 506,
+        "rupture": 403,
+        "compression": 395,
+        "regenerated": 506,
+        "regeneration_pass": 506,
+        "oracle_mismatch": 0
+      },
+      "collapse": {
+        "cases": 468,
+        "invalid": 468,
+        "rupture": 440,
+        "compression": 468,
+        "regenerated": 468,
+        "regeneration_pass": 468,
+        "oracle_mismatch": 0
+      },
+      "near_limit": {
+        "cases": 493,
+        "invalid": 492,
+        "rupture": 131,
+        "compression": 238,
+        "regenerated": 492,
+        "regeneration_pass": 492,
+        "oracle_mismatch": 0
+      },
+      "pull_original": {
+        "cases": 490,
+        "invalid": 490,
+        "rupture": 490,
+        "compression": 53,
+        "regenerated": 490,
+        "regeneration_pass": 490,
+        "oracle_mismatch": 0
+      },
+      "rotate_original": {
+        "cases": 517,
+        "invalid": 0,
+        "rupture": 0,
+        "compression": 0,
+        "regenerated": 0,
+        "regeneration_pass": 0,
+        "oracle_mismatch": 0
+      }
+    }
+  },
+  "examples": {
+    "barco/original": {
+      "model": "quadros",
+      "frame": "24:1920",
+      "bankIndex": 280,
+      "blockStart": 16384,
+      "offset": 1108,
+      "maxRelativeError": 0.06058126139433684,
+      "rupture": true,
+      "parameter": 0.5329219922751062,
+      "theta": 3.233060205862919,
+      "reference": [
+        0,
+        0,
+        0,
+        0.02588788637567776,
+        0,
+        0,
+        0.03124973063695404,
+        0.005362137178198489,
+        0
+      ],
+      "sourcePoints": [
+        0.3531,
+        0.1528,
+        0.1634,
+        0.3725,
+        0.1638,
+        0.1505,
+        0.3805,
+        0.1646,
+        0.1507
+      ]
+    },
+    "barco/tensile": {
+      "model": "q21",
+      "frame": "13:1280",
+      "bankIndex": 144,
+      "blockStart": 0,
+      "offset": 808,
+      "maxRelativeError": 0.5043302546481472,
+      "rupture": true,
+      "parameter": 0.9966605092962948,
+      "theta": 3.923284961115558,
+      "reference": [
+        0,
+        0,
+        0,
+        0.031249877087758234,
+        0,
+        0,
+        0.015624938543879172,
+        0.015624938543879117,
+        0
+      ],
+      "sourcePoints": [
+        0.5309,
+        0.3083,
+        0.0508,
+        0.507,
+        0.301,
+        0.0689,
+        0.5088,
+        0.3075,
+        0.0478
+      ]
+    },
+    "barco/shear": {
+      "model": "q21",
+      "frame": "13:880",
+      "bankIndex": 139,
+      "blockStart": 12288,
+      "offset": 151,
+      "maxRelativeError": 0.28037739166336895,
+      "rupture": true,
+      "parameter": 0.9995049000755073,
+      "theta": 5.644910701033369,
+      "reference": [
+        0,
+        0,
+        0,
+        0.022096999999999978,
+        0,
+        0,
+        0,
+        0.022097000000000006,
+        0
+      ],
+      "sourcePoints": [
+        0.2707,
+        0.3693,
+        0.1067,
+        0.2913,
+        0.3748,
+        0.1015,
+        0.269,
+        0.3565,
+        0.0891
+      ]
+    },
+    "barco/collapse": {
+      "model": "quadros",
+      "frame": "12:1920",
+      "bankIndex": 248,
+      "blockStart": 0,
+      "offset": 2726,
+      "maxRelativeError": 3.1812524748376303,
+      "rupture": true,
+      "parameter": 0.6968361147657662,
+      "theta": 5.099382957771561,
+      "reference": [
+        0,
+        0,
+        0,
+        0.02588788637567776,
+        0,
+        0,
+        0.03124973063695404,
+        0.005362137178198489,
+        0
+      ],
+      "sourcePoints": [
+        0.3528,
+        0.1679,
+        0.1712,
+        0.3715,
+        0.1819,
+        0.1604,
+        0.379,
+        0.1808,
+        0.1588
+      ]
+    },
+    "barco/near_limit": {
+      "model": "quadros",
+      "frame": "0:2000",
+      "bankIndex": 217,
+      "blockStart": 16384,
+      "offset": 2942,
+      "maxRelativeError": 0.009996389350305557,
+      "rupture": false,
+      "parameter": 0.00018053248472593708,
+      "theta": 5.644904496612691,
+      "reference": [
+        0,
+        0,
+        0,
+        0.03170643751669369,
+        0,
+        0,
+        0.03608397415816978,
+        0.02551580774642528,
+        0
+      ],
+      "sourcePoints": [
+        0.4491,
+        0.2421,
+        0.1287,
+        0.4721,
+        0.262,
+        0.1191,
+        0.4865,
+        0.2626,
+        0.1407
+      ]
+    },
+    "barco/pull_original": {
+      "model": "q21",
+      "frame": "0:1920",
+      "bankIndex": 120,
+      "blockStart": 12288,
+      "offset": 2539,
+      "maxRelativeError": 1.8592171227188845,
+      "rupture": true,
+      "parameter": 0.9424642299676503,
+      "theta": 4.2344750002671185,
+      "reference": [
+        0,
+        0,
+        0,
+        0.02588788637567776,
+        0,
+        0,
+        0.03124973063695404,
+        0.005362137178198489,
+        0
+      ],
+      "sourcePoints": [
+        0.3529,
+        0.1931,
+        0.1749,
+        0.3714,
+        0.2076,
+        0.1636,
+        0.3785,
+        0.2057,
+        0.1614
+      ]
+    },
+    "barco/rotate_original": {
+      "model": "quadros",
+      "frame": "24:1920",
+      "bankIndex": 280,
+      "blockStart": 4096,
+      "offset": 2504,
+      "maxRelativeError": 0.06058126139433684,
+      "rupture": true,
+      "parameter": 0.3692954767602097,
+      "theta": 0.9143414862643702,
+      "reference": [
+        0,
+        0,
+        0,
+        0.02588788637567776,
+        0,
+        0,
+        0.03124973063695404,
+        0.005362137178198489,
+        0
+      ],
+      "sourcePoints": [
+        0.3531,
+        0.1528,
+        0.1634,
+        0.3725,
+        0.1638,
+        0.1505,
+        0.3805,
+        0.1646,
+        0.1507
+      ]
+    },
+    "mascara/tensile": {
+      "model": "batman",
+      "frame": 270,
+      "bankIndex": 592,
+      "blockStart": 8192,
+      "offset": 3915,
+      "maxRelativeError": 0.5056893388231469,
+      "rupture": true,
+      "parameter": 0.9993786776462938,
+      "theta": 4.901092878091457,
+      "reference": [
+        0,
+        0,
+        0,
+        4.720178420454274,
+        0,
+        0,
+        -8.419847298639755,
+        9.259654196583197,
+        0
+      ],
+      "sourcePoints": [
+        10.033221022783296,
+        1.039765645637695,
+        3.595124691709552,
+        10.491761338324682,
+        1.039765645637695,
+        -1.1027285520546044,
+        0,
+        1.143742235155841,
+        11.075678758723804
+      ]
+    },
+    "mascara/shear": {
+      "model": "unicornio",
+      "frame": 247,
+      "bankIndex": 1039,
+      "blockStart": 4096,
+      "offset": 298,
+      "maxRelativeError": 0.2793944101149879,
+      "rupture": true,
+      "parameter": 0.9966733239513359,
+      "theta": 4.078578037962864,
+      "reference": [
+        0,
+        0,
+        0,
+        2.2704069651997463,
+        0,
+        0,
+        2.16947296921557,
+        0.07903123708045813,
+        0
+      ],
+      "sourcePoints": [
+        6.865036157799784,
+        0.82795654437307,
+        5.911538163428481,
+        8.6387253690773,
+        0.82795654437307,
+        4.494225788041436,
+        8.556561943230696,
+        0.9068095288858254,
+        4.553089921997378
+      ]
+    },
+    "mascara/collapse": {
+      "model": "capacete_mercenario",
+      "frame": 349,
+      "bankIndex": 661,
+      "blockStart": 8192,
+      "offset": 1470,
+      "maxRelativeError": 23.184512398864257,
+      "rupture": true,
+      "parameter": 0.010837359241408717,
+      "theta": 5.79112244384964,
+      "reference": [
+        0,
+        0,
+        0,
+        4.404332355166081,
+        0,
+        0,
+        4.395082546223606,
+        0.18165108676116054,
+        0
+      ],
+      "sourcePoints": [
+        4.232745563629164,
+        2.9796899181187646,
+        9.186649931571687,
+        0,
+        2.9796899181187646,
+        10.404027641380939,
+        0,
+        2.800908523031638,
+        10.370562897878427
+      ]
+    },
+    "mascara/near_limit": {
+      "model": "gato",
+      "frame": 217,
+      "bankIndex": 302,
+      "blockStart": 8192,
+      "offset": 1232,
+      "maxRelativeError": 0.00999806896415878,
+      "rupture": true,
+      "parameter": 0.999903448207929,
+      "theta": 0.2207539055550471,
+      "reference": [
+        0,
+        0,
+        0,
+        1.8546356865874156,
+        0,
+        0,
+        10.800527949346503,
+        3.085008570805849,
+        0
+      ],
+      "sourcePoints": [
+        9.998782229861753,
+        0.82795654437307,
+        3.2333059391229124,
+        8.6387253690773,
+        0.82795654437307,
+        4.494225788041436,
+        0,
+        0.413978272186535,
+        8.33444873035301
+      ]
+    },
+    "mascara/pull_original": {
+      "model": "homem_ferro",
+      "frame": 301,
+      "bankIndex": 626,
+      "blockStart": 16384,
+      "offset": 2678,
+      "maxRelativeError": 3.7250274579414926,
+      "rupture": true,
+      "parameter": 0.6112791068837152,
+      "theta": 0.05157253382165285,
+      "reference": [
+        0,
+        0,
+        0,
+        3.1400091090684774,
+        0,
+        0,
+        3.15379039992718,
+        0.22192638013684327,
+        0
+      ],
+      "sourcePoints": [
+        3.0043150685865414,
+        1.9749516403038379,
+        10.139220582855737,
+        0,
+        1.9749516403038383,
+        11.052318701185229,
+        0,
+        1.7577069444657938,
+        11.099710518080238
+      ]
+    },
+    "montagem/tensile": {
+      "model": "gato",
+      "frame": "231:0.5",
+      "bankIndex": 1755,
+      "blockStart": 12288,
+      "offset": 619,
+      "maxRelativeError": 0.5057529248871608,
+      "rupture": true,
+      "parameter": 0.9995058497743217,
+      "theta": 3.2983226980468556,
+      "reference": [
+        0,
+        0,
+        0,
+        0.828387813170432,
+        0,
+        0,
+        0.7136585267416461,
+        11.209789176151773,
+        0
+      ],
+      "sourcePoints": [
+        -10.658552374770467,
+        0.5765327368544142,
+        2.8079384666930354,
+        -10.237881465032677,
+        -0.07695288172832004,
+        3.0946768509655547,
+        -2.3285334006655383,
+        6.859455012840547,
+        6.967788636053658
+      ]
+    },
+    "montagem/shear": {
+      "model": "gato",
+      "frame": "257:0",
+      "bankIndex": 1733,
+      "blockStart": 12288,
+      "offset": 1018,
+      "maxRelativeError": 0.2755797036778047,
+      "rupture": true,
+      "parameter": 0.9926497120656691,
+      "theta": 5.5895487983506245,
+      "reference": [
+        0,
+        0,
+        0,
+        0.9998364603876825,
+        0,
+        0,
+        0.7300446381607942,
+        2.3298173559850426,
+        0
+      ],
+      "sourcePoints": [
+        -9.492229472243952,
+        4.396093006568309,
+        3.6063276977959573,
+        -10.300692834701199,
+        4.761772945198333,
+        3.145526090194118,
+        -10.812092294776154,
+        2.494791897894716,
+        2.8291338289251557
+      ]
+    },
+    "montagem/collapse": {
+      "model": "gato",
+      "frame": "243:0.875",
+      "bankIndex": 2148,
+      "blockStart": 4096,
+      "offset": 180,
+      "maxRelativeError": 26.33851445496026,
+      "rupture": true,
+      "parameter": 0.5116612466189441,
+      "theta": 6.126395032423767,
+      "reference": [
+        0,
+        0,
+        0,
+        2.386983499995542,
+        0,
+        0,
+        2.4023342730403012,
+        0.08658034911312283,
+        0
+      ],
+      "sourcePoints": [
+        2.1933718701904064,
+        0.9856625133985808,
+        7.122787131707113,
+        0,
+        0.985662513398581,
+        8.06449306686331,
+        0,
+        0.9068095288858254,
+        8.10340334724074
+      ]
+    },
+    "montagem/near_limit": {
+      "model": "gato",
+      "frame": "285:0.75",
+      "bankIndex": 2058,
+      "blockStart": 0,
+      "offset": 752,
+      "maxRelativeError": 0.009993756219862315,
+      "rupture": false,
+      "parameter": 0.00031218900688301243,
+      "theta": 2.66585447427952,
+      "reference": [
+        0,
+        0,
+        0,
+        2.2342364185082575,
+        0,
+        0,
+        0.047563078375539164,
+        0.5504856377994661,
+        0
+      ],
+      "sourcePoints": [
+        -0.0101338683304589,
+        1.9464927440070803,
+        7.479156941138361,
+        2.1933718701904064,
+        1.9713251450766685,
+        7.110703163913398,
+        -1.6653345369377348e-16,
+        2.464156401775959,
+        7.286236423862335
+      ]
+    },
+    "montagem/pull_original": {
+      "model": "gato",
+      "frame": "243:0",
+      "bankIndex": 2143,
+      "blockStart": 8192,
+      "offset": 1621,
+      "maxRelativeError": 12.772385768791201,
+      "rupture": true,
+      "parameter": 0.9696447652059861,
+      "theta": 3.0103488527373314,
+      "reference": [
+        0,
+        0,
+        0,
+        2.386983499995542,
+        0,
+        0,
+        2.4023342730403012,
+        0.08658034911312283,
+        0
+      ],
+      "sourcePoints": [
+        2.1933718701904064,
+        0.9856625133985808,
+        7.122787131707113,
+        0,
+        0.985662513398581,
+        8.06449306686331,
+        0,
+        0.9068095288858254,
+        8.10340334724074
+      ]
+    },
+    "origami/original": {
+      "model": "tigela",
+      "frame": "11:0.5:12:4",
+      "bankIndex": 2743,
+      "blockStart": 4096,
+      "offset": 933,
+      "maxRelativeError": 0.2678213133316518,
+      "rupture": false,
+      "parameter": 0.5644033987371444,
+      "theta": 3.7418616968643996,
+      "reference": [
+        0,
+        0,
+        0,
+        0.09013878188659971,
+        0,
+        0,
+        0.06933752452815371,
+        0.013867504905630722,
+        0
+      ],
+      "sourcePoints": [
+        0.37541042571497873,
+        0.3168558896365296,
+        0.006264344352917505,
+        0.32038525681825775,
+        0.36437486561056415,
+        -0.0015366507604558572,
+        0.33867912443426507,
+        0.36499770259173464,
+        -0.0015366507604558572
+      ]
+    },
+    "origami/tensile": {
+      "model": "caixa_torcao",
+      "frame": "9:0.5:1:1",
+      "bankIndex": 2362,
+      "blockStart": 0,
+      "offset": 3909,
+      "maxRelativeError": 0.50567109233648,
+      "rupture": true,
+      "parameter": 0.9993421846729598,
+      "theta": 0.6827680629881021,
+      "reference": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        1.0000000000000002,
+        0
+      ],
+      "sourcePoints": [
+        1,
+        1,
+        0.008,
+        0,
+        1,
+        0.008,
+        0,
+        0,
+        0.008
+      ]
+    },
+    "origami/shear": {
+      "model": "tigela",
+      "frame": "9:0.5:144:1",
+      "bankIndex": 2685,
+      "blockStart": 8192,
+      "offset": 3500,
+      "maxRelativeError": 0.2638619024096327,
+      "rupture": true,
+      "parameter": 0.9857297057152536,
+      "theta": 1.0839043208814212,
+      "reference": [
+        0,
+        0,
+        0,
+        0.0003808185375564488,
+        0,
+        0,
+        -0.04657263316199223,
+        0.04695345169954855,
+        0
+      ],
+      "sourcePoints": [
+        0.873862531241265,
+        0.3295648355967427,
+        0.06312312301636319,
+        0.8737822485646567,
+        0.3292642997357946,
+        0.06290362447553903,
+        0.9207357002642053,
+        0.3762177514353432,
+        0.06290362447553907
+      ]
+    },
+    "origami/collapse": {
+      "model": "caixa_torcao",
+      "frame": "7:0.5:20:2",
+      "bankIndex": 2317,
+      "blockStart": 0,
+      "offset": 1337,
+      "maxRelativeError": 3712.615333101782,
+      "rupture": true,
+      "parameter": 0.7816539513184037,
+      "theta": 4.274075598995654,
+      "reference": [
+        0,
+        0,
+        0,
+        1.0000000362556891,
+        0,
+        0,
+        0.9999999637443122,
+        0.00026927936095876313,
+        0
+      ],
+      "sourcePoints": [
+        2.0015398269892364,
+        1,
+        0.0038659497585049217,
+        2.00146531999274,
+        0,
+        0.003607330251307737,
+        2.0015398269892364,
+        0,
+        0.0038659497585049217
+      ]
+    },
+    "origami/near_limit": {
+      "model": "caixa_torcao",
+      "frame": "8:0.5:32:1",
+      "bankIndex": 2350,
+      "blockStart": 16384,
+      "offset": 1541,
+      "maxRelativeError": 0.009996693825827796,
+      "rupture": false,
+      "parameter": 0.0001653087086167515,
+      "theta": 0.8221807464250667,
+      "reference": [
+        0,
+        0,
+        0,
+        0.9962300888156923,
+        0,
+        0,
+        0.9962300888156923,
+        0.9999999999999998,
+        0
+      ],
+      "sourcePoints": [
+        1.0008,
+        0,
+        0.003399999999999943,
+        1.0008000000000001,
+        0,
+        0.9996300888156922,
+        1.0008000000000001,
+        1,
+        0.9996300888156922
+      ]
+    },
+    "origami/pull_original": {
+      "model": "caixa_torcao",
+      "frame": "8:0.5:23:2",
+      "bankIndex": 2345,
+      "blockStart": 12288,
+      "offset": 127,
+      "maxRelativeError": 1871.1668944522467,
+      "rupture": true,
+      "parameter": 0.9882717027659178,
+      "theta": 4.486724838052612,
+      "reference": [
+        0,
+        0,
+        0,
+        1.0000000362556891,
+        0,
+        0,
+        0.9999999637443122,
+        0.00026927936095876313,
+        0
+      ],
+      "sourcePoints": [
+        0.9996321380781479,
+        1,
+        0.002123123016363242,
+        0.9994763955579232,
+        0,
+        0.001903624475538965,
+        0.9996321380781479,
+        0,
+        0.002123123016363242
+      ]
+    },
+    "origami/rotate_original": {
+      "model": "tigela",
+      "frame": "11:0.5:12:4",
+      "bankIndex": 2743,
+      "blockStart": 8192,
+      "offset": 4089,
+      "maxRelativeError": 0.26782131333165193,
+      "rupture": false,
+      "parameter": 0.04861370563419054,
+      "theta": 5.331869480781171,
+      "reference": [
+        0,
+        0,
+        0,
+        0.09013878188659971,
+        0,
+        0,
+        0.06933752452815371,
+        0.013867504905630722,
+        0
+      ],
+      "sourcePoints": [
+        0.37541042571497873,
+        0.3168558896365296,
+        0.006264344352917505,
+        0.32038525681825775,
+        0.36437486561056415,
+        -0.0015366507604558572,
+        0.33867912443426507,
+        0.36499770259173464,
+        -0.0015366507604558572
+      ]
+    },
+    "popup/tensile": {
+      "model": "flor_margarida",
+      "frame": "135:6:9",
+      "bankIndex": 20538,
+      "blockStart": 8192,
+      "offset": 3660,
+      "maxRelativeError": 0.5057550237489634,
+      "rupture": true,
+      "parameter": 0.9995100474979264,
+      "theta": 3.5742155183473905,
+      "reference": [
+        0,
+        0,
+        0,
+        6.047678976268499,
+        0,
+        0,
+        5.345903465919126,
+        0.32756699020791236,
+        0
+      ],
+      "sourcePoints": [
+        0,
+        4.2,
+        0,
+        -2.7372494114160086,
+        2.795873398880248,
+        5.206756682209244,
+        -2.5739290408064615,
+        2.710670950578163,
+        4.454522676498726
+      ]
+    },
+    "popup/shear": {
+      "model": "natal_renas",
+      "frame": "45:1:26",
+      "bankIndex": 33603,
+      "blockStart": 12288,
+      "offset": 414,
+      "maxRelativeError": 0.27487014715919855,
+      "rupture": true,
+      "parameter": 0.9853824556053199,
+      "theta": 0.2562941394294392,
+      "reference": [
+        0,
+        0,
+        0,
+        7.288689868556626,
+        0,
+        0,
+        7.888934916555406,
+        0.5144957554275411,
+        0
+      ],
+      "sourcePoints": [
+        0,
+        11,
+        0,
+        2.33986187985074,
+        8.767428722446082,
+        6.531896499016393,
+        2.4334563550447696,
+        8.096037110134889,
+        6.938680688890251
+      ]
+    },
+    "popup/collapse": {
+      "model": "natal_guirlanda",
+      "frame": "45:0:22",
+      "bankIndex": 32211,
+      "blockStart": 0,
+      "offset": 2348,
+      "maxRelativeError": 77.36642482805142,
+      "rupture": true,
+      "parameter": 0.049147420419202614,
+      "theta": 0.760909747521644,
+      "reference": [
+        0,
+        0,
+        0,
+        19.937991899888015,
+        0,
+        0,
+        19.947828798256957,
+        0.2543761691482645,
+        0
+      ],
+      "sourcePoints": [
+        0,
+        11,
+        0,
+        -1.1231337023283552,
+        -7.447953883250971,
+        7.478976481320123,
+        -1.0295392271343256,
+        -7.550740323347803,
+        7.265718370230825
+      ]
+    },
+    "popup/near_limit": {
+      "model": "balao",
+      "frame": "135:1:19",
+      "bankIndex": 3555,
+      "blockStart": 4096,
+      "offset": 1945,
+      "maxRelativeError": 0.009965941014543622,
+      "rupture": false,
+      "parameter": 0.0017029492728365403,
+      "theta": 1.6904010348573808,
+      "reference": [
+        0,
+        0,
+        0,
+        14.488410431298194,
+        0,
+        0,
+        14.618094226766702,
+        0.3912979570023802,
+        0
+      ],
+      "sourcePoints": [
+        0,
+        -5.25,
+        0,
+        2.4961883978547275,
+        -17.389915759944767,
+        7.5037007969141705,
+        2.1688974759236026,
+        -17.637198170848443,
+        7.462908154924957
+      ]
+    },
+    "popup/pull_original": {
+      "model": "flor_lirio_laranja",
+      "frame": "135:4:28",
+      "bankIndex": 19847,
+      "blockStart": 0,
+      "offset": 1073,
+      "maxRelativeError": 54.64180215862252,
+      "rupture": true,
+      "parameter": 0.7525307361078357,
+      "theta": 1.0540777754455422,
+      "reference": [
+        0,
+        0,
+        0,
+        3.9000032051268883,
+        0,
+        0,
+        3.9272967724398753,
+        0.0050349958625292585,
+        0
+      ],
+      "sourcePoints": [
+        0,
+        -4.6,
+        0,
+        -0.003266407412190941,
+        -5.99035076900678,
+        3.6437534315187783,
+        0,
+        -6.003643507033102,
+        3.6678972443572913
+      ]
+    }
+  },
+  "seconds": 0.04201830800047901,
+  "bankCounts": {
+    "mascara": 1344,
+    "montagem": 518,
+    "origami": 620,
+    "barco": 288,
+    "popup": 41846
+  },
+  "bankIssues": [],
+  "skippedReferences": {
+    "popup": 116
+  },
+  "maskModels": {
+    "gato": {
+      "faces": 498,
+      "audit": true
+    },
+    "raposa": {
+      "faces": 470,
+      "audit": true
+    },
+    "lobo": {
+      "faces": 483,
+      "audit": true
+    },
+    "anubis": {
+      "faces": 496,
+      "audit": true
+    },
+    "vasto_lorde": {
+      "faces": 614,
+      "audit": true
+    },
+    "oni": {
+      "faces": 600,
+      "audit": true
+    },
+    "leao": {
+      "faces": 543,
+      "audit": true
+    },
+    "medico_peste": {
+      "faces": 538,
+      "audit": true
+    },
+    "abobora": {
+      "faces": 168,
+      "audit": true
+    },
+    "batman": {
+      "faces": 540,
+      "audit": true
+    },
+    "homem_ferro": {
+      "faces": 536,
+      "audit": true
+    },
+    "capacete_mercenario": {
+      "faces": 532,
+      "audit": true
+    },
+    "caveira": {
+      "faces": 548,
+      "audit": true
+    },
+    "coelho": {
+      "faces": 482,
+      "audit": true
+    },
+    "porco": {
+      "faces": 516,
+      "audit": true
+    },
+    "morcego": {
+      "faces": 240,
+      "audit": true
+    },
+    "borboleta": {
+      "faces": 616,
+      "audit": true
+    },
+    "dragao": {
+      "faces": 569,
+      "audit": true
+    },
+    "bufalo": {
+      "faces": 596,
+      "audit": true
+    },
+    "cervo": {
+      "faces": 610,
+      "audit": true
+    },
+    "urso": {
+      "faces": 522,
+      "audit": true
+    },
+    "panda": {
+      "faces": 522,
+      "audit": true
+    },
+    "coruja": {
+      "faces": 467,
+      "audit": true
+    },
+    "unicornio": {
+      "faces": 527,
+      "audit": true
+    },
+    "tigre": {
+      "faces": 498,
+      "audit": true
+    },
+    "cavaleiro": {
+      "faces": 536,
+      "audit": true
+    },
+    "colombina": {
+      "faces": 476,
+      "audit": true
+    },
+    "001-v1": {
+      "faces": 50,
+      "audit": true
+    },
+    "001-v2": {
+      "faces": 492,
+      "audit": true
+    },
+    "001-v3": {
+      "faces": 1788,
+      "audit": true
+    },
+    "001-v4": {
+      "faces": 3356,
+      "audit": true
+    },
+    "001-v5": {
+      "faces": 3836,
+      "audit": true
+    },
+    "002-v1": {
+      "faces": 100,
+      "audit": true
+    },
+    "002-v2": {
+      "faces": 514,
+      "audit": true
+    },
+    "002-v3": {
+      "faces": 1810,
+      "audit": true
+    },
+    "002-v4": {
+      "faces": 3378,
+      "audit": true
+    },
+    "002-v5": {
+      "faces": 3858,
+      "audit": true
+    },
+    "003-v1": {
+      "faces": 96,
+      "audit": true
+    },
+    "003-v2": {
+      "faces": 474,
+      "audit": true
+    },
+    "003-v3": {
+      "faces": 1792,
+      "audit": true
+    },
+    "003-v4": {
+      "faces": 3360,
+      "audit": true
+    },
+    "003-v5": {
+      "faces": 3840,
+      "audit": true
+    }
+  },
+  "scope": "Fresh local triangle perturbations from sampled actual source frames; no full mesh solver, no global collision or recipe fidelity proof; local regeneration restores the triangle using its first anchor and plane when nondegenerate, otherwise rigid fallback; never writes source code.",
+  "baseline": {
+    "barco/q20": {
+      "samples": 96,
+      "invalid": 96,
+      "rupture": 36,
+      "maxRelativeError": 0.03269402488473694,
+      "worstFrame": "0:2400"
+    },
+    "barco/q21": {
+      "samples": 96,
+      "invalid": 96,
+      "rupture": 51,
+      "maxRelativeError": 0.03275181575889663,
+      "worstFrame": "27:2240"
+    },
+    "barco/quadros": {
+      "samples": 96,
+      "invalid": 96,
+      "rupture": 66,
+      "maxRelativeError": 0.06058126139433684,
+      "worstFrame": "24:1920"
+    },
+    "mascara/gato": {
+      "samples": 32,
+      "invalid": 0,
+      "rupture": 0,
+      "maxRelativeError": 2.6645352591003757e-15,
+      "worstFrame": 326
+    },
+    "mascara/raposa": {
+      "samples": 32,
+      "invalid": 0,
+      "rupture": 0,
+      "maxRelativeError": 3.26405569239796e-14,
+      "worstFrame": 323
+    },
+    "mascara/lobo": {
+      "samples": 32,
+      "invalid": 0,
+      "rupture": 0,
+      "maxRelativeError": 8.104628079763643e-14,
+      "worstFrame": 241
+    },
+    "mascara/anubis": {
+      "samples": 32,
+      "invalid": 0,
+      "rupture": 0,
+      "maxRelativeError": 2.886579864025407e-15,
+      "worstFrame": 480
+    },
+    "mascara/vasto_lorde": {
+      "samples": 32,
+      "invalid": 0,
+      "rupture": 0,
+      "maxRelativeError": 2.4424906541753444e-15,
+      "worstFrame": 498
+    },
+    "mascara/oni": {
+      "samples": 32,
+      "invalid": 0,
+      "rupture": 0,
+      "maxRelativeError": 3.3306690738754696e-15,
+      "worstFrame": 281
+    },
+    "mascara/leao": {
+      "samples": 32,
+      "invalid": 0,
+      "rupture": 0,
+      "maxRelativeError": 1.7763568394002505e-15,
+      "worstFrame": 67
+    },
+    "mascara/medico_peste": {
+      "samples": 32,
+      "invalid": 0,
+      "rupture": 0,
+      "maxRelativeError": 2.6645352591003757e-15,
+      "worstFrame": 67
+    },
+    "mascara/abobora": {
+      "samples": 32,
+      "invalid": 0,
+      "rupture": 0,
+      "maxRelativeError": 1.3322676295501878e-15,
+      "worstFrame": 131
+    },
+    "mascara/batman": {
+      "samples": 32,
+      "invalid": 0,
+      "rupture": 0,
+      "maxRelativeError": 1.2212453270876722e-14,
+      "worstFrame": 303
+    },
+    "mascara/homem_ferro": {
+      "samples": 32,
+      "invalid": 0,
+      "rupture": 0,
+      "maxRelativeError": 2.0872192862952943e-14,
+      "worstFrame": 268
+    },
+    "mascara/capacete_mercenario": {
+      "samples": 32,
+      "invalid": 0,
+      "rupture": 0,
+      "maxRelativeError": 7.72715225139109e-14,
+      "worstFrame": 349
+    },
+    "mascara/caveira": {
+      "samples": 32,
+      "invalid": 0,
+      "rupture": 0,
+      "maxRelativeError": 6.8833827526759706e-15,
+      "worstFrame": 393
+    },
+    "mascara/coelho": {
+      "samples": 32,
+      "invalid": 0,
+      "rupture": 0,
+      "maxRelativeError": 8.215650382226158e-15,
+      "worstFrame": 316
+    },
+    "mascara/porco": {
+      "samples": 32,
+      "invalid": 0,
+      "rupture": 0,
+      "maxRelativeError": 2.7755575615628914e-15,
+      "worstFrame": 209
+    },
+    "mascara/morcego": {
+      "samples": 32,
+      "invalid": 0,
+      "rupture": 0,
+      "maxRelativeError": 1.0880185641326534e-14,
+      "worstFrame": 37
+    },
+    "mascara/borboleta": {
+      "samples": 32,
+      "invalid": 0,
+      "rupture": 0,
+      "maxRelativeError": 4.674038933671909e-14,
+      "worstFrame": 0
+    },
+    "mascara/dragao": {
+      "samples": 32,
+      "invalid": 0,
+      "rupture": 0,
+      "maxRelativeError": 4.440892098500626e-15,
+      "worstFrame": 284
+    },
+    "mascara/bufalo": {
+      "samples": 32,
+      "invalid": 0,
+      "rupture": 0,
+      "maxRelativeError": 6.683542608243442e-14,
+      "worstFrame": 242
+    },
+    "mascara/cervo": {
+      "samples": 32,
+      "invalid": 0,
+      "rupture": 0,
+      "maxRelativeError": 2.1538326677728037e-14,
+      "worstFrame": 228
+    },
+    "mascara/urso": {
+      "samples": 32,
+      "invalid": 0,
+      "rupture": 0,
+      "maxRelativeError": 8.326672684688674e-15,
+      "worstFrame": 326
+    },
+    "mascara/panda": {
+      "samples": 32,
+      "invalid": 0,
+      "rupture": 0,
+      "maxRelativeError": 8.326672684688674e-15,
+      "worstFrame": 326
+    },
+    "mascara/coruja": {
+      "samples": 32,
+      "invalid": 0,
+      "rupture": 0,
+      "maxRelativeError": 1.7763568394002505e-15,
+      "worstFrame": 0
+    },
+    "mascara/unicornio": {
+      "samples": 32,
+      "invalid": 0,
+      "rupture": 0,
+      "maxRelativeError": 3.019806626980426e-14,
+      "worstFrame": 247
+    },
+    "mascara/tigre": {
+      "samples": 32,
+      "invalid": 0,
+      "rupture": 0,
+      "maxRelativeError": 2.6645352591003757e-15,
+      "worstFrame": 326
+    },
+    "mascara/cavaleiro": {
+      "samples": 32,
+      "invalid": 0,
+      "rupture": 0,
+      "maxRelativeError": 3.107514245925813e-13,
+      "worstFrame": 301
+    },
+    "mascara/colombina": {
+      "samples": 32,
+      "invalid": 0,
+      "rupture": 0,
+      "maxRelativeError": 1.0880185641326534e-14,
+      "worstFrame": 312
+    },
+    "mascara/001-v1": {
+      "samples": 32,
+      "invalid": 0,
+      "rupture": 0,
+      "maxRelativeError": 7.771561172376096e-15,
+      "worstFrame": 42
+    },
+    "mascara/001-v2": {
+      "samples": 32,
+      "invalid": 0,
+      "rupture": 0,
+      "maxRelativeError": 5.10702591327572e-15,
+      "worstFrame": 92
+    },
+    "mascara/001-v3": {
+      "samples": 32,
+      "invalid": 0,
+      "rupture": 0,
+      "maxRelativeError": 3.219646771412954e-15,
+      "worstFrame": 111
+    },
+    "mascara/001-v4": {
+      "samples": 32,
+      "invalid": 0,
+      "rupture": 0,
+      "maxRelativeError": 6.661338147750939e-16,
+      "worstFrame": 209
+    },
+    "mascara/001-v5": {
+      "samples": 32,
+      "invalid": 0,
+      "rupture": 0,
+      "maxRelativeError": 2.220446049250313e-15,
+      "worstFrame": 3596
+    },
+    "mascara/002-v1": {
+      "samples": 32,
+      "invalid": 0,
+      "rupture": 0,
+      "maxRelativeError": 5.773159728050814e-15,
+      "worstFrame": 75
+    },
+    "mascara/002-v2": {
+      "samples": 32,
+      "invalid": 0,
+      "rupture": 0,
+      "maxRelativeError": 6.661338147750939e-16,
+      "worstFrame": 144
+    },
+    "mascara/002-v3": {
+      "samples": 32,
+      "invalid": 0,
+      "rupture": 0,
+      "maxRelativeError": 5.773159728050814e-15,
+      "worstFrame": 1583
+    },
+    "mascara/002-v4": {
+      "samples": 32,
+      "invalid": 0,
+      "rupture": 0,
+      "maxRelativeError": 1.2212453270876722e-15,
+      "worstFrame": 1266
+    },
+    "mascara/002-v5": {
+      "samples": 32,
+      "invalid": 0,
+      "rupture": 0,
+      "maxRelativeError": 1.3322676295501878e-15,
+      "worstFrame": 120
+    },
+    "mascara/003-v1": {
+      "samples": 32,
+      "invalid": 0,
+      "rupture": 0,
+      "maxRelativeError": 2.886579864025407e-15,
+      "worstFrame": 75
+    },
+    "mascara/003-v2": {
+      "samples": 32,
+      "invalid": 0,
+      "rupture": 0,
+      "maxRelativeError": 3.774758283725532e-15,
+      "worstFrame": 340
+    },
+    "mascara/003-v3": {
+      "samples": 32,
+      "invalid": 0,
+      "rupture": 0,
+      "maxRelativeError": 1.021405182655144e-14,
+      "worstFrame": 1624
+    },
+    "mascara/003-v4": {
+      "samples": 32,
+      "invalid": 0,
+      "rupture": 0,
+      "maxRelativeError": 2.9976021664879227e-15,
+      "worstFrame": 1680
+    },
+    "mascara/003-v5": {
+      "samples": 32,
+      "invalid": 0,
+      "rupture": 0,
+      "maxRelativeError": 2.6645352591003757e-15,
+      "worstFrame": 1680
+    },
+    "montagem/gato": {
+      "samples": 518,
+      "invalid": 0,
+      "rupture": 0,
+      "maxRelativeError": 1.8762769116165146e-13,
+      "worstFrame": "243:0"
+    },
+    "origami/torre_torcao": {
+      "samples": 95,
+      "invalid": 17,
+      "rupture": 0,
+      "maxRelativeError": 7.199740818664147e-05,
+      "worstFrame": "14:0.5:0:1"
+    },
+    "origami/caixa_torcao": {
+      "samples": 165,
+      "invalid": 92,
+      "rupture": 10,
+      "maxRelativeError": 0.10955448296178616,
+      "worstFrame": "13:0.5:0:1"
+    },
+    "origami/tigela": {
+      "samples": 360,
+      "invalid": 320,
+      "rupture": 17,
+      "maxRelativeError": 0.2678213133316517,
+      "worstFrame": "11:0.5:12:4"
+    },
+    "popup/heroi": {
+      "samples": 40,
+      "invalid": 0,
+      "rupture": 0,
+      "maxRelativeError": 7.793765632868599e-14,
+      "worstFrame": "45:1:1"
+    },
+    "popup/globo": {
+      "samples": 252,
+      "invalid": 0,
+      "rupture": 0,
+      "maxRelativeError": 7.80486786311485e-14,
+      "worstFrame": "45:0:21"
+    },
+    "popup/castelo": {
+      "samples": 88,
+      "invalid": 0,
+      "rupture": 0,
+      "maxRelativeError": 2.4091839634365897e-14,
+      "worstFrame": "135:0:5"
+    },
+    "popup/dragao": {
+      "samples": 52,
+      "invalid": 0,
+      "rupture": 0,
+      "maxRelativeError": 2.6423307986078726e-14,
+      "worstFrame": "135:0:6"
+    },
+    "popup/coracao": {
+      "samples": 224,
+      "invalid": 0,
+      "rupture": 0,
+      "maxRelativeError": 3.7635672356373107e-11,
+      "worstFrame": "135:1:56"
+    },
+    "popup/arvore": {
+      "samples": 36,
+      "invalid": 0,
+      "rupture": 0,
+      "maxRelativeError": 7.993605777301127e-15,
+      "worstFrame": "45:1:8"
+    },
+    "popup/balao": {
+      "samples": 100,
+      "invalid": 0,
+      "rupture": 0,
+      "maxRelativeError": 2.950972799453666e-13,
+      "worstFrame": "45:1:18"
+    },
+    "popup/estrela": {
+      "samples": 32,
+      "invalid": 0,
+      "rupture": 0,
+      "maxRelativeError": 2.9976021664879227e-15,
+      "worstFrame": "45:0:1"
+    },
+    "popup/casa": {
+      "samples": 12,
+      "invalid": 0,
+      "rupture": 0,
+      "maxRelativeError": 6.661338147750939e-15,
+      "worstFrame": "45:0:2"
+    },
+    "popup/castelo_grande": {
+      "samples": 676,
+      "invalid": 2,
+      "rupture": 0,
+      "maxRelativeError": 0.9999999998230897,
+      "worstFrame": "45:1:8"
+    },
+    "popup/cubo_dois_v": {
+      "samples": 172,
+      "invalid": 0,
+      "rupture": 0,
+      "maxRelativeError": 1.1045608871995682e-12,
+      "worstFrame": "45:0:22"
+    },
+    "popup/torre_eiffel_diagonal": {
+      "samples": 548,
+      "invalid": 0,
+      "rupture": 0,
+      "maxRelativeError": 7.775557975264746e-12,
+      "worstFrame": "135:13:2"
+    },
+    "popup/eiffel_fatias": {
+      "samples": 1688,
+      "invalid": 0,
+      "rupture": 0,
+      "maxRelativeError": 2.8954616482224083e-13,
+      "worstFrame": "45:14:2"
+    },
+    "popup/esfera_fatias": {
+      "samples": 6872,
+      "invalid": 0,
+      "rupture": 0,
+      "maxRelativeError": 2.7977620220553945e-14,
+      "worstFrame": "45:858:1"
+    },
+    "popup/pera_fatias": {
+      "samples": 2480,
+      "invalid": 0,
+      "rupture": 0,
+      "maxRelativeError": 3.1163960301228144e-13,
+      "worstFrame": "45:283:2"
+    },
+    "popup/x_dois_v": {
+      "samples": 16,
+      "invalid": 0,
+      "rupture": 0,
+      "maxRelativeError": 1.3766765505351941e-14,
+      "worstFrame": "135:1:1"
+    },
+    "popup/x_torre": {
+      "samples": 216,
+      "invalid": 0,
+      "rupture": 0,
+      "maxRelativeError": 7.200906537718765e-13,
+      "worstFrame": "135:0:32"
+    },
+    "popup/alavanca": {
+      "samples": 30,
+      "invalid": 0,
+      "rupture": 0,
+      "maxRelativeError": 1.1823875212257917e-13,
+      "worstFrame": "135:0:5"
+    },
+    "popup/giro_disco": {
+      "samples": 306,
+      "invalid": 0,
+      "rupture": 0,
+      "maxRelativeError": 1.3105072582675348e-12,
+      "worstFrame": "135:1:1"
+    },
+    "popup/giro_caixa": {
+      "samples": 100,
+      "invalid": 2,
+      "rupture": 0,
+      "maxRelativeError": 1.0,
+      "worstFrame": "45:1:2"
+    },
+    "popup/flor_rosa_vermelha": {
+      "samples": 940,
+      "invalid": 0,
+      "rupture": 0,
+      "maxRelativeError": 5.883404874396092e-12,
+      "worstFrame": "45:8:24"
+    },
+    "popup/flor_rosa_branca": {
+      "samples": 940,
+      "invalid": 0,
+      "rupture": 0,
+      "maxRelativeError": 5.883404874396092e-12,
+      "worstFrame": "45:8:24"
+    },
+    "popup/flor_lirio_rosa": {
+      "samples": 720,
+      "invalid": 0,
+      "rupture": 0,
+      "maxRelativeError": 4.521161223181025e-12,
+      "worstFrame": "45:9:2"
+    },
+    "popup/flor_lirio_laranja": {
+      "samples": 720,
+      "invalid": 0,
+      "rupture": 0,
+      "maxRelativeError": 4.521161223181025e-12,
+      "worstFrame": "45:9:2"
+    },
+    "popup/flor_margarida": {
+      "samples": 636,
+      "invalid": 0,
+      "rupture": 0,
+      "maxRelativeError": 1.0369483049998962e-12,
+      "worstFrame": "135:13:2"
+    },
+    "popup/flor_gerbera": {
+      "samples": 664,
+      "invalid": 0,
+      "rupture": 0,
+      "maxRelativeError": 1.2131406990079086e-12,
+      "worstFrame": "45:13:2"
+    },
+    "popup/flor_cravo": {
+      "samples": 700,
+      "invalid": 0,
+      "rupture": 0,
+      "maxRelativeError": 1.1110556918936254e-11,
+      "worstFrame": "45:12:11"
+    },
+    "popup/flor_tulipa": {
+      "samples": 508,
+      "invalid": 0,
+      "rupture": 0,
+      "maxRelativeError": 9.444667270486207e-13,
+      "worstFrame": "135:4:21"
+    },
+    "popup/flor_narciso": {
+      "samples": 428,
+      "invalid": 0,
+      "rupture": 0,
+      "maxRelativeError": 5.716538353794931e-13,
+      "worstFrame": "45:4:14"
+    },
+    "popup/flor_orquidea": {
+      "samples": 512,
+      "invalid": 0,
+      "rupture": 0,
+      "maxRelativeError": 2.3097079804301757e-12,
+      "worstFrame": "45:8:11"
+    },
+    "popup/flor_orquidea_roxa": {
+      "samples": 512,
+      "invalid": 0,
+      "rupture": 0,
+      "maxRelativeError": 2.3097079804301757e-12,
+      "worstFrame": "45:8:11"
+    },
+    "popup/flor_fresia": {
+      "samples": 232,
+      "invalid": 0,
+      "rupture": 0,
+      "maxRelativeError": 5.130340596792848e-13,
+      "worstFrame": "135:3:2"
+    },
+    "popup/castelo_mecanismo": {
+      "samples": 816,
+      "invalid": 0,
+      "rupture": 0,
+      "maxRelativeError": 7.988387729085389e-12,
+      "worstFrame": "45:9:2"
+    },
+    "popup/castelo_foto": {
+      "samples": 476,
+      "invalid": 0,
+      "rupture": 0,
+      "maxRelativeError": 9.672262990534364e-13,
+      "worstFrame": "45:11:1"
+    },
+    "popup/sistema_solar": {
+      "samples": 1060,
+      "invalid": 0,
+      "rupture": 0,
+      "maxRelativeError": 1.1727285809115529e-12,
+      "worstFrame": "45:3:27"
+    },
+    "popup/galaxia": {
+      "samples": 678,
+      "invalid": 0,
+      "rupture": 0,
+      "maxRelativeError": 9.844347559351263e-13,
+      "worstFrame": "135:5:19"
+    },
+    "popup/gigante": {
+      "samples": 350,
+      "invalid": 0,
+      "rupture": 0,
+      "maxRelativeError": 7.09432512735475e-13,
+      "worstFrame": "135:1:15"
+    },
+    "popup/heroina": {
+      "samples": 374,
+      "invalid": 0,
+      "rupture": 0,
+      "maxRelativeError": 2.4846791291111003e-13,
+      "worstFrame": "135:6:7"
+    },
+    "popup/louva_deus": {
+      "samples": 654,
+      "invalid": 0,
+      "rupture": 0,
+      "maxRelativeError": 8.729683642627606e-13,
+      "worstFrame": "135:3:37"
+    },
+    "popup/oceano": {
+      "samples": 620,
+      "invalid": 0,
+      "rupture": 0,
+      "maxRelativeError": 5.535572000781031e-13,
+      "worstFrame": "135:3:39"
+    },
+    "popup/natal_arvore": {
+      "samples": 524,
+      "invalid": 0,
+      "rupture": 0,
+      "maxRelativeError": 1.2606582444618653e-12,
+      "worstFrame": "45:2:1"
+    },
+    "popup/natal_presepio": {
+      "samples": 656,
+      "invalid": 0,
+      "rupture": 0,
+      "maxRelativeError": 1.2606582444618653e-12,
+      "worstFrame": "45:2:1"
+    },
+    "popup/natal_treno": {
+      "samples": 524,
+      "invalid": 0,
+      "rupture": 0,
+      "maxRelativeError": 1.4246381851990009e-12,
+      "worstFrame": "45:1:45"
+    },
+    "popup/natal_boneco": {
+      "samples": 484,
+      "invalid": 0,
+      "rupture": 0,
+      "maxRelativeError": 4.931610675384945e-13,
+      "worstFrame": "45:0:5"
+    },
+    "popup/natal_lareira": {
+      "samples": 544,
+      "invalid": 0,
+      "rupture": 0,
+      "maxRelativeError": 1.7132961716015416e-12,
+      "worstFrame": "45:1:30"
+    },
+    "popup/natal_sinos": {
+      "samples": 208,
+      "invalid": 0,
+      "rupture": 0,
+      "maxRelativeError": 7.185363415374013e-13,
+      "worstFrame": "135:1:15"
+    },
+    "popup/natal_guirlanda": {
+      "samples": 430,
+      "invalid": 0,
+      "rupture": 0,
+      "maxRelativeError": 1.8820500713445654e-12,
+      "worstFrame": "135:0:27"
+    },
+    "popup/natal_vila": {
+      "samples": 660,
+      "invalid": 0,
+      "rupture": 0,
+      "maxRelativeError": 8.415490526658687e-13,
+      "worstFrame": "45:0:5"
+    },
+    "popup/natal_anjo": {
+      "samples": 252,
+      "invalid": 0,
+      "rupture": 0,
+      "maxRelativeError": 6.927791673660977e-13,
+      "worstFrame": "135:1:34"
+    },
+    "popup/natal_renas": {
+      "samples": 408,
+      "invalid": 0,
+      "rupture": 0,
+      "maxRelativeError": 4.931610675384945e-13,
+      "worstFrame": "45:0:5"
+    },
+    "popup/ano_fogos": {
+      "samples": 440,
+      "invalid": 0,
+      "rupture": 0,
+      "maxRelativeError": 5.845324224651449e-13,
+      "worstFrame": "135:7:15"
+    },
+    "popup/ano_brinde": {
+      "samples": 258,
+      "invalid": 0,
+      "rupture": 0,
+      "maxRelativeError": 2.885469641000782e-13,
+      "worstFrame": "135:0:11"
+    },
+    "popup/ano_relogio": {
+      "samples": 408,
+      "invalid": 0,
+      "rupture": 0,
+      "maxRelativeError": 1.326716514427062e-13,
+      "worstFrame": "45:1:14"
+    },
+    "popup/ano_2027": {
+      "samples": 276,
+      "invalid": 0,
+      "rupture": 0,
+      "maxRelativeError": 4.510836149052011e-13,
+      "worstFrame": "45:0:4"
+    },
+    "popup/ano_praia": {
+      "samples": 564,
+      "invalid": 0,
+      "rupture": 0,
+      "maxRelativeError": 8.255618411112664e-13,
+      "worstFrame": "135:0:15"
+    },
+    "popup/ano_champanhe": {
+      "samples": 260,
+      "invalid": 0,
+      "rupture": 0,
+      "maxRelativeError": 5.901945598907332e-13,
+      "worstFrame": "135:0:45"
+    },
+    "popup/ano_baloes": {
+      "samples": 454,
+      "invalid": 0,
+      "rupture": 0,
+      "maxRelativeError": 1.9984014443252818e-13,
+      "worstFrame": "45:5:1"
+    },
+    "popup/ano_chapeus": {
+      "samples": 482,
+      "invalid": 0,
+      "rupture": 0,
+      "maxRelativeError": 2.97983859809392e-13,
+      "worstFrame": "135:3:33"
+    },
+    "popup/ano_estrela_cadente": {
+      "samples": 406,
+      "invalid": 0,
+      "rupture": 0,
+      "maxRelativeError": 7.301936832959655e-13,
+      "worstFrame": "45:1:15"
+    },
+    "popup/ano_calendario": {
+      "samples": 428,
+      "invalid": 0,
+      "rupture": 0,
+      "maxRelativeError": 1.0215162049576065e-12,
+      "worstFrame": "45:1:8"
+    },
+    "popup/dragao_tabuleiro": {
+      "samples": 496,
+      "invalid": 0,
+      "rupture": 0,
+      "maxRelativeError": 4.594102875898898e-13,
+      "worstFrame": "135:10:7"
+    },
+    "popup/heroi_cidade": {
+      "samples": 504,
+      "invalid": 0,
+      "rupture": 0,
+      "maxRelativeError": 8.26561041833429e-13,
+      "worstFrame": "45:0:21"
+    },
+    "popup/cidade_grande": {
+      "samples": 1160,
+      "invalid": 0,
+      "rupture": 0,
+      "maxRelativeError": 2.2664092824697946e-12,
+      "worstFrame": "45:0:14"
+    },
+    "popup/floresta_grande": {
+      "samples": 1142,
+      "invalid": 0,
+      "rupture": 0,
+      "maxRelativeError": 8.341105584008801e-13,
+      "worstFrame": "135:5:30"
+    },
+    "popup/floresta_explode": {
+      "samples": 2624,
+      "invalid": 0,
+      "rupture": 0,
+      "maxRelativeError": 3.0012659024691857e-12,
+      "worstFrame": "45:18:5"
+    },
+    "popup/navio_pirata": {
+      "samples": 774,
+      "invalid": 0,
+      "rupture": 0,
+      "maxRelativeError": 1.0627054791711998e-12,
+      "worstFrame": "45:5:24"
+    }
+  },
+  "totals": {
+    "cases": 20000,
+    "invalid": 14180,
+    "rupture": 9898,
+    "compression": 7994,
+    "regenerated": 14180,
+    "regeneration_pass": 14180,
+    "oracle_mismatch": 0
+  },
+  "complete": true
+}

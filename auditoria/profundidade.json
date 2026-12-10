@@ -1,0 +1,1095 @@
+{
+  "sourceSha256": "2f88475ad01eaf1addf5b1cd14082668a0bfa77be01ba16a29730a46aaa72fe8",
+  "boat": {
+    "recipeSteps": 21,
+    "mioloVersion": "miolo_v1_07dez",
+    "frames": [
+      {
+        "p": 19,
+        "u": 0,
+        "polygons": 28,
+        "esticar_pct": 0,
+        "arestas_esticadas": 0,
+        "corte_mm": 18.1,
+        "pontos_cortados": 17,
+        "atravessa": 0,
+        "exemplo_atravessa": []
+      },
+      {
+        "p": 19,
+        "u": 0.25,
+        "polygons": 28,
+        "esticar_pct": 0,
+        "arestas_esticadas": 0,
+        "corte_mm": 16.5,
+        "pontos_cortados": 17,
+        "atravessa": 0,
+        "exemplo_atravessa": []
+      },
+      {
+        "p": 19,
+        "u": 0.5,
+        "polygons": 28,
+        "esticar_pct": 0,
+        "arestas_esticadas": 0,
+        "corte_mm": 14.8,
+        "pontos_cortados": 18,
+        "atravessa": 0,
+        "exemplo_atravessa": []
+      },
+      {
+        "p": 19,
+        "u": 0.75,
+        "polygons": 28,
+        "esticar_pct": 0,
+        "arestas_esticadas": 0,
+        "corte_mm": 21.7,
+        "pontos_cortados": 17,
+        "atravessa": 0,
+        "exemplo_atravessa": []
+      },
+      {
+        "p": 19,
+        "u": 1,
+        "polygons": 28,
+        "esticar_pct": 0,
+        "arestas_esticadas": 0,
+        "corte_mm": 22.6,
+        "pontos_cortados": 17,
+        "atravessa": 0,
+        "exemplo_atravessa": []
+      },
+      {
+        "p": 20,
+        "u": 0,
+        "polygons": 28,
+        "esticar_pct": 0,
+        "arestas_esticadas": 0,
+        "corte_mm": 22.6,
+        "pontos_cortados": 17,
+        "atravessa": 0,
+        "exemplo_atravessa": [],
+        "fundo_tampado_pct": 100
+      },
+      {
+        "p": 20,
+        "u": 0.25,
+        "polygons": 2810,
+        "esticar_pct": 81.3,
+        "arestas_esticadas": 375,
+        "corte_mm": 0,
+        "pontos_cortados": 0,
+        "atravessa": 830,
+        "exemplo_atravessa": [
+          [
+            0,
+            753
+          ],
+          [
+            0,
+            909
+          ],
+          [
+            0,
+            911
+          ],
+          [
+            0,
+            1277
+          ],
+          [
+            0,
+            1277
+          ],
+          [
+            0,
+            1278
+          ]
+        ],
+        "fundo_tampado_pct": 91
+      },
+      {
+        "p": 20,
+        "u": 0.5,
+        "polygons": 2810,
+        "esticar_pct": 64.6,
+        "arestas_esticadas": 305,
+        "corte_mm": 0,
+        "pontos_cortados": 0,
+        "atravessa": 671,
+        "exemplo_atravessa": [
+          [
+            2,
+            602
+          ],
+          [
+            2,
+            603
+          ],
+          [
+            2,
+            914
+          ],
+          [
+            2,
+            915
+          ],
+          [
+            2,
+            603
+          ],
+          [
+            2,
+            913
+          ]
+        ],
+        "fundo_tampado_pct": 40
+      },
+      {
+        "p": 20,
+        "u": 0.75,
+        "polygons": 2810,
+        "esticar_pct": 63.2,
+        "arestas_esticadas": 802,
+        "corte_mm": 0,
+        "pontos_cortados": 0,
+        "atravessa": 167,
+        "exemplo_atravessa": [
+          [
+            29,
+            628
+          ],
+          [
+            29,
+            155
+          ],
+          [
+            29,
+            225
+          ],
+          [
+            29,
+            225
+          ],
+          [
+            29,
+            628
+          ],
+          [
+            53,
+            1590
+          ]
+        ],
+        "fundo_tampado_pct": 100
+      },
+      {
+        "p": 20,
+        "u": 1,
+        "polygons": 2810,
+        "esticar_pct": 75.9,
+        "arestas_esticadas": 600,
+        "corte_mm": 0,
+        "pontos_cortados": 0,
+        "atravessa": 621,
+        "exemplo_atravessa": [
+          [
+            9,
+            191
+          ],
+          [
+            25,
+            165
+          ],
+          [
+            25,
+            170
+          ],
+          [
+            25,
+            170
+          ],
+          [
+            25,
+            231
+          ],
+          [
+            27,
+            170
+          ]
+        ],
+        "fundo_tampado_pct": 88
+      },
+      {
+        "p": 21,
+        "u": 0,
+        "polygons": 2810,
+        "esticar_pct": 75.9,
+        "arestas_esticadas": 600,
+        "corte_mm": 0,
+        "pontos_cortados": 0,
+        "atravessa": 621,
+        "exemplo_atravessa": [
+          [
+            9,
+            191
+          ],
+          [
+            25,
+            165
+          ],
+          [
+            25,
+            170
+          ],
+          [
+            25,
+            170
+          ],
+          [
+            25,
+            231
+          ],
+          [
+            27,
+            170
+          ]
+        ],
+        "fundo_tampado_pct": 88
+      },
+      {
+        "p": 21,
+        "u": 0.25,
+        "polygons": 2810,
+        "esticar_pct": 76.6,
+        "arestas_esticadas": 608,
+        "corte_mm": 0,
+        "pontos_cortados": 0,
+        "atravessa": 530,
+        "exemplo_atravessa": [
+          [
+            25,
+            231
+          ],
+          [
+            27,
+            231
+          ],
+          [
+            30,
+            157
+          ],
+          [
+            30,
+            160
+          ],
+          [
+            31,
+            160
+          ],
+          [
+            42,
+            183
+          ]
+        ],
+        "fundo_tampado_pct": 90
+      },
+      {
+        "p": 21,
+        "u": 0.5,
+        "polygons": 2810,
+        "esticar_pct": 79.1,
+        "arestas_esticadas": 714,
+        "corte_mm": 0,
+        "pontos_cortados": 0,
+        "atravessa": 405,
+        "exemplo_atravessa": [
+          [
+            40,
+            269
+          ],
+          [
+            40,
+            285
+          ],
+          [
+            41,
+            269
+          ],
+          [
+            41,
+            269
+          ],
+          [
+            42,
+            445
+          ],
+          [
+            60,
+            280
+          ]
+        ],
+        "fundo_tampado_pct": 90
+      },
+      {
+        "p": 21,
+        "u": 0.75,
+        "polygons": 2810,
+        "esticar_pct": 73.4,
+        "arestas_esticadas": 761,
+        "corte_mm": 0,
+        "pontos_cortados": 0,
+        "atravessa": 520,
+        "exemplo_atravessa": [
+          [
+            23,
+            233
+          ],
+          [
+            27,
+            233
+          ],
+          [
+            32,
+            304
+          ],
+          [
+            35,
+            379
+          ],
+          [
+            35,
+            381
+          ],
+          [
+            42,
+            268
+          ]
+        ],
+        "fundo_tampado_pct": 96
+      },
+      {
+        "p": 21,
+        "u": 1,
+        "polygons": 2810,
+        "esticar_pct": 75.2,
+        "arestas_esticadas": 793,
+        "corte_mm": 0,
+        "pontos_cortados": 0,
+        "atravessa": 485,
+        "exemplo_atravessa": [
+          [
+            25,
+            231
+          ],
+          [
+            27,
+            231
+          ],
+          [
+            27,
+            233
+          ],
+          [
+            27,
+            236
+          ],
+          [
+            27,
+            236
+          ],
+          [
+            32,
+            379
+          ]
+        ],
+        "fundo_tampado_pct": 97
+      }
+    ]
+  },
+  "popups": [
+    {
+      "id": "heroi",
+      "parts": 1,
+      "bounds": [
+        {
+          "id": 1,
+          "grave": true,
+          "t": "Herói: com o livro fechado ela sai 6.3 cm por cima ou por baixo da página.",
+          "corrige": "tam"
+        }
+      ],
+      "cross": [],
+      "below": []
+    },
+    {
+      "id": "globo",
+      "parts": 3,
+      "bounds": [],
+      "cross": [],
+      "below": []
+    },
+    {
+      "id": "castelo",
+      "parts": 3,
+      "bounds": [
+        {
+          "id": 3,
+          "grave": true,
+          "t": "Torre da frente: com o livro fechado ela sai 1.5 cm por cima ou por baixo da página.",
+          "corrige": "tam"
+        }
+      ],
+      "cross": [],
+      "below": []
+    },
+    {
+      "id": "dragao",
+      "parts": 2,
+      "bounds": [],
+      "cross": [],
+      "below": []
+    },
+    {
+      "id": "coracao",
+      "parts": 1,
+      "bounds": [
+        {
+          "id": 1,
+          "grave": true,
+          "t": "Coração: com o livro fechado ela sai 1.9 cm por cima ou por baixo da página.",
+          "corrige": "tam"
+        }
+      ],
+      "cross": [],
+      "below": []
+    },
+    {
+      "id": "arvore",
+      "parts": 1,
+      "bounds": [
+        {
+          "id": 1,
+          "grave": true,
+          "t": "Árvore: com o livro fechado ela sai 5.2 cm por cima ou por baixo da página.",
+          "corrige": "tam"
+        }
+      ],
+      "cross": [],
+      "below": []
+    },
+    {
+      "id": "balao",
+      "parts": 1,
+      "bounds": [
+        {
+          "id": 1,
+          "grave": true,
+          "t": "Balão: com o livro fechado ela sai 5.1 cm por cima ou por baixo da página.",
+          "corrige": "tam"
+        }
+      ],
+      "cross": [],
+      "below": []
+    },
+    {
+      "id": "estrela",
+      "parts": 1,
+      "bounds": [
+        {
+          "id": 1,
+          "grave": true,
+          "t": "Estrela: com o livro fechado ela sai 3.9 cm por cima ou por baixo da página.",
+          "corrige": "tam"
+        }
+      ],
+      "cross": [],
+      "below": []
+    },
+    {
+      "id": "casa",
+      "parts": 1,
+      "bounds": [
+        {
+          "id": 1,
+          "grave": true,
+          "t": "Casa: com o livro fechado ela sai 2.1 cm por cima ou por baixo da página.",
+          "corrige": "tam"
+        }
+      ],
+      "cross": [],
+      "below": []
+    },
+    {
+      "id": "castelo_grande",
+      "parts": 7,
+      "bounds": [],
+      "cross": [],
+      "below": []
+    },
+    {
+      "id": "cubo_dois_v",
+      "parts": 2,
+      "bounds": [],
+      "cross": [],
+      "below": []
+    },
+    {
+      "id": "torre_eiffel_diagonal",
+      "parts": 8,
+      "bounds": [],
+      "cross": [],
+      "below": []
+    },
+    {
+      "id": "eiffel_fatias",
+      "parts": 1,
+      "bounds": [],
+      "cross": [],
+      "below": []
+    },
+    {
+      "id": "esfera_fatias",
+      "parts": 1,
+      "bounds": [],
+      "cross": [],
+      "below": []
+    },
+    {
+      "id": "pera_fatias",
+      "parts": 1,
+      "bounds": [],
+      "cross": [],
+      "below": []
+    },
+    {
+      "id": "x_dois_v",
+      "parts": 2,
+      "bounds": [
+        {
+          "id": 2,
+          "grave": true,
+          "t": "V oposto (puxado pelo cume): a aba de cola do lado esquerdo fica só 52% sobre o papel de V grande (perto da ponta da folha): a peça fica solta no ar.",
+          "corrige": "solta"
+        },
+        {
+          "id": 2,
+          "grave": true,
+          "t": "V oposto (puxado pelo cume): a aba de cola do lado direito fica só 48% sobre o papel de V grande (perto da ponta da folha): a peça fica solta no ar.",
+          "corrige": "solta"
+        }
+      ],
+      "cross": [],
+      "below": []
+    },
+    {
+      "id": "x_torre",
+      "parts": 2,
+      "bounds": [
+        {
+          "id": 2,
+          "grave": true,
+          "t": "Prédio de cima (V oposto): a aba de cola do lado esquerdo fica só 81% sobre o papel de Prédio de baixo (V grande): a peça fica solta no ar.",
+          "corrige": "solta"
+        },
+        {
+          "id": 2,
+          "grave": true,
+          "t": "Prédio de cima (V oposto): a aba de cola do lado direito fica só 71% sobre o papel de Prédio de baixo (V grande): a peça fica solta no ar.",
+          "corrige": "solta"
+        }
+      ],
+      "cross": [],
+      "below": []
+    },
+    {
+      "id": "alavanca",
+      "parts": 1,
+      "bounds": [],
+      "cross": [],
+      "below": []
+    },
+    {
+      "id": "giro_disco",
+      "parts": 1,
+      "bounds": [],
+      "cross": [],
+      "below": []
+    },
+    {
+      "id": "giro_caixa",
+      "parts": 1,
+      "bounds": [],
+      "cross": [],
+      "below": []
+    },
+    {
+      "id": "flor_rosa_vermelha",
+      "parts": 10,
+      "bounds": [],
+      "cross": [],
+      "below": []
+    },
+    {
+      "id": "flor_rosa_branca",
+      "parts": 10,
+      "bounds": [],
+      "cross": [],
+      "below": []
+    },
+    {
+      "id": "flor_lirio_rosa",
+      "parts": 8,
+      "bounds": [],
+      "cross": [],
+      "below": []
+    },
+    {
+      "id": "flor_lirio_laranja",
+      "parts": 8,
+      "bounds": [],
+      "cross": [],
+      "below": []
+    },
+    {
+      "id": "flor_margarida",
+      "parts": 8,
+      "bounds": [],
+      "cross": [],
+      "below": []
+    },
+    {
+      "id": "flor_gerbera",
+      "parts": 8,
+      "bounds": [],
+      "cross": [],
+      "below": []
+    },
+    {
+      "id": "flor_cravo",
+      "parts": 8,
+      "bounds": [],
+      "cross": [],
+      "below": []
+    },
+    {
+      "id": "flor_tulipa",
+      "parts": 6,
+      "bounds": [],
+      "cross": [],
+      "below": []
+    },
+    {
+      "id": "flor_narciso",
+      "parts": 6,
+      "bounds": [],
+      "cross": [],
+      "below": []
+    },
+    {
+      "id": "flor_orquidea",
+      "parts": 6,
+      "bounds": [],
+      "cross": [],
+      "below": []
+    },
+    {
+      "id": "flor_orquidea_roxa",
+      "parts": 6,
+      "bounds": [],
+      "cross": [],
+      "below": []
+    },
+    {
+      "id": "flor_fresia",
+      "parts": 6,
+      "bounds": [],
+      "cross": [],
+      "below": []
+    },
+    {
+      "id": "castelo_mecanismo",
+      "parts": 6,
+      "bounds": [],
+      "cross": [],
+      "below": []
+    },
+    {
+      "id": "castelo_foto",
+      "parts": 8,
+      "bounds": [],
+      "cross": [],
+      "below": []
+    },
+    {
+      "id": "sistema_solar",
+      "parts": 6,
+      "bounds": [],
+      "cross": [],
+      "below": []
+    },
+    {
+      "id": "galaxia",
+      "parts": 5,
+      "bounds": [],
+      "cross": [],
+      "below": []
+    },
+    {
+      "id": "gigante",
+      "parts": 5,
+      "bounds": [],
+      "cross": [],
+      "below": []
+    },
+    {
+      "id": "heroina",
+      "parts": 4,
+      "bounds": [],
+      "cross": [],
+      "below": []
+    },
+    {
+      "id": "louva_deus",
+      "parts": 5,
+      "bounds": [],
+      "cross": [],
+      "below": []
+    },
+    {
+      "id": "oceano",
+      "parts": 5,
+      "bounds": [],
+      "cross": [],
+      "below": []
+    },
+    {
+      "id": "natal_arvore",
+      "parts": 4,
+      "bounds": [],
+      "cross": [],
+      "below": []
+    },
+    {
+      "id": "natal_presepio",
+      "parts": 5,
+      "bounds": [],
+      "cross": [],
+      "below": []
+    },
+    {
+      "id": "natal_treno",
+      "parts": 4,
+      "bounds": [],
+      "cross": [],
+      "below": []
+    },
+    {
+      "id": "natal_boneco",
+      "parts": 5,
+      "bounds": [],
+      "cross": [],
+      "below": []
+    },
+    {
+      "id": "natal_lareira",
+      "parts": 4,
+      "bounds": [],
+      "cross": [],
+      "below": []
+    },
+    {
+      "id": "natal_sinos",
+      "parts": 3,
+      "bounds": [],
+      "cross": [],
+      "below": []
+    },
+    {
+      "id": "natal_guirlanda",
+      "parts": 4,
+      "bounds": [],
+      "cross": [],
+      "below": []
+    },
+    {
+      "id": "natal_vila",
+      "parts": 5,
+      "bounds": [],
+      "cross": [],
+      "below": []
+    },
+    {
+      "id": "natal_anjo",
+      "parts": 4,
+      "bounds": [],
+      "cross": [],
+      "below": []
+    },
+    {
+      "id": "natal_renas",
+      "parts": 4,
+      "bounds": [],
+      "cross": [],
+      "below": []
+    },
+    {
+      "id": "ano_fogos",
+      "parts": 4,
+      "bounds": [],
+      "cross": [],
+      "below": []
+    },
+    {
+      "id": "ano_brinde",
+      "parts": 4,
+      "bounds": [],
+      "cross": [],
+      "below": []
+    },
+    {
+      "id": "ano_relogio",
+      "parts": 4,
+      "bounds": [],
+      "cross": [],
+      "below": []
+    },
+    {
+      "id": "ano_2027",
+      "parts": 5,
+      "bounds": [],
+      "cross": [],
+      "below": []
+    },
+    {
+      "id": "ano_praia",
+      "parts": 4,
+      "bounds": [],
+      "cross": [],
+      "below": []
+    },
+    {
+      "id": "ano_champanhe",
+      "parts": 5,
+      "bounds": [],
+      "cross": [],
+      "below": []
+    },
+    {
+      "id": "ano_baloes",
+      "parts": 5,
+      "bounds": [],
+      "cross": [],
+      "below": []
+    },
+    {
+      "id": "ano_chapeus",
+      "parts": 4,
+      "bounds": [],
+      "cross": [],
+      "below": []
+    },
+    {
+      "id": "ano_estrela_cadente",
+      "parts": 4,
+      "bounds": [],
+      "cross": [],
+      "below": []
+    },
+    {
+      "id": "ano_calendario",
+      "parts": 4,
+      "bounds": [],
+      "cross": [],
+      "below": []
+    },
+    {
+      "id": "dragao_tabuleiro",
+      "parts": 6,
+      "bounds": [],
+      "cross": [],
+      "below": []
+    },
+    {
+      "id": "heroi_cidade",
+      "parts": 6,
+      "bounds": [],
+      "cross": [],
+      "below": []
+    },
+    {
+      "id": "cidade_grande",
+      "parts": 8,
+      "bounds": [],
+      "cross": [],
+      "below": []
+    },
+    {
+      "id": "floresta_grande",
+      "parts": 9,
+      "bounds": [],
+      "cross": [],
+      "below": []
+    },
+    {
+      "id": "floresta_explode",
+      "parts": 15,
+      "bounds": [],
+      "cross": [],
+      "below": []
+    },
+    {
+      "id": "navio_pirata",
+      "parts": 7,
+      "bounds": [],
+      "cross": [],
+      "below": []
+    }
+  ],
+  "sonobe": {
+    "vertices": 6,
+    "pyramids": 8,
+    "modules": 12,
+    "connections": 24,
+    "connectionsPerFace": [
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "perModule": [
+      {
+        "module": 1,
+        "out": 2,
+        "in": 2,
+        "connectionsToPrior": 0
+      },
+      {
+        "module": 2,
+        "out": 2,
+        "in": 2,
+        "connectionsToPrior": 1
+      },
+      {
+        "module": 3,
+        "out": 2,
+        "in": 2,
+        "connectionsToPrior": 2
+      },
+      {
+        "module": 4,
+        "out": 2,
+        "in": 2,
+        "connectionsToPrior": 1
+      },
+      {
+        "module": 5,
+        "out": 2,
+        "in": 2,
+        "connectionsToPrior": 2
+      },
+      {
+        "module": 6,
+        "out": 2,
+        "in": 2,
+        "connectionsToPrior": 2
+      },
+      {
+        "module": 7,
+        "out": 2,
+        "in": 2,
+        "connectionsToPrior": 2
+      },
+      {
+        "module": 8,
+        "out": 2,
+        "in": 2,
+        "connectionsToPrior": 2
+      },
+      {
+        "module": 9,
+        "out": 2,
+        "in": 2,
+        "connectionsToPrior": 3
+      },
+      {
+        "module": 10,
+        "out": 2,
+        "in": 2,
+        "connectionsToPrior": 2
+      },
+      {
+        "module": 11,
+        "out": 2,
+        "in": 2,
+        "connectionsToPrior": 3
+      },
+      {
+        "module": 12,
+        "out": 2,
+        "in": 2,
+        "connectionsToPrior": 4
+      }
+    ],
+    "stepsWithMultipleConnections": [
+      {
+        "module": 3,
+        "out": 2,
+        "in": 2,
+        "connectionsToPrior": 2
+      },
+      {
+        "module": 5,
+        "out": 2,
+        "in": 2,
+        "connectionsToPrior": 2
+      },
+      {
+        "module": 6,
+        "out": 2,
+        "in": 2,
+        "connectionsToPrior": 2
+      },
+      {
+        "module": 7,
+        "out": 2,
+        "in": 2,
+        "connectionsToPrior": 2
+      },
+      {
+        "module": 8,
+        "out": 2,
+        "in": 2,
+        "connectionsToPrior": 2
+      },
+      {
+        "module": 9,
+        "out": 2,
+        "in": 2,
+        "connectionsToPrior": 3
+      },
+      {
+        "module": 10,
+        "out": 2,
+        "in": 2,
+        "connectionsToPrior": 2
+      },
+      {
+        "module": 11,
+        "out": 2,
+        "in": 2,
+        "connectionsToPrior": 3
+      },
+      {
+        "module": 12,
+        "out": 2,
+        "in": 2,
+        "connectionsToPrior": 4
+      }
+    ],
+    "note": "Graph only; modInsercao selects a single connection per step, so multi-connection animation and physical pocket remain unproven."
+  }
+}

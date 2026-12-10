@@ -1,0 +1,5 @@
+const c=require('./v04_inspect.cjs'),fs=require('fs'),P=c.popup180,results={};
+const angles=[1,15,30,45,60,75,90,105,120,135,150,165,180];
+const d=(a,b)=>Math.hypot(...a.map((x,i)=>x-b[i]));
+for(const id of ['castelo_grande','giro_caixa']){const pieces=P.MODELOS[id].p(),ref=P.poligonos3D(pieces,180).polis;let boundary=0,diagonals=0,bad=0,max=0,zero=0,shapeMismatch=0;
+for(const theta of angles){let polys=P.poligonos3D(pieces,theta).polis;if(polys.length!==ref.length){shapeMismatch++;continue;}for(let i=0;i<ref.length;i++){const a=ref[i],b=polys[i];if(a.id!==b.id||a.pts.length!==b.pts.length){shapeMismatch++;continue;}for(let j=0;j<a.pts.length;j++)for(let k=j+1;k<a.pts.length;k++){let r=d(a.pts[j],a.pts[k]),s=d(b.pts[j],b.pts[k]);if(r<1e-8){zero++;continue;}let v=Math.abs(s/r-1);max=Math.max(max,v);if(v>1e-5)bad++;if(k===j+1||j===0&&k===a.pts.length-1)boundary++;else diagonals++;}}}results[id]={angles,boundary,diagonals,bad,max,zero,shapeMismatch};}fs.writeFileSync(process.argv[2],JSON.stringify(results,null,2));console.log(results);

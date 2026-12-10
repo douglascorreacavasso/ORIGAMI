@@ -1,0 +1,453 @@
+{
+  "torre_torcao": {
+    "samples": 398,
+    "bad": 48,
+    "max": 0.1368812840574971,
+    "worst": [
+      14,
+      0.25,
+      8,
+      1
+    ]
+  },
+  "caixa_torcao": {
+    "samples": 451,
+    "bad": 32,
+    "max": 0.21267812518166496,
+    "worst": [
+      13,
+      0,
+      8,
+      1
+    ]
+  },
+  "tigela": {
+    "samples": 1040,
+    "bad": 112,
+    "max": 0.6481378424743636,
+    "worst": [
+      11,
+      0.75,
+      6,
+      3
+    ]
+  },
+  "sonobe_listrado": {
+    "samples": 875,
+    "bad": 0,
+    "max": 3.9968028886505635e-15,
+    "worst": [
+      11,
+      0,
+      8,
+      1
+    ]
+  },
+  "veleiro": {
+    "samples": 110,
+    "bad": 0,
+    "max": 1.3322676295501878e-15,
+    "worst": [
+      3,
+      0,
+      6,
+      1
+    ]
+  },
+  "balao": {
+    "samples": 1480,
+    "bad": 78,
+    "max": 0.41999999999999993,
+    "worst": [
+      21,
+      1,
+      0,
+      1
+    ]
+  },
+  "junino": {
+    "samples": 620,
+    "bad": 0,
+    "max": 3.219646771412954e-15,
+    "worst": [
+      5,
+      0,
+      0,
+      4
+    ]
+  },
+  "barquinho": {
+    "samples": 2177,
+    "bad": 675,
+    "max": 0.5912980780792336,
+    "worst": [
+      21,
+      0.25,
+      2112,
+      1
+    ]
+  },
+  "comecome": {
+    "samples": 675,
+    "bad": 0,
+    "max": 7.771561172376096e-16,
+    "worst": [
+      9,
+      0,
+      9,
+      1
+    ]
+  },
+  "chapeu": {
+    "samples": 530,
+    "bad": 0,
+    "max": 1.2212453270876722e-15,
+    "worst": [
+      6,
+      1,
+      8,
+      1
+    ]
+  },
+  "sanfona": {
+    "samples": 430,
+    "bad": 0,
+    "max": 8.881784197001252e-16,
+    "worst": [
+      1,
+      0,
+      1,
+      1
+    ]
+  },
+  "bomba": {
+    "samples": 100,
+    "bad": 0,
+    "max": 2.4805890674883813e-09,
+    "worst": [
+      5,
+      0.25,
+      7,
+      1
+    ]
+  },
+  "prelim": {
+    "samples": 100,
+    "bad": 0,
+    "max": 1.0069167721837857e-10,
+    "worst": [
+      5,
+      0.75,
+      7,
+      1
+    ]
+  },
+  "prelim_esmagada": {
+    "samples": 130,
+    "bad": 0,
+    "max": 8.881784197001252e-16,
+    "worst": [
+      3,
+      0.75,
+      4,
+      1
+    ]
+  },
+  "pipa": {
+    "samples": 45,
+    "bad": 0,
+    "max": 3.3306690738754696e-16,
+    "worst": [
+      1,
+      0.25,
+      1,
+      1
+    ]
+  },
+  "passaro": {
+    "samples": 290,
+    "bad": 0,
+    "max": 1.0069167721837857e-10,
+    "worst": [
+      5,
+      0.75,
+      7,
+      1
+    ]
+  },
+  "tsuru": {
+    "samples": 1265,
+    "bad": 0,
+    "max": 1.0069167721837857e-10,
+    "worst": [
+      5,
+      0.75,
+      7,
+      1
+    ]
+  },
+  "dobra_natal_arvore": {
+    "samples": 385,
+    "bad": 0,
+    "max": 9.880984919163893e-15,
+    "worst": [
+      6,
+      1,
+      7,
+      3
+    ]
+  },
+  "dobra_natal_gorro": {
+    "samples": 240,
+    "bad": 0,
+    "max": 3.774758283725532e-15,
+    "worst": [
+      6,
+      0,
+      0,
+      4
+    ]
+  },
+  "dobra_natal_papai": {
+    "samples": 390,
+    "bad": 0,
+    "max": 3.1086244689504383e-15,
+    "worst": [
+      5,
+      0,
+      0,
+      4
+    ]
+  },
+  "dobra_natal_sino": {
+    "samples": 400,
+    "bad": 0,
+    "max": 2.1871393585115584e-14,
+    "worst": [
+      6,
+      0,
+      7,
+      1
+    ]
+  },
+  "dobra_natal_envelope": {
+    "samples": 345,
+    "bad": 0,
+    "max": 2.6645352591003757e-15,
+    "worst": [
+      6,
+      1,
+      3,
+      3
+    ]
+  },
+  "dobra_natal_bota": {
+    "samples": 200,
+    "bad": 0,
+    "max": 4.884981308350689e-15,
+    "worst": [
+      4,
+      0,
+      2,
+      2
+    ]
+  },
+  "dobra_natal_rena": {
+    "samples": 385,
+    "bad": 0,
+    "max": 1.929567616798522e-13,
+    "worst": [
+      7,
+      0,
+      0,
+      4
+    ]
+  },
+  "dobra_natal_casinha": {
+    "samples": 150,
+    "bad": 0,
+    "max": 1.5543122344752192e-15,
+    "worst": [
+      4,
+      0,
+      0,
+      3
+    ]
+  },
+  "dobra_natal_vela": {
+    "samples": 255,
+    "bad": 0,
+    "max": 1.887379141862766e-15,
+    "worst": [
+      6,
+      0,
+      8,
+      2
+    ]
+  },
+  "dobra_natal_estrela": {
+    "samples": 435,
+    "bad": 0,
+    "max": 1.1102230246251565e-15,
+    "worst": [
+      7,
+      1,
+      5,
+      1
+    ]
+  },
+  "dobra_ano_chapeu": {
+    "samples": 405,
+    "bad": 0,
+    "max": 1.4432899320127035e-14,
+    "worst": [
+      7,
+      0,
+      10,
+      2
+    ]
+  },
+  "dobra_ano_coracao": {
+    "samples": 825,
+    "bad": 0,
+    "max": 1.3655743202889425e-14,
+    "worst": [
+      12,
+      0,
+      8,
+      4
+    ]
+  },
+  "dobra_ano_taca": {
+    "samples": 280,
+    "bad": 0,
+    "max": 6.8833827526759706e-15,
+    "worst": [
+      5,
+      0,
+      0,
+      4
+    ]
+  },
+  "dobra_ano_cristal": {
+    "samples": 415,
+    "bad": 0,
+    "max": 2.9976021664879227e-15,
+    "worst": [
+      9,
+      1,
+      13,
+      1
+    ]
+  },
+  "dobra_ano_relogio": {
+    "samples": 435,
+    "bad": 0,
+    "max": 6.661338147750939e-16,
+    "worst": [
+      10,
+      0,
+      4,
+      2
+    ]
+  },
+  "dobra_ano_envelope_sorte": {
+    "samples": 460,
+    "bad": 0,
+    "max": 3.774758283725532e-15,
+    "worst": [
+      7,
+      0,
+      8,
+      3
+    ]
+  },
+  "dobra_ano_garrafa": {
+    "samples": 310,
+    "bad": 0,
+    "max": 3.552713678800501e-15,
+    "worst": [
+      4,
+      0,
+      2,
+      3
+    ]
+  },
+  "dobra_ano_leque": {
+    "samples": 430,
+    "bad": 0,
+    "max": 8.881784197001252e-16,
+    "worst": [
+      1,
+      0,
+      1,
+      1
+    ]
+  },
+  "dobra_ano_balao": {
+    "samples": 240,
+    "bad": 0,
+    "max": 2.220446049250313e-15,
+    "worst": [
+      6,
+      0,
+      0,
+      2
+    ]
+  },
+  "dobra_ano_moeda": {
+    "samples": 610,
+    "bad": 0,
+    "max": 1.0880185641326534e-14,
+    "worst": [
+      9,
+      0,
+      11,
+      1
+    ]
+  },
+  "v04_livro": {
+    "samples": 20,
+    "bad": 0,
+    "max": 1.1102230246251565e-16,
+    "worst": [
+      1,
+      0.25,
+      1,
+      1
+    ]
+  },
+  "v04_portas": {
+    "samples": 70,
+    "bad": 0,
+    "max": 4.440892098500626e-16,
+    "worst": [
+      3,
+      0,
+      2,
+      1
+    ]
+  },
+  "v04_blintz": {
+    "samples": 105,
+    "bad": 0,
+    "max": 4.440892098500626e-16,
+    "worst": [
+      1,
+      1,
+      1,
+      1
+    ]
+  },
+  "v04_carteira": {
+    "samples": 70,
+    "bad": 0,
+    "max": 2.220446049250313e-16,
+    "worst": [
+      1,
+      0.25,
+      1,
+      1
+    ]
+  }
+}

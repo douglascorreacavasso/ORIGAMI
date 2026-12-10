@@ -22,10 +22,11 @@
 "use strict";
 var EPS=1e-9,SOBE_K=typeof DOBRA_SOBE_K!=="undefined"?DOBRA_SOBE_K:1; // 19/11: subir para a altura final mais cedo (antes de encostar no resto do papel)
 function lado(p,a,d){return (p[0]-a[0])*d[1]-(p[1]-a[1])*d[0];}
-function refletir(p,a,d){var t=((p[0]-a[0])*d[0]+(p[1]-a[1])*d[1])/(d[0]*d[0]+d[1]*d[1]);var q=[a[0]+t*d[0],a[1]+t*d[1]];return [2*q[0]-p[0],2*q[1]-p[1]];}
+function eixoUnitario(d){var l=Math.hypot(d[0],d[1]);if(!Number.isFinite(l)||l===0)throw new RangeError("Eixo de dobra inválido: direção nula ou não finita");return [d[0]/l,d[1]/l];}
+function refletir(p,a,d){d=eixoUnitario(d);var t=(p[0]-a[0])*d[0]+(p[1]-a[1])*d[1];var q=[a[0]+t*d[0],a[1]+t*d[1]];return [2*q[0]-p[0],2*q[1]-p[1]];}
 function mix(p,q,t){var r=[];for(var i=0;i<p.length;i++)r.push(p[i]+t*(q[i]-p[i]));return r;}
 // corta um polígono por uma reta; i0 = índice da coordenada usada (0 = dobrado, 2 = papel aberto)
-function cortarEm(poli,a,d,i0){var A=[],B=[],n=poli.length;
+function cortarEm(poli,a,d,i0){d=eixoUnitario(d);var A=[],B=[],n=poli.length;
     for(var i=0;i<n;i++){var p=poli[i],q=poli[(i+1)%n],lp=lado([p[i0],p[i0+1]],a,d),lq=lado([q[i0],q[i0+1]],a,d);
         if(lp>=-EPS)A.push(p); if(lp<=EPS)B.push(p);
         if((lp>EPS&&lq<-EPS)||(lp<-EPS&&lq>EPS)){var x=mix(p,q,lp/(lp-lq));A.push(x);B.push(x);}}
@@ -40,11 +41,11 @@ function faixaC(faces){var a=1e9,b=-1e9;faces.forEach(function(f){if(f.c<a)a=f.c
 function centro(p){var x=0,y=0;p.forEach(function(v){x+=v[0];y+=v[1];});return [x/p.length,y/p.length];}
 // recorta pelo polígono convexo (em xy se i0 = 0, no papel aberto se i0 = 2)
 function recortar(p,poli,i0){var ccw=areaEm(poli.map(function(q){return [q[0],q[1]];}),0)>0,out=p;
-    for(var i=0;i<poli.length&&out;i++){var a=poli[i],b=poli[(i+1)%poli.length],d=[b[0]-a[0],b[1]-a[1]],c=cortarEm(out,a,d,i0);out=ccw?c[1]:c[0];}
+    for(var i=0;i<poli.length&&out;i++){var a=poli[i],b=poli[(i+1)%poli.length],d=[b[0]-a[0],b[1]-a[1]];if(d[0]===0&&d[1]===0)continue;var c=cortarEm(out,a,d,i0);out=ccw?c[1]:c[0];}
     return out;}
 function resolver(s){
-    if(s.leva){var A=s.leva[0],B=s.leva[1],m=[(A[0]+B[0])/2,(A[1]+B[1])/2];return {a:m,d:[-(B[1]-A[1]),B[0]-A[0]],mover:A};}
-    return {a:s.p,d:[s.q[0]-s.p[0],s.q[1]-s.p[1]],mover:s.mover};
+    if(s.leva){var A=s.leva[0],B=s.leva[1],m=[(A[0]+B[0])/2,(A[1]+B[1])/2];return {a:m,d:eixoUnitario([-(B[1]-A[1]),B[0]-A[0]]),mover:A};}
+    return {a:s.p,d:eixoUnitario([s.q[0]-s.p[0],s.q[1]-s.p[1]]),mover:s.mover};
 }
 function escolhida(f,s,meio){
     if(s._sel&&!s._sel(f))return false; // 19/11: seleção por origem no papel aberto (dobras compostas)
@@ -510,11 +511,13 @@ function colapsoVertice(faces,s,u,gap){var G=s.grupos;if(!G||!G.length||G.some(f
         C=cacheV[key]={raios:raios,setor:setor,Q:Q,N:N,erro:erro,sinal:sinal};}
     if(C.erro>.02)return null; /* não achou caminho rígido: fica a animação antiga */
     var w=u*u*(3-2*u),x=w*C.N,k0=Math.min(C.N-1,Math.floor(x)),fr=x-k0,R=C.Q[k0].map(function(v,k){var b=C.Q[k0+1][k];return n3([v[0]+(b[0]-v[0])*fr,v[1]+(b[1]-v[1])*fr,v[2]+(b[2]-v[2])*fr]);}),fc=faixaC(faces),out=[];
+    // V04: interpolation of rays must satisfy sector angles too. Project the shared rays, not separate triangles.
+    if(u>0&&u<1){for(var it4=0;it4<512;it4++){var err4=0;for(var k4=0;k4<C.setor.length;k4++){var S4=C.setor[it4%2?C.setor.length-1-k4:k4],a4=R[S4.i],b4=R[S4.j],d4=Math.max(-1,Math.min(1,a4[0]*b4[0]+a4[1]*b4[1]+a4[2]*b4[2])),ang4=Math.acos(d4),rest4=Math.abs(Math.atan2(Math.sin(C.raios[S4.i].a-C.raios[S4.j].a),Math.cos(C.raios[S4.i].a-C.raios[S4.j].a))),dif4=(ang4-rest4)/2;err4=Math.max(err4,Math.abs(dif4));if(Math.abs(dif4)<1e-12)continue;var axis4=cruz(a4,b4),ln4=Math.hypot.apply(null,axis4);if(ln4<1e-12)continue;axis4=axis4.map(function(v){return v/ln4;});R[S4.i]=rodar(a4,axis4,dif4);R[S4.j]=rodar(b4,axis4,-dif4);}if(err4<1e-10)break;}}
     var O3=[O[0]+(O2[0]-O[0])*w,O[1]+(O2[1]-O[1])*w,0];
     var FIN=remapear(faces,s,0,false),A0=alturas(faces),A1=alturas(FIN); /* ALTURA LOCAL (23/11): da altura de antes à do estado final */
     C.setor.forEach(function(S){var g=S.g,P3=[O3,[O3[0]+R[S.i][0]*C.raios[S.i].L,O3[1]+R[S.i][1]*C.raios[S.i].L,R[S.i][2]*C.raios[S.i].L],[O3[0]+R[S.j][0]*C.raios[S.j].L,O3[1]+R[S.j][1]*C.raios[S.j].L,R[S.j][2]*C.raios[S.j].L]];
         faces.forEach(function(f,fi){var pp=recortar(f.p,g.poli||g.r,0);if(!pp||area(pp)<1e-10)return;var ko=origemIdx(FIN,{p:pp}),h0=A0[fi],c1=ko<0?g.c+(f.c-fc[0])*.001:A1[ko];
-            out.push({pts:pp.map(function(v){var q=aplicarAfim(g.r,P3,[v[0],v[1]]);q[2]+=(h0*(1-w)+c1*w)*gap;q.push(v[2],v[3]);return q;}),virada:S.flip&&w>.5?!f.virada:f.virada});});});
+            out.push({pts:pp.map(function(v){var q=aplicarAfim(g.r,P3,[v[0],v[1]]);q[2]+=(h0*(1-w)+c1*w)*gap;q.push(v[2],v[3]);return q;}),virada:f.virada});});});
     return out;}
 // Colapso do chapéu (abrir e achatar no outro sentido), refeito 10/11 depois da bronca do Douglas ("deformou tudo, o papel não sabe
 // para onde cada ponta vai"). Os 4 pedaços (frente-esquerda, frente-direita, trás-esquerda, trás-direita) são triângulos presos na
@@ -537,7 +540,7 @@ function colapsoRombo(faces,s,u,gap){var R=s.rombo,ap=R.ap,w=u*u*(3-2*u),fc=faix
             r0=[[R.ap[0],R.ap[1]],[R.mid[0],R.mid[1]],bordaE?[R.ce[0],R.ce[1]]:[R.cd[0],R.cd[1]]],n0=base2(r0[0],r0[1],r0[2]).det>0?1:-1;
         faces.forEach(function(f,fi){var frente=f.c>lim;if(frenteG!==frente)return;var pp=recortar(f.p,g.poli||g.r,0);if(!pp||area(pp)<1e-10)return;
             var d=frente?f.c-lim:lim-f.c,ko=origemIdx(FIN,{p:pp}),c1=ko<0?(topo?d:-d):A1[ko],c0=A0[fi];
-            out.push({pts:pp.map(function(v){var Q=aplicarAfim(r0,P3,[v[0],v[1]]),o0=c0*gap*n0,o1=c1*gap;return [Q[0]+nrm[0]*o0*(1-w),Q[1]+nrm[1]*o0*(1-w),Q[2]+nrm[2]*o0*(1-w)+o1*w,v[2],v[3]];}),virada:flip&&w>.5?!f.virada:f.virada});});});
+            out.push({pts:pp.map(function(v){var Q=aplicarAfim(r0,P3,[v[0],v[1]]),o0=c0*gap*n0,o1=c1*gap;return [Q[0]+nrm[0]*o0*(1-w),Q[1]+nrm[1]*o0*(1-w),Q[2]+nrm[2]*o0*(1-w)+o1*w,v[2],v[3]];}),virada:f.virada});});});
     return out;}
 // cada ponto leva junto a sua posição no papel aberto (u, v): [x, y, z, u, v] — é o que permite medir se o papel estica (10/11)
 // ===================== ALTURA LOCAL DAS CAMADAS (Claude, 23/11/2026 — defeito "pedaço cortado" apontado pelo doug) =====================
@@ -739,7 +742,7 @@ function quadroCru(faces,s,idx,u,gap,base){var t=tipoPasso(s),out=[];gap=gap||.0
         // DOBRADIÇA ELÁSTICA (12/11, pedido do Douglas: "dobra como se fosse uma borracha, não separa"): perto da linha da dobra o papel
         // não quebra num canto; ele faz uma curva (arco de raio R) que liga a parte parada à parte que gira. R é maior para as camadas de
         // fora da pilha (elas dão a volta por fora das de dentro) e vai a zero no começo e no fim (o papel termina dobrado rente).
-        var ELA=fin&&(typeof DOBRA_ELASTICA==="undefined"||DOBRA_ELASTICA); /* desligada por padrão: a 1ª versão (12/11) piorou o gabarito; ver memória */
+        var ELA=fin&&typeof DOBRA_ELASTICA!=="undefined"&&DOBRA_ELASTICA===true; /* desligada por padrão: a 1ª versão (12/11) piorou o gabarito; ver memória */
         if(ELA){/* 2ª versão (12/11): raio pequeno e igual para a pilha, que cresce até o meio do movimento e volta a zero no fim
             (o fim encaixa igual ao motor sem curva); dentro da curva cada ponto gira só o ângulo dele (a0/R), fora gira o ângulo todo. */
             var R=gap*(typeof DOBRA_RAIO==="undefined"?.6:DOBRA_RAIO)*Math.sin(th2);if(R<gap*.5)R=0;var Larc=R*th2,NS=typeof DOBRA_FATIAS==="undefined"?Math.max(4,Math.ceil(th2/.12)):DOBRA_FATIAS,pecas=[f.p];

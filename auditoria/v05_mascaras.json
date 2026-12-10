@@ -1,0 +1,2236 @@
+[
+  {
+    "id": "001-v1",
+    "vertices": 54,
+    "faces": 50,
+    "bad": 0,
+    "degenerate": 0,
+    "duplicates": 0,
+    "nonManifold": 0,
+    "orientation": 0,
+    "boundaryLoops": [
+      {
+        "vertices": 30,
+        "closed": true
+      },
+      {
+        "vertices": 4,
+        "closed": true
+      },
+      {
+        "vertices": 4,
+        "closed": true
+      },
+      {
+        "vertices": 4,
+        "closed": true
+      },
+      {
+        "vertices": 4,
+        "closed": true
+      },
+      {
+        "vertices": 8,
+        "closed": true
+      }
+    ],
+    "ok": true
+  },
+  {
+    "id": "001-v2",
+    "vertices": 293,
+    "faces": 492,
+    "bad": 0,
+    "degenerate": 0,
+    "duplicates": 0,
+    "nonManifold": 0,
+    "orientation": 0,
+    "boundaryLoops": [
+      {
+        "vertices": 60,
+        "closed": true
+      },
+      {
+        "vertices": 8,
+        "closed": true
+      },
+      {
+        "vertices": 8,
+        "closed": true
+      },
+      {
+        "vertices": 3,
+        "closed": true
+      },
+      {
+        "vertices": 3,
+        "closed": true
+      },
+      {
+        "vertices": 8,
+        "closed": true
+      }
+    ],
+    "ok": true
+  },
+  {
+    "id": "001-v3",
+    "vertices": 979,
+    "faces": 1788,
+    "bad": 0,
+    "degenerate": 0,
+    "duplicates": 0,
+    "nonManifold": 0,
+    "orientation": 0,
+    "boundaryLoops": [
+      {
+        "vertices": 120,
+        "closed": true
+      },
+      {
+        "vertices": 16,
+        "closed": true
+      },
+      {
+        "vertices": 16,
+        "closed": true
+      },
+      {
+        "vertices": 3,
+        "closed": true
+      },
+      {
+        "vertices": 3,
+        "closed": true
+      },
+      {
+        "vertices": 8,
+        "closed": true
+      }
+    ],
+    "ok": true
+  },
+  {
+    "id": "001-v4",
+    "vertices": 1763,
+    "faces": 3356,
+    "bad": 0,
+    "degenerate": 0,
+    "duplicates": 0,
+    "nonManifold": 0,
+    "orientation": 0,
+    "boundaryLoops": [
+      {
+        "vertices": 16,
+        "closed": true
+      },
+      {
+        "vertices": 16,
+        "closed": true
+      },
+      {
+        "vertices": 120,
+        "closed": true
+      },
+      {
+        "vertices": 3,
+        "closed": true
+      },
+      {
+        "vertices": 3,
+        "closed": true
+      },
+      {
+        "vertices": 8,
+        "closed": true
+      }
+    ],
+    "ok": true
+  },
+  {
+    "id": "001-v5",
+    "vertices": 1975,
+    "faces": 3836,
+    "bad": 0,
+    "degenerate": 0,
+    "duplicates": 0,
+    "nonManifold": 0,
+    "orientation": 0,
+    "boundaryLoops": [
+      {
+        "vertices": 16,
+        "closed": true
+      },
+      {
+        "vertices": 16,
+        "closed": true
+      },
+      {
+        "vertices": 64,
+        "closed": true
+      },
+      {
+        "vertices": 3,
+        "closed": true
+      },
+      {
+        "vertices": 3,
+        "closed": true
+      },
+      {
+        "vertices": 8,
+        "closed": true
+      }
+    ],
+    "ok": true
+  },
+  {
+    "id": "004-v1",
+    "vertices": 94,
+    "faces": 86,
+    "bad": 0,
+    "degenerate": 0,
+    "duplicates": 0,
+    "nonManifold": 0,
+    "orientation": 0,
+    "boundaryLoops": [
+      {
+        "vertices": 30,
+        "closed": true
+      },
+      {
+        "vertices": 4,
+        "closed": true
+      },
+      {
+        "vertices": 4,
+        "closed": true
+      },
+      {
+        "vertices": 21,
+        "closed": true
+      },
+      {
+        "vertices": 21,
+        "closed": true
+      },
+      {
+        "vertices": 8,
+        "closed": true
+      },
+      {
+        "vertices": 3,
+        "closed": true
+      },
+      {
+        "vertices": 3,
+        "closed": true
+      }
+    ],
+    "ok": true
+  },
+  {
+    "id": "004-v2",
+    "vertices": 307,
+    "faces": 504,
+    "bad": 0,
+    "degenerate": 0,
+    "duplicates": 0,
+    "nonManifold": 0,
+    "orientation": 0,
+    "boundaryLoops": [
+      {
+        "vertices": 60,
+        "closed": true
+      },
+      {
+        "vertices": 8,
+        "closed": true
+      },
+      {
+        "vertices": 8,
+        "closed": true
+      },
+      {
+        "vertices": 6,
+        "closed": true
+      },
+      {
+        "vertices": 6,
+        "closed": true
+      },
+      {
+        "vertices": 8,
+        "closed": true
+      },
+      {
+        "vertices": 3,
+        "closed": true
+      },
+      {
+        "vertices": 3,
+        "closed": true
+      }
+    ],
+    "ok": true
+  },
+  {
+    "id": "004-v3",
+    "vertices": 993,
+    "faces": 1800,
+    "bad": 0,
+    "degenerate": 0,
+    "duplicates": 0,
+    "nonManifold": 0,
+    "orientation": 0,
+    "boundaryLoops": [
+      {
+        "vertices": 120,
+        "closed": true
+      },
+      {
+        "vertices": 16,
+        "closed": true
+      },
+      {
+        "vertices": 16,
+        "closed": true
+      },
+      {
+        "vertices": 6,
+        "closed": true
+      },
+      {
+        "vertices": 6,
+        "closed": true
+      },
+      {
+        "vertices": 8,
+        "closed": true
+      },
+      {
+        "vertices": 3,
+        "closed": true
+      },
+      {
+        "vertices": 3,
+        "closed": true
+      }
+    ],
+    "ok": true
+  },
+  {
+    "id": "004-v4",
+    "vertices": 1777,
+    "faces": 3368,
+    "bad": 0,
+    "degenerate": 0,
+    "duplicates": 0,
+    "nonManifold": 0,
+    "orientation": 0,
+    "boundaryLoops": [
+      {
+        "vertices": 16,
+        "closed": true
+      },
+      {
+        "vertices": 16,
+        "closed": true
+      },
+      {
+        "vertices": 120,
+        "closed": true
+      },
+      {
+        "vertices": 6,
+        "closed": true
+      },
+      {
+        "vertices": 6,
+        "closed": true
+      },
+      {
+        "vertices": 8,
+        "closed": true
+      },
+      {
+        "vertices": 3,
+        "closed": true
+      },
+      {
+        "vertices": 3,
+        "closed": true
+      }
+    ],
+    "ok": true
+  },
+  {
+    "id": "004-v5",
+    "vertices": 1989,
+    "faces": 3848,
+    "bad": 0,
+    "degenerate": 0,
+    "duplicates": 0,
+    "nonManifold": 0,
+    "orientation": 0,
+    "boundaryLoops": [
+      {
+        "vertices": 16,
+        "closed": true
+      },
+      {
+        "vertices": 16,
+        "closed": true
+      },
+      {
+        "vertices": 64,
+        "closed": true
+      },
+      {
+        "vertices": 6,
+        "closed": true
+      },
+      {
+        "vertices": 6,
+        "closed": true
+      },
+      {
+        "vertices": 8,
+        "closed": true
+      },
+      {
+        "vertices": 3,
+        "closed": true
+      },
+      {
+        "vertices": 3,
+        "closed": true
+      }
+    ],
+    "ok": true
+  },
+  {
+    "id": "021-v1",
+    "vertices": 54,
+    "faces": 50,
+    "bad": 0,
+    "degenerate": 0,
+    "duplicates": 0,
+    "nonManifold": 0,
+    "orientation": 0,
+    "boundaryLoops": [
+      {
+        "vertices": 30,
+        "closed": true
+      },
+      {
+        "vertices": 4,
+        "closed": true
+      },
+      {
+        "vertices": 4,
+        "closed": true
+      },
+      {
+        "vertices": 4,
+        "closed": true
+      },
+      {
+        "vertices": 4,
+        "closed": true
+      },
+      {
+        "vertices": 8,
+        "closed": true
+      }
+    ],
+    "ok": true
+  },
+  {
+    "id": "021-v2",
+    "vertices": 293,
+    "faces": 492,
+    "bad": 0,
+    "degenerate": 0,
+    "duplicates": 0,
+    "nonManifold": 0,
+    "orientation": 0,
+    "boundaryLoops": [
+      {
+        "vertices": 60,
+        "closed": true
+      },
+      {
+        "vertices": 8,
+        "closed": true
+      },
+      {
+        "vertices": 8,
+        "closed": true
+      },
+      {
+        "vertices": 3,
+        "closed": true
+      },
+      {
+        "vertices": 3,
+        "closed": true
+      },
+      {
+        "vertices": 8,
+        "closed": true
+      }
+    ],
+    "ok": true
+  },
+  {
+    "id": "021-v3",
+    "vertices": 979,
+    "faces": 1788,
+    "bad": 0,
+    "degenerate": 0,
+    "duplicates": 0,
+    "nonManifold": 0,
+    "orientation": 0,
+    "boundaryLoops": [
+      {
+        "vertices": 120,
+        "closed": true
+      },
+      {
+        "vertices": 16,
+        "closed": true
+      },
+      {
+        "vertices": 16,
+        "closed": true
+      },
+      {
+        "vertices": 3,
+        "closed": true
+      },
+      {
+        "vertices": 3,
+        "closed": true
+      },
+      {
+        "vertices": 8,
+        "closed": true
+      }
+    ],
+    "ok": true
+  },
+  {
+    "id": "021-v4",
+    "vertices": 1763,
+    "faces": 3356,
+    "bad": 0,
+    "degenerate": 0,
+    "duplicates": 0,
+    "nonManifold": 0,
+    "orientation": 0,
+    "boundaryLoops": [
+      {
+        "vertices": 16,
+        "closed": true
+      },
+      {
+        "vertices": 16,
+        "closed": true
+      },
+      {
+        "vertices": 120,
+        "closed": true
+      },
+      {
+        "vertices": 3,
+        "closed": true
+      },
+      {
+        "vertices": 3,
+        "closed": true
+      },
+      {
+        "vertices": 8,
+        "closed": true
+      }
+    ],
+    "ok": true
+  },
+  {
+    "id": "021-v5",
+    "vertices": 1975,
+    "faces": 3836,
+    "bad": 0,
+    "degenerate": 0,
+    "duplicates": 0,
+    "nonManifold": 0,
+    "orientation": 0,
+    "boundaryLoops": [
+      {
+        "vertices": 16,
+        "closed": true
+      },
+      {
+        "vertices": 16,
+        "closed": true
+      },
+      {
+        "vertices": 64,
+        "closed": true
+      },
+      {
+        "vertices": 3,
+        "closed": true
+      },
+      {
+        "vertices": 3,
+        "closed": true
+      },
+      {
+        "vertices": 8,
+        "closed": true
+      }
+    ],
+    "ok": true
+  },
+  {
+    "id": "022-v1",
+    "vertices": 72,
+    "faces": 66,
+    "bad": 0,
+    "degenerate": 0,
+    "duplicates": 0,
+    "nonManifold": 0,
+    "orientation": 0,
+    "boundaryLoops": [
+      {
+        "vertices": 30,
+        "closed": true
+      },
+      {
+        "vertices": 4,
+        "closed": true
+      },
+      {
+        "vertices": 4,
+        "closed": true
+      },
+      {
+        "vertices": 4,
+        "closed": true
+      },
+      {
+        "vertices": 4,
+        "closed": true
+      },
+      {
+        "vertices": 8,
+        "closed": true
+      },
+      {
+        "vertices": 18,
+        "closed": true
+      }
+    ],
+    "ok": true
+  },
+  {
+    "id": "022-v2",
+    "vertices": 311,
+    "faces": 508,
+    "bad": 0,
+    "degenerate": 0,
+    "duplicates": 0,
+    "nonManifold": 0,
+    "orientation": 0,
+    "boundaryLoops": [
+      {
+        "vertices": 60,
+        "closed": true
+      },
+      {
+        "vertices": 8,
+        "closed": true
+      },
+      {
+        "vertices": 8,
+        "closed": true
+      },
+      {
+        "vertices": 3,
+        "closed": true
+      },
+      {
+        "vertices": 3,
+        "closed": true
+      },
+      {
+        "vertices": 8,
+        "closed": true
+      },
+      {
+        "vertices": 18,
+        "closed": true
+      }
+    ],
+    "ok": true
+  },
+  {
+    "id": "022-v3",
+    "vertices": 997,
+    "faces": 1804,
+    "bad": 0,
+    "degenerate": 0,
+    "duplicates": 0,
+    "nonManifold": 0,
+    "orientation": 0,
+    "boundaryLoops": [
+      {
+        "vertices": 120,
+        "closed": true
+      },
+      {
+        "vertices": 16,
+        "closed": true
+      },
+      {
+        "vertices": 16,
+        "closed": true
+      },
+      {
+        "vertices": 3,
+        "closed": true
+      },
+      {
+        "vertices": 3,
+        "closed": true
+      },
+      {
+        "vertices": 8,
+        "closed": true
+      },
+      {
+        "vertices": 18,
+        "closed": true
+      }
+    ],
+    "ok": true
+  },
+  {
+    "id": "022-v4",
+    "vertices": 1781,
+    "faces": 3372,
+    "bad": 0,
+    "degenerate": 0,
+    "duplicates": 0,
+    "nonManifold": 0,
+    "orientation": 0,
+    "boundaryLoops": [
+      {
+        "vertices": 16,
+        "closed": true
+      },
+      {
+        "vertices": 16,
+        "closed": true
+      },
+      {
+        "vertices": 120,
+        "closed": true
+      },
+      {
+        "vertices": 3,
+        "closed": true
+      },
+      {
+        "vertices": 3,
+        "closed": true
+      },
+      {
+        "vertices": 8,
+        "closed": true
+      },
+      {
+        "vertices": 18,
+        "closed": true
+      }
+    ],
+    "ok": true
+  },
+  {
+    "id": "022-v5",
+    "vertices": 1993,
+    "faces": 3852,
+    "bad": 0,
+    "degenerate": 0,
+    "duplicates": 0,
+    "nonManifold": 0,
+    "orientation": 0,
+    "boundaryLoops": [
+      {
+        "vertices": 16,
+        "closed": true
+      },
+      {
+        "vertices": 16,
+        "closed": true
+      },
+      {
+        "vertices": 64,
+        "closed": true
+      },
+      {
+        "vertices": 3,
+        "closed": true
+      },
+      {
+        "vertices": 3,
+        "closed": true
+      },
+      {
+        "vertices": 8,
+        "closed": true
+      },
+      {
+        "vertices": 18,
+        "closed": true
+      }
+    ],
+    "ok": true
+  },
+  {
+    "id": "023-v1",
+    "vertices": 88,
+    "faces": 84,
+    "bad": 0,
+    "degenerate": 0,
+    "duplicates": 0,
+    "nonManifold": 0,
+    "orientation": 0,
+    "boundaryLoops": [
+      {
+        "vertices": 30,
+        "closed": true
+      },
+      {
+        "vertices": 4,
+        "closed": true
+      },
+      {
+        "vertices": 4,
+        "closed": true
+      },
+      {
+        "vertices": 21,
+        "closed": true
+      },
+      {
+        "vertices": 21,
+        "closed": true
+      },
+      {
+        "vertices": 8,
+        "closed": true
+      }
+    ],
+    "ok": true
+  },
+  {
+    "id": "023-v2",
+    "vertices": 303,
+    "faces": 500,
+    "bad": 0,
+    "degenerate": 0,
+    "duplicates": 0,
+    "nonManifold": 0,
+    "orientation": 0,
+    "boundaryLoops": [
+      {
+        "vertices": 60,
+        "closed": true
+      },
+      {
+        "vertices": 8,
+        "closed": true
+      },
+      {
+        "vertices": 8,
+        "closed": true
+      },
+      {
+        "vertices": 9,
+        "closed": true
+      },
+      {
+        "vertices": 9,
+        "closed": true
+      },
+      {
+        "vertices": 8,
+        "closed": true
+      }
+    ],
+    "ok": true
+  },
+  {
+    "id": "023-v3",
+    "vertices": 989,
+    "faces": 1796,
+    "bad": 0,
+    "degenerate": 0,
+    "duplicates": 0,
+    "nonManifold": 0,
+    "orientation": 0,
+    "boundaryLoops": [
+      {
+        "vertices": 120,
+        "closed": true
+      },
+      {
+        "vertices": 16,
+        "closed": true
+      },
+      {
+        "vertices": 16,
+        "closed": true
+      },
+      {
+        "vertices": 9,
+        "closed": true
+      },
+      {
+        "vertices": 9,
+        "closed": true
+      },
+      {
+        "vertices": 8,
+        "closed": true
+      }
+    ],
+    "ok": true
+  },
+  {
+    "id": "023-v4",
+    "vertices": 1773,
+    "faces": 3364,
+    "bad": 0,
+    "degenerate": 0,
+    "duplicates": 0,
+    "nonManifold": 0,
+    "orientation": 0,
+    "boundaryLoops": [
+      {
+        "vertices": 16,
+        "closed": true
+      },
+      {
+        "vertices": 16,
+        "closed": true
+      },
+      {
+        "vertices": 120,
+        "closed": true
+      },
+      {
+        "vertices": 9,
+        "closed": true
+      },
+      {
+        "vertices": 9,
+        "closed": true
+      },
+      {
+        "vertices": 8,
+        "closed": true
+      }
+    ],
+    "ok": true
+  },
+  {
+    "id": "023-v5",
+    "vertices": 1985,
+    "faces": 3844,
+    "bad": 0,
+    "degenerate": 0,
+    "duplicates": 0,
+    "nonManifold": 0,
+    "orientation": 0,
+    "boundaryLoops": [
+      {
+        "vertices": 16,
+        "closed": true
+      },
+      {
+        "vertices": 16,
+        "closed": true
+      },
+      {
+        "vertices": 64,
+        "closed": true
+      },
+      {
+        "vertices": 9,
+        "closed": true
+      },
+      {
+        "vertices": 9,
+        "closed": true
+      },
+      {
+        "vertices": 8,
+        "closed": true
+      }
+    ],
+    "ok": true
+  },
+  {
+    "id": "024-v1",
+    "vertices": 128,
+    "faces": 104,
+    "bad": 0,
+    "degenerate": 0,
+    "duplicates": 0,
+    "nonManifold": 0,
+    "orientation": 0,
+    "boundaryLoops": [
+      {
+        "vertices": 30,
+        "closed": true
+      },
+      {
+        "vertices": 4,
+        "closed": true
+      },
+      {
+        "vertices": 4,
+        "closed": true
+      },
+      {
+        "vertices": 21,
+        "closed": true
+      },
+      {
+        "vertices": 21,
+        "closed": true
+      },
+      {
+        "vertices": 4,
+        "closed": true
+      },
+      {
+        "vertices": 4,
+        "closed": true
+      },
+      {
+        "vertices": 4,
+        "closed": true
+      },
+      {
+        "vertices": 4,
+        "closed": true
+      },
+      {
+        "vertices": 4,
+        "closed": true
+      },
+      {
+        "vertices": 4,
+        "closed": true
+      },
+      {
+        "vertices": 4,
+        "closed": true
+      },
+      {
+        "vertices": 4,
+        "closed": true
+      },
+      {
+        "vertices": 4,
+        "closed": true
+      },
+      {
+        "vertices": 4,
+        "closed": true
+      },
+      {
+        "vertices": 8,
+        "closed": true
+      }
+    ],
+    "ok": true
+  },
+  {
+    "id": "024-v2",
+    "vertices": 343,
+    "faces": 530,
+    "bad": 0,
+    "degenerate": 0,
+    "duplicates": 0,
+    "nonManifold": 0,
+    "orientation": 0,
+    "boundaryLoops": [
+      {
+        "vertices": 60,
+        "closed": true
+      },
+      {
+        "vertices": 8,
+        "closed": true
+      },
+      {
+        "vertices": 8,
+        "closed": true
+      },
+      {
+        "vertices": 9,
+        "closed": true
+      },
+      {
+        "vertices": 9,
+        "closed": true
+      },
+      {
+        "vertices": 3,
+        "closed": true
+      },
+      {
+        "vertices": 3,
+        "closed": true
+      },
+      {
+        "vertices": 3,
+        "closed": true
+      },
+      {
+        "vertices": 3,
+        "closed": true
+      },
+      {
+        "vertices": 3,
+        "closed": true
+      },
+      {
+        "vertices": 3,
+        "closed": true
+      },
+      {
+        "vertices": 3,
+        "closed": true
+      },
+      {
+        "vertices": 3,
+        "closed": true
+      },
+      {
+        "vertices": 3,
+        "closed": true
+      },
+      {
+        "vertices": 3,
+        "closed": true
+      },
+      {
+        "vertices": 8,
+        "closed": true
+      }
+    ],
+    "ok": true
+  },
+  {
+    "id": "024-v3",
+    "vertices": 1029,
+    "faces": 1826,
+    "bad": 0,
+    "degenerate": 0,
+    "duplicates": 0,
+    "nonManifold": 0,
+    "orientation": 0,
+    "boundaryLoops": [
+      {
+        "vertices": 120,
+        "closed": true
+      },
+      {
+        "vertices": 16,
+        "closed": true
+      },
+      {
+        "vertices": 16,
+        "closed": true
+      },
+      {
+        "vertices": 9,
+        "closed": true
+      },
+      {
+        "vertices": 9,
+        "closed": true
+      },
+      {
+        "vertices": 3,
+        "closed": true
+      },
+      {
+        "vertices": 3,
+        "closed": true
+      },
+      {
+        "vertices": 3,
+        "closed": true
+      },
+      {
+        "vertices": 3,
+        "closed": true
+      },
+      {
+        "vertices": 3,
+        "closed": true
+      },
+      {
+        "vertices": 3,
+        "closed": true
+      },
+      {
+        "vertices": 3,
+        "closed": true
+      },
+      {
+        "vertices": 3,
+        "closed": true
+      },
+      {
+        "vertices": 3,
+        "closed": true
+      },
+      {
+        "vertices": 3,
+        "closed": true
+      },
+      {
+        "vertices": 8,
+        "closed": true
+      }
+    ],
+    "ok": true
+  },
+  {
+    "id": "024-v4",
+    "vertices": 1813,
+    "faces": 3394,
+    "bad": 0,
+    "degenerate": 0,
+    "duplicates": 0,
+    "nonManifold": 0,
+    "orientation": 0,
+    "boundaryLoops": [
+      {
+        "vertices": 16,
+        "closed": true
+      },
+      {
+        "vertices": 16,
+        "closed": true
+      },
+      {
+        "vertices": 120,
+        "closed": true
+      },
+      {
+        "vertices": 9,
+        "closed": true
+      },
+      {
+        "vertices": 9,
+        "closed": true
+      },
+      {
+        "vertices": 3,
+        "closed": true
+      },
+      {
+        "vertices": 3,
+        "closed": true
+      },
+      {
+        "vertices": 3,
+        "closed": true
+      },
+      {
+        "vertices": 3,
+        "closed": true
+      },
+      {
+        "vertices": 3,
+        "closed": true
+      },
+      {
+        "vertices": 3,
+        "closed": true
+      },
+      {
+        "vertices": 3,
+        "closed": true
+      },
+      {
+        "vertices": 3,
+        "closed": true
+      },
+      {
+        "vertices": 3,
+        "closed": true
+      },
+      {
+        "vertices": 3,
+        "closed": true
+      },
+      {
+        "vertices": 8,
+        "closed": true
+      }
+    ],
+    "ok": true
+  },
+  {
+    "id": "024-v5",
+    "vertices": 2025,
+    "faces": 3874,
+    "bad": 0,
+    "degenerate": 0,
+    "duplicates": 0,
+    "nonManifold": 0,
+    "orientation": 0,
+    "boundaryLoops": [
+      {
+        "vertices": 16,
+        "closed": true
+      },
+      {
+        "vertices": 16,
+        "closed": true
+      },
+      {
+        "vertices": 64,
+        "closed": true
+      },
+      {
+        "vertices": 9,
+        "closed": true
+      },
+      {
+        "vertices": 9,
+        "closed": true
+      },
+      {
+        "vertices": 3,
+        "closed": true
+      },
+      {
+        "vertices": 3,
+        "closed": true
+      },
+      {
+        "vertices": 3,
+        "closed": true
+      },
+      {
+        "vertices": 3,
+        "closed": true
+      },
+      {
+        "vertices": 3,
+        "closed": true
+      },
+      {
+        "vertices": 3,
+        "closed": true
+      },
+      {
+        "vertices": 3,
+        "closed": true
+      },
+      {
+        "vertices": 3,
+        "closed": true
+      },
+      {
+        "vertices": 3,
+        "closed": true
+      },
+      {
+        "vertices": 3,
+        "closed": true
+      },
+      {
+        "vertices": 8,
+        "closed": true
+      }
+    ],
+    "ok": true
+  },
+  {
+    "id": "025-v1",
+    "vertices": 88,
+    "faces": 84,
+    "bad": 0,
+    "degenerate": 0,
+    "duplicates": 0,
+    "nonManifold": 0,
+    "orientation": 0,
+    "boundaryLoops": [
+      {
+        "vertices": 30,
+        "closed": true
+      },
+      {
+        "vertices": 4,
+        "closed": true
+      },
+      {
+        "vertices": 4,
+        "closed": true
+      },
+      {
+        "vertices": 21,
+        "closed": true
+      },
+      {
+        "vertices": 21,
+        "closed": true
+      },
+      {
+        "vertices": 8,
+        "closed": true
+      }
+    ],
+    "ok": true
+  },
+  {
+    "id": "025-v2",
+    "vertices": 303,
+    "faces": 500,
+    "bad": 0,
+    "degenerate": 0,
+    "duplicates": 0,
+    "nonManifold": 0,
+    "orientation": 0,
+    "boundaryLoops": [
+      {
+        "vertices": 60,
+        "closed": true
+      },
+      {
+        "vertices": 8,
+        "closed": true
+      },
+      {
+        "vertices": 8,
+        "closed": true
+      },
+      {
+        "vertices": 9,
+        "closed": true
+      },
+      {
+        "vertices": 9,
+        "closed": true
+      },
+      {
+        "vertices": 8,
+        "closed": true
+      }
+    ],
+    "ok": true
+  },
+  {
+    "id": "025-v3",
+    "vertices": 989,
+    "faces": 1796,
+    "bad": 0,
+    "degenerate": 0,
+    "duplicates": 0,
+    "nonManifold": 0,
+    "orientation": 0,
+    "boundaryLoops": [
+      {
+        "vertices": 120,
+        "closed": true
+      },
+      {
+        "vertices": 16,
+        "closed": true
+      },
+      {
+        "vertices": 16,
+        "closed": true
+      },
+      {
+        "vertices": 9,
+        "closed": true
+      },
+      {
+        "vertices": 9,
+        "closed": true
+      },
+      {
+        "vertices": 8,
+        "closed": true
+      }
+    ],
+    "ok": true
+  },
+  {
+    "id": "025-v4",
+    "vertices": 1773,
+    "faces": 3364,
+    "bad": 0,
+    "degenerate": 0,
+    "duplicates": 0,
+    "nonManifold": 0,
+    "orientation": 0,
+    "boundaryLoops": [
+      {
+        "vertices": 16,
+        "closed": true
+      },
+      {
+        "vertices": 16,
+        "closed": true
+      },
+      {
+        "vertices": 120,
+        "closed": true
+      },
+      {
+        "vertices": 9,
+        "closed": true
+      },
+      {
+        "vertices": 9,
+        "closed": true
+      },
+      {
+        "vertices": 8,
+        "closed": true
+      }
+    ],
+    "ok": true
+  },
+  {
+    "id": "025-v5",
+    "vertices": 1985,
+    "faces": 3844,
+    "bad": 0,
+    "degenerate": 0,
+    "duplicates": 0,
+    "nonManifold": 0,
+    "orientation": 0,
+    "boundaryLoops": [
+      {
+        "vertices": 16,
+        "closed": true
+      },
+      {
+        "vertices": 16,
+        "closed": true
+      },
+      {
+        "vertices": 64,
+        "closed": true
+      },
+      {
+        "vertices": 9,
+        "closed": true
+      },
+      {
+        "vertices": 9,
+        "closed": true
+      },
+      {
+        "vertices": 8,
+        "closed": true
+      }
+    ],
+    "ok": true
+  },
+  {
+    "id": "026-v1",
+    "vertices": 88,
+    "faces": 84,
+    "bad": 0,
+    "degenerate": 0,
+    "duplicates": 0,
+    "nonManifold": 0,
+    "orientation": 0,
+    "boundaryLoops": [
+      {
+        "vertices": 30,
+        "closed": true
+      },
+      {
+        "vertices": 4,
+        "closed": true
+      },
+      {
+        "vertices": 4,
+        "closed": true
+      },
+      {
+        "vertices": 21,
+        "closed": true
+      },
+      {
+        "vertices": 21,
+        "closed": true
+      },
+      {
+        "vertices": 8,
+        "closed": true
+      }
+    ],
+    "ok": true
+  },
+  {
+    "id": "026-v2",
+    "vertices": 303,
+    "faces": 500,
+    "bad": 0,
+    "degenerate": 0,
+    "duplicates": 0,
+    "nonManifold": 0,
+    "orientation": 0,
+    "boundaryLoops": [
+      {
+        "vertices": 60,
+        "closed": true
+      },
+      {
+        "vertices": 8,
+        "closed": true
+      },
+      {
+        "vertices": 8,
+        "closed": true
+      },
+      {
+        "vertices": 9,
+        "closed": true
+      },
+      {
+        "vertices": 9,
+        "closed": true
+      },
+      {
+        "vertices": 8,
+        "closed": true
+      }
+    ],
+    "ok": true
+  },
+  {
+    "id": "026-v3",
+    "vertices": 989,
+    "faces": 1796,
+    "bad": 0,
+    "degenerate": 0,
+    "duplicates": 0,
+    "nonManifold": 0,
+    "orientation": 0,
+    "boundaryLoops": [
+      {
+        "vertices": 120,
+        "closed": true
+      },
+      {
+        "vertices": 16,
+        "closed": true
+      },
+      {
+        "vertices": 16,
+        "closed": true
+      },
+      {
+        "vertices": 9,
+        "closed": true
+      },
+      {
+        "vertices": 9,
+        "closed": true
+      },
+      {
+        "vertices": 8,
+        "closed": true
+      }
+    ],
+    "ok": true
+  },
+  {
+    "id": "026-v4",
+    "vertices": 1773,
+    "faces": 3364,
+    "bad": 0,
+    "degenerate": 0,
+    "duplicates": 0,
+    "nonManifold": 0,
+    "orientation": 0,
+    "boundaryLoops": [
+      {
+        "vertices": 16,
+        "closed": true
+      },
+      {
+        "vertices": 16,
+        "closed": true
+      },
+      {
+        "vertices": 120,
+        "closed": true
+      },
+      {
+        "vertices": 9,
+        "closed": true
+      },
+      {
+        "vertices": 9,
+        "closed": true
+      },
+      {
+        "vertices": 8,
+        "closed": true
+      }
+    ],
+    "ok": true
+  },
+  {
+    "id": "026-v5",
+    "vertices": 1985,
+    "faces": 3844,
+    "bad": 0,
+    "degenerate": 0,
+    "duplicates": 0,
+    "nonManifold": 0,
+    "orientation": 0,
+    "boundaryLoops": [
+      {
+        "vertices": 16,
+        "closed": true
+      },
+      {
+        "vertices": 16,
+        "closed": true
+      },
+      {
+        "vertices": 64,
+        "closed": true
+      },
+      {
+        "vertices": 9,
+        "closed": true
+      },
+      {
+        "vertices": 9,
+        "closed": true
+      },
+      {
+        "vertices": 8,
+        "closed": true
+      }
+    ],
+    "ok": true
+  },
+  {
+    "id": "027-v1",
+    "vertices": 112,
+    "faces": 104,
+    "bad": 0,
+    "degenerate": 0,
+    "duplicates": 0,
+    "nonManifold": 0,
+    "orientation": 0,
+    "boundaryLoops": [
+      {
+        "vertices": 30,
+        "closed": true
+      },
+      {
+        "vertices": 4,
+        "closed": true
+      },
+      {
+        "vertices": 4,
+        "closed": true
+      },
+      {
+        "vertices": 12,
+        "closed": true
+      },
+      {
+        "vertices": 12,
+        "closed": true
+      },
+      {
+        "vertices": 21,
+        "closed": true
+      },
+      {
+        "vertices": 21,
+        "closed": true
+      },
+      {
+        "vertices": 8,
+        "closed": true
+      }
+    ],
+    "ok": true
+  },
+  {
+    "id": "027-v2",
+    "vertices": 361,
+    "faces": 590,
+    "bad": 0,
+    "degenerate": 0,
+    "duplicates": 0,
+    "nonManifold": 0,
+    "orientation": 0,
+    "boundaryLoops": [
+      {
+        "vertices": 60,
+        "closed": true
+      },
+      {
+        "vertices": 8,
+        "closed": true
+      },
+      {
+        "vertices": 8,
+        "closed": true
+      },
+      {
+        "vertices": 4,
+        "closed": true
+      },
+      {
+        "vertices": 3,
+        "closed": true
+      },
+      {
+        "vertices": 3,
+        "closed": true
+      },
+      {
+        "vertices": 4,
+        "closed": true
+      },
+      {
+        "vertices": 3,
+        "closed": true
+      },
+      {
+        "vertices": 3,
+        "closed": true
+      },
+      {
+        "vertices": 6,
+        "closed": true
+      },
+      {
+        "vertices": 6,
+        "closed": true
+      },
+      {
+        "vertices": 8,
+        "closed": true
+      }
+    ],
+    "ok": true
+  },
+  {
+    "id": "027-v3",
+    "vertices": 1055,
+    "faces": 1900,
+    "bad": 0,
+    "degenerate": 0,
+    "duplicates": 0,
+    "nonManifold": 0,
+    "orientation": 0,
+    "boundaryLoops": [
+      {
+        "vertices": 120,
+        "closed": true
+      },
+      {
+        "vertices": 16,
+        "closed": true
+      },
+      {
+        "vertices": 16,
+        "closed": true
+      },
+      {
+        "vertices": 5,
+        "closed": true
+      },
+      {
+        "vertices": 3,
+        "closed": true
+      },
+      {
+        "vertices": 3,
+        "closed": true
+      },
+      {
+        "vertices": 5,
+        "closed": true
+      },
+      {
+        "vertices": 3,
+        "closed": true
+      },
+      {
+        "vertices": 3,
+        "closed": true
+      },
+      {
+        "vertices": 6,
+        "closed": true
+      },
+      {
+        "vertices": 6,
+        "closed": true
+      },
+      {
+        "vertices": 8,
+        "closed": true
+      }
+    ],
+    "ok": true
+  },
+  {
+    "id": "027-v4",
+    "vertices": 1839,
+    "faces": 3468,
+    "bad": 0,
+    "degenerate": 0,
+    "duplicates": 0,
+    "nonManifold": 0,
+    "orientation": 0,
+    "boundaryLoops": [
+      {
+        "vertices": 16,
+        "closed": true
+      },
+      {
+        "vertices": 16,
+        "closed": true
+      },
+      {
+        "vertices": 120,
+        "closed": true
+      },
+      {
+        "vertices": 5,
+        "closed": true
+      },
+      {
+        "vertices": 3,
+        "closed": true
+      },
+      {
+        "vertices": 3,
+        "closed": true
+      },
+      {
+        "vertices": 5,
+        "closed": true
+      },
+      {
+        "vertices": 3,
+        "closed": true
+      },
+      {
+        "vertices": 3,
+        "closed": true
+      },
+      {
+        "vertices": 6,
+        "closed": true
+      },
+      {
+        "vertices": 6,
+        "closed": true
+      },
+      {
+        "vertices": 8,
+        "closed": true
+      }
+    ],
+    "ok": true
+  },
+  {
+    "id": "027-v5",
+    "vertices": 2051,
+    "faces": 3948,
+    "bad": 0,
+    "degenerate": 0,
+    "duplicates": 0,
+    "nonManifold": 0,
+    "orientation": 0,
+    "boundaryLoops": [
+      {
+        "vertices": 16,
+        "closed": true
+      },
+      {
+        "vertices": 16,
+        "closed": true
+      },
+      {
+        "vertices": 64,
+        "closed": true
+      },
+      {
+        "vertices": 5,
+        "closed": true
+      },
+      {
+        "vertices": 3,
+        "closed": true
+      },
+      {
+        "vertices": 3,
+        "closed": true
+      },
+      {
+        "vertices": 5,
+        "closed": true
+      },
+      {
+        "vertices": 3,
+        "closed": true
+      },
+      {
+        "vertices": 3,
+        "closed": true
+      },
+      {
+        "vertices": 6,
+        "closed": true
+      },
+      {
+        "vertices": 6,
+        "closed": true
+      },
+      {
+        "vertices": 8,
+        "closed": true
+      }
+    ],
+    "ok": true
+  },
+  {
+    "id": "031-v1",
+    "vertices": 66,
+    "faces": 60,
+    "bad": 0,
+    "degenerate": 0,
+    "duplicates": 0,
+    "nonManifold": 0,
+    "orientation": 0,
+    "boundaryLoops": [
+      {
+        "vertices": 30,
+        "closed": true
+      },
+      {
+        "vertices": 4,
+        "closed": true
+      },
+      {
+        "vertices": 4,
+        "closed": true
+      },
+      {
+        "vertices": 12,
+        "closed": true
+      },
+      {
+        "vertices": 4,
+        "closed": true
+      },
+      {
+        "vertices": 4,
+        "closed": true
+      },
+      {
+        "vertices": 8,
+        "closed": true
+      }
+    ],
+    "ok": true
+  },
+  {
+    "id": "031-v2",
+    "vertices": 318,
+    "faces": 536,
+    "bad": 0,
+    "degenerate": 0,
+    "duplicates": 0,
+    "nonManifold": 0,
+    "orientation": 0,
+    "boundaryLoops": [
+      {
+        "vertices": 60,
+        "closed": true
+      },
+      {
+        "vertices": 8,
+        "closed": true
+      },
+      {
+        "vertices": 8,
+        "closed": true
+      },
+      {
+        "vertices": 4,
+        "closed": true
+      },
+      {
+        "vertices": 3,
+        "closed": true
+      },
+      {
+        "vertices": 3,
+        "closed": true
+      },
+      {
+        "vertices": 8,
+        "closed": true
+      }
+    ],
+    "ok": true
+  },
+  {
+    "id": "031-v3",
+    "vertices": 1010,
+    "faces": 1843,
+    "bad": 0,
+    "degenerate": 0,
+    "duplicates": 0,
+    "nonManifold": 0,
+    "orientation": 0,
+    "boundaryLoops": [
+      {
+        "vertices": 120,
+        "closed": true
+      },
+      {
+        "vertices": 16,
+        "closed": true
+      },
+      {
+        "vertices": 16,
+        "closed": true
+      },
+      {
+        "vertices": 5,
+        "closed": true
+      },
+      {
+        "vertices": 3,
+        "closed": true
+      },
+      {
+        "vertices": 3,
+        "closed": true
+      },
+      {
+        "vertices": 8,
+        "closed": true
+      }
+    ],
+    "ok": true
+  },
+  {
+    "id": "031-v4",
+    "vertices": 1794,
+    "faces": 3411,
+    "bad": 0,
+    "degenerate": 0,
+    "duplicates": 0,
+    "nonManifold": 0,
+    "orientation": 0,
+    "boundaryLoops": [
+      {
+        "vertices": 16,
+        "closed": true
+      },
+      {
+        "vertices": 16,
+        "closed": true
+      },
+      {
+        "vertices": 120,
+        "closed": true
+      },
+      {
+        "vertices": 5,
+        "closed": true
+      },
+      {
+        "vertices": 3,
+        "closed": true
+      },
+      {
+        "vertices": 3,
+        "closed": true
+      },
+      {
+        "vertices": 8,
+        "closed": true
+      }
+    ],
+    "ok": true
+  },
+  {
+    "id": "031-v5",
+    "vertices": 2006,
+    "faces": 3891,
+    "bad": 0,
+    "degenerate": 0,
+    "duplicates": 0,
+    "nonManifold": 0,
+    "orientation": 0,
+    "boundaryLoops": [
+      {
+        "vertices": 16,
+        "closed": true
+      },
+      {
+        "vertices": 16,
+        "closed": true
+      },
+      {
+        "vertices": 64,
+        "closed": true
+      },
+      {
+        "vertices": 5,
+        "closed": true
+      },
+      {
+        "vertices": 3,
+        "closed": true
+      },
+      {
+        "vertices": 3,
+        "closed": true
+      },
+      {
+        "vertices": 8,
+        "closed": true
+      }
+    ],
+    "ok": true
+  }
+]

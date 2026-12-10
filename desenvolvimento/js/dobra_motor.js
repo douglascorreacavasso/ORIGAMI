@@ -22,10 +22,11 @@
 "use strict";
 var EPS=1e-9,SOBE_K=typeof DOBRA_SOBE_K!=="undefined"?DOBRA_SOBE_K:1; // 19/11: subir para a altura final mais cedo (antes de encostar no resto do papel)
 function lado(p,a,d){return (p[0]-a[0])*d[1]-(p[1]-a[1])*d[0];}
-function refletir(p,a,d){var t=((p[0]-a[0])*d[0]+(p[1]-a[1])*d[1])/(d[0]*d[0]+d[1]*d[1]);var q=[a[0]+t*d[0],a[1]+t*d[1]];return [2*q[0]-p[0],2*q[1]-p[1]];}
+function eixoUnitario(d){var l=Math.hypot(d[0],d[1]);if(!Number.isFinite(l)||l===0)throw new RangeError("Eixo de dobra inválido: direção nula ou não finita");return [d[0]/l,d[1]/l];}
+function refletir(p,a,d){d=eixoUnitario(d);var t=(p[0]-a[0])*d[0]+(p[1]-a[1])*d[1];var q=[a[0]+t*d[0],a[1]+t*d[1]];return [2*q[0]-p[0],2*q[1]-p[1]];}
 function mix(p,q,t){var r=[];for(var i=0;i<p.length;i++)r.push(p[i]+t*(q[i]-p[i]));return r;}
 // corta um polígono por uma reta; i0 = índice da coordenada usada (0 = dobrado, 2 = papel aberto)
-function cortarEm(poli,a,d,i0){var A=[],B=[],n=poli.length;
+function cortarEm(poli,a,d,i0){d=eixoUnitario(d);var A=[],B=[],n=poli.length;
     for(var i=0;i<n;i++){var p=poli[i],q=poli[(i+1)%n],lp=lado([p[i0],p[i0+1]],a,d),lq=lado([q[i0],q[i0+1]],a,d);
         if(lp>=-EPS)A.push(p); if(lp<=EPS)B.push(p);
         if((lp>EPS&&lq<-EPS)||(lp<-EPS&&lq>EPS)){var x=mix(p,q,lp/(lp-lq));A.push(x);B.push(x);}}
@@ -40,11 +41,11 @@ function faixaC(faces){var a=1e9,b=-1e9;faces.forEach(function(f){if(f.c<a)a=f.c
 function centro(p){var x=0,y=0;p.forEach(function(v){x+=v[0];y+=v[1];});return [x/p.length,y/p.length];}
 // recorta pelo polígono convexo (em xy se i0 = 0, no papel aberto se i0 = 2)
 function recortar(p,poli,i0){var ccw=areaEm(poli.map(function(q){return [q[0],q[1]];}),0)>0,out=p;
-    for(var i=0;i<poli.length&&out;i++){var a=poli[i],b=poli[(i+1)%poli.length],d=[b[0]-a[0],b[1]-a[1]],c=cortarEm(out,a,d,i0);out=ccw?c[1]:c[0];}
+    for(var i=0;i<poli.length&&out;i++){var a=poli[i],b=poli[(i+1)%poli.length],d=[b[0]-a[0],b[1]-a[1]];if(d[0]===0&&d[1]===0)continue;var c=cortarEm(out,a,d,i0);out=ccw?c[1]:c[0];}
     return out;}
 function resolver(s){
-    if(s.leva){var A=s.leva[0],B=s.leva[1],m=[(A[0]+B[0])/2,(A[1]+B[1])/2];return {a:m,d:[-(B[1]-A[1]),B[0]-A[0]],mover:A};}
-    return {a:s.p,d:[s.q[0]-s.p[0],s.q[1]-s.p[1]],mover:s.mover};
+    if(s.leva){var A=s.leva[0],B=s.leva[1],m=[(A[0]+B[0])/2,(A[1]+B[1])/2];return {a:m,d:eixoUnitario([-(B[1]-A[1]),B[0]-A[0]]),mover:A};}
+    return {a:s.p,d:eixoUnitario([s.q[0]-s.p[0],s.q[1]-s.p[1]]),mover:s.mover};
 }
 function escolhida(f,s,meio){
     if(s._sel&&!s._sel(f))return false; // 19/11: seleção por origem no papel aberto (dobras compostas)

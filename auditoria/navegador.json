@@ -1,0 +1,17 @@
+[
+  {
+    "path": "/index.html",
+    "error": "Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://127.0.0.1:8765/index.html\nCall log:\n  - navigating to \"http://127.0.0.1:8765/index.html\", waiting until \"domcontentloaded\"\n",
+    "errors": []
+  },
+  {
+    "path": "/index.html?celular=1",
+    "error": "Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://127.0.0.1:8765/index.html?celular=1\nCall log:\n  - navigating to \"http://127.0.0.1:8765/index.html?celular=1\", waiting until \"domcontentloaded\"\n",
+    "errors": []
+  },
+  {
+    "path": "/simulador.html",
+    "error": "Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://127.0.0.1:8765/simulador.html\nCall log:\n  - navigating to \"http://127.0.0.1:8765/simulador.html\", waiting until \"domcontentloaded\"\n",
+    "errors": []
+  }
+]
