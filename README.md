@@ -4,6 +4,15 @@
 
 [Abrir o site](https://douglascorreacavasso.github.io/ORIGAMI/) · [Baixar a versão local](download/OrigamiStudio_Computador.zip) · [Comparar motor × mãos nos 21 passos](feedback/barco21_maos/RELATORIO_BARCO_21_PASSOS_MOTOR_X_MAOS.html) · [Reportar problema](https://github.com/douglascorreacavasso/ORIGAMI/issues)
 
+
+## Mesa de Mimetismo V06 — 11/12/2026
+
+[Abrir a mesa online](https://douglascorreacavasso.github.io/ORIGAMI/mesa_mimetismo/) · [HTML e código-fonte](mesa_mimetismo/) · [Manual PT/EN](documentos/mesa_mimetismo.md) · [Relatório de testes](auditoria/mesa_mimetismo_v06.json)
+
+Protótipo editável de máscaras por foto e desenho: aberturas reais, giroscópio flutuante, espelhamento por eixo livre, compensação frontal aproximada, edição de faces, conectores perfurados, JSON/OBJ/STL e papel. As 45 referências passaram pelo teste de geração e planificação, sem aprovação visual automática. A instalação desktop não se aplica a esta página autônoma; fabricação, IndexedDB real e navegador Windows ainda não homologados.
+
+English: editable photo and drawing mask desk with surface tools, actual holes, approximate frontal reprojection and perforated tie connectors. Evaluation prototype.
+
 **Novidades de 06/12/2026 (noite):** enciclopédia de máscaras no catálogo (240 famílias × 5 variações, olhos retos, molde com abas de cola numeradas em A4 ou A3, animação de montagem), porco nas regras novas, livro "📖 Como montar" no pop-up, botão "🎬 Baixar vídeo da animação completa", tempo da gravação parado na pausa, barquinho sem manchas vermelho e branco nos passos 20 e 21 e contagem de camadas de verdade.
 
 **Antes, no mesmo dia:** aba Dobras redesenhada (3D sozinho, passo a passo único com Animar no alto, "Dobrar você mesmo" em aba própria, Detalhes e Arquivos recolhidos), varredura de repetições no site inteiro, idioma pelo fuso horário, aula de português para quem fala inglês e folha para recortar e colar. Lista completa no [CHANGELOG.md](CHANGELOG.md).

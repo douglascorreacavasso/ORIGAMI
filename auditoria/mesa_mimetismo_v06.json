@@ -1,0 +1,55 @@
+{
+  "version": "V06",
+  "date": "2026-12-11",
+  "status": "PROTÓTIPO — não homologado",
+  "environment": "Chromium Linux via set_content, armazenamento simulado; HTTP bloqueado por política",
+  "tests": {
+    "reference_generation": {
+      "total": 45,
+      "mesh": 45,
+      "paper": 45
+    },
+    "synthetic_math": {
+      "cycles": 2000,
+      "checks": 4000,
+      "failures": 0
+    },
+    "aperture": {
+      "passed": true,
+      "undo_redo": true,
+      "connector_preserved": true
+    },
+    "connector": {
+      "passed": true,
+      "octagon_edges": 8,
+      "solidified_fixture_triangles": 132,
+      "paper_piece_boundaries": 16,
+      "paper_piece_width_mm": 22,
+      "paper_piece_height_mm": 24,
+      "pdf_fixture_pages": 5
+    },
+    "cube_drag": true,
+    "front_compensation_cat": true,
+    "mirror_cat": true,
+    "split_face": true,
+    "merge_coplanar": true,
+    "planar_fit": true,
+    "move_xy_undo_redo": true,
+    "topology_diagnosis": true,
+    "json_retains_features": true,
+    "mobile_390px_horizontal_overflow": 0,
+    "space_without_selection": true,
+    "double_click_delete_edge_keeps_nodes": true,
+    "checkpoint_reload_simulated": true,
+    "js_errors": 0
+  },
+  "not_tested": [
+    "Windows native",
+    "real IndexedDB",
+    "physical assembly",
+    "global 3D collisions",
+    "all A4 sizing",
+    "complete English UI"
+  ],
+  "notes": "No visual approval of masks inferred."
+}
