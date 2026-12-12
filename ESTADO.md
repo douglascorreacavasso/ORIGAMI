@@ -1,6 +1,12 @@
 # Estado do projeto
 
-Atualizado em 06/12/2026.
+Atualizado em 11/12/2026.
+
+## Integração seletiva do E (11/12)
+
+- O motor aprovado do Git foi preservado.
+- A versão do E acrescentou desenhos impressos sobre peças e páginas de pop-up, com geração repetível por semente.
+- A integração está coberta por `auditoria/integracao_enfeites_e.cjs` e pela bateria de 1.000.020 ataques sem falhas.
 
 ## Novo nesta versão (06/12, noite)
 

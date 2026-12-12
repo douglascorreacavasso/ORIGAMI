@@ -1,5 +1,12 @@
 # Histórico de versões
 
+## 2026-12-11 — integração seletiva da versão do E
+
+- Mantida a geometria e toda a validação da versão aprovada no Git.
+- Restaurada como capacidade adicional a geração determinística de desenhos impressos em peças e páginas de pop-up: círculos, quadrados, estrelas, fogos e fitas.
+- As APIs `enfeite2D`, `espalhar` e `enfeitesPolis` foram acrescentadas ao motor separado e ao motor incorporado no `index.html`.
+- Teste dirigido da integração e bateria histórica de 1.000.020 ataques passaram sem falhas.
+
 ## V07 — torção e contatos
 - Altura minimax de caixa e torre, aba da caixa acompanha ambos os painéis.
 - Auditoria de cruzamentos do barco e alerta de reprovação das duas malhas.
