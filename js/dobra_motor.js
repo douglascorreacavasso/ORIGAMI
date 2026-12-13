@@ -661,7 +661,7 @@ function quadroModo(faces,s,idx,u,gap,g){var antes=ALT_FORCA_GLOBAL;ALT_FORCA_GL
     finally{ALT_FORCA_GLOBAL=antes;}}
 function alturaDoPasso(faces,s,idx,gap){if(!ALT_LOCAL)return false;var A=s._altura;
     if(A&&A.faces===faces&&A.gap===gap&&A.idx===idx&&A.papel===PAPEL_ATUAL)return A.g;
-    var soma=function(g){var n=0;for(var q=0;q<AJUSTE_QUADROS.length;q++){var k=contarAtravessa(quadroModo(faces,s,idx,AJUSTE_QUADROS[q],gap,g));if(k<0)return -1;n+=k;}return n;};
+    var soma=function(g){var n=0;for(var q=0;q<AJUSTE_QUADROS.length;q++){var k=contarFisico(quadroModo(faces,s,idx,AJUSTE_QUADROS[q],gap,g),gap);if(k<0)return -1;n+=k;}return n;};
     var nl=soma(false),ng=nl>0?soma(true):nl,g=nl>0&&ng>=0&&ng<nl;
     A={faces:faces,gap:gap,idx:idx,papel:PAPEL_ATUAL,g:g,local:nl,global:ng};try{Object.defineProperty(s,"_altura",{enumerable:false,value:A,writable:true,configurable:true});}catch(e){s._altura=A;}
     return g;}
@@ -776,20 +776,23 @@ var PAPEIS={seda:{nome:"papel de seda",esp:.03,rigidez:.15},kami:{nome:"kami (pa
 function tipoDePapel(n){if(n&&PAPEIS[n])PAPEL_ATUAL=n;var P=PAPEIS[PAPEL_ATUAL];return {id:PAPEL_ATUAL,nome:P.nome,esp:P.esp,rigidez:P.rigidez,fatorEspessura:P.esp/.1};}
 function rigidez(){return PAPEIS[PAPEL_ATUAL].rigidez;}
 // papel atravessando papel num quadro (mesmo critério de tests/auditar_quadros.js, com folga de 0,6 mm na folha A4)
-function contarAtravessa(ps,limite){var T=[],EPS=.6/297;ps.forEach(function(q,qi){var P=q.pts;if(!P)return;for(var i=1;i+1<P.length;i++)T.push([P[0],P[i],P[i+1],qi]);});
+function contarAtravessa(ps,limite,tolerancia){var T=[],EPS=Number.isFinite(tolerancia)&&tolerancia>0?tolerancia:.6/297;ps.forEach(function(q,qi){var P=q.pts;if(!P)return;for(var i=1;i+1<P.length;i++)T.push([P[0],P[i],P[i+1],qi]);});
     if(T.length>(limite||700))return -1;
     var bb=T.map(function(t){var b=[];for(var k=0;k<3;k++)b.push([Math.min(t[0][k],t[1][k],t[2][k])-EPS,Math.max(t[0][k],t[1][k],t[2][k])+EPS]);return b;}),n=0;
     var sub=function(a,b){return [a[0]-b[0],a[1]-b[1],a[2]-b[2]];},cr=function(a,b){return [a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];},dt=function(a,b){return a[0]*b[0]+a[1]*b[1]+a[2]*b[2];};
     var comum=function(p,B){for(var k=0;k<3;k++)if(Math.abs(B[k][3]-p[3])<1e-4&&Math.abs(B[k][4]-p[4])<1e-4)return true;return false;};
     var cruza=function(A,B){var nn=cr(sub(B[1],B[0]),sub(B[2],B[0])),L=Math.hypot(nn[0],nn[1],nn[2]);if(L<1e-12)return false;nn=[nn[0]/L,nn[1]/L,nn[2]/L];
-        for(var e=0;e<3;e++){var p=A[e],q=A[(e+1)%3];if(comum(p,B)||comum(q,B))continue;var dp=dt(sub(p,B[0]),nn),dq=dt(sub(q,B[0]),nn);
+        for(var e=0;e<3;e++){var p=A[e],q=A[(e+1)%3];if(tolerancia===undefined?(comum(p,B)||comum(q,B)):(comum(p,B)&&comum(q,B)))continue;var dp=dt(sub(p,B[0]),nn),dq=dt(sub(q,B[0]),nn);
             if((dp>EPS&&dq<-EPS)||(dp<-EPS&&dq>EPS)){var tt=dp/(dp-dq),x=[p[0]+(q[0]-p[0])*tt,p[1]+(q[1]-p[1])*tt,p[2]+(q[2]-p[2])*tt],dentro=true;
                 for(var k=0;k<3;k++){var a=B[k],b=B[(k+1)%3];if(dt(cr(sub(b,a),sub(x,a)),nn)<-1e-9){dentro=false;break;}}if(dentro)return true;}}return false;};
     for(var i=0;i<T.length;i++)for(var j=i+1;j<T.length;j++){if(T[i][3]===T[j][3])continue;var ok=true;for(var k=0;k<3;k++)if(bb[i][k][1]<bb[j][k][0]||bb[j][k][1]<bb[i][k][0]){ok=false;break;}
         if(ok&&(cruza(T[i],T[j])||cruza(T[j],T[i])))n++;}
     return n;}
 // escolhe, para ESTE passo, os números do motor que deixam menos papel atravessando (guardado no passo; o 1º candidato é o de antes)
-var AJUSTE_LIGADO=true,AJUSTE_QUADROS=[.1,.25,.4,.55,.7,.82,.92];
+var AJUSTE_LIGADO=true,AJUSTE_QUADROS=[.04,.1,.18,.25,.4,.5,.55,.7,.82,.92,.97];
+// A tolerância antiga (0,6 mm) escondia cruzamentos menores que a espessura do papel.
+// A escolha do movimento usa a mesma folga das faces exibidas, inclusive perto do início/fim.
+function contarFisico(ps,gap){var e=espessuraMinima(gap);return contarAtravessa(separarCamadasParalelas(ps,e),700,Math.max(1e-8,e*.1));}
 function ajustar(nome,faces,s,idx,gap,cands,gera0){if(!AJUSTE_LIGADO||cands.length<2)return cands[0];
     var fim=null,ini=null,ext={};var gera=function(c,uu){var cru=gera0(c,uu);if(uu>.25&&uu<.75)return cru;var k=cands.indexOf(c);
         if(!fim){fim=poligonos(passo(faces,s,idx,gap),gap);ini=poligonos(faces,gap);}if(!ext[k])ext[k]={f:gera0(c,1),i:gera0(c,0)};return encaixar(cru,uu,ext[k].f,fim,ext[k].i,ini);};
@@ -797,7 +800,7 @@ function ajustar(nome,faces,s,idx,gap,cands,gera0){if(!AJUSTE_LIGADO||cands.leng
     nome=nome+(ALT_FORCA_GLOBAL?"|altura antiga":""); /* 25/11: a escolha de cada motor é guardada separada para cada jeito de altura */
     var C=cache[nome];if(C&&C.faces===faces&&C.gap===gap&&C.papel===PAPEL_ATUAL)return C.par;
     var melhor=cands[0],nota=null,notas=[];
-    for(var i=0;i<cands.length;i++){var sc=0;for(var q=0;q<AJUSTE_QUADROS.length;q++){var n=contarAtravessa(gera(cands[i],AJUSTE_QUADROS[q]));if(n<0){sc=-1;break;}sc+=n;if(nota!==null&&sc>=nota)break;}
+    for(var i=0;i<cands.length;i++){var sc=0;for(var q=0;q<AJUSTE_QUADROS.length;q++){var n=contarFisico(gera(cands[i],AJUSTE_QUADROS[q]),gap);if(n<0){sc=-1;break;}sc+=n;if(nota!==null&&sc>=nota)break;}
         notas.push(sc);if(sc<0){melhor=cands[0];nota=-1;break;}if(nota===null||sc<nota){nota=sc;melhor=cands[i];}if(nota===0)break;}
     cache[nome]={faces:faces,gap:gap,papel:PAPEL_ATUAL,par:melhor,nota:nota,notas:notas};return melhor;}
 // MOTOR DO BOLSO: a aba termina por baixo de camadas paradas (enfiar no bolso, ou o motor arrumou assim). A mão abre essas camadas:
@@ -1082,6 +1085,8 @@ function separarCamadasParalelas(ps,espessura){
 }
 function espessuraMinima(gap){return gap/12;}
 API.separarCamadasParalelas=separarCamadasParalelas;
+// Diagnóstico de cruzamentos oblíquos na resolução da espessura; -1 = limite de auditoria.
+API.auditarAtravessamentos=function(ps,gap){return contarFisico(ps,Number.isFinite(gap)&&gap>0?gap:.004);};
 // TIPO DE PAPEL (19/11): a espessura do papel escolhido (tipoDePapel("seda"|"kami"|"sulfite"|"kraft"|"cartolina")) muda a folga entre
 // as camadas no desenho e na animação; a rigidez muda quanto o motor deixa as camadas abrirem nos ajustes. Padrão: sulfite (igual a antes).
 (function(){var fg=function(g){return (Number.isFinite(g)&&g>0?g:.004)*PAPEIS[PAPEL_ATUAL].esp/.1;};
