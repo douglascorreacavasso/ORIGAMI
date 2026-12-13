@@ -1034,11 +1034,59 @@ function pontes(ps,opc){opc=opc||{};var mx0=1e9,mx1=-1e9,my0=1e9,my1=-1e9;ps.for
     return out;}
 var API={alturas:alturas,pontes:pontes,duracao:duracao,medidas:medidas,medidaFolha:medidaFolha,cmUnidade:cmUnidade,fmtMedida:fmt,setas:setas,lado:lado,refletir:refletir,cortar:cortar,area:area,areaUV:areaUV,papel:papel,copiar:copiar,resolver:resolver,dobrar:dobrar,aplicar:aplicar,virar:virar,remapear:remapear,posar:posar,inflar:inflar,
     passo:passo,estados:estados,quadro:quadro,poligonos:poligonos,vincos:vincos,tipoPasso:tipoPasso,caixa:caixa,faixaC:faixaC,conferir:conferir,expandir:expandir,compostaEstados:compostaEstados,rasgo:rasgo,camadasOk:camadasOk,acomodar:acomodar,leisDobra:leisDobra,tipoDePapel:tipoDePapel,PAPEIS:PAPEIS,contarAtravessa:contarAtravessa,ajustar:ajustar,restricoes:restricoes,emendas:emendas,aplicarAfim:aplicarAfim,aplicarInvertida:aplicarInvertida,petalaGeo:petalaGeo,petalaEstados:petalaEstados};
+// Folga física entre placas paralelas (unidades do modelo; gap legado = 12 espessuras).
+// Só desloca placas inteiras na normal quando há sobreposição de área: não escala o papel,
+// não altera UV, nem afasta faces que apenas compartilham uma borda. A ordem atual é preservada;
+// no empate exato, a ordem de saída do motor desempata. Não é um solver de colisões oblíquas.
+function separarCamadasParalelas(ps,espessura){
+    if(!(espessura>0&&Number.isFinite(espessura)))return ps;
+    var grupos=[],tol=1e-8;
+    function dot(a,b){return a[0]*b[0]+a[1]*b[1]+a[2]*b[2];}
+    ps.forEach(function(q,i){
+        var P=q.pts;if(q.ponte||!P||P.length<3)return;
+        var n=null;
+        for(var j=1;j+1<P.length;j++){var v=cruz(sub3(P[j],P[0]),sub3(P[j+1],P[0])),L=Math.hypot(v[0],v[1],v[2]);if(L>1e-12){n=v.map(function(x){return x/L;});break;}}
+        if(!n)return;
+        var a=0;for(var k=1;k<3;k++)if(Math.abs(n[k])>Math.abs(n[a])+tol)a=k;
+        if(n[a]<0)n=n.map(function(x){return -x;});
+        var z=dot(n,P[0]);if(P.some(function(v){return Math.abs(dot(n,v)-z)>tol;}))return;
+        var g=grupos.find(function(g){return Math.hypot(g.n[0]-n[0],g.n[1]-n[1],g.n[2]-n[2])<tol;});
+        if(!g){g={n:n,a:a,lista:[]};grupos.push(g);}
+        var A=(g.a+1)%3,B=(g.a+2)%3,proj=P.map(function(v){return [v[A],v[B]];});
+        if(area(proj)<=1e-9)return;
+        // Projeta ao longo da normal para um plano comum, inclusive quando a placa está em pé.
+        proj=P.map(function(v){var d=dot(g.n,v);return [v[A]-g.n[A]*d,v[B]-g.n[B]*d];});
+        if(area(proj)<=1e-9)return;
+        g.lista.push({i:i,z:dot(g.n,P[0]),proj:proj,b:caixa([{p:proj}])});
+    });
+    var out=ps;
+    grupos.forEach(function(g){
+        var L=g.lista.sort(function(a,b){return a.z-b.z||a.i-b.i;});
+        for(var j=0;j<L.length;j++){
+            var f=L[j],z=f.z;
+            for(var i=0;i<j;i++){
+                var p=L[i];if(z>=p.final+espessura-tol)continue;
+                var a=f.b,b=p.b;if(a.x1<=b.x0+tol||b.x1<=a.x0+tol||a.y1<=b.y0+tol||b.y1<=a.y0+tol)continue;
+                var ip=recortar(f.proj,p.proj,0);
+                if(ip&&area(ip)>1e-9)z=Math.max(z,p.final+espessura);
+            }
+            f.final=z;
+            if(z-f.z>tol){
+                if(out===ps)out=ps.slice();
+                var q=ps[f.i],d=z-f.z,n=g.n;
+                out[f.i]=Object.assign({},q,{pts:q.pts.map(function(v){var r=v.slice();for(var k=0;k<3;k++)r[k]+=n[k]*d;return r;})});
+            }
+        }
+    });
+    return out;
+}
+function espessuraMinima(gap){return gap/12;}
+API.separarCamadasParalelas=separarCamadasParalelas;
 // TIPO DE PAPEL (19/11): a espessura do papel escolhido (tipoDePapel("seda"|"kami"|"sulfite"|"kraft"|"cartolina")) muda a folga entre
 // as camadas no desenho e na animação; a rigidez muda quanto o motor deixa as camadas abrirem nos ajustes. Padrão: sulfite (igual a antes).
-(function(){var fg=function(g){return (g===undefined?.004:g)*PAPEIS[PAPEL_ATUAL].esp/.1;};
-    API.quadro=function(f,s,i,u,g){return quadro(f,s,i,u,fg(g));};API.poligonos=function(f,g){return poligonos(f,fg(g));};
-    API.passo=function(f,s,i,g){return passo(f,s,i,g===undefined?undefined:fg(g));};API.estados=function(r,g){var ant=PAPEL_ATUAL;if(r&&r.papel&&PAPEIS[r.papel])PAPEL_ATUAL=r.papel;try{return estados(r,g===undefined?undefined:fg(g));}finally{if(r&&r.papel)PAPEL_ATUAL=ant;}};})();
+(function(){var fg=function(g){return (Number.isFinite(g)&&g>0?g:.004)*PAPEIS[PAPEL_ATUAL].esp/.1;};
+    API.quadro=function(f,s,i,u,g){var gap=fg(g);return separarCamadasParalelas(quadro(f,s,i,u,gap),espessuraMinima(gap));};API.poligonos=function(f,g){var gap=fg(g);return separarCamadasParalelas(poligonos(f,gap),espessuraMinima(gap));};
+    API.passo=function(f,s,i,g){return passo(f,s,i,fg(g));};API.estados=function(r,g){var ant=PAPEL_ATUAL;if(r&&r.papel&&PAPEIS[r.papel])PAPEL_ATUAL=r.papel;try{return estados(r,fg(g));}finally{if(r&&r.papel)PAPEL_ATUAL=ant;}};})();
 // CAMADAS DE VERDADE (06/12, pedido do doug + análise do beta tester: "17 e 21 camadas" no barco eram o número de faces em alturas diferentes,
 // não a grossura do papel). Agora: quantas folhas de papel um alfinete atravessa no ponto mais grosso do modelo. Para cada pedaço de papel,
 // pega o centro e 3 pontos perto dos cantos e conta quantos pedaços passam ali (no mesmo plano, perto: 0,4% da folha deitada; 1,6% no 3D). Vale para o
