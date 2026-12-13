@@ -184,7 +184,7 @@ bv({t:"Use uma folha retangular (A4 em pé). Dobre ao meio, de cima para baixo."
 bv({t:"Dobre ao meio no outro sentido e desdobre: só para marcar a linha do meio.",p:[A/2,0],q:[A/2,.5],mover:[A*.1,.25],vinco:true});
 bv({t:"Faça um triângulo: leve o canto de cima à esquerda até a linha do meio.",leva:[[0,.5],[A/2,s]]});
 bv({t:"Faça o outro triângulo: leve o canto de cima à direita até a linha do meio.",leva:[[A,.5],[A/2,s]]});
-var F1=bv({t:"Dobre a faixa de baixo para cima do triângulo, só a camada da frente.",p:[0,s],q:[A,s],mover:[A/2,s/2],acima:.5});
+var F1=bv({t:"Dobre a faixa de baixo para cima do triângulo, só a camada da frente.",p:[0,s],q:[A,s],mover:[A/2,s/2],acima:.5,folgaArco:1});
 bv({t:"Fica assim: um triângulo com a faixa dobrada na frente."});
 bv({t:"Nas bordas, dobre para trás o triângulo que sobra da faixa, à esquerda.",p:[0,s],q:[A/2,.5],mover:[.02,2*s-.02],tipo:"montanha",de:F1});
 bv({t:"E o da direita: um em cada lado.",p:[A,s],q:[A/2,.5],mover:[A-.02,2*s-.02],tipo:"montanha",de:F1});
