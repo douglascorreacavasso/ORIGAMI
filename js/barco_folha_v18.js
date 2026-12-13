@@ -1,4 +1,4 @@
-/* V18 — Motor de folha do barco de origami: valida geometria e contato e simula manipulação suave com estados transacionais. */
+/* V18 — Motor do barco de origami: valida a malha e o contato entre camadas e simula a manipulação suave sem aceitar estados inválidos. */
 /* V18: material reference and transactional soft manipulation. Never loads invalid target as state. */
 (function(root){'use strict';const node=typeof module==='object'&&module.exports,F=node?require('./folha_v08'):root.folhaV08,C=node?require('./folha_v09'):root.folhaV09,V=node?require('./folha_v12'):root.folhaV12;
 const dist=(a,b)=>Math.hypot(...a.map((x,i)=>x-b[i]));
