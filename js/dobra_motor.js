@@ -130,7 +130,11 @@ function aplicar(m,s,idx){ // estado final depois da dobra simples
 function dentro(p,q){var s=0;for(var i=0;i<p.length;i++){var a=p[i],b=p[(i+1)%p.length],l=lado(q,a,[b[0]-a[0],b[1]-a[1]]);if(Math.abs(l)<1e-12)continue;if(!s)s=l>0?1:-1;else if((l>0?1:-1)!==s)return false;}return true;}
 function caixa(faces){var x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;faces.forEach(function(f){f.p.forEach(function(v){x0=Math.min(x0,v[0]);x1=Math.max(x1,v[0]);y0=Math.min(y0,v[1]);y1=Math.max(y1,v[1]);});});return {x0:x0,x1:x1,y0:y0,y1:y1,cx:(x0+x1)/2,cy:(y0+y1)/2};}
 function virar(faces,idx){var b=caixa(faces);
-    return faces.map(function(f){return {p:f.p.map(function(v){var r=v.slice();r[0]=2*b.cx-v[0];return r;}).reverse(),c:-f.c,virada:!f.virada,k:f.k};});}
+    return faces.map(function(f){
+        // Uma forma 3D vira por rotação de 180° em Y, não por reflexão 2D.
+        // Preserva a orientação material, UV, profundidade, submalha e demais metadados.
+        if(f.d3)return Object.assign({},f,{p:f.p.map(function(v){var r=v.slice();r[0]=2*b.cx-v[0];r[4]=-v[4];return r;}),c:-f.c});
+        return {p:f.p.map(function(v){var r=v.slice();r[0]=2*b.cx-v[0];return r;}).reverse(),c:-f.c,virada:!f.virada,k:f.k};});}
 // --- afins
 function base2(a,b,c){var e1=[b[0]-a[0],b[1]-a[1]],e2=[c[0]-a[0],c[1]-a[1]],det=e1[0]*e2[1]-e1[1]*e2[0];return {a:a,e1:e1,e2:e2,det:det};}
 function coords(B,q){var x=q[0]-B.a[0],y=q[1]-B.a[1];return [(x*B.e2[1]-y*B.e2[0])/B.det,(B.e1[0]*y-B.e1[1]*x)/B.det];}
@@ -710,8 +714,11 @@ function quadroCru(faces,s,idx,u,gap,base){var t=tipoPasso(s),out=[];gap=gap||.0
     if(t==="composta"){var CE=compostaEstados(faces,s,idx,gap),nS=s.composta.length,ku=Math.min(nS-1,Math.floor(u*nS)),uu=u*nS-ku;return quadro(CE.estados[ku],s.composta[ku],idx,uu,gap);}
     if(t==="petala")return quadroPetala(faces,s,idx,u,gap);
     if(t==="virar"){var b=caixa(faces),th=Math.PI*u,lift=(b.x1-b.x0)*.35*Math.sin(th);
+        // Para formas 3D, os extremos são exatamente os estados do motor (sem
+        // achatamento nem troca artificial da cor da face no último quadro).
+        if(faces.some(function(f){return f.d3;})){if(u<=0)return poligonos(faces,gap);if(u>=1)return poligonos(virar(faces,idx),gap);}
         var VA=alturas(faces),VB=alturas(virar(faces,idx)),vw=u*u*(3-2*u); /* ALTURA LOCAL (23/11): a altura de cada parte vai da de antes à de depois de virar (o fim bate com o estado seguinte) */
-        return faces.map(function(f,i){var zl=(VA[i]*(1-vw)-VB[i]*vw)*gap;return {pts:f.p.map(function(v){var x=v[0]-b.cx,z=f.d3?v[4]:zl;return [b.cx+x*Math.cos(th)-z*Math.sin(th),v[1],x*Math.sin(th)+z*Math.cos(th)+lift,v[2],v[3]];}),virada:f.virada};});}
+        return faces.map(function(f,i){var zl=(VA[i]*(1-vw)-VB[i]*vw)*gap;return {pts:f.p.map(function(v){var x=v[0]-b.cx,z=f.d3?v[4]:zl;return [b.cx+x*Math.cos(th)-z*Math.sin(th),v[1],x*Math.sin(th)+z*Math.cos(th)+lift,v[2],v[3]];}),virada:f.virada,sub:f.sub};});}
     if(t==="colapso"&&s.rombo)return colapsoRombo(faces,s,u,gap);
     if(t==="colapso"){var cv=colapsoVertice(faces,s,u,gap);if(cv)return cv;}
     if(t==="colapso"){var nf=remapear(faces,s,idx,true),fc=faixaC(nf),sp=Math.sin(Math.PI*u),meio=(fc[0]+fc[1])/2;
