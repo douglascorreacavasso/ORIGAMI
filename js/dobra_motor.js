@@ -682,7 +682,7 @@ function encaixar(cru,u,fimR,fim,iniR,ini){if(u>.25&&u<.75)return cru;
     // em duas camadas, e escolher a face pelo vértice misturava as alturas
     cru.forEach(function(q){if(!q.pts||!q.pts.length||q.pts[0].length<5)return;var cu=0,cv=0;q.pts.forEach(function(v){cu+=v[3];cv+=v[4];});cu/=q.pts.length;cv/=q.pts.length;
         var fa=acharUV(RA,cu,cv),fb=acharUV(RB2,cu,cv);if(!fa||!fb)return;
-        q.pts=q.pts.map(function(v){var a=afimUV(fa,v[3],v[4]),b=afimUV(fb,v[3],v[4]),r=v.slice();r[0]+=(b[0]-a[0])*w;r[1]+=(b[1]-a[1])*w;r[2]+=(b[2]-a[2])*w;return r;});});
+        q.pts=q.pts.map(function(v){var a=afimUV(fa,v[3],v[4]),b=afimUV(fb,v[3],v[4]),r=v.slice();if(!a||!b||!a.every(Number.isFinite)||!b.every(Number.isFinite))return r;r[0]+=(b[0]-a[0])*w;r[1]+=(b[1]-a[1])*w;r[2]+=(b[2]-a[2])*w;return r;});});
     return cru;}
 // posição 3D do ponto (u,v) do papel aberto numa lista de polígonos do desenho (interpolação no triângulo que contém o ponto)
 function posUV(ps,uu,vv){var best=null,bd=1e9;for(var i=0;i<ps.length;i++){var P=ps[i].pts;if(!P||P.length<3||P[0].length<5)continue;for(var j=1;j+1<P.length;j++){var A=P[0],B=P[j],D=P[j+1];
@@ -691,10 +691,18 @@ function posUV(ps,uu,vv){var best=null,bd=1e9;for(var i=0;i<ps.length;i++){var P
     return bd<1e-3?best:null;}
 function acharUV(ps,uu,vv){for(var i=0;i<ps.length;i++){var P=ps[i].pts;if(!P||P.length<3||P[0].length<5)continue;var s=0,ok=true;
         for(var j=0;j<P.length;j++){var a=P[j],b=P[(j+1)%P.length],l=(uu-a[3])*(b[4]-a[4])-(vv-a[4])*(b[3]-a[3]);if(Math.abs(l)<1e-12)continue;if(!s)s=l>0?1:-1;else if((l>0?1:-1)!==s){ok=false;break;}}
-        if(ok)return P;}return null;}
-function afimUV(P,uu,vv){var A=P[0],B=P[1],D=P[2];for(var j=2;j<P.length;j++){D=P[j];var det0=(B[3]-A[3])*(D[4]-A[4])-(B[4]-A[4])*(D[3]-A[3]);if(Math.abs(det0)>1e-12)break;}
-    var det=(B[4]-D[4])*(A[3]-D[3])+(D[3]-B[3])*(A[4]-D[4]),l1=((B[4]-D[4])*(uu-D[3])+(D[3]-B[3])*(vv-D[4]))/det,l2=((D[4]-A[4])*(uu-D[3])+(A[3]-D[3])*(vv-D[4]))/det,l3=1-l1-l2;
+        if(ok&&s&&baseUV(P))return P;}return null;}
+// Triângulo UV com maior área em leque: recortes podem começar com
+// vértices duplicados ou colineares. Nunca divide por determinante nulo.
+function baseUV(P){var A=P[0],best=null,mag=0;for(var j=1;j<P.length-1;j++)for(var k=j+1;k<P.length;k++){
+    var B=P[j],D=P[k],det=(B[4]-D[4])*(A[3]-D[3])+(D[3]-B[3])*(A[4]-D[4]);
+    if(Math.abs(det)>mag){mag=Math.abs(det);best=[A,B,D,det];}}
+    return mag>1e-14?best:null;}
+function afimUV(P,uu,vv){var b=baseUV(P);if(!b)return null;var A=b[0],B=b[1],D=b[2],det=b[3],
+    l1=((B[4]-D[4])*(uu-D[3])+(D[3]-B[3])*(vv-D[4]))/det,
+    l2=((D[4]-A[4])*(uu-D[3])+(A[3]-D[3])*(vv-D[4]))/det,l3=1-l1-l2;
     return [l1*A[0]+l2*B[0]+l3*D[0],l1*A[1]+l2*B[1]+l3*D[1],l1*A[2]+l2*B[2]+l3*D[2]];}
+
 function quadroCru(faces,s,idx,u,gap,base){var t=tipoPasso(s),out=[];gap=gap||.004;
     if(t==="dobra"&&!base){var qb=quadroBolso(faces,s,idx,u,gap);if(qb)return qb;}
     if(t==="invertida")return quadroInvertida(faces,s,idx,u,gap);
@@ -1097,6 +1105,15 @@ function espessuraMinima(gap){return gap/12;}
 API.separarCamadasParalelas=separarCamadasParalelas;
 // Diagnóstico de cruzamentos oblíquos na resolução da espessura; -1 = limite de auditoria.
 API.auditarAtravessamentos=function(ps,gap){return contarFisico(ps,Number.isFinite(gap)&&gap>0?gap:.004);};
+// Diagnóstico sem alterar a malha. Mede todos os pares de vértices de cada placa,
+// não apenas a borda (uma face pode cisalhar conservando parte das arestas).
+API.auditarIntegridade=function(ps,gap){var max=0,invalidos=0,pares=0;
+    ps.forEach(function(q){if(q.ponte)return;var P=q.pts||[];
+        P.forEach(function(v){if(v.length<5||!v.slice(0,5).every(Number.isFinite))invalidos++;});
+        for(var i=0;i<P.length;i++)for(var j=i+1;j<P.length;j++){var a=P[i],b=P[j],L=Math.hypot(a[3]-b[3],a[4]-b[4]);if(!(L>1e-7))continue;
+            var d=Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]);if(!Number.isFinite(d))continue;pares++;max=Math.max(max,Math.abs(d/L-1));}});
+    var cruzamentos=invalidos?-1:API.auditarAtravessamentos(ps,gap);
+    return {invalidos:invalidos,pares:pares,erroMax:max,cruzamentos:cruzamentos,ok:!invalidos&&pares>0&&cruzamentos===0&&max<=1e-5};};
 // TIPO DE PAPEL (19/11): a espessura do papel escolhido (tipoDePapel("seda"|"kami"|"sulfite"|"kraft"|"cartolina")) muda a folga entre
 // as camadas no desenho e na animação; a rigidez muda quanto o motor deixa as camadas abrirem nos ajustes. Padrão: sulfite (igual a antes).
 (function(){var fg=function(g){return (Number.isFinite(g)&&g>0?g:.004)*PAPEIS[PAPEL_ATUAL].esp/.1;};
