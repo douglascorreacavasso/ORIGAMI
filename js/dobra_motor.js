@@ -502,7 +502,7 @@ function slerp3(a,b,t){var d=Math.max(-1,Math.min(1,a[0]*b[0]+a[1]*b[1]+a[2]*b[2
 var cacheV={};if(typeof globalThis!=="undefined")globalThis._cacheV=cacheV;
 function colapsoVertice(faces,s,u,gap){var G=s.grupos;if(!G||!G.length||G.some(function(g){return g.lado||g.c===undefined;}))return null;
     var O=G[0].r[0],O2=G[0].para[0];if(G.some(function(g){return Math.hypot(g.r[0][0]-O[0],g.r[0][1]-O[1])>1e-9||Math.hypot(g.para[0][0]-O2[0],g.para[0][1]-O2[1])>1e-9;}))return null;
-    var key=JSON.stringify(G.map(function(g){return g.r.concat(g.para);})),C=cacheV[key];
+    var key=JSON.stringify([G.map(function(g){return [g.r,g.para,g.poli,g.c];}),s.sinais||null,s.Nv||360]),C=cacheV[key];
     if(!C){var raios=[];function idR(P){var a=Math.atan2(P[1]-O[1],P[0]-O[0]);for(var i=0;i<raios.length;i++)if(Math.abs(Math.atan2(Math.sin(raios[i].a-a),Math.cos(raios[i].a-a)))<1e-6)return i;raios.push({a:a,L:Math.hypot(P[0]-O[0],P[1]-O[1]),fim:null});return raios.length-1;}
         var setor=G.map(function(g){var i=idR(g.r[1]),j=idR(g.r[2]);raios[i].fim=n3([g.para[1][0]-O2[0],g.para[1][1]-O2[1],0]);raios[j].fim=n3([g.para[2][0]-O2[0],g.para[2][1]-O2[1],0]);return {i:i,j:j,g:g,flip:inverte(g.r,g.para)};});
         var n=raios.length,ini=raios.map(function(r){return [Math.cos(r.a),Math.sin(r.a),0];}),ang=setor.map(function(S){var a=ini[S.i],b=ini[S.j];return Math.acos(Math.max(-1,Math.min(1,a[0]*b[0]+a[1]*b[1])));});
@@ -762,7 +762,7 @@ function quadroCru(faces,s,idx,u,gap,base){var t=tipoPasso(s),out=[];gap=gap||.0
     // No meio do giro todas as camadas que dobram passam pela MESMA altura na linha da dobra (como era com a numeração única); sem
     // isso a beirada de uma aba passava rente por dentro da altura da aba vizinha. No começo e no fim a correção é zero.
     var zMeio=0;if(A1&&m.moveis.length){m.moveis.forEach(function(f,i){zMeio+=(a0m[i]+A1[nfx0+i])/2*gap;});zMeio/=m.moveis.length;}var sen2=Math.sin(th2)*Math.sin(th2);
-    m.moveis.forEach(function(f,i){var z0=a0m[i]*gap,z1=A1?A1[nfx0+i]*gap:z0,h=fin?(ESP?z0-(typeof DOBRA_ALFA==="undefined"?.2:DOBRA_ALFA)*(z0-HB):(z0+z1)/2):(vale?ztop+gap/2:zbot-gap/2),dz=z0-h,c=Math.cos(th2),sn=Math.sin(th2),sm=0,sobe=(fin&&ESP?(z1-(2*h-z0))*Math.min(1,(1-c)/2*SOBE_K):0)+(A1&&MEIO_COMUM?(zMeio-(z0+z1)/2)*sen2:0);
+    m.moveis.forEach(function(f,i){var z0=a0m[i]*gap,z1=A1?A1[nfx0+i]*gap:z0,h=fin?(ESP?z0-(typeof DOBRA_ALFA==="undefined"?.2:DOBRA_ALFA)*(z0-HB):(z0+z1)/2):(vale?ztop+gap/2:zbot-gap/2),dz=z0-h,c=Math.cos(th2),sn=Math.sin(th2),sm=0,sobe=(fin&&Number.isFinite(s.folgaArco)?Math.max(0,Math.min(2,s.folgaArco))*gap*sen2*sg:0)+(fin&&ESP?(z1-(2*h-z0))*Math.min(1,(1-c)/2*SOBE_K):0)+(A1&&MEIO_COMUM?(zMeio-(z0+z1)/2)*sen2:0);
         f.p.forEach(function(v){sm+=(v[0]-m.linha.a[0])*nx+(v[1]-m.linha.a[1])*ny;});var sgd=sm<0?-1:1; /* lado do pedaço: um só para o pedaço inteiro (ponto em cima da dobra não troca de lado) */
         // DOBRADIÇA ELÁSTICA (12/11, pedido do Douglas: "dobra como se fosse uma borracha, não separa"): perto da linha da dobra o papel
         // não quebra num canto; ele faz uma curva (arco de raio R) que liga a parte parada à parte que gira. R é maior para as camadas de
