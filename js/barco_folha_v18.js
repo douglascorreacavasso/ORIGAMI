@@ -13,5 +13,23 @@ function creaseMemory(S,P){let edges=new Map(),hinges=[];for(const f of S.F)for(
 function bendEnergy(P,H,k=1){if(!Number.isFinite(k)||k<0)throw Error('Invalid stiffness');return H.reduce((s,h)=>s+.5*k*h.length*wrap(dihedral(P,h)-h.rest)**2,0);}
 function bendAcceleration(P,H,k=1){let out=P.map(()=>[0,0,0]);if(!Number.isFinite(k)||k<0)throw Error('Invalid stiffness');if(k===0)return out;let Q=P.map(p=>p.slice());for(let h of H){let residual=wrap(dihedral(Q,h)-h.rest);if(Math.abs(residual)<1e-12)continue;let eps=Math.max(1e-9,h.length*1e-6);for(let i of h.vertices)for(let j=0;j<3;j++){let x=Q[i][j];Q[i][j]=x+eps;let a=dihedral(Q,h);Q[i][j]=x-eps;let b=dihedral(Q,h);Q[i][j]=x;out[i][j]-=k*h.length*residual*wrap(a-b)/(2*eps);}}return out;}
 // Soft grip acceleration: no arbitrary vertex teleport or rigid glue; every accepted step is a full-sheet transaction.
-function manipulate(S,P,U,grips=[],opts={}){const check=start(S,P,opts);if(!check.ok)return {accepted:false,P:P.map(p=>p.slice()),velocities:U.map(v=>v.slice()),reason:'initial_state_invalid',check};const mass=P.map(()=>1),acc=P.map(()=>[0,0,0]),k=opts.stiffness??20,damping=opts.damping??3,maxAcceleration=opts.maxAcceleration??2;if(![k,damping,maxAcceleration].every(x=>Number.isFinite(x)&&x>=0))throw Error('Invalid material parameters');for(let i=0;i<P.length;i++)for(let j=0;j<3;j++)acc[i][j]=-damping*U[i][j];for(const g of grips){if(!Number.isInteger(g.vertex)||!P[g.vertex]||!Array.isArray(g.target)||g.target.length!==3||!g.target.every(Number.isFinite))throw Error('Invalid grip');for(let j=0;j<3;j++)acc[g.vertex][j]+=k*(g.target[j]-P[g.vertex][j]);}if(opts.bendMemory){const b=bendAcceleration(P,opts.bendMemory,opts.bendStiffness??.001);for(let i=0;i<P.length;i++)for(let j=0;j<3;j++)acc[i][j]+=b[i][j];}for(let a of acc){let l=Math.hypot(...a);if(l>maxAcceleration)for(let j=0;j<3;j++)a[j]*=maxAcceleration/l;}const r=V.step(S,P,U,mass,{...opts,acceleration:acc});return {...r,scope:'soft grip / release, one full-sheet validated substep; no physical boat trajectory yet'};}
+function finiteVectors(A,n){return Array.isArray(A)&&A.length===n&&Array.from(A).every(v=>Array.isArray(v)&&v.length===3&&Array.from(v).every(Number.isFinite));}
+function limitAcceleration(a,max){if(!Array.isArray(a)||a.length!==3||!Array.from(a).every(Number.isFinite))return false;const scale=Math.max(...a.map(Math.abs));if(scale===0)return true;const q=a.map(x=>x/scale),length=Math.hypot(...q);if(scale>max/length){const factor=max/length;for(let j=0;j<3;j++)a[j]=q[j]*factor;}return true;}
+function manipulate(S,P,U,grips=[],opts={}){
+ if(!Array.isArray(P)||!finiteVectors(P,S?.uv?.length)||!finiteVectors(U,P.length))throw Error('Invalid position or velocity vectors');
+ const check=start(S,P,opts);
+ const reject=reason=>({accepted:false,P:P.map(p=>p.slice()),velocities:U.map(v=>v.slice()),reason,check});
+ if(!check.ok)return reject('initial_state_invalid');
+ const mass=P.map(()=>1),acc=P.map(()=>[0,0,0]),k=opts.stiffness??20,damping=opts.damping??3,maxAcceleration=opts.maxAcceleration??2;
+ if(![k,damping,maxAcceleration].every(x=>Number.isFinite(x)&&x>=0))throw Error('Invalid material parameters');
+ for(let i=0;i<P.length;i++)for(let j=0;j<3;j++)acc[i][j]=-damping*U[i][j];
+ for(const g of grips){
+  if(!Number.isInteger(g.vertex)||!P[g.vertex]||!finiteVectors([g.target],1))throw Error('Invalid grip');
+  if(k!==0)for(let j=0;j<3;j++)acc[g.vertex][j]+=k*(g.target[j]-P[g.vertex][j]);
+ }
+ if(opts.bendMemory){const b=bendAcceleration(P,opts.bendMemory,opts.bendStiffness??.001);for(let i=0;i<P.length;i++)for(let j=0;j<3;j++)acc[i][j]+=b[i][j];}
+ for(const a of acc)if(!limitAcceleration(a,maxAcceleration))return reject('nonfinite_acceleration');
+ const r=V.step(S,P,U,mass,{...opts,acceleration:acc});
+ return {...r,scope:'soft grip / release, one full-sheet validated substep; no physical boat trajectory yet'};
+}
 const api={reference19,material,inspect,start,manipulate,creaseMemory,bendEnergy,bendAcceleration};if(node)module.exports=api;else root.barcoFolhaV18=api;})(typeof window!=='undefined'?window:this);
