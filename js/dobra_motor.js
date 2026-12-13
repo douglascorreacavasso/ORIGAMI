@@ -464,15 +464,25 @@ function estados(r,gap){var e=[papel(r.w,r.h)];if(r.corParaBaixo)e[0][0].virada=
 // O tempo do passo é dividido entre as linhas; em cada uma o papel dobra até quase 180° e volta (dobre e desdobre).
 // Linha que atravessa o papel: dobra o lado menor inteiro. Trecho curto (diagonal de uma parede): dobra só o triângulo da casa
 // cuja diagonal é esse trecho, como se faz no papel de verdade (vinco local).
-function girarEixo(v,a,d,th,sg){var L=Math.hypot(d[0],d[1])||1,u=[d[0]/L,d[1]/L],n=[-u[1],u[0]],rx=v[0]-a[0],ry=v[1]-a[1],t=rx*u[0]+ry*u[1],w=rx*n[0]+ry*n[1];
-    return [a[0]+u[0]*t+n[0]*w*Math.cos(th),a[1]+u[1]*t+n[1]*w*Math.cos(th),v[2]+sg*Math.abs(w)*Math.sin(th)];}
+function girarEixo(v,a,d,th,sg,eixoZ,sentido){var L=Math.hypot(d[0],d[1])||1,u=[d[0]/L,d[1]/L],n=[-u[1],u[0]],rx=v[0]-a[0],ry=v[1]-a[1],t=rx*u[0]+ry*u[1],w=rx*n[0]+ry*n[1];
+    var co=Math.cos(th),si=Math.sin(th);
+    if(eixoZ===undefined)return [a[0]+u[0]*t+n[0]*w*co,a[1]+u[1]*t+n[1]*w*co,v[2]+sg*Math.abs(w)*si];
+    // Rotação rígida em torno de um eixo comum à pilha: a espessura gira junto com o papel.
+    var dz=v[2]-eixoZ,ang=sg*sentido*si,wr=w*co-dz*ang;
+    return [a[0]+u[0]*t+n[0]*wr,a[1]+u[1]*t+n[1]*wr,eixoZ+w*ang+dz*co];}
 function areaP(p){var s=0;for(var i=0;i<p.length;i++){var q=p[(i+1)%p.length];s+=p[i][0]*q[1]-q[0]*p[i][1];}return Math.abs(s/2);}
 function vincoLinhas(faces,s,u,gap){var ps=poligonos(faces,gap),n=s.linhas.length;if(u<=0||u>=1||!n)return ps;
     var j=Math.min(n-1,Math.floor(u*n)),t=u*n-j,th=Math.PI*.94*(1-Math.cos(2*Math.PI*Math.min(1,Math.max(0,t))))/2,l=s.linhas[j],a=l[0],d=[l[1][0]-l[0][0],l[1][1]-l[0][1]],sg=s.tipo==="montanha"?-1:1;
-    var b=caixa(faces),Ll=Math.hypot(d[0],d[1]),cheia=Math.abs(d[0])<1e-9||Math.abs(d[1])<1e-9||Ll>=Math.max(b.x1-b.x0,b.y1-b.y0)*.98,out=[],z0=0;ps.forEach(function(q){q.pts.forEach(function(v){z0=Math.max(z0,v[2]);});});
-    function sobe(p){return p.map(function(v){var r=girarEixo(v,a,d,th,sg);r[2]+=sg*.002;r.push(v[3],v[4]);return r;});}
+    if(th<1e-12||Math.hypot(d[0],d[1])<EPS)return ps;
+    var b=caixa(faces),Ll=Math.hypot(d[0],d[1]),cheia=Math.abs(d[0])<1e-9||Math.abs(d[1])<1e-9||Ll>=Math.max(b.x1-b.x0,b.y1-b.y0)*.98,out=[],zmin=Infinity,zmax=-Infinity,plano=!faces.some(function(f){return f.d3;});
+    ps.forEach(function(q){q.pts.forEach(function(v){zmin=Math.min(zmin,v[2]);zmax=Math.max(zmax,v[2]);});});
+    // Vinco vale passa por fora do topo; montanha, por fora da base. O raio mínimo
+    // vem do gap do papel, não de uma elevação fixa no eixo Z que desaparece aos 90°.
+    var eixoZ=sg>0?zmax+gap/2:zmin-gap/2;
+    function sobe(p){var soma=0;p.forEach(function(v){soma-=lado(v,a,d);});var sentido=soma<0?-1:1;
+        return p.map(function(v){var r=plano?girarEixo(v,a,d,th,sg,eixoZ,sentido):girarEixo(v,a,d,th,sg);if(!plano)r[2]+=sg*.002;r.push(v[3],v[4]);return r;});}
     if(cheia){var A0=0,B0=0,cs=ps.map(function(q){var c=cortar(q.pts,a,d);if(c[0])A0+=areaP(c[0]);if(c[1])B0+=areaP(c[1]);return c;}),move=A0<=B0?0:1;
-        ps.forEach(function(q,i){var c=cs[i];if(c[1-move])out.push({pts:c[1-move],virada:q.virada});if(c[move])out.push({pts:sobe(c[move]),virada:!q.virada});});return out;}
+        ps.forEach(function(q,i){var c=cs[i];if(c[1-move]&&areaP(c[1-move])>1e-12)out.push({pts:c[1-move],virada:q.virada});if(c[move]&&areaP(c[move])>1e-12)out.push({pts:sobe(c[move]),virada:!q.virada});});return out;}
     // trecho: casa com essa diagonal; o triângulo do lado do canto escolhido dobra, o resto fica
     var x0=Math.min(l[0][0],l[1][0]),x1=Math.max(l[0][0],l[1][0]),y0=Math.min(l[0][1],l[1][1]),y1=Math.max(l[0][1],l[1][1]),c3=[[x0,y1],[x1,y1],[x0,y0],[x1,y0]].filter(function(c){return Math.abs(lado(c,a,d))>1e-9;})[0],sgC=lado(c3,a,d)>=0?0:1;
     var meios=[[[x0,0],[0,1],0],[[x1,0],[0,1],1],[[0,y0],[1,0],1],[[0,y1],[1,0],0]];
