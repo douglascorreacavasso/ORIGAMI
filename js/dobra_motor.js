@@ -1170,7 +1170,6 @@ function ponteAtravessa(faixa,ps,ia,ib){
 // Divide somente os segmentos de diagnóstico/desenho, nunca as faces físicas.
 function mapaCosturasUV(ps){
     var grupos={},mapa={},tol=1e-8;
-    function ch(v){return Math.round(v[3]*1e5)+","+Math.round(v[4]*1e5);}
     ps.forEach(function(q,qi){if(q.ponte||!q.pts||q.pts.length<3)return;var n=q.pts.length;
         for(var i=0;i<n;i++){var a=q.pts[i],b=q.pts[(i+1)%n];if(![a[3],a[4],b[3],b[4]].every(Number.isFinite))continue;
             var x=b[3]-a[3],y=b[4]-a[4],L=Math.hypot(x,y);if(L<tol)continue;
@@ -1187,14 +1186,19 @@ function mapaCosturasUV(ps){
         for(var i=0;i+1<cuts.length;i++){var l=cuts[i],h=cuts[i+1];if(h-l<tol)continue;
             var cover=E.filter(function(e){return e.lo<=l+tol&&e.hi>=h-tol;});
             if(cover.length!==2||cover[0].qi===cover[1].qi)continue;
-            var seg=cover.map(function(e){var a=at(e,l),b=at(e,h);return {qi:e.qi,a:a,b:b,ka:ch(a)};});
-            var a=ch(seg[0].a),b=ch(seg[0].b);if(a===b)continue;mapa[a<b?a+"|"+b:b+"|"+a]=seg;
+            var seg=cover.map(function(e){return {qi:e.qi,a:at(e,l),b:at(e,h)};});
+            // A chave da linha é apenas um índice aproximado. Confirma UV
+            // nos dois extremos antes de ligar; linhas próximas não são iguais.
+            function mesmaOrigem(a,b){return Math.hypot(a[3]-b[3],a[4]-b[4])<=tol;}
+            if(!mesmaOrigem(seg[0].a,seg[1].a)||!mesmaOrigem(seg[0].b,seg[1].b))continue;
+            // Linha + intervalo é único, mesmo quando a costura é menor
+            // que a antiga grade de arredondamento de 1e-5.
+            mapa[k+"|"+i]=seg;
         }});
     return mapa;
 }
 function pontes(ps,opc){opc=opc||{};var mx0=1e9,mx1=-1e9,my0=1e9,my1=-1e9;ps.forEach(function(q){if(q.pts)q.pts.forEach(function(v){mx0=Math.min(mx0,v[0]);mx1=Math.max(mx1,v[0]);my0=Math.min(my0,v[1]);my1=Math.max(my1,v[1]);});});
     var R=(opc.raio!==undefined?opc.raio:(typeof PONTE_RAIO_GLOBAL!=="undefined"?PONTE_RAIO_GLOBAL:PONTE_RAIO))*Math.max(mx1-mx0,my1-my0,1e-6),NS=opc.fatias||PONTE_FATIAS,mapa={},out=[];if(!(R>0))return out;
-    function ch(v){return Math.round(v[3]*1e5)+","+Math.round(v[4]*1e5);}
     mapa=mapaCosturasUV(ps);
     function sub(a,b){return [a[0]-b[0],a[1]-b[1],a[2]-b[2]];}function cr(a,b){return [a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];}function dt(a,b){return a[0]*b[0]+a[1]*b[1]+a[2]*b[2];}
     function un(a){var l=Math.hypot(a[0],a[1],a[2])||1;return [a[0]/l,a[1]/l,a[2]/l];}
@@ -1202,7 +1206,8 @@ function pontes(ps,opc){opc=opc||{};var mx0=1e9,mx1=-1e9,my0=1e9,my1=-1e9;ps.for
     function centro(q){var c=[0,0,0];q.pts.forEach(function(v){c[0]+=v[0];c[1]+=v[1];c[2]+=v[2];});return [c[0]/q.pts.length,c[1]/q.pts.length,c[2]/q.pts.length];}
     Object.keys(mapa).forEach(function(k){var L=mapa[k];if(L.length!==2)return;var A=L[0],B=L[1];if(A.qi===B.qi)return;
         /* pontas casadas pelo (u,v): a ponta de A com a mesma origem no papel da de B */
-        var a0=A.a,a1=A.b,b0=B.a,b1=B.b;if(ch(a0)!==ch(b0)){var t=b0;b0=b1;b1=t;}
+        // O índice já ordena ambos os segmentos do menor ao maior t UV.
+        var a0=A.a,a1=A.b,b0=B.a,b1=B.b;
         var d0=Math.hypot(a0[0]-b0[0],a0[1]-b0[1],a0[2]-b0[2]),d1=Math.hypot(a1[0]-b1[0],a1[1]-b1[1],a1[2]-b1[2]);if(Math.max(d0,d1)<5e-5)return; /* mesma camada: sem dobra aí */
         var PA=ps[A.qi],PB=ps[B.qi];if(!!PA.virada===!!PB.virada&&dt(normal(PA),normal(PB))>.95)return; /* 06/12: mesmo lado do papel e paralelas = só o degrau entre camadas afastadas, não é dobra: sem meio tubo */var nA=normal(PA),cA=centro(PA),cB=centro(PB),m0=[(a0[0]+b0[0])/2,(a0[1]+b0[1])/2,(a0[2]+b0[2])/2],m1=[(a1[0]+b1[0])/2,(a1[1]+b1[1])/2,(a1[2]+b1[2])/2],mm=[(m0[0]+m1[0])/2,(m0[1]+m1[1])/2,(m0[2]+m1[2])/2];
         var eixo=un(sub(m1,m0));if(!isFinite(eixo[0]))return;
