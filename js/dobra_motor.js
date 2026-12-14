@@ -191,9 +191,12 @@ function compensarInflacao(faces,cx,cy){
         if([x,y,z].every(Number.isFinite))E.push([x*x,y*y,z*z]);
     }});
     if(!E.length)return faces;
-    function erros(sx,sy){var mais=0,menos=0,x2=sx*sx,y2=sy*sy;for(var i=0;i<E.length;i++){
-        var d=Math.sqrt(E[i][0]*x2+E[i][1]*y2+E[i][2])-1;mais=Math.max(mais,d);menos=Math.max(menos,-d);
-    }return [mais,menos];}
+    // A raiz quadrada é crescente: os extremos dos comprimentos ao quadrado
+    // são os mesmos dos comprimentos. Duas raízes por avaliação, em vez de
+    // uma por aresta, preservando exatamente o critério de compensação.
+    function erros(sx,sy){var maior=1,menor=1,x2=sx*sx,y2=sy*sy;for(var i=0;i<E.length;i++){
+        var d=E[i][0]*x2+E[i][1]*y2+E[i][2];maior=Math.max(maior,d);menor=Math.min(menor,d);
+    }return [Math.sqrt(maior)-1,1-Math.sqrt(menor)];}
     function nota(x,y){var e=erros(x,y);return Math.max(e[0],e[1]);}
     function buscar(fn){var lo=.95,hi=1;for(var j=0;j<24;j++){var m=(lo+hi)/2,e=fn(m);if(e[0]>e[1])hi=m;else lo=m;}return (lo+hi)/2;}
     var inicial=erros(1,1);
