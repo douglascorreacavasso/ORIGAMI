@@ -179,6 +179,28 @@ function casco(pts){pts=pts.slice().sort(function(a,b){return a[0]-b[0]||a[1]-b[
 function distBorda(h,q){var m=1e9;for(var i=0;i<h.length;i++){var a=h[i],b=h[(i+1)%h.length],d=[b[0]-a[0],b[1]-a[1]],L=Math.hypot(d[0],d[1]);m=Math.min(m,-lado(q,a,d)/L);}return m;}
 function triangular(p,niv){var tris=[];for(var i=1;i<p.length-1;i++)tris.push([p[0],p[i],p[i+1]]);
     for(var k=0;k<niv;k++){var nt=[];tris.forEach(function(t){var a=mix(t[0],t[1],.5),b=mix(t[1],t[2],.5),c=mix(t[2],t[0],.5);nt.push([t[0],a,c],[a,t[1],b],[c,b,t[2]],[a,b,c]);});tris=nt;}return tris;}
+// Compensação métrica da inflação: uma contração global XY (não por
+// triângulo) reduz o pior erro de comprimento sem abrir costuras nem
+// alterar as alturas. Não é uma solução isométrica: limita a alteração
+// da silhueta e só aceita uma escala que realmente melhora o erro.
+function compensarInflacao(faces,cx,cy){
+    var E=[];
+    faces.forEach(function(f){var P=f.p;for(var i=0;i<P.length;i++)for(var j=i+1;j<P.length;j++){
+        var a=P[i],b=P[j],L=Math.hypot(a[2]-b[2],a[3]-b[3]);if(L<=1e-8)continue;
+        var xy=Math.hypot(a[0]-b[0],a[1]-b[1])/L,z=(a[4]-b[4])/L;
+        if(Number.isFinite(xy)&&Number.isFinite(z))E.push([xy*xy,z*z]);
+    }});
+    if(!E.length)return faces;
+    function erros(s){var mais=0,menos=0,s2=s*s;for(var i=0;i<E.length;i++){
+        var d=Math.sqrt(E[i][0]*s2+E[i][1])-1;mais=Math.max(mais,d);menos=Math.max(menos,-d);
+    }return [mais,menos];}
+    var antes=erros(1);if(antes[0]<=antes[1]+1e-9)return faces;
+    var lo=.95,hi=1;
+    for(var j=0;j<24;j++){var m=(lo+hi)/2,e=erros(m);if(e[0]>e[1])hi=m;else lo=m;}
+    var s=(lo+hi)/2,depois=erros(s);
+    if(Math.max(depois[0],depois[1])>=Math.max(antes[0],antes[1])-1e-9)return faces;
+    return faces.map(function(f){return Object.assign({},f,{p:f.p.map(function(v){var r=v.slice();r[0]=cx+(r[0]-cx)*s;r[1]=cy+(r[1]-cy)*s;return r;})});});
+}
 function inflar(faces,def,u,gap){var pts=[];faces.forEach(function(f){f.p.forEach(function(v){pts.push([v[0],v[1]]);});});
     var h=casco(pts),fc=faixaC(faces),meio=def.meio!==undefined?def.meio:(fc[0]+fc[1])/2,saida=[],borda=def.borda||.06,H=(def.h===undefined?.12:def.h)*u,encolhe=def.encolhe||0,cy=caixa(faces).cy;
     // A abertura parte das alturas realmente exibidas, e não do número c.
@@ -187,6 +209,7 @@ function inflar(faces,def,u,gap){var pts=[];faces.forEach(function(f){f.p.forEac
     faces.forEach(function(f,i){var sg=f.c>meio?1:-1,P=base[i].pts.map(function(v){return [v[0],v[1],v[3],v[4],v[2]];});
         triangular(P,def.niveis===undefined?2:def.niveis).forEach(function(t){
         saida.push({p:t.map(function(v){var d=Math.max(0,distBorda(h,v)),x=Math.min(1,d/borda),pr=x*x*(3-2*x);return [v[0],cy+(v[1]-cy)*(1-encolhe*u),v[2],v[3],v[4]+sg*H*pr];}),c:f.c,virada:f.virada,k:f.k,d3:true,sub:true});});});
+    if(H!==0&&def.compensarEstiramento!==false&&!faces.some(function(f){return f.d3;}))return compensarInflacao(saida,caixa(faces).cx,cy);
     return saida;}
 // movimento rígido entre dois triângulos (ou polígonos) congruentes no espaço, interpolado em u: rotação por quatérnio + translação
 function frame3(P){var a=P[0],b=P[1],c=P[2],e1=unit(sub3(b,a)),n=unit(cruz(sub3(b,a),sub3(c,a))),e2=cruz(n,e1);return [e1,e2,n];}
