@@ -634,7 +634,10 @@ var ALT_FORCA_GLOBAL=false;
 function alturas(faces){
     if(!ALT_LOCAL||ALT_FORCA_GLOBAL)return faces.map(function(f){return f.c;});
     // guardado pelo conteúdo do estado (posição, origem no papel e camada de cada face): o mesmo estado dá sempre as mesmas alturas
-    var k=[],i,j;for(i=0;i<faces.length;i++){var f=faces[i],P=f.p;k.push(f.d3?"d":"p",Math.round(f.c*1e5));for(j=0;j<P.length;j++)k.push(Math.round(P[j][0]*1e7),Math.round(P[j][1]*1e7),Math.round(P[j][2]*1e6),Math.round(P[j][3]*1e6));}
+    // A chave precisa distinguir camadas e coordenadas abaixo da antiga
+    // quantização: o solver compara c com tolerância de 1e-9, não 1e-5.
+    // Inclui o tamanho de cada face e usa os números sem arredondamento.
+    var k=[],i,j;for(i=0;i<faces.length;i++){var f=faces[i],P=f.p;k.push(f.d3?"d":"p",f.c,P.length);for(j=0;j<P.length;j++)k.push(P[j][0],P[j][1],P[j][2],P[j][3]);}
     k=k.join(",");var r=altMemo[k];if(r)return r;
     if(altMemoN>=200){altMemo={};altMemoN=0;}altMemoN++;return altMemo[k]=calcularAlturas(faces);}
 function calcularAlturas(faces){
