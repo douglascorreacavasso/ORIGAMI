@@ -811,8 +811,32 @@ function contarAtravessa(ps,limite,tolerancia){var T=[],EPS=Number.isFinite(tole
         for(var e=0;e<3;e++){var p=A[e],q=A[(e+1)%3];if(tolerancia===undefined?(comum(p,B)||comum(q,B)):(comum(p,B)&&comum(q,B)))continue;var dp=dt(sub(p,B[0]),nn),dq=dt(sub(q,B[0]),nn);
             if((dp>EPS&&dq<-EPS)||(dp<-EPS&&dq>EPS)){var tt=dp/(dp-dq),x=[p[0]+(q[0]-p[0])*tt,p[1]+(q[1]-p[1])*tt,p[2]+(q[2]-p[2])*tt],dentro=true;
                 for(var k=0;k<3;k++){var a=B[k],b=B[(k+1)%3];if(dt(cr(sub(b,a),sub(x,a)),nn)<-1e-9){dentro=false;break;}}if(dentro)return true;}}return false;};
+    // Dois triângulos podem se atravessar pelo interior mesmo quando as
+    // duas arestas que cruzam os planos terminam fora do outro triângulo.
+    // Intersecta os intervalos de cada triângulo sobre a reta comum dos
+    // planos. Só considera cortes interiores: contato de borda não basta.
+    function cruzaInterior(A,B){
+        function normal(P){var n=cr(sub(P[1],P[0]),sub(P[2],P[0])),l=Math.hypot(n[0],n[1],n[2]);return l>1e-12?n.map(function(x){return x/l;}):null;}
+        var na=normal(A),nb=normal(B);if(!na||!nb)return false;
+        var da=A.slice(0,3).map(function(p){return dt(sub(p,B[0]),nb);});
+        var db=B.slice(0,3).map(function(p){return dt(sub(p,A[0]),na);});
+        if(Math.min.apply(null,da)>=-EPS||Math.max.apply(null,da)<=EPS||Math.min.apply(null,db)>=-EPS||Math.max.apply(null,db)<=EPS)return false;
+        var eixo=cr(na,nb),L=Math.hypot(eixo[0],eixo[1],eixo[2]);if(L<1e-12)return false;
+        eixo=eixo.map(function(x){return x/L;});
+        function intervalo(P,d){
+            var v=[];
+            for(var k=0;k<3;k++){
+                var j=(k+1)%3,p=P[k],q=P[j];
+                if(Math.abs(d[k])<1e-12)v.push(dt(sub(p,A[0]),eixo));
+                if(d[k]*d[j]<0){var t=d[k]/(d[k]-d[j]);v.push(dt(sub(p,A[0]),eixo)+t*dt(sub(q,p),eixo));}
+            }
+            return [Math.min.apply(null,v),Math.max.apply(null,v)];
+        }
+        var a=intervalo(A,da),b=intervalo(B,db);
+        return Math.min(a[1],b[1])-Math.max(a[0],b[0])>EPS;
+    }
     for(var i=0;i<T.length;i++)for(var j=i+1;j<T.length;j++){if(T[i][3]===T[j][3])continue;var ok=true;for(var k=0;k<3;k++)if(bb[i][k][1]<bb[j][k][0]||bb[j][k][1]<bb[i][k][0]){ok=false;break;}
-        if(ok&&(cruza(T[i],T[j])||cruza(T[j],T[i])))n++;}
+        if(ok&&(cruza(T[i],T[j])||cruza(T[j],T[i])||(tolerancia!==undefined&&cruzaInterior(T[i],T[j]))))n++;}
     return n;}
 // escolhe, para ESTE passo, os números do motor que deixam menos papel atravessando (guardado no passo; o 1º candidato é o de antes)
 var AJUSTE_LIGADO=true,AJUSTE_QUADROS=[.04,.1,.18,.25,.4,.5,.55,.7,.82,.92,.97];
