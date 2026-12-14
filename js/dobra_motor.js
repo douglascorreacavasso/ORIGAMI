@@ -1265,19 +1265,48 @@ function separarCamadasParalelas(ps,espessura){
     var out=ps;
     grupos.forEach(function(g){
         var L=g.lista.sort(function(a,b){return a.z-b.z||a.i-b.i;});
-        for(var j=0;j<L.length;j++){
-            var f=L[j],z=f.z;
+        // Submalhas coplanares são uma única placa material. Se apenas um
+        // triângulo for elevado, abre-se uma fenda na aresta interna.
+        // Une somente triângulos sub com aresta XYZ+UV coincidente e
+        // interiores em lados opostos da aresta; não une folhas sobrepostas.
+        var pais=L.map(function(f,i){return i;}),arestas=new Map();
+        function raiz(i){while(pais[i]!==i){pais[i]=pais[pais[i]];i=pais[i];}return i;}
+        function chave(v){return v.slice(0,5).map(function(x){return Math.round(x/tol);}).join(",");}
+        function lado2(a,b,c){return (b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]);}
+        L.forEach(function(f,i){
+            var q=ps[f.i],P=q.pts;if(!q.sub||P.length!==3||!P.every(function(v){return v.length>=5&&v.slice(0,5).every(Number.isFinite);}))return;
+            for(var k=0;k<3;k++){
+                var j=(k+1)%3,t=(k+2)%3,a=chave(P[k]),b=chave(P[j]);if(a===b)continue;
+                var inv=a>b,key=inv?b+"|"+a:a+"|"+b,pa=inv?j:k,pb=inv?k:j,
+                    d=lado2(f.proj[pa],f.proj[pb],f.proj[t]),du=lado2(P[pa].slice(3,5),P[pb].slice(3,5),P[t].slice(3,5));
+                var E=arestas.get(key)||[];E.push({i:i,d:d,du:du});arestas.set(key,E);
+            }
+        });
+        arestas.forEach(function(E){
+            if(E.length!==2)return; // não presume união em uma aresta ambígua
+            var a=E[0],b=E[1];if(Math.abs(L[a.i].z-L[b.i].z)>tol||a.d*b.d>=0||a.du*b.du>=0)return;
+            var x=raiz(a.i),y=raiz(b.i);if(x!==y)pais[Math.max(x,y)]=Math.min(x,y);
+        });
+        var porRaiz=new Map(),C=[];
+        L.forEach(function(f,i){var id=raiz(i),c=porRaiz.get(id);
+            if(!c){c={z:f.z,i:f.i,membros:[],b:{x0:Infinity,x1:-Infinity,y0:Infinity,y1:-Infinity}};porRaiz.set(id,c);C.push(c);}
+            c.membros.push(f);c.b.x0=Math.min(c.b.x0,f.b.x0);c.b.x1=Math.max(c.b.x1,f.b.x1);c.b.y0=Math.min(c.b.y0,f.b.y0);c.b.y1=Math.max(c.b.y1,f.b.y1);
+        });
+        function sobre(a,b){return !(a.x1<=b.x0+tol||b.x1<=a.x0+tol||a.y1<=b.y0+tol||b.y1<=a.y0+tol);}
+        for(var j=0;j<C.length;j++){
+            var f=C[j],z=f.z;
             for(var i=0;i<j;i++){
-                var p=L[i];if(z>=p.final+espessura-tol)continue;
-                var a=f.b,b=p.b;if(a.x1<=b.x0+tol||b.x1<=a.x0+tol||a.y1<=b.y0+tol||b.y1<=a.y0+tol)continue;
-                var ip=recortar(f.proj,p.proj,0);
-                if(ip&&area(ip)>1e-9)z=Math.max(z,p.final+espessura);
+                var p=C[i];if(z>=p.final+espessura-tol||!sobre(f.b,p.b))continue;
+                var bate=f.membros.some(function(a){return p.membros.some(function(b){if(!sobre(a.b,b.b))return false;var ip=recortar(a.proj,b.proj,0);return ip&&area(ip)>1e-9;});});
+                if(bate)z=Math.max(z,p.final+espessura);
             }
             f.final=z;
             if(z-f.z>tol){
                 if(out===ps)out=ps.slice();
-                var q=ps[f.i],d=z-f.z,n=g.n;
-                out[f.i]=Object.assign({},q,{pts:q.pts.map(function(v){var r=v.slice();for(var k=0;k<3;k++)r[k]+=n[k]*d;return r;})});
+                var d=z-f.z,n=g.n;
+                f.membros.forEach(function(m){var q=ps[m.i];
+                    out[m.i]=Object.assign({},q,{pts:q.pts.map(function(v){var r=v.slice();for(var k=0;k<3;k++)r[k]+=n[k]*d;return r;})});
+                });
             }
         }
     });
