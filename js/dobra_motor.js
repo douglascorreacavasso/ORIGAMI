@@ -187,19 +187,34 @@ function compensarInflacao(faces,cx,cy){
     var E=[];
     faces.forEach(function(f){var P=f.p;for(var i=0;i<P.length;i++)for(var j=i+1;j<P.length;j++){
         var a=P[i],b=P[j],L=Math.hypot(a[2]-b[2],a[3]-b[3]);if(L<=1e-8)continue;
-        var xy=Math.hypot(a[0]-b[0],a[1]-b[1])/L,z=(a[4]-b[4])/L;
-        if(Number.isFinite(xy)&&Number.isFinite(z))E.push([xy*xy,z*z]);
+        var x=(a[0]-b[0])/L,y=(a[1]-b[1])/L,z=(a[4]-b[4])/L;
+        if([x,y,z].every(Number.isFinite))E.push([x*x,y*y,z*z]);
     }});
     if(!E.length)return faces;
-    function erros(s){var mais=0,menos=0,s2=s*s;for(var i=0;i<E.length;i++){
-        var d=Math.sqrt(E[i][0]*s2+E[i][1])-1;mais=Math.max(mais,d);menos=Math.max(menos,-d);
+    function erros(sx,sy){var mais=0,menos=0,x2=sx*sx,y2=sy*sy;for(var i=0;i<E.length;i++){
+        var d=Math.sqrt(E[i][0]*x2+E[i][1]*y2+E[i][2])-1;mais=Math.max(mais,d);menos=Math.max(menos,-d);
     }return [mais,menos];}
-    var antes=erros(1);if(antes[0]<=antes[1]+1e-9)return faces;
-    var lo=.95,hi=1;
-    for(var j=0;j<24;j++){var m=(lo+hi)/2,e=erros(m);if(e[0]>e[1])hi=m;else lo=m;}
-    var s=(lo+hi)/2,depois=erros(s);
-    if(Math.max(depois[0],depois[1])>=Math.max(antes[0],antes[1])-1e-9)return faces;
-    return faces.map(function(f){return Object.assign({},f,{p:f.p.map(function(v){var r=v.slice();r[0]=cx+(r[0]-cx)*s;r[1]=cy+(r[1]-cy)*s;return r;})});});
+    function nota(x,y){var e=erros(x,y);return Math.max(e[0],e[1]);}
+    function buscar(fn){var lo=.95,hi=1;for(var j=0;j<24;j++){var m=(lo+hi)/2,e=fn(m);if(e[0]>e[1])hi=m;else lo=m;}return (lo+hi)/2;}
+    var inicial=erros(1,1);
+    if(inicial[0]<=inicial[1]+1e-9)return faces; // contrair não resolve compressão dominante
+    var sx=1,sy=1,melhor=Math.max(inicial[0],inicial[1]);
+    function tentar(x,y){var n=nota(x,y);if(n<melhor-1e-9){sx=x;sy=y;melhor=n;}}
+    // Mantém a solução uniforme anterior como candidata. A seguir tenta
+    // compensar os dois eixos separadamente, sem superar 5% em nenhum deles.
+    // A mesma transformação é aplicada à folha inteira, não às faces.
+    var s=buscar(function(v){return erros(v,v);});tentar(s,s);
+    for(var k=0;k<3;k++){
+        var anterior=melhor,x=buscar(function(v){return erros(v,sy);});tentar(x,sy);
+        var y=buscar(function(v){return erros(sx,v);});tentar(sx,y);
+        if(anterior-melhor<=1e-9)break;
+    }
+    // Também testa soluções direcionais a partir da escala original:
+    // a contração em um eixo pode ser desnecessária no outro.
+    tentar(buscar(function(v){return erros(v,1);}),1);
+    tentar(1,buscar(function(v){return erros(1,v);}));
+    if(sx===1&&sy===1)return faces;
+    return faces.map(function(f){return Object.assign({},f,{p:f.p.map(function(v){var r=v.slice();r[0]=cx+(r[0]-cx)*sx;r[1]=cy+(r[1]-cy)*sy;return r;})});});
 }
 function inflar(faces,def,u,gap){var pts=[];faces.forEach(function(f){f.p.forEach(function(v){pts.push([v[0],v[1]]);});});
     var h=casco(pts),fc=faixaC(faces),meio=def.meio!==undefined?def.meio:(fc[0]+fc[1])/2,saida=[],borda=def.borda||.06,H=(def.h===undefined?.12:def.h)*u,encolhe=def.encolhe||0,cy=caixa(faces).cy;
