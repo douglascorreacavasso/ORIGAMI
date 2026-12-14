@@ -1180,6 +1180,19 @@ API.auditarCosturas=function(ps){var mapa=mapaCosturasUV(ps),max=0,abertas=0,com
     Object.keys(mapa).forEach(function(k){var A=mapa[k][0],B=mapa[k][1],d=Math.max(Math.hypot(A.a[0]-B.a[0],A.a[1]-B.a[1],A.a[2]-B.a[2]),Math.hypot(A.b[0]-B.b[0],A.b[1]-B.b[1],A.b[2]-B.b[2]));
         max=Math.max(max,d);if(d>5e-5){abertas++;comprimento+=Math.hypot(A.a[3]-A.b[3],A.a[4]-A.b[4]);}});
     return {segmentos:Object.keys(mapa).length,abertas:abertas,aberturaMax:max,comprimentoAberto:comprimento};};
+// Auditoria da folga na malha recebida, sem aplicar a correção ao estado original.
+// O separador é heurístico para placas paralelas convexas; não certifica contato oblíquo.
+function diagnosticarFolgaParalela(ps,gap){
+    var esp=espessuraMinima(Number.isFinite(gap)&&gap>0?gap:.004),corrigidas=separarCamadasParalelas(ps,esp),placasDeslocadas=0,deslocamentoMax=0;
+    for(var i=0;i<ps.length;i++){
+        if(corrigidas[i]===ps[i])continue;
+        placasDeslocadas++;
+        var a=ps[i].pts[0],b=corrigidas[i].pts[0];
+        deslocamentoMax=Math.max(deslocamentoMax,Math.hypot(b[0]-a[0],b[1]-a[1],b[2]-a[2]));
+    }
+    return {espessura:esp,placasDeslocadas:placasDeslocadas,deslocamentoMax:deslocamentoMax,ok:placasDeslocadas===0,corrigidas:corrigidas};
+}
+API.auditarFolgaParalela=function(ps,gap){var d=diagnosticarFolgaParalela(ps,gap);return {espessura:d.espessura,placasDeslocadas:d.placasDeslocadas,deslocamentoMax:d.deslocamentoMax,ok:d.ok};};
 // Diagnóstico de cruzamentos oblíquos na resolução da espessura; -1 = limite de auditoria.
 API.auditarAtravessamentos=function(ps,gap){return contarFisico(ps,Number.isFinite(gap)&&gap>0?gap:.004);};
 // Diagnóstico sem alterar a malha. Mede todos os pares de vértices de cada placa,
@@ -1194,8 +1207,11 @@ API.auditarIntegridade=function(ps,gap){var max=0,invalidos=0,pares=0;
             if(L<=1e-7){if(d>1e-7)invalidos++;continue;}
             var erro=Math.abs(d/L-1);if(!Number.isFinite(erro)){invalidos++;continue;}
             pares++;max=Math.max(max,erro);}});
-    var cruzamentos=invalidos?-1:API.auditarAtravessamentos(ps,gap);
-    return {invalidos:invalidos,pares:pares,erroMax:max,cruzamentos:cruzamentos,ok:!invalidos&&pares>0&&cruzamentos===0&&max<=1e-5};};
+    var folga=invalidos?null:diagnosticarFolgaParalela(ps,gap);
+    // Mantém o campo legado "cruzamentos" após a acomodação, mas não aprova a malha original se ela precisou de correção.
+    var cruzamentos=invalidos?-1:contarAtravessa(folga.corrigidas,700,Math.max(1e-8,folga.espessura*.1));
+    var folgaParalela=folga?{espessura:folga.espessura,placasDeslocadas:folga.placasDeslocadas,deslocamentoMax:folga.deslocamentoMax,ok:folga.ok}:null;
+    return {invalidos:invalidos,pares:pares,erroMax:max,cruzamentos:cruzamentos,folgaParalela:folgaParalela,ok:!invalidos&&pares>0&&cruzamentos===0&&max<=1e-5&&folga.ok};};
 // TIPO DE PAPEL (19/11): a espessura do papel escolhido (tipoDePapel("seda"|"kami"|"sulfite"|"kraft"|"cartolina")) muda a folga entre
 // as camadas no desenho e na animação; a rigidez muda quanto o motor deixa as camadas abrirem nos ajustes. Padrão: sulfite (igual a antes).
 (function(){var fg=function(g){return (Number.isFinite(g)&&g>0?g:.004)*PAPEIS[PAPEL_ATUAL].esp/.1;};
