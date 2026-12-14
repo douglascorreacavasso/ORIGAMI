@@ -1287,6 +1287,29 @@ function separarCamadasParalelas(ps,espessura){
             var a=E[0],b=E[1];if(Math.abs(L[a.i].z-L[b.i].z)>tol||a.d*b.d>=0||a.du*b.du>=0)return;
             var x=raiz(a.i),y=raiz(b.i);if(x!==y)pais[Math.max(x,y)]=Math.min(x,y);
         });
+        // Uma junção em T tem uma aresta longa de um lado e duas ou mais
+        // curtas do outro. O índice UV divide essas arestas em segmentos
+        // comuns; só une se os segmentos também coincidirem no espaço.
+        var candidatos=[];
+        L.forEach(function(f,i){var q=ps[f.i];if(q.sub&&q.pts.length===3&&q.pts.every(function(v){return v.length>=5&&v.slice(0,5).every(Number.isFinite);}))candidatos.push(i);});
+        if(candidatos.length>1&&candidatos.some(function(i){return raiz(i)!==raiz(candidatos[0]);})){
+            var costuras=mapaCosturasUV(candidatos.map(function(i){return ps[L[i].i];}));
+            function perto3(a,b){return Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2])<=tol;}
+            function centroUV(P){return [P.reduce(function(s,v){return s+v[3];},0)/P.length,P.reduce(function(s,v){return s+v[4];},0)/P.length];}
+            function proj3(v){var d=dot(g.n,v);return [v[(g.a+1)%3]-g.n[(g.a+1)%3]*d,v[(g.a+2)%3]-g.n[(g.a+2)%3]*d];}
+            Object.keys(costuras).forEach(function(key){
+                var A=costuras[key][0],B=costuras[key][1],i=candidatos[A.qi],j=candidatos[B.qi];
+                if(raiz(i)===raiz(j)||Math.abs(L[i].z-L[j].z)>tol||!perto3(A.a,B.a)||!perto3(A.b,B.b))return;
+                // O índice UV tolera quantização; confirma também a origem material.
+                if(Math.hypot(A.a[3]-B.a[3],A.a[4]-B.a[4])>tol||Math.hypot(A.b[3]-B.b[3],A.b[4]-B.b[4])>tol)return;
+                var p=A.a.slice(3,5),q=A.b.slice(3,5),P=ps[L[i].i].pts,Q=ps[L[j].i].pts;
+                if(lado2(p,q,centroUV(P))*lado2(p,q,centroUV(Q))>=0)return;
+                var a=proj3(A.a),b=proj3(A.b);
+                function centroProj(f){return [f.proj.reduce(function(s,v){return s+v[0];},0)/3,f.proj.reduce(function(s,v){return s+v[1];},0)/3];}
+                if(lado2(a,b,centroProj(L[i]))*lado2(a,b,centroProj(L[j]))>=0)return;
+                var x=raiz(i),y=raiz(j);pais[Math.max(x,y)]=Math.min(x,y);
+            });
+        }
         var porRaiz=new Map(),C=[];
         L.forEach(function(f,i){var id=raiz(i),c=porRaiz.get(id);
             if(!c){c={z:f.z,i:f.i,membros:[],b:{x0:Infinity,x1:-Infinity,y0:Infinity,y1:-Infinity}};porRaiz.set(id,c);C.push(c);}
