@@ -842,8 +842,13 @@ function contarAtravessa(ps,limite,tolerancia){var T=[],EPS=Number.isFinite(tole
         var a=intervalo(A,da),b=intervalo(B,db);
         return Math.min(a[1],b[1])-Math.max(a[0],b[0])>EPS;
     }
-    for(var i=0;i<T.length;i++)for(var j=i+1;j<T.length;j++){if(T[i][3]===T[j][3])continue;var ok=true;for(var k=0;k<3;k++)if(bb[i][k][1]<bb[j][k][0]||bb[j][k][1]<bb[i][k][0]){ok=false;break;}
-        if(ok&&(cruza(T[i],T[j])||cruza(T[j],T[i])||(tolerancia!==undefined&&cruzaInterior(T[i],T[j]))))n++;}
+    // Sweep-and-prune: conserva o teste de interseção e a orientação
+    // original dos pares; descarta caixas afastadas antes do teste fino.
+    var eixo=0,melhor=Infinity;
+    for(var k=0;k<3;k++){var lo=Infinity,hi=-Infinity,soma=0;bb.forEach(function(b){lo=Math.min(lo,b[k][0]);hi=Math.max(hi,b[k][1]);soma+=b[k][1]-b[k][0];});var custo=hi>lo?soma/(hi-lo):Infinity;if(custo<melhor){melhor=custo;eixo=k;}}
+    var ordem=T.map(function(_,i){return i;}).sort(function(i,j){return bb[i][eixo][0]-bb[j][eixo][0]||i-j;});
+    for(var ii=0;ii<ordem.length;ii++){var a=ordem[ii];for(var jj=ii+1;jj<ordem.length;jj++){var b=ordem[jj];if(bb[b][eixo][0]>bb[a][eixo][1])break;var i=Math.min(a,b),j=Math.max(a,b);if(T[i][3]===T[j][3])continue;var ok=true;for(var k=0;k<3;k++)if(bb[i][k][1]<bb[j][k][0]||bb[j][k][1]<bb[i][k][0]){ok=false;break;}
+        if(ok&&(cruza(T[i],T[j])||cruza(T[j],T[i])||(tolerancia!==undefined&&cruzaInterior(T[i],T[j]))))n++;}}
     return n;}
 // escolhe, para ESTE passo, os números do motor que deixam menos papel atravessando (guardado no passo; o 1º candidato é o de antes)
 var AJUSTE_LIGADO=true,AJUSTE_QUADROS=[.04,.1,.18,.25,.4,.5,.55,.7,.82,.92,.97];
