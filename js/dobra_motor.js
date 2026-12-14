@@ -1043,11 +1043,36 @@ function ponteAtravessa(faixa,ps,ia,ib){
     }
     return false;
 }
+// Índice das costuras por coordenadas materiais, inclusive junções em T.
+// Divide somente os segmentos de diagnóstico/desenho, nunca as faces físicas.
+function mapaCosturasUV(ps){
+    var grupos={},mapa={},tol=1e-8;
+    function ch(v){return Math.round(v[3]*1e5)+","+Math.round(v[4]*1e5);}
+    ps.forEach(function(q,qi){if(q.ponte||!q.pts||q.pts.length<3)return;var n=q.pts.length;
+        for(var i=0;i<n;i++){var a=q.pts[i],b=q.pts[(i+1)%n];if(![a[3],a[4],b[3],b[4]].every(Number.isFinite))continue;
+            var x=b[3]-a[3],y=b[4]-a[4],L=Math.hypot(x,y);if(L<tol)continue;
+            x/=L;y/=L;if(x<-tol||(Math.abs(x)<=tol&&y<0)){x=-x;y=-y;}
+            var off=-y*a[3]+x*a[4],key=[x,y,off].map(function(v){return Math.round(v*1e7);}).join(",");
+            var g=grupos[key]||(grupos[key]={x:x,y:y,edges:[]});
+            var t0=a[3]*g.x+a[4]*g.y,t1=b[3]*g.x+b[4]*g.y;
+            g.edges.push({qi:qi,a:a,b:b,t0:t0,t1:t1,lo:Math.min(t0,t1),hi:Math.max(t0,t1)});
+        }});
+    Object.keys(grupos).forEach(function(k){var E=grupos[k].edges;if(E.length<2)return;
+        var ts=[];E.forEach(function(e){ts.push(e.lo,e.hi);});ts.sort(function(a,b){return a-b;});
+        var cuts=[];ts.forEach(function(t){if(!cuts.length||t-cuts[cuts.length-1]>tol)cuts.push(t);});
+        function at(e,t){var u=Math.max(0,Math.min(1,(t-e.t0)/(e.t1-e.t0)));return e.a.map(function(v,j){return v+(e.b[j]-v)*u;});}
+        for(var i=0;i+1<cuts.length;i++){var l=cuts[i],h=cuts[i+1];if(h-l<tol)continue;
+            var cover=E.filter(function(e){return e.lo<=l+tol&&e.hi>=h-tol;});
+            if(cover.length!==2||cover[0].qi===cover[1].qi)continue;
+            var seg=cover.map(function(e){var a=at(e,l),b=at(e,h);return {qi:e.qi,a:a,b:b,ka:ch(a)};});
+            var a=ch(seg[0].a),b=ch(seg[0].b);if(a===b)continue;mapa[a<b?a+"|"+b:b+"|"+a]=seg;
+        }});
+    return mapa;
+}
 function pontes(ps,opc){opc=opc||{};var mx0=1e9,mx1=-1e9,my0=1e9,my1=-1e9;ps.forEach(function(q){if(q.pts)q.pts.forEach(function(v){mx0=Math.min(mx0,v[0]);mx1=Math.max(mx1,v[0]);my0=Math.min(my0,v[1]);my1=Math.max(my1,v[1]);});});
     var R=(opc.raio!==undefined?opc.raio:(typeof PONTE_RAIO_GLOBAL!=="undefined"?PONTE_RAIO_GLOBAL:PONTE_RAIO))*Math.max(mx1-mx0,my1-my0,1e-6),NS=opc.fatias||PONTE_FATIAS,mapa={},out=[];if(!(R>0))return out;
     function ch(v){return Math.round(v[3]*1e5)+","+Math.round(v[4]*1e5);}
-    ps.forEach(function(q,qi){if(q.ponte||!q.pts||q.pts.length<3)return;var n=q.pts.length;for(var i=0;i<n;i++){var a=q.pts[i],b=q.pts[(i+1)%n];if(a[3]===undefined||b[3]===undefined)continue;var ka=ch(a),kb=ch(b);if(ka===kb)continue;
-        var k=ka<kb?ka+"|"+kb:kb+"|"+ka;(mapa[k]=mapa[k]||[]).push({qi:qi,a:a,b:b,ka:ka});}});
+    mapa=mapaCosturasUV(ps);
     function sub(a,b){return [a[0]-b[0],a[1]-b[1],a[2]-b[2]];}function cr(a,b){return [a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];}function dt(a,b){return a[0]*b[0]+a[1]*b[1]+a[2]*b[2];}
     function un(a){var l=Math.hypot(a[0],a[1],a[2])||1;return [a[0]/l,a[1]/l,a[2]/l];}
     function normal(q){var P=q.pts,n=[0,0,0];for(var i=0;i<P.length;i++){var c=cr(P[i],P[(i+1)%P.length]);n[0]+=c[0];n[1]+=c[1];n[2]+=c[2];}return un(n);} /* normal do lado "anti-horário" (Newell) */
@@ -1137,6 +1162,10 @@ function separarCamadasParalelas(ps,espessura){
 }
 function espessuraMinima(gap){return gap/12;}
 API.separarCamadasParalelas=separarCamadasParalelas;
+API.auditarCosturas=function(ps){var mapa=mapaCosturasUV(ps),max=0,abertas=0,comprimento=0;
+    Object.keys(mapa).forEach(function(k){var A=mapa[k][0],B=mapa[k][1],d=Math.max(Math.hypot(A.a[0]-B.a[0],A.a[1]-B.a[1],A.a[2]-B.a[2]),Math.hypot(A.b[0]-B.b[0],A.b[1]-B.b[1],A.b[2]-B.b[2]));
+        max=Math.max(max,d);if(d>5e-5){abertas++;comprimento+=Math.hypot(A.a[3]-A.b[3],A.a[4]-A.b[4]);}});
+    return {segmentos:Object.keys(mapa).length,abertas:abertas,aberturaMax:max,comprimentoAberto:comprimento};};
 // Diagnóstico de cruzamentos oblíquos na resolução da espessura; -1 = limite de auditoria.
 API.auditarAtravessamentos=function(ps,gap){return contarFisico(ps,Number.isFinite(gap)&&gap>0?gap:.004);};
 // Diagnóstico sem alterar a malha. Mede todos os pares de vértices de cada placa,
