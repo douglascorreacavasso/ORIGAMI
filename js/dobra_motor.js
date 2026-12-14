@@ -887,7 +887,12 @@ function contarAtravessa(ps,limite,tolerancia,orcamento){var T=[],EPS=Number.isF
         var na=normal(A),nb=normal(B);if(!na||!nb)return false;
         var da=A.slice(0,3).map(function(p){return dt(sub(p,B[0]),nb);});
         var db=B.slice(0,3).map(function(p){return dt(sub(p,A[0]),na);});
-        if(Math.min.apply(null,da)>=-EPS||Math.max.apply(null,da)<=EPS||Math.min.apply(null,db)>=-EPS||Math.max.apply(null,db)<=EPS)return false;
+        // A espessura não é tolerância para apagar uma interseção real.
+        // Placas quase paralelas podem trocar de lado por poucos microns.
+        // Exige cruzamento interior em ambos os planos, com tolerância
+        // numérica menor, mantendo a exclusão de mero contato na borda.
+        var epsGeom=Math.min(EPS,1e-9);
+        if(Math.min.apply(null,da)>=-epsGeom||Math.max.apply(null,da)<=epsGeom||Math.min.apply(null,db)>=-epsGeom||Math.max.apply(null,db)<=epsGeom)return false;
         var eixo=cr(na,nb),L=Math.hypot(eixo[0],eixo[1],eixo[2]);if(L<1e-12)return false;
         eixo=eixo.map(function(x){return x/L;});
         function intervalo(P,d){
@@ -900,7 +905,7 @@ function contarAtravessa(ps,limite,tolerancia,orcamento){var T=[],EPS=Number.isF
             return [Math.min.apply(null,v),Math.max.apply(null,v)];
         }
         var a=intervalo(A,da),b=intervalo(B,db);
-        return Math.min(a[1],b[1])-Math.max(a[0],b[0])>EPS;
+        return Math.min(a[1],b[1])-Math.max(a[0],b[0])>epsGeom;
     }
     // Sweep-and-prune: conserva o teste de interseção e a orientação
     // original dos pares; descarta caixas afastadas antes do teste fino.
