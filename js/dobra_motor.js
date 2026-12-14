@@ -180,9 +180,13 @@ function distBorda(h,q){var m=1e9;for(var i=0;i<h.length;i++){var a=h[i],b=h[(i+
 function triangular(p,niv){var tris=[];for(var i=1;i<p.length-1;i++)tris.push([p[0],p[i],p[i+1]]);
     for(var k=0;k<niv;k++){var nt=[];tris.forEach(function(t){var a=mix(t[0],t[1],.5),b=mix(t[1],t[2],.5),c=mix(t[2],t[0],.5);nt.push([t[0],a,c],[a,t[1],b],[c,b,t[2]],[a,b,c]);});tris=nt;}return tris;}
 function inflar(faces,def,u,gap){var pts=[];faces.forEach(function(f){f.p.forEach(function(v){pts.push([v[0],v[1]]);});});
-    var h=casco(pts),fc=faixaC(faces),meio=def.meio!==undefined?def.meio:(fc[0]+fc[1])/2,saida=[],borda=def.borda||.06,H=(def.h||.12)*u,encolhe=def.encolhe||0,cy=caixa(faces).cy;
-    faces.forEach(function(f){var sg=f.c>meio?1:-1;triangular(f.p,def.niveis||2).forEach(function(t){
-        saida.push({p:t.map(function(v){var d=Math.max(0,distBorda(h,v)),x=Math.min(1,d/borda),pr=x*x*(3-2*x);return [v[0],cy+(v[1]-cy)*(1-encolhe*u),v[2],v[3],(f.c-meio)*gap*(1-u*.6)+sg*H*pr];}),c:f.c,virada:f.virada,k:f.k,d3:true,sub:true});});});
+    var h=casco(pts),fc=faixaC(faces),meio=def.meio!==undefined?def.meio:(fc[0]+fc[1])/2,saida=[],borda=def.borda||.06,H=(def.h===undefined?.12:def.h)*u,encolhe=def.encolhe||0,cy=caixa(faces).cy;
+    // A abertura parte das alturas realmente exibidas, e não do número c.
+    // Não comprime a pilha enquanto infla: c pode ter diferenças minúsculas.
+    var base=separarCamadasParalelas(poligonos(faces,gap),espessuraMinima(gap));
+    faces.forEach(function(f,i){var sg=f.c>meio?1:-1,P=base[i].pts.map(function(v){return [v[0],v[1],v[3],v[4],v[2]];});
+        triangular(P,def.niveis===undefined?2:def.niveis).forEach(function(t){
+        saida.push({p:t.map(function(v){var d=Math.max(0,distBorda(h,v)),x=Math.min(1,d/borda),pr=x*x*(3-2*x);return [v[0],cy+(v[1]-cy)*(1-encolhe*u),v[2],v[3],v[4]+sg*H*pr];}),c:f.c,virada:f.virada,k:f.k,d3:true,sub:true});});});
     return saida;}
 // movimento rígido entre dois triângulos (ou polígonos) congruentes no espaço, interpolado em u: rotação por quatérnio + translação
 function frame3(P){var a=P[0],b=P[1],c=P[2],e1=unit(sub3(b,a)),n=unit(cruz(sub3(b,a),sub3(c,a))),e2=cruz(n,e1);return [e1,e2,n];}
@@ -740,7 +744,7 @@ function quadroCru(faces,s,idx,u,gap,base){var t=tipoPasso(s),out=[];gap=gap||.0
         var CA0=alturas(faces),CA1=alturas(nf); /* ALTURA LOCAL (23/11) */
         return nf.map(function(f,fi){var lado=(f.oc+f.c)/2>meio?1:-1;return {pts:f.p.map(function(v,i){var o=f.o[i],z0=(f.oi>=0?CA0[f.oi]:f.oc)*gap,z1=CA1[fi]*gap;return [o[0]+(v[0]-o[0])*ab2,o[1]+(v[1]-o[1])*ab2,z0+(z1-z0)*u+lado*sp*(.035+.003*Math.abs(f.c-meio)),v[2],v[3]];}),virada:f.virada};});}
     if(t==="pose3d")return poligonos(posar(faces,s.pose3d(u),gap),gap);
-    if(t==="inflar")return poligonos(inflar(faces,s.inflar,u,gap),gap);
+    if(t==="inflar")return u<=0?poligonos(faces,gap):poligonos(inflar(faces,s.inflar,u,gap),gap);
     if(t==="nada")return poligonos(faces,gap);
     if(s.linhas)return vincoLinhas(faces,s,u,gap); /* 10/11: cada linha dobra e desdobra, uma por vez (antes o papel ficava parado) */
     var m=dobrar(faces,s),vale=m.vale,th2,fin=null;
