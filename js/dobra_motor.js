@@ -1031,6 +1031,20 @@ function ponteAtravessa(faixa,ps,ia,ib){
     function caixa3(P){var lo=[Infinity,Infinity,Infinity],hi=[-Infinity,-Infinity,-Infinity];P.forEach(function(v){for(var k=0;k<3;k++){lo[k]=Math.min(lo[k],v[k]);hi[k]=Math.max(hi[k],v[k]);}});return [lo,hi];}
     function perto(a,b){for(var k=0;k<3;k++)if(a[1][k]<b[0][k]-tol||b[1][k]<a[0][k]-tol)return false;return true;}
     function semUV(P){return {pts:P.map(function(v){return v.slice(0,3);})};}
+    // O teste de cruzamento por arestas ignora triângulos coplanares. Uma
+    // faixa coincidente com outra folha também causa z-fighting, mesmo sem
+    // nenhuma aresta passar de um lado para o outro do plano.
+    function coplanares(A,B){
+        var n=cruz(sub3(A[1],A[0]),sub3(A[2],A[0])),L=Math.hypot(n[0],n[1],n[2]);
+        if(L<1e-14)return false;n=n.map(function(x){return x/L;});
+        for(var i=0;i<3;i++){var d=sub3(B[i],A[0]);if(Math.abs(n[0]*d[0]+n[1]*d[1]+n[2]*d[2])>tol)return false;}
+        var eixo=0;for(var k=1;k<3;k++)if(Math.abs(n[k])>Math.abs(n[eixo]))eixo=k;
+        var x=(eixo+1)%3,y=(eixo+2)%3;
+        var p=A.map(function(v){return [v[x],v[y]];}),q=B.map(function(v){return [v[x],v[y]];});
+        if(area(p)<=1e-12||area(q)<=1e-12)return false;
+        var ip=recortar(p,q,0);return !!ip&&area(ip)>1e-12;
+    }
+    function sobreposta(P,T){for(var j=1;j+1<P.length;j++)if(coplanares([P[0],P[j],P[j+1]],T))return true;return false;}
     var F=faixa.map(function(q){return {q:semUV(q.pts),b:caixa3(q.pts)};});
     for(var i=0;i<ps.length;i++){
         if(i===ia||i===ib||ps[i].ponte||!ps[i].pts||ps[i].pts.length<3)continue;
@@ -1038,7 +1052,7 @@ function ponteAtravessa(faixa,ps,ia,ib){
         // Triangula o obstáculo individualmente para não atingir o limite global da auditoria.
         for(var j=1;j+1<P.length;j++){
             var T=[P[0],P[j],P[j+1]],bt=caixa3(T),ob=semUV(T);
-            for(var k=0;k<F.length;k++)if(perto(F[k].b,bt)&&contarAtravessa([F[k].q,ob],8,tol)>0)return true;
+            for(var k=0;k<F.length;k++)if(perto(F[k].b,bt)&&(sobreposta(F[k].q.pts,T)||contarAtravessa([F[k].q,ob],8,tol)>0))return true;
         }
     }
     return false;
