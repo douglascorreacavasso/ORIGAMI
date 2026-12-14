@@ -9,7 +9,7 @@
 var A=Math.SQRT1_2,s=.5-A/2; // folha A4 em pé e altura da aba do chapéu
 var O=[.5,.5],cA=[0,0],cB=[1,0],cC=[1,1],cD=[0,1],mAB=[.5,0],mBC=[1,.5],mCD=[.5,1],mDA=[0,.5];
 // base bomba d'água: 8 triângulos do papel levados ao triângulo final (camada 3 = frente)
-var BOMBA={t:"Empurre as laterais para dentro pelos vincos e achate: é a base bomba d'água (um triângulo com duas abas de cada lado).",sinais:[-1,-1,1,1,1,1,-1,-1],grupos:[
+var BOMBA={t:"Empurre as laterais para dentro pelos vincos e achate: é a base bomba d'água (um triângulo com duas abas de cada lado).",sinais:[1,1,-1,-1,-1,-1,1,1],refinoAngular:true,grupos:[
  {r:[O,cA,mAB],para:[[.5,.5],[0,0],[.5,0]],c:3},{r:[O,cA,mDA],para:[[.5,.5],[0,0],[.5,0]],c:2},{r:[O,cD,mDA],para:[[.5,.5],[0,0],[.5,0]],c:1},{r:[O,cD,mCD],para:[[.5,.5],[0,0],[.5,0]],c:0},
  {r:[O,cC,mCD],para:[[.5,.5],[1,0],[.5,0]],c:0},{r:[O,cC,mBC],para:[[.5,.5],[1,0],[.5,0]],c:1},{r:[O,cB,mBC],para:[[.5,.5],[1,0],[.5,0]],c:2},{r:[O,cB,mAB],para:[[.5,.5],[1,0],[.5,0]],c:3}]};
 var VINCOS_BOMBA=[
@@ -19,7 +19,7 @@ var VINCOS_BOMBA=[
  {t:"Dobre ao meio no outro sentido, para trás, e desdobre.",p:[.5,0],q:[.5,1],mover:[.9,.5],tipo:"montanha",vinco:true}];
 // base preliminar (quadrada): o contrário da bomba d'água
 var r2=Math.SQRT2/4,Ot=[.5,Math.SQRT1_2],Kb=[.5,0],Lp=[.5-r2,r2],Rp=[.5+r2,r2];
-var PRELIM={t:"Junte as quatro pontas embaixo, empurrando os lados para dentro, e achate: é a base preliminar (um quadrado com abas).",sinais:[1,-1,1,-1,-1,-1,-1,-1],grupos:[
+var PRELIM={t:"Junte as quatro pontas embaixo, empurrando os lados para dentro, e achate: é a base preliminar (um quadrado com abas).",sinais:[-1,-1,1,-1,-1,-1,-1,-1],refinoAngular:true,grupos:[
  {r:[O,mDA,cA],para:[Ot,Lp,Kb],c:3},{r:[O,cA,mAB],para:[Ot,Kb,Rp],c:3},{r:[O,mDA,cD],para:[Ot,Lp,Kb],c:2},{r:[O,cD,mCD],para:[Ot,Kb,Lp],c:1},
  {r:[O,mCD,cC],para:[Ot,Lp,Kb],c:0},{r:[O,cC,mBC],para:[Ot,Kb,Rp],c:0},{r:[O,mBC,cB],para:[Ot,Rp,Kb],c:1},{r:[O,cB,mAB],para:[Ot,Kb,Rp],c:2}]};
 // lado do balão (repetido atrás depois de virar): a = camada limite das abas da frente; d = passo das pontas
