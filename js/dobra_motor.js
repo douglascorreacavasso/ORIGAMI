@@ -851,7 +851,10 @@ function contarAtravessa(ps,limite,tolerancia){var T=[],EPS=Number.isFinite(tole
         if(ok&&(cruza(T[i],T[j])||cruza(T[j],T[i])||(tolerancia!==undefined&&cruzaInterior(T[i],T[j]))))n++;}}
     return n;}
 // escolhe, para ESTE passo, os números do motor que deixam menos papel atravessando (guardado no passo; o 1º candidato é o de antes)
-var AJUSTE_LIGADO=true,AJUSTE_QUADROS=[.04,.1,.18,.25,.4,.5,.55,.7,.82,.92,.97];
+// Primeiro os quadros históricos (rejeição rápida), depois os pontos médios
+// e as extremidades próximas: uma trajetória não passa por ter zero apenas
+// nas amostras antigas. Continua sendo amostragem, não colisão contínua.
+var AJUSTE_LIGADO=true,AJUSTE_QUADROS=[.04,.1,.18,.25,.4,.5,.55,.7,.82,.92,.97,.02,.07,.14,.215,.325,.45,.525,.625,.76,.87,.945,.985];
 // A tolerância antiga (0,6 mm) escondia cruzamentos menores que a espessura do papel.
 // A escolha do movimento usa a mesma folga das faces exibidas, inclusive perto do início/fim.
 function contarFisico(ps,gap){var e=espessuraMinima(gap);return contarAtravessa(separarCamadasParalelas(ps,e),700,Math.max(1e-8,e*.1));}
@@ -860,11 +863,15 @@ function ajustar(nome,faces,s,idx,gap,cands,gera0){if(!AJUSTE_LIGADO||cands.leng
         if(!fim){fim=poligonos(passo(faces,s,idx,gap),gap);ini=poligonos(faces,gap);}if(!ext[k])ext[k]={f:gera0(c,1),i:gera0(c,0)};return encaixar(cru,uu,ext[k].f,fim,ext[k].i,ini);};
     var cache=s._ajustes;if(!cache){cache={};try{Object.defineProperty(s,"_ajustes",{enumerable:false,value:cache,writable:true,configurable:true});}catch(e){s._ajustes=cache;}}
     nome=nome+(ALT_FORCA_GLOBAL?"|altura antiga":""); /* 25/11: a escolha de cada motor é guardada separada para cada jeito de altura */
-    var C=cache[nome];if(C&&C.faces===faces&&C.gap===gap&&C.papel===PAPEL_ATUAL)return C.par;
+    var C=cache[nome];if(C&&C.faces===faces&&C.idx===idx&&C.gap===gap&&C.papel===PAPEL_ATUAL)return C.par;
     var melhor=cands[0],nota=null,notas=[];
     for(var i=0;i<cands.length;i++){var sc=0;for(var q=0;q<AJUSTE_QUADROS.length;q++){var n=contarFisico(gera(cands[i],AJUSTE_QUADROS[q]),gap);if(n<0){sc=-1;break;}sc+=n;if(nota!==null&&sc>=nota)break;}
-        notas.push(sc);if(sc<0){melhor=cands[0];nota=-1;break;}if(nota===null||sc<nota){nota=sc;melhor=cands[i];}if(nota===0)break;}
-    cache[nome]={faces:faces,gap:gap,papel:PAPEL_ATUAL,par:melhor,nota:nota,notas:notas};return melhor;}
+        notas.push(sc);
+        // -1 significa orçamento excedido, não uma trajetória melhor.
+        // Não perde um candidato já avaliado quando outro fica indeterminado.
+        if(sc<0)continue;
+        if(nota===null||sc<nota){nota=sc;melhor=cands[i];}if(nota===0)break;}
+    cache[nome]={faces:faces,idx:idx,gap:gap,papel:PAPEL_ATUAL,par:melhor,nota:nota===null?-1:nota,notas:notas};return melhor;}
 // MOTOR DO BOLSO: a aba termina por baixo de camadas paradas (enfiar no bolso, ou o motor arrumou assim). A mão abre essas camadas:
 // elas giram juntas na dobradiça delas (a beirada mais longe da linha de dobra, presa ao resto do papel), deixam a aba entrar e voltam.
 // 1ª tentativa (19/11, só levantar as camadas) piorou; agora gira na dobradiça e a abertura é escolhida pelo ajuste (0 = como antes).
