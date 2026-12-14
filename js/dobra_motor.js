@@ -36,7 +36,8 @@ function areaEm(p,i0){var s=0;for(var i=0;i<p.length;i++){var q=p[(i+1)%p.length
 function area(p){return Math.abs(areaEm(p,0));}
 function areaUV(p){return Math.abs(areaEm(p,2));}
 function papel(w,h){return [{p:[[0,0,0,0],[w,0,w,0],[w,h,w,h],[0,h,0,h]],c:0,virada:false,k:0}];}
-function copiar(f){return f.map(function(x){return {p:x.p.map(function(v){return v.slice();}),c:x.c,virada:x.virada,k:x.k||0,d3:x.d3};});}
+// Cópias de estados conservam a altura local e o indicador de submalha das placas 3D.
+function copiar(f){return f.map(function(x){var r={p:x.p.map(function(v){return v.slice();}),c:x.c,virada:x.virada,k:x.k||0,d3:x.d3};if(Object.prototype.hasOwnProperty.call(x,"h"))r.h=x.h;if(Object.prototype.hasOwnProperty.call(x,"sub"))r.sub=x.sub;return r;});}
 function faixaC(faces){var a=1e9,b=-1e9;faces.forEach(function(f){if(f.c<a)a=f.c;if(f.c>b)b=f.c;});return [a,b];}
 function centro(p){var x=0,y=0;p.forEach(function(v){x+=v[0];y+=v[1];});return [x/p.length,y/p.length];}
 // recorta pelo polígono convexo (em xy se i0 = 0, no papel aberto se i0 = 2)
@@ -1115,10 +1116,15 @@ API.auditarAtravessamentos=function(ps,gap){return contarFisico(ps,Number.isFini
 // Diagnóstico sem alterar a malha. Mede todos os pares de vértices de cada placa,
 // não apenas a borda (uma face pode cisalhar conservando parte das arestas).
 API.auditarIntegridade=function(ps,gap){var max=0,invalidos=0,pares=0;
-    ps.forEach(function(q){if(q.ponte)return;var P=q.pts||[];
-        P.forEach(function(v){if(v.length<5||!v.slice(0,5).every(Number.isFinite))invalidos++;});
-        for(var i=0;i<P.length;i++)for(var j=i+1;j<P.length;j++){var a=P[i],b=P[j],L=Math.hypot(a[3]-b[3],a[4]-b[4]);if(!(L>1e-7))continue;
-            var d=Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]);if(!Number.isFinite(d))continue;pares++;max=Math.max(max,Math.abs(d/L-1));}});
+    function valida(v){return Array.isArray(v)&&v.length>=5&&[0,1,2,3,4].every(function(i){return Number.isFinite(v[i]);});}
+    ps.forEach(function(q){if(q.ponte)return;var P=q.pts;
+        if(!Array.isArray(P)||P.length<3){invalidos++;return;}
+        var validos=Array.from(P).every(valida);if(!validos){invalidos++;return;}
+        for(var i=0;i<P.length;i++)for(var j=i+1;j<P.length;j++){var a=P[i],b=P[j],L=Math.hypot(a[3]-b[3],a[4]-b[4]),d=Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]);
+            if(!Number.isFinite(L)||!Number.isFinite(d)){invalidos++;continue;}
+            if(L<=1e-7){if(d>1e-7)invalidos++;continue;}
+            var erro=Math.abs(d/L-1);if(!Number.isFinite(erro)){invalidos++;continue;}
+            pares++;max=Math.max(max,erro);}});
     var cruzamentos=invalidos?-1:API.auditarAtravessamentos(ps,gap);
     return {invalidos:invalidos,pares:pares,erroMax:max,cruzamentos:cruzamentos,ok:!invalidos&&pares>0&&cruzamentos===0&&max<=1e-5};};
 // TIPO DE PAPEL (19/11): a espessura do papel escolhido (tipoDePapel("seda"|"kami"|"sulfite"|"kraft"|"cartolina")) muda a folga entre
