@@ -684,7 +684,7 @@ function quadroModo(faces,s,idx,u,gap,g){var antes=ALT_FORCA_GLOBAL;ALT_FORCA_GL
 function alturaDoPasso(faces,s,idx,gap){if(!ALT_LOCAL)return false;var A=s._altura;
     if(A&&A.faces===faces&&A.gap===gap&&A.idx===idx&&A.papel===PAPEL_ATUAL)return A.g;
     var soma=function(g){var n=0;for(var q=0;q<AJUSTE_QUADROS.length;q++){var k=contarFisico(quadroModo(faces,s,idx,AJUSTE_QUADROS[q],gap,g),gap);if(k<0)return -1;n+=k;}return n;};
-    var nl=soma(false),ng=nl>0?soma(true):nl,g=nl>0&&ng>=0&&ng<nl;
+    var nl=soma(false),ng=nl!==0?soma(true):nl,g=ng>=0&&(nl<0||ng<nl);
     A={faces:faces,gap:gap,idx:idx,papel:PAPEL_ATUAL,g:g,local:nl,global:ng};try{Object.defineProperty(s,"_altura",{enumerable:false,value:A,writable:true,configurable:true});}catch(e){s._altura=A;}
     return g;}
 // encaixe no começo e no fim (ver quadro): fimR/iniR = o próprio movimento em u=1 e u=0; fim/ini = os estados de depois e de antes
@@ -809,7 +809,7 @@ var PAPEIS={seda:{nome:"papel de seda",esp:.03,rigidez:.15},kami:{nome:"kami (pa
 function tipoDePapel(n){if(n&&PAPEIS[n])PAPEL_ATUAL=n;var P=PAPEIS[PAPEL_ATUAL];return {id:PAPEL_ATUAL,nome:P.nome,esp:P.esp,rigidez:P.rigidez,fatorEspessura:P.esp/.1};}
 function rigidez(){return PAPEIS[PAPEL_ATUAL].rigidez;}
 // papel atravessando papel num quadro (mesmo critério de tests/auditar_quadros.js, com folga de 0,6 mm na folha A4)
-function contarAtravessa(ps,limite,tolerancia){var T=[],EPS=Number.isFinite(tolerancia)&&tolerancia>0?tolerancia:.6/297;ps.forEach(function(q,qi){var P=q.pts;if(!P)return;for(var i=1;i+1<P.length;i++)T.push([P[0],P[i],P[i+1],qi]);});
+function contarAtravessa(ps,limite,tolerancia,orcamento){var T=[],EPS=Number.isFinite(tolerancia)&&tolerancia>0?tolerancia:.6/297;ps.forEach(function(q,qi){var P=q.pts;if(!P)return;for(var i=1;i+1<P.length;i++)T.push([P[0],P[i],P[i+1],qi]);});
     if(T.length>(limite||700))return -1;
     var bb=T.map(function(t){var b=[];for(var k=0;k<3;k++)b.push([Math.min(t[0][k],t[1][k],t[2][k])-EPS,Math.max(t[0][k],t[1][k],t[2][k])+EPS]);return b;}),n=0;
     var sub=function(a,b){return [a[0]-b[0],a[1]-b[1],a[2]-b[2]];},cr=function(a,b){return [a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];},dt=function(a,b){return a[0]*b[0]+a[1]*b[1]+a[2]*b[2];};
@@ -847,7 +847,8 @@ function contarAtravessa(ps,limite,tolerancia){var T=[],EPS=Number.isFinite(tole
     var eixo=0,melhor=Infinity;
     for(var k=0;k<3;k++){var lo=Infinity,hi=-Infinity,soma=0;bb.forEach(function(b){lo=Math.min(lo,b[k][0]);hi=Math.max(hi,b[k][1]);soma+=b[k][1]-b[k][0];});var custo=hi>lo?soma/(hi-lo):Infinity;if(custo<melhor){melhor=custo;eixo=k;}}
     var ordem=T.map(function(_,i){return i;}).sort(function(i,j){return bb[i][eixo][0]-bb[j][eixo][0]||i-j;});
-    for(var ii=0;ii<ordem.length;ii++){var a=ordem[ii];for(var jj=ii+1;jj<ordem.length;jj++){var b=ordem[jj];if(bb[b][eixo][0]>bb[a][eixo][1])break;var i=Math.min(a,b),j=Math.max(a,b);if(T[i][3]===T[j][3])continue;var ok=true;for(var k=0;k<3;k++)if(bb[i][k][1]<bb[j][k][0]||bb[j][k][1]<bb[i][k][0]){ok=false;break;}
+    var visitas=0;
+    for(var ii=0;ii<ordem.length;ii++){var a=ordem[ii];for(var jj=ii+1;jj<ordem.length;jj++){var b=ordem[jj];if(bb[b][eixo][0]>bb[a][eixo][1])break;if(orcamento>0&&++visitas>orcamento)return -1;var i=Math.min(a,b),j=Math.max(a,b);if(T[i][3]===T[j][3])continue;var ok=true;for(var k=0;k<3;k++)if(bb[i][k][1]<bb[j][k][0]||bb[j][k][1]<bb[i][k][0]){ok=false;break;}
         if(ok&&(cruza(T[i],T[j])||cruza(T[j],T[i])||(tolerancia!==undefined&&cruzaInterior(T[i],T[j]))))n++;}}
     return n;}
 // escolhe, para ESTE passo, os números do motor que deixam menos papel atravessando (guardado no passo; o 1º candidato é o de antes)
@@ -857,7 +858,11 @@ function contarAtravessa(ps,limite,tolerancia){var T=[],EPS=Number.isFinite(tole
 var AJUSTE_LIGADO=true,AJUSTE_QUADROS=[.04,.1,.18,.25,.4,.5,.55,.7,.82,.92,.97,.02,.07,.14,.215,.325,.45,.525,.625,.76,.87,.945,.985];
 // A tolerância antiga (0,6 mm) escondia cruzamentos menores que a espessura do papel.
 // A escolha do movimento usa a mesma folga das faces exibidas, inclusive perto do início/fim.
-function contarFisico(ps,gap){var e=espessuraMinima(gap);return contarAtravessa(separarCamadasParalelas(ps,e),700,Math.max(1e-8,e*.1));}
+// Nas malhas subdivididas, o número de triângulos não mede sozinho o custo:
+// a varredura pode descartar quase todos os pares. Mantém limite de memória
+// e orçamento de comparações; -1 continua significando resultado inconclusivo.
+function contarFisicoMalha(ps,tol){return contarAtravessa(ps,4096,tol,200000);}
+function contarFisico(ps,gap){var e=espessuraMinima(gap);return contarFisicoMalha(separarCamadasParalelas(ps,e),Math.max(1e-8,e*.1));}
 function ajustar(nome,faces,s,idx,gap,cands,gera0){if(!AJUSTE_LIGADO||cands.length<2)return cands[0];
     var fim=null,ini=null,ext={};var gera=function(c,uu){var cru=gera0(c,uu);if(uu>.25&&uu<.75)return cru;var k=cands.indexOf(c);
         if(!fim){fim=poligonos(passo(faces,s,idx,gap),gap);ini=poligonos(faces,gap);}if(!ext[k])ext[k]={f:gera0(c,1),i:gera0(c,0)};return encaixar(cru,uu,ext[k].f,fim,ext[k].i,ini);};
@@ -1256,8 +1261,8 @@ API.auditarIntegridade=function(ps,gap){var max=0,invalidos=0,pares=0;
     // Mantém o campo legado "cruzamentos" após a acomodação, mas não aprova a malha original se ela precisou de correção.
     var tolerancia=folga?Math.max(1e-8,folga.espessura*.1):0;
     // A auditoria original não recebe a malha acomodada. Reutiliza a contagem se não houve deslocamento.
-    var cruzamentos=invalidos?-1:contarAtravessa(folga.corrigidas,700,tolerancia);
-    var cruzamentosOriginais=invalidos?-1:folga.corrigidas===ps?cruzamentos:contarAtravessa(ps,700,tolerancia);
+    var cruzamentos=invalidos?-1:contarFisicoMalha(folga.corrigidas,tolerancia);
+    var cruzamentosOriginais=invalidos?-1:folga.corrigidas===ps?cruzamentos:contarFisicoMalha(ps,tolerancia);
     var folgaParalela=folga?{espessura:folga.espessura,placasDeslocadas:folga.placasDeslocadas,deslocamentoMax:folga.deslocamentoMax,ok:folga.ok}:null;
     return {invalidos:invalidos,pares:pares,erroMax:max,cruzamentos:cruzamentos,cruzamentosOriginais:cruzamentosOriginais,folgaParalela:folgaParalela,ok:!invalidos&&pares>0&&cruzamentos===0&&cruzamentosOriginais===0&&max<=1e-5&&folga.ok};};
 // TIPO DE PAPEL (19/11): a espessura do papel escolhido (tipoDePapel("seda"|"kami"|"sulfite"|"kraft"|"cartolina")) muda a folga entre
