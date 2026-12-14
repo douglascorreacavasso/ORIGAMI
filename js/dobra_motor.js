@@ -1071,7 +1071,7 @@ function ponteAtravessa(faixa,ps,ia,ib){
     function sobreposta(P,T){for(var j=1;j+1<P.length;j++)if(coplanares([P[0],P[j],P[j+1]],T))return true;return false;}
     var F=faixa.map(function(q){return {q:semUV(q.pts),b:caixa3(q.pts)};});
     for(var i=0;i<ps.length;i++){
-        if(i===ia||i===ib||ps[i].ponte||!ps[i].pts||ps[i].pts.length<3)continue;
+        if(i===ia||i===ib||!ps[i].pts||ps[i].pts.length<3)continue;
         var P=ps[i].pts,b=caixa3(P);if(!F.some(function(f){return perto(f.b,b);}))continue;
         // Triangula o obstáculo individualmente para não atingir o limite global da auditoria.
         for(var j=1;j+1<P.length;j++){
@@ -1147,7 +1147,7 @@ function pontes(ps,opc){opc=opc||{};var mx0=1e9,mx1=-1e9,my0=1e9,my1=-1e9;ps.for
         // Quando nenhum raio cabe, não desenha uma ponte que atravesse a folha.
         for(var tentativa=0;tentativa<=6;tentativa++){
             var faixa=gerarFaixa(tentativa===6?0:kf*Math.pow(.5,tentativa));
-            if(!ponteAtravessa(faixa,ps,A.qi,B.qi)){Array.prototype.push.apply(out,faixa);break;}
+            if(!ponteAtravessa(faixa,ps.concat(out),A.qi,B.qi)){Array.prototype.push.apply(out,faixa);break;}
         }});
     return out;}
 var API={alturas:alturas,pontes:pontes,duracao:duracao,medidas:medidas,medidaFolha:medidaFolha,cmUnidade:cmUnidade,fmtMedida:fmt,setas:setas,lado:lado,refletir:refletir,cortar:cortar,area:area,areaUV:areaUV,papel:papel,copiar:copiar,resolver:resolver,dobrar:dobrar,aplicar:aplicar,virar:virar,remapear:remapear,posar:posar,inflar:inflar,
@@ -1200,6 +1200,8 @@ function separarCamadasParalelas(ps,espessura){
 }
 function espessuraMinima(gap){return gap/12;}
 API.separarCamadasParalelas=separarCamadasParalelas;
+// Auditoria entre faixas de vincos distintas, não entre as fatias da mesma faixa.
+API.auditarPontes=function(ps,fatias){fatias=fatias||PONTE_FATIAS;if(!Number.isInteger(fatias)||fatias<1||ps.length%fatias)return {ok:false,conflitos:-1,faixas:0};var conflitos=0;for(var i=0;i<ps.length;i+=fatias)if(ponteAtravessa(ps.slice(i,i+fatias),ps.slice(0,i),-1,-1))conflitos++;return {ok:conflitos===0,conflitos:conflitos,faixas:ps.length/fatias};};
 API.auditarCosturas=function(ps){var mapa=mapaCosturasUV(ps),max=0,abertas=0,comprimento=0;
     Object.keys(mapa).forEach(function(k){var A=mapa[k][0],B=mapa[k][1],d=Math.max(Math.hypot(A.a[0]-B.a[0],A.a[1]-B.a[1],A.a[2]-B.a[2]),Math.hypot(A.b[0]-B.b[0],A.b[1]-B.b[1],A.b[2]-B.b[2]));
         max=Math.max(max,d);if(d>5e-5){abertas++;comprimento+=Math.hypot(A.a[3]-A.b[3],A.a[4]-A.b[4]);}});
