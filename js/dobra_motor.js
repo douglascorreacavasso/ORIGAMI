@@ -1024,6 +1024,25 @@ function duracao(s){if(tipoPasso(s)==="composta")return s.composta.reduce(functi
 // (meio tubo) que liga as duas arestas, com a cor certa por fora da curva. Só desenha: NÃO muda posição de papel nem as medidas/testes do motor.
 // ps = saída de poligonos()/quadro() ([{pts:[[x,y,z,u,v]...],virada}]); devolve polígonos novos {pts,virada,sub:true,ponte:true}.
 var PONTE_RAIO=.012,PONTE_FATIAS=7;
+// Auditoria da faixa auxiliar: testa a geometria 3D real, não só a projeção XY.
+// As duas faces ligadas são excluídas; as demais não compartilham UV com a faixa.
+function ponteAtravessa(faixa,ps,ia,ib){
+    var tol=1e-8;
+    function caixa3(P){var lo=[Infinity,Infinity,Infinity],hi=[-Infinity,-Infinity,-Infinity];P.forEach(function(v){for(var k=0;k<3;k++){lo[k]=Math.min(lo[k],v[k]);hi[k]=Math.max(hi[k],v[k]);}});return [lo,hi];}
+    function perto(a,b){for(var k=0;k<3;k++)if(a[1][k]<b[0][k]-tol||b[1][k]<a[0][k]-tol)return false;return true;}
+    function semUV(P){return {pts:P.map(function(v){return v.slice(0,3);})};}
+    var F=faixa.map(function(q){return {q:semUV(q.pts),b:caixa3(q.pts)};});
+    for(var i=0;i<ps.length;i++){
+        if(i===ia||i===ib||ps[i].ponte||!ps[i].pts||ps[i].pts.length<3)continue;
+        var P=ps[i].pts,b=caixa3(P);if(!F.some(function(f){return perto(f.b,b);}))continue;
+        // Triangula o obstáculo individualmente para não atingir o limite global da auditoria.
+        for(var j=1;j+1<P.length;j++){
+            var T=[P[0],P[j],P[j+1]],bt=caixa3(T),ob=semUV(T);
+            for(var k=0;k<F.length;k++)if(perto(F[k].b,bt)&&contarAtravessa([F[k].q,ob],8,tol)>0)return true;
+        }
+    }
+    return false;
+}
 function pontes(ps,opc){opc=opc||{};var mx0=1e9,mx1=-1e9,my0=1e9,my1=-1e9;ps.forEach(function(q){if(q.pts)q.pts.forEach(function(v){mx0=Math.min(mx0,v[0]);mx1=Math.max(mx1,v[0]);my0=Math.min(my0,v[1]);my1=Math.max(my1,v[1]);});});
     var R=(opc.raio!==undefined?opc.raio:(typeof PONTE_RAIO_GLOBAL!=="undefined"?PONTE_RAIO_GLOBAL:PONTE_RAIO))*Math.max(mx1-mx0,my1-my0,1e-6),NS=opc.fatias||PONTE_FATIAS,mapa={},out=[];if(!(R>0))return out;
     function ch(v){return Math.round(v[3]*1e5)+","+Math.round(v[4]*1e5);}
@@ -1054,12 +1073,19 @@ function pontes(ps,opc){opc=opc||{};var mx0=1e9,mx1=-1e9,my0=1e9,my1=-1e9;ps.for
                     for(var qi=0;qi<ps.length&&!furou;qi++){if(qi===A.qi||qi===B.qi||ps[qi].ponte)continue;var Q=ps[qi].pts,nq=normal(ps[qi]);if(Math.abs(nq[2])<.3)continue;
                         var zq=Q[0][2]-(nq[0]*(P[0]-Q[0][0])+nq[1]*(P[1]-Q[0][1]))/nq[2],pad=.0012*Math.max(mx1-mx0,my1-my0);if(zq<Math.min(a0[2],b0[2],a1[2],b1[2])-pad||zq>Math.max(a0[2],b0[2],a1[2],b1[2])+pad)continue; /* só atrapalha quem está na altura entre as duas pontas da curva */var dentro=false;for(var i=0,j=Q.length-1;i<Q.length;j=i++){if(((Q[i][1]>P[1])!==(Q[j][1]>P[1]))&&(P[0]<(Q[j][0]-Q[i][0])*(P[1]-Q[i][1])/(Q[j][1]-Q[i][1])+Q[i][0]))dentro=!dentro;}if(dentro)furou=true;}});});
             if(!furou)break;kf*=.5;}})();
-        for(var e=0;e<2;e++){var X=P0[e],Y=P1[e],kk=Math.max(Rl*kf*.5,Math.max(Rl,dist[e]*.5)*kf),mmid=[(X[0]+Y[0])/2,(X[1]+Y[1])/2,(X[2]+Y[2])/2];
+        function gerarFaixa(kf){var faixa=[];ptsArco=[[],[]];for(var e=0;e<2;e++){var X=P0[e],Y=P1[e],kk=Math.max(Rl*kf*.5,Math.max(Rl,dist[e]*.5)*kf),mmid=[(X[0]+Y[0])/2,(X[1]+Y[1])/2,(X[2]+Y[2])/2];
             for(var j=0;j<=NS;j++){var t=j/NS,sn=Math.sin(Math.PI*t),cs=(1-Math.cos(Math.PI*t))/2; /* meio tubo: sobe para fora e volta; z-eixo vai de A até B */
                 ptsArco[e].push([X[0]+(Y[0]-X[0])*cs+o[0]*kk*sn,X[1]+(Y[1]-X[1])*cs+o[1]*kk*sn,X[2]+(Y[2]-X[2])*cs+o[2]*kk*sn,X[3],X[4]]);}}
         for(var j2=0;j2<NS;j2++){var q0=ptsArco[0][j2],q1=ptsArco[0][j2+1],q2=ptsArco[1][j2+1],q3=ptsArco[1][j2],quad=[q0,q1,q2,q3],nq=normal({pts:quad}),cq=centro({pts:quad}),cb=[(m0[0]+m1[0])/2,(m0[1]+m1[1])/2,(m0[2]+m1[2])/2];
             if(dt(nq,sub(cq,cb))<0)quad=[q3,q2,q1,q0]; /* anti-horário do lado de FORA da curva */
-            out.push({pts:quad,virada:virada,sub:true,ponte:true});}});
+            faixa.push({pts:quad,virada:virada,sub:true,ponte:true});}return faixa;}
+        // Confere as faces efetivamente desenhadas, inclusive obstáculos verticais.
+        // Se o raio anterior cruza uma placa, tenta raios menores sem mover o papel.
+        // Quando nenhum raio cabe, não desenha uma ponte que atravesse a folha.
+        for(var tentativa=0;tentativa<=6;tentativa++){
+            var faixa=gerarFaixa(tentativa===6?0:kf*Math.pow(.5,tentativa));
+            if(!ponteAtravessa(faixa,ps,A.qi,B.qi)){Array.prototype.push.apply(out,faixa);break;}
+        }});
     return out;}
 var API={alturas:alturas,pontes:pontes,duracao:duracao,medidas:medidas,medidaFolha:medidaFolha,cmUnidade:cmUnidade,fmtMedida:fmt,setas:setas,lado:lado,refletir:refletir,cortar:cortar,area:area,areaUV:areaUV,papel:papel,copiar:copiar,resolver:resolver,dobrar:dobrar,aplicar:aplicar,virar:virar,remapear:remapear,posar:posar,inflar:inflar,
     passo:passo,estados:estados,quadro:quadro,poligonos:poligonos,vincos:vincos,tipoPasso:tipoPasso,caixa:caixa,faixaC:faixaC,conferir:conferir,expandir:expandir,compostaEstados:compostaEstados,rasgo:rasgo,camadasOk:camadasOk,acomodar:acomodar,leisDobra:leisDobra,tipoDePapel:tipoDePapel,PAPEIS:PAPEIS,contarAtravessa:contarAtravessa,ajustar:ajustar,restricoes:restricoes,emendas:emendas,aplicarAfim:aplicarAfim,aplicarInvertida:aplicarInvertida,petalaGeo:petalaGeo,petalaEstados:petalaEstados};
