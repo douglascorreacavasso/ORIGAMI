@@ -1209,9 +1209,12 @@ API.auditarIntegridade=function(ps,gap){var max=0,invalidos=0,pares=0;
             pares++;max=Math.max(max,erro);}});
     var folga=invalidos?null:diagnosticarFolgaParalela(ps,gap);
     // Mantém o campo legado "cruzamentos" após a acomodação, mas não aprova a malha original se ela precisou de correção.
-    var cruzamentos=invalidos?-1:contarAtravessa(folga.corrigidas,700,Math.max(1e-8,folga.espessura*.1));
+    var tolerancia=folga?Math.max(1e-8,folga.espessura*.1):0;
+    // A auditoria original não recebe a malha acomodada. Reutiliza a contagem se não houve deslocamento.
+    var cruzamentos=invalidos?-1:contarAtravessa(folga.corrigidas,700,tolerancia);
+    var cruzamentosOriginais=invalidos?-1:folga.corrigidas===ps?cruzamentos:contarAtravessa(ps,700,tolerancia);
     var folgaParalela=folga?{espessura:folga.espessura,placasDeslocadas:folga.placasDeslocadas,deslocamentoMax:folga.deslocamentoMax,ok:folga.ok}:null;
-    return {invalidos:invalidos,pares:pares,erroMax:max,cruzamentos:cruzamentos,folgaParalela:folgaParalela,ok:!invalidos&&pares>0&&cruzamentos===0&&max<=1e-5&&folga.ok};};
+    return {invalidos:invalidos,pares:pares,erroMax:max,cruzamentos:cruzamentos,cruzamentosOriginais:cruzamentosOriginais,folgaParalela:folgaParalela,ok:!invalidos&&pares>0&&cruzamentos===0&&cruzamentosOriginais===0&&max<=1e-5&&folga.ok};};
 // TIPO DE PAPEL (19/11): a espessura do papel escolhido (tipoDePapel("seda"|"kami"|"sulfite"|"kraft"|"cartolina")) muda a folga entre
 // as camadas no desenho e na animação; a rigidez muda quanto o motor deixa as camadas abrirem nos ajustes. Padrão: sulfite (igual a antes).
 (function(){var fg=function(g){return (Number.isFinite(g)&&g>0?g:.004)*PAPEIS[PAPEL_ATUAL].esp/.1;};
