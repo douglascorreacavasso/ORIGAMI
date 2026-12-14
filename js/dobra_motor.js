@@ -1255,8 +1255,9 @@ var API={alturas:alturas,pontes:pontes,duracao:duracao,medidas:medidas,medidaFol
 // no empate exato, a ordem de saída do motor desempata. Não é um solver de colisões oblíquas.
 function separarCamadasParalelas(ps,espessura){
     if(!(espessura>0&&Number.isFinite(espessura)))return ps;
-    var grupos=[],tol=1e-8;
+    var grupos=[],tol=1e-8,areaMin=1e-14;
     function dot(a,b){return a[0]*b[0]+a[1]*b[1]+a[2]*b[2];}
+    function areaLocal(P){var x=P[0][0],y=P[0][1];return area(P.map(function(v){return [v[0]-x,v[1]-y];}));}
     ps.forEach(function(q,i){
         var P=q.pts;if(q.ponte||!P||P.length<3)return;
         var n=null;
@@ -1268,10 +1269,10 @@ function separarCamadasParalelas(ps,espessura){
         var g=grupos.find(function(g){return Math.hypot(g.n[0]-n[0],g.n[1]-n[1],g.n[2]-n[2])<tol;});
         if(!g){g={n:n,a:a,lista:[]};grupos.push(g);}
         var A=(g.a+1)%3,B=(g.a+2)%3,proj=P.map(function(v){return [v[A],v[B]];});
-        if(area(proj)<=1e-9)return;
+        if(areaLocal(proj)<=areaMin)return;
         // Projeta ao longo da normal para um plano comum, inclusive quando a placa está em pé.
         proj=P.map(function(v){var d=dot(g.n,v);return [v[A]-g.n[A]*d,v[B]-g.n[B]*d];});
-        if(area(proj)<=1e-9)return;
+        if(areaLocal(proj)<=areaMin)return;
         g.lista.push({i:i,z:dot(g.n,P[0]),proj:proj,b:caixa([{p:proj}])});
     });
     var out=ps;
@@ -1328,11 +1329,31 @@ function separarCamadasParalelas(ps,espessura){
             c.membros.push(f);c.b.x0=Math.min(c.b.x0,f.b.x0);c.b.x1=Math.max(c.b.x1,f.b.x1);c.b.y0=Math.min(c.b.y0,f.b.y0);c.b.y1=Math.max(c.b.y1,f.b.y1);
         });
         function sobre(a,b){return !(a.x1<=b.x0+tol||b.x1<=a.x0+tol||a.y1<=b.y0+tol||b.y1<=a.y0+tol);}
+        // O limiar antigo descartava faces pequenas e sobreposições
+        // estreitas. Confirma estas em coordenadas locais, sem a
+        // tolerância de corte da dobra em escala de folha.
+        function sobreArea(a,b){
+            var ip=recortar(a.proj,b.proj,0);
+            if(ip&&areaLocal(ip)>1e-9)return true;
+            var ox=a.proj[0][0],oy=a.proj[0][1];
+            function local(P){return P.map(function(v){return [v[0]-ox,v[1]-oy];});}
+            var P=local(a.proj),Q=local(b.proj),sg=areaEm(Q,0)>0?1:-1;
+            for(var i=0;i<Q.length&&P.length>=3;i++){
+                var x=Q[i],y=Q[(i+1)%Q.length],dx=y[0]-x[0],dy=y[1]-x[1],N=[];
+                if(dx===0&&dy===0)continue;
+                function d(v){return sg*(dx*(v[1]-x[1])-dy*(v[0]-x[0]));}
+                for(var j=0;j<P.length;j++){var p=P[j],q=P[(j+1)%P.length],dp=d(p),dq=d(q);
+                    if(dp>=0)N.push(p);
+                    if((dp<0&&dq>0)||(dp>0&&dq<0))N.push(mix(p,q,dp/(dp-dq)));
+                }P=N;
+            }
+            return P.length>=3&&area(P)>areaMin;
+        }
         for(var j=0;j<C.length;j++){
             var f=C[j],z=f.z;
             for(var i=0;i<j;i++){
                 var p=C[i];if(z>=p.final+espessura-tol||!sobre(f.b,p.b))continue;
-                var bate=f.membros.some(function(a){return p.membros.some(function(b){if(!sobre(a.b,b.b))return false;var ip=recortar(a.proj,b.proj,0);return ip&&area(ip)>1e-9;});});
+                var bate=f.membros.some(function(a){return p.membros.some(function(b){if(!sobre(a.b,b.b))return false;return sobreArea(a,b);});});
                 if(bate)z=Math.max(z,p.final+espessura);
             }
             f.final=z;
