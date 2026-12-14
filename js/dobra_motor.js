@@ -1182,9 +1182,17 @@ function mapaCosturasUV(ps){
         var ts=[];E.forEach(function(e){ts.push(e.lo,e.hi);});ts.sort(function(a,b){return a-b;});
         var cuts=[];ts.forEach(function(t){if(!cuts.length||t-cuts[cuts.length-1]>tol)cuts.push(t);});
         function at(e,t){var u=Math.max(0,Math.min(1,(t-e.t0)/(e.t1-e.t0)));return e.a.map(function(v,j){return v+(e.b[j]-v)*u;});}
+        // Varre os intervalos em ordem. Cada aresta entra e sai no máximo
+        // uma vez, em vez de percorrer todas as arestas a cada corte.
+        var ids=E.map(function(_,i){return i;}),inicio=ids.slice().sort(function(a,b){return E[a].lo-E[b].lo||a-b;}),
+            fim=ids.slice().sort(function(a,b){return E[a].hi-E[b].hi||a-b;}),ativos=new Set(),ni=0,nf=0;
         for(var i=0;i+1<cuts.length;i++){var l=cuts[i],h=cuts[i+1];if(h-l<tol)continue;
-            var cover=E.filter(function(e){return e.lo<=l+tol&&e.hi>=h-tol;});
-            if(cover.length!==2||cover[0].qi===cover[1].qi)continue;
+            while(ni<inicio.length&&E[inicio[ni]].lo<=l+tol){var id=inicio[ni++];if(E[id].hi>=h-tol)ativos.add(id);}
+            while(nf<fim.length&&E[fim[nf]].hi<h-tol)ativos.delete(fim[nf++]);
+            if(ativos.size!==2)continue;
+            // Conserva a ordem original das faces, inclusive para a cor do vinco.
+            var cover=Array.from(ativos).sort(function(a,b){return a-b;}).map(function(id){return E[id];});
+            if(cover[0].qi===cover[1].qi)continue;
             var seg=cover.map(function(e){return {qi:e.qi,a:at(e,l),b:at(e,h)};});
             // A chave da linha é apenas um índice aproximado. Confirma UV
             // nos dois extremos antes de ligar; linhas próximas não são iguais.
