@@ -182,15 +182,15 @@ function enquadrar(forcar){if(!estados[passo])return;var f=estados[passo],b=MO.c
     var sp=passo>0?receita().passos[passo-1]:null;if(sp&&(sp.grupos||typeof sp.pose3d==="function"))try{[.25,.5,.75].forEach(function(uu){MO.quadro(estados[passo-1],sp,passo,uu,GAP).forEach(function(q){q.pts.forEach(function(v){b.x0=Math.min(b.x0,v[0]);b.x1=Math.max(b.x1,v[0]);b.y0=Math.min(b.y0,v[1]);b.y1=Math.max(b.y1,v[1]);z0=Math.min(z0,v[2]);z1=Math.max(z1,v[2]);});});});b.cx=(b.x0+b.x1)/2;b.cy=(b.y0+b.y1)/2;}catch(e){}
     var d=Math.max(b.x1-b.x0,b.y1-b.y0,z1-z0,.3),alvo=new THREE.Vector3(b.cx,b.cy,(z0+z1)/2),off=cam.position.clone().sub(ctl.target),D=off.length(),Dd=2.3*d;
     ctl.target.copy(alvo);if(forcar||D/Dd>1.8||D/Dd<.55)off.multiplyScalar(Dd/D);cam.position.copy(alvo).add(off);ctl.update();}
-function ir(i){pararAnimacaoDobras();passo=Math.max(0,Math.min(receita().passos.length,i));$("passoPct").value=100;mostrar();if(document.querySelector("main").className.indexOf("p-dobrar")===0)enquadrar();}
+function ir(i){cancelarMarcaLivre();pararAnimacaoLivre();pararAnimacaoDobras();passo=Math.max(0,Math.min(receita().passos.length,i));$("passoPct").value=100;mostrar();if(document.querySelector("main").className.indexOf("p-dobrar")===0)enquadrar();}
 function lista(){var ol=$("lista");ol.innerHTML="";receita().passos.forEach(function(s,i){var li=document.createElement("li");li.textContent=s.t;li.onclick=function(){ir(i+1);};ol.appendChild(li);});}
-function escolher(k){pararAnimacaoDobras();atual=k;calcular();lista();passo=receita().passos.length?1:0;$("passoPct").value=100;ver("livre");mostrar();faixaDobra();}
+function escolher(k){cancelarMarcaLivre();pararAnimacaoLivre();pararAnimacaoDobras();atual=k;calcular();lista();passo=receita().passos.length?1:0;$("passoPct").value=100;ver("livre");mostrar();faixaDobra();}
 var anim=null,geracaoAnim=0;
 function pararAnimacaoDobras(){geracaoAnim++;if(anim!==null)clearInterval(anim);anim=null;$("play").textContent="▶ Animar";}
-function animar(){var r=receita();if(!r.passos.length)return;if(anim!==null){pararAnimacaoDobras();return;}
+function animar(){cancelarMarcaLivre();var r=receita();if(!r.passos.length)return;if(anim!==null){pararAnimacaoDobras();return;}
     if(passo>=r.passos.length)passo=0;$("play").textContent="⏸ Pausar";var u0=+$("passoPct").value,u=(passo>=1&&u0>0&&u0<100)?u0/100:0;passo=Math.max(1,passo+(passo?0:1));/* 10/11: pausado no meio, continua dali (antes recomeçava o passo do zero) */enquadrar();
     var token=++geracaoAnim;anim=setInterval(function(){if(token!==geracaoAnim)return;if(receita()!==r||passo<1||passo>r.passos.length){pararAnimacaoDobras();return;}var sp=r.passos[Math.max(0,Math.min(receita().passos.length-1,passo-(u>=1?0:1)))];u+=.025/(MO.duracao&&sp?MO.duracao(sp):1);if(u>=1){u=0;$("passoPct").value=100;mostrar();if(passo>=r.passos.length){enquadrar();pararAnimacaoDobras();return;}passo++;enquadrar();}$("passoPct").value=u*100;mostrar();},30);}
-$("ant").onclick=function(){ir(passo-1);};$("prox").onclick=function(){ir(passo+1);};$("play").onclick=animar;$("passoPct").oninput=mostrar;
+$("ant").onclick=function(){ir(passo-1);};$("prox").onclick=function(){ir(passo+1);};$("play").onclick=animar;$("passoPct").oninput=function(){cancelarMarcaLivre();pararAnimacaoLivre();mostrar();};
 $("receita").innerHTML=Object.keys(RECEITAS).map(function(k){return '<option value="'+k+'">'+RECEITAS[k].nome+"</option>";}).join("");
 $("receita").onchange=function(){escolher(this.value);};
 // criar dobra
@@ -201,25 +201,95 @@ function padrao2D(){var c=document.getElementById("padrao");if(!c)return;var r=r
 function camadas(f){if(MO.camadasReais)try{return MO.camadasReais(f);}catch(e){}var cs={};f.forEach(function(x){cs[Math.round(x.c*2)/2]=1;});return Object.keys(cs).length;} // 06/12: folhas no ponto mais grosso (antes: número de alturas diferentes)
 function faixaDobra(){$("vaiVoo").hidden=atual!=="aviao";var f=document.getElementById("faixa");if(!f)return;f.innerHTML="";receita().passos.forEach(function(s,i){var d=document.createElement("div");d.className="quadro"+(i===passo-1?" on":"");var c=document.createElement("canvas");c.width=240;c.height=200;d.appendChild(c);var b=document.createElement("small");b.textContent=(i+1)+". "+s.t;d.appendChild(b);d.onclick=function(){ir(i+1);};f.appendChild(d);desenhar2D(c,estados[i+1]);});}
 var ray=new THREE.Raycaster(),plano=new THREE.Plane(new THREE.Vector3(0,0,1),0),previa=null;
-cv.addEventListener("click",function(e){if(!marcando)return;var b=cv.getBoundingClientRect(),m=new THREE.Vector2((e.clientX-b.left)/b.width*2-1,-(e.clientY-b.top)/b.height*2+1),v=new THREE.Vector3();
-    ray.setFromCamera(m,cam);if(!ray.ray.intersectPlane(plano,v))return;marca.push([v.x,v.y]);$("aviso").textContent=marca.length===1?"Agora clique no segundo ponto.":"Dobra marcada. Escolha o lado e clique em Dobrar.";
-    if(marca.length>=2){marcando=false;ctl.enabled=true;$("marcar").className="";}});
-$("marcar").onclick=function(){marca=[];marcando=true;invertido=false;ctl.enabled=false;this.className="ativo";ver("topo");$("aviso").textContent="Clique no primeiro ponto.";};
-$("trocar").onclick=function(){invertido=!invertido;$("aviso").textContent="Lado trocado.";};
-function moverPadrao(f,a,b){var d=[b[0]-a[0],b[1]-a[1]],A=0,B=0,ca=[0,0],cb=[0,0];f.forEach(function(x){var c=cortar(x.p,a,d);if(c[0]){var s=area(c[0]);A+=s;ca=c[0][0];}if(c[1]){var s2=area(c[1]);B+=s2;cb=c[1][0];}});
-    function ponto(p){return p.reduce(function(m,q){return Math.abs(lado(q,a,d))>Math.abs(lado(m,a,d))?q:m;},p[0]);}
-    var todos=[];f.forEach(function(x){todos=todos.concat(x.p);});var pos_=todos.filter(function(p){return lado(p,a,d)>1e-6;}),neg=todos.filter(function(p){return lado(p,a,d)<-1e-6;});
-    if(!pos_.length||!neg.length)return null;var escolhido=(A<=B)?pos_:neg;if(invertido)escolhido=escolhido===pos_?neg:pos_;return ponto(escolhido);}
+// Criação livre V1: seleção cancelável e aplicação transacional.
+function cancelarMarcaLivre(){
+    if(marcando)ctl.enabled=true;
+    marca=[];marcando=false;invertido=false;$("marcar").className="";
+}
+function pararAnimacaoLivre(){
+    if(typeof pararAnimacaoDobras==="function")pararAnimacaoDobras();
+    else if(anim!==null){clearInterval(anim);anim=null;$("play").textContent="▶ Animar";}
+}
+function pontoLivre(p){return Array.isArray(p)&&p.length===2&&p.every(Number.isFinite);}
+function clonarLivre(x){
+    if(Array.isArray(x))return x.map(clonarLivre);
+    if(x&&typeof x==="object"){var o={};Object.keys(x).forEach(function(k){o[k]=clonarLivre(x[k]);});return o;}
+    return x;
+}
+cv.addEventListener("click",function(e){
+    if(!marcando)return;var b=cv.getBoundingClientRect();if(!(b.width>0&&b.height>0))return;
+    var m=new THREE.Vector2((e.clientX-b.left)/b.width*2-1,-(e.clientY-b.top)/b.height*2+1),v=new THREE.Vector3();
+    ray.setFromCamera(m,cam);if(!ray.ray.intersectPlane(plano,v)||!pontoLivre([v.x,v.y]))return;
+    var p=[v.x,v.y];
+    if(marca.length===1&&Math.hypot(p[0]-marca[0][0],p[1]-marca[0][1])<=1e-8*Math.max(receita().w,receita().h)){
+        $("aviso").textContent="Escolha um segundo ponto diferente.";return;
+    }
+    marca.push(p);$("aviso").textContent=marca.length===1?"Agora clique no segundo ponto.":"Dobra marcada. Escolha o lado e clique em Dobrar.";
+    if(marca.length>=2){marcando=false;ctl.enabled=true;$("marcar").className="";}
+});
+$("marcar").onclick=function(){
+    var cancelando=marcando;cancelarMarcaLivre();
+    if(cancelando){$("aviso").textContent="Marcação cancelada.";return;}
+    pararAnimacaoLivre();
+    if(Number($("passoPct").value)!==100){$("aviso").textContent="Conclua o passo atual antes de marcar.";return;}
+    marcando=true;ctl.enabled=false;this.className="ativo";ver("topo");$("aviso").textContent="Clique no primeiro ponto. Esc cancela.";
+};
+document.addEventListener("keydown",function(e){
+    if(e.key==="Escape"&&(marcando||marca.length)){cancelarMarcaLivre();$("aviso").textContent="Marcação cancelada.";}
+});
+$("trocar").onclick=function(){
+    if(marca.length!==2){$("aviso").textContent="Marque a linha primeiro.";return;}
+    invertido=!invertido;$("aviso").textContent="Lado trocado.";
+};
+function moverPadrao(f,a,b){
+    if(!pontoLivre(a)||!pontoLivre(b))return null;
+    var d=[b[0]-a[0],b[1]-a[1]],L=Math.hypot(d[0],d[1]);
+    if(!Number.isFinite(L)||L<=1e-8*Math.max(receita().w,receita().h))return null;
+    d=[d[0]/L,d[1]/L];var A=0,B=0;
+    f.forEach(function(x){var c=cortar(x.p,a,d);if(c[0])A+=area(c[0]);if(c[1])B+=area(c[1]);});
+    var tol=1e-9*receita().w*receita().h;if(!(A>tol&&B>tol))return null;
+    var todos=[];f.forEach(function(x){todos=todos.concat(x.p);});
+    var eps=1e-8*Math.max(receita().w,receita().h),pos_=todos.filter(function(p){return lado(p,a,d)>eps;}),neg=todos.filter(function(p){return lado(p,a,d)<-eps;});
+    if(!pos_.length||!neg.length)return null;
+    var escolhido=A<=B?pos_:neg;if(invertido)escolhido=escolhido===pos_?neg:pos_;
+    return escolhido.reduce(function(m,q){return Math.abs(lado(q,a,d))>Math.abs(lado(m,a,d))?q:m;},escolhido[0]).slice(0,2);
+}
+function validarEstadoLivre(f,esperada){
+    if(!Array.isArray(f)||!f.length||!Number.isFinite(esperada)||esperada<=0)return false;
+    var soma=0;
+    for(var i=0;i<f.length;i++){var x=f[i];
+        if(!x||!Number.isFinite(x.c)||!Array.isArray(x.p)||x.p.length<3||!x.p.every(function(v){return Array.isArray(v)&&v.length>=4&&v.every(Number.isFinite);}))return false;
+        var a=MO.areaUV(x.p);if(!Number.isFinite(a)||a<=0)return false;soma+=a;
+    }
+    if(Math.abs(soma-esperada)>1e-7*esperada||!MO.camadasOk(f).ok)return false;
+    var ps=MO.poligonos(f,GAP);
+    return ps.length>0&&ps.every(function(p){return Array.isArray(p.pts)&&p.pts.length>=3&&p.pts.every(function(v){return Array.isArray(v)&&v.length>=3&&v.every(Number.isFinite);});});
+}
 $("fazer").onclick=function(){
-    if(marca.length<2){$("aviso").textContent="Marque dois pontos primeiro.";return;}
-    if(atual!=="livre"){RECEITAS.livre.passos=receita().passos.slice(0,passo).map(function(x){return x;});RECEITAS.livre.w=receita().w;RECEITAS.livre.h=receita().h;atual="livre";$("receita").value="livre";calcular();}
-    var f=estados[estados.length-1],mv=moverPadrao(f,marca[0],marca[1]);
-    if(!mv){$("aviso").textContent="Essa linha não cruza o papel.";return;}
-    RECEITAS.livre.passos.push({t:($("tipo").value==="vale"?"Dobre em vale":"Dobre em montanha")+" na linha marcada"+($("camadas").value==="cima"?", só nas camadas de cima.":"."),p:marca[0],q:marca[1],mover:mv,tipo:$("tipo").value,camadas:$("camadas").value});
-    calcular();lista();ir(RECEITAS.livre.passos.length);marca=[];var c=camadas(estados[passo]);
-    $("aviso").textContent=c+" camadas no ponto mais grosso.";};
-$("desfaz").onclick=function(){if(RECEITAS.livre.passos.length&&atual==="livre"){RECEITAS.livre.passos.pop();calcular();lista();ir(RECEITAS.livre.passos.length);}};
-$("limpar").onclick=function(){RECEITAS.livre.passos=[];RECEITAS.livre.w=RECEITAS.livre.h=1;$("receita").value="livre";escolher("livre");};
+    var aviso=$("aviso");
+    if(marca.length!==2){aviso.textContent="Marque dois pontos primeiro.";return;}
+    if(anim!==null||Number($("passoPct").value)!==100){aviso.textContent="Conclua o passo atual antes de dobrar.";return;}
+    var r=receita(),tipo=$("tipo").value,cam=$("camadas").value;
+    if((tipo!=="vale"&&tipo!=="montanha")||(cam!=="cima"&&cam!=="todas")){aviso.textContent="Tipo ou camada inválida.";return;}
+    var candidato,novos;
+    try{
+        if(!Number.isInteger(passo)||passo<0||passo>r.passos.length||!estados[passo])throw new Error("Passo inválido.");
+        var f=estados[passo],mv=moverPadrao(f,marca[0],marca[1]);
+        if(!mv){aviso.textContent="Linha inválida ou não cruza o papel.";return;}
+        var s={t:(tipo==="vale"?"Dobre em vale":"Dobre em montanha")+" na linha marcada"+(cam==="cima"?", só nas camadas de cima.":"."),p:marca[0].slice(),q:marca[1].slice(),mover:mv,tipo:tipo,camadas:cam};
+        candidato={nome:RECEITAS.livre.nome,w:r.w,h:r.h,passos:clonarLivre(r.passos.slice(0,passo)),corParaBaixo:!!r.corParaBaixo};
+        candidato.passos.push(s);
+        novos=MO.estados(candidato,GAP);
+        if(s._semLugar||!validarEstadoLivre(novos[novos.length-1],r.w*r.h))throw new Error("O motor rejeitou a geometria ou as camadas.");
+        var assinatura=function(fs){return JSON.stringify(fs.map(function(x){return [x.p,x.c,x.virada];}));};
+        if(assinatura(novos[novos.length-1])===assinatura(f))throw new Error("A operação não modificou o papel.");
+    }catch(e){aviso.textContent="Dobra não aplicada: "+(e&&e.message?e.message:"geometria inválida");return;}
+    RECEITAS.livre=candidato;atual="livre";$("receita").value="livre";estados=novos;
+    cancelarMarcaLivre();lista();ir(candidato.passos.length);
+    aviso.textContent=camadas(estados[passo])+" camadas no ponto mais grosso.";
+};
+$("desfaz").onclick=function(){cancelarMarcaLivre();pararAnimacaoLivre();if(RECEITAS.livre.passos.length&&atual==="livre"){RECEITAS.livre.passos.pop();calcular();lista();ir(RECEITAS.livre.passos.length);}};
+$("limpar").onclick=function(){cancelarMarcaLivre();pararAnimacaoLivre();RECEITAS.livre.passos=[];RECEITAS.livre.w=RECEITAS.livre.h=1;delete RECEITAS.livre.corParaBaixo;$("receita").value="livre";escolher("livre");};
 Array.prototype.forEach.call(document.querySelectorAll("#visoes button"),function(b){b.onclick=function(){ver(b.getAttribute("data-v"));};});
 // --- manual em cartões
 function desenhar2D(c,faces,s){var r=receita(),e=170/Math.max(r.w,r.h),o=[(c.width-r.w*e)/2,(c.height+r.h*e)/2],g=c.getContext("2d");g.clearRect(0,0,c.width,c.height);var P=function(v){return [o[0]+v[0]*e,o[1]-v[1]*e];};
