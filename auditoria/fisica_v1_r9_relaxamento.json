@@ -1,0 +1,36 @@
+{
+  "execution": "V8, módulos integrais recuperados e candidato",
+  "checked": 1252,
+  "failed": 0,
+  "groups": {
+    "energy_descent": {
+      "passed": 250,
+      "failed": 0
+    },
+    "fixed_nodes": {
+      "passed": 250,
+      "failed": 0
+    },
+    "swept_gate": {
+      "passed": 250,
+      "failed": 0
+    },
+    "input_unchanged": {
+      "passed": 250,
+      "failed": 0
+    },
+    "rollback": {
+      "passed": 250,
+      "failed": 0
+    },
+    "equilibrium": {
+      "passed": 1,
+      "failed": 0
+    },
+    "external_work": {
+      "passed": 1,
+      "failed": 0
+    }
+  },
+  "scope": "250 configurações sintéticas e dois testes adicionais, uma iteração quase-estática"
+}
