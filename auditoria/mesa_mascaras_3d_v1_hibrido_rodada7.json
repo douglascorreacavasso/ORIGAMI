@@ -1,0 +1,1407 @@
+{
+  "sourceBlob": "ab7046f617d41aa56bc60b2bccd91a12b855108b",
+  "previousReportBlob": "ea5068dac86164cecc0e760f11c076b592d78714",
+  "config": {
+    "steps": 3,
+    "rankLimit": 2,
+    "maxTrials": 144,
+    "thicknessMm": 0.1,
+    "maxShiftCm": 0.3
+  },
+  "summary": {
+    "models": 36,
+    "errors": 0,
+    "attempts": 2416,
+    "improved": 24,
+    "clearCandidates": 8,
+    "improvedBeyondPrior": 8,
+    "worseThanPrior": 0,
+    "steps": 35,
+    "modelsUsingBoth": 2,
+    "removed": 470,
+    "previousBestRemoved": 393,
+    "exhausted": 0
+  },
+  "rows": [
+    {
+      "id": "v01-gato",
+      "baseline": 4,
+      "remaining": 0,
+      "previousBest": 4,
+      "history": [
+        {
+          "step": 1,
+          "type": "rigid",
+          "component": 1,
+          "deltaCm": -0.22499999999999998,
+          "eligible": true,
+          "distortion": {
+            "valid": true,
+            "maxEdgeChange": 0,
+            "maxAreaChange": 0,
+            "minNormalCos": 0.9999999999999996,
+            "maxShiftCm": 0.22499999999999984
+          },
+          "remaining": 0,
+          "newPairs": [],
+          "budgetExceeded": false,
+          "uncertain": 0
+        }
+      ],
+      "attemptCount": 48,
+      "eligibleCount": 20,
+      "reasons": {
+        "eligible": 20,
+        "limite cumulativo": 28
+      },
+      "distortion": {
+        "valid": true,
+        "maxEdgeChange": 0,
+        "maxAreaChange": 0,
+        "minNormalCos": 0.9999999999999996,
+        "maxShiftCm": 0.22499999999999984
+      },
+      "exhausted": false,
+      "reason": null
+    },
+    {
+      "id": "v01-raposa",
+      "baseline": 22,
+      "remaining": 14,
+      "previousBest": 8,
+      "history": [
+        {
+          "step": 1,
+          "type": "rigid",
+          "component": 1,
+          "deltaCm": 0.22499999999999998,
+          "eligible": true,
+          "distortion": {
+            "valid": true,
+            "maxEdgeChange": 0,
+            "maxAreaChange": 0,
+            "minNormalCos": 0.9999999999999996,
+            "maxShiftCm": 0.22499999999999984
+          },
+          "remaining": 14,
+          "newPairs": [],
+          "budgetExceeded": false,
+          "uncertain": 0
+        }
+      ],
+      "attemptCount": 96,
+      "eligibleCount": 5,
+      "reasons": {
+        "sem melhora segura": 72,
+        "eligible": 5,
+        "limite cumulativo": 19
+      },
+      "distortion": {
+        "valid": true,
+        "maxEdgeChange": 0,
+        "maxAreaChange": 0,
+        "minNormalCos": 0.9999999999999996,
+        "maxShiftCm": 0.22499999999999984
+      },
+      "exhausted": false,
+      "reason": null
+    },
+    {
+      "id": "v01-lobo",
+      "baseline": 27,
+      "remaining": 15,
+      "previousBest": 12,
+      "history": [
+        {
+          "step": 1,
+          "type": "rigid",
+          "component": 1,
+          "deltaCm": 0.15,
+          "eligible": true,
+          "distortion": {
+            "valid": true,
+            "maxEdgeChange": 2.220446049250313e-16,
+            "maxAreaChange": 2.220446049250313e-16,
+            "minNormalCos": 0.9999999999999996,
+            "maxShiftCm": 0.15000000000000074
+          },
+          "remaining": 15,
+          "newPairs": [],
+          "budgetExceeded": false,
+          "uncertain": 0
+        }
+      ],
+      "attemptCount": 96,
+      "eligibleCount": 10,
+      "reasons": {
+        "sem melhora segura": 69,
+        "eligible": 10,
+        "limite cumulativo": 17
+      },
+      "distortion": {
+        "valid": true,
+        "maxEdgeChange": 2.220446049250313e-16,
+        "maxAreaChange": 2.220446049250313e-16,
+        "minNormalCos": 0.9999999999999996,
+        "maxShiftCm": 0.15000000000000074
+      },
+      "exhausted": false,
+      "reason": null
+    },
+    {
+      "id": "v01-anubis",
+      "baseline": 20,
+      "remaining": 15,
+      "previousBest": 5,
+      "history": [
+        {
+          "step": 1,
+          "type": "rigid",
+          "component": 1,
+          "deltaCm": 0.15,
+          "eligible": true,
+          "distortion": {
+            "valid": true,
+            "maxEdgeChange": 2.220446049250313e-16,
+            "maxAreaChange": 4.440892098500626e-16,
+            "minNormalCos": 0.9999999999999996,
+            "maxShiftCm": 0.1500000000000007
+          },
+          "remaining": 15,
+          "newPairs": [],
+          "budgetExceeded": false,
+          "uncertain": 0
+        }
+      ],
+      "attemptCount": 96,
+      "eligibleCount": 5,
+      "reasons": {
+        "sem melhora segura": 81,
+        "eligible": 5,
+        "limite cumulativo": 10
+      },
+      "distortion": {
+        "valid": true,
+        "maxEdgeChange": 2.220446049250313e-16,
+        "maxAreaChange": 4.440892098500626e-16,
+        "minNormalCos": 0.9999999999999996,
+        "maxShiftCm": 0.1500000000000007
+      },
+      "exhausted": false,
+      "reason": null
+    },
+    {
+      "id": "v01-vasto_lorde",
+      "baseline": 30,
+      "remaining": 30,
+      "previousBest": 0,
+      "history": [],
+      "attemptCount": 48,
+      "eligibleCount": 0,
+      "reasons": {
+        "sem melhora segura": 16,
+        "limite cumulativo": 32
+      },
+      "distortion": null,
+      "exhausted": false,
+      "reason": "Nenhuma melhora dentro dos limites cumulativos"
+    },
+    {
+      "id": "v01-oni",
+      "baseline": 17,
+      "remaining": 14,
+      "previousBest": 3,
+      "history": [
+        {
+          "step": 1,
+          "type": "rigid",
+          "component": 4,
+          "deltaCm": 0.075,
+          "eligible": true,
+          "distortion": {
+            "valid": true,
+            "maxEdgeChange": 0,
+            "maxAreaChange": 0,
+            "minNormalCos": 0.9999999999999997,
+            "maxShiftCm": 0.07500000000000033
+          },
+          "remaining": 14,
+          "newPairs": [],
+          "budgetExceeded": false,
+          "uncertain": 0
+        }
+      ],
+      "attemptCount": 96,
+      "eligibleCount": 3,
+      "reasons": {
+        "sem melhora segura": 37,
+        "eligible": 3,
+        "limite cumulativo": 56
+      },
+      "distortion": {
+        "valid": true,
+        "maxEdgeChange": 0,
+        "maxAreaChange": 0,
+        "minNormalCos": 0.9999999999999997,
+        "maxShiftCm": 0.07500000000000033
+      },
+      "exhausted": false,
+      "reason": null
+    },
+    {
+      "id": "v01-leao",
+      "baseline": 23,
+      "remaining": 12,
+      "previousBest": 5,
+      "history": [
+        {
+          "step": 1,
+          "type": "rigid",
+          "component": 1,
+          "deltaCm": 0.15,
+          "eligible": true,
+          "distortion": {
+            "valid": true,
+            "maxEdgeChange": 0,
+            "maxAreaChange": 0,
+            "minNormalCos": 0.9999999999999994,
+            "maxShiftCm": 0.15000000000000008
+          },
+          "remaining": 18,
+          "newPairs": [],
+          "budgetExceeded": false,
+          "uncertain": 0
+        },
+        {
+          "step": 2,
+          "type": "rigid",
+          "component": 4,
+          "deltaCm": -0.22499999999999998,
+          "eligible": true,
+          "distortion": {
+            "valid": true,
+            "maxEdgeChange": 2.220446049250313e-16,
+            "maxAreaChange": 0,
+            "minNormalCos": 0.9999999999999994,
+            "maxShiftCm": 0.22500000000000012
+          },
+          "remaining": 14,
+          "newPairs": [],
+          "budgetExceeded": false,
+          "uncertain": 0
+        },
+        {
+          "step": 3,
+          "type": "local",
+          "face": 100,
+          "rings": 1,
+          "deltaCm": 0.075,
+          "eligible": true,
+          "distortion": {
+            "valid": true,
+            "maxEdgeChange": 0.01326877072966659,
+            "maxAreaChange": 0.02393295790424599,
+            "minNormalCos": 0.9988833492208443,
+            "maxShiftCm": 0.22500000000000012
+          },
+          "remaining": 12,
+          "newPairs": [],
+          "budgetExceeded": false,
+          "uncertain": 0
+        }
+      ],
+      "attemptCount": 144,
+      "eligibleCount": 16,
+      "reasons": {
+        "sem melhora segura": 40,
+        "eligible": 16,
+        "limite cumulativo": 88
+      },
+      "distortion": {
+        "valid": true,
+        "maxEdgeChange": 0.01326877072966659,
+        "maxAreaChange": 0.02393295790424599,
+        "minNormalCos": 0.9988833492208443,
+        "maxShiftCm": 0.22500000000000012
+      },
+      "exhausted": false,
+      "reason": null
+    },
+    {
+      "id": "v01-medico_peste",
+      "baseline": 5,
+      "remaining": 0,
+      "previousBest": 5,
+      "history": [
+        {
+          "step": 1,
+          "type": "rigid",
+          "component": 1,
+          "deltaCm": -0.15,
+          "eligible": true,
+          "distortion": {
+            "valid": true,
+            "maxEdgeChange": 0,
+            "maxAreaChange": 0,
+            "minNormalCos": 0.9999999999999996,
+            "maxShiftCm": 0.15000000000000016
+          },
+          "remaining": 0,
+          "newPairs": [],
+          "budgetExceeded": false,
+          "uncertain": 0
+        }
+      ],
+      "attemptCount": 48,
+      "eligibleCount": 20,
+      "reasons": {
+        "eligible": 20,
+        "sem melhora segura": 16,
+        "limite cumulativo": 12
+      },
+      "distortion": {
+        "valid": true,
+        "maxEdgeChange": 0,
+        "maxAreaChange": 0,
+        "minNormalCos": 0.9999999999999996,
+        "maxShiftCm": 0.15000000000000016
+      },
+      "exhausted": false,
+      "reason": null
+    },
+    {
+      "id": "v01-abobora",
+      "baseline": 89,
+      "remaining": 43,
+      "previousBest": 28,
+      "history": [
+        {
+          "step": 1,
+          "type": "local",
+          "face": 136,
+          "rings": 1,
+          "deltaCm": 0.075,
+          "eligible": true,
+          "distortion": {
+            "valid": true,
+            "maxEdgeChange": 0.012195668866482379,
+            "maxAreaChange": 0.013039778132559743,
+            "minNormalCos": 0.9999801201666093,
+            "maxShiftCm": 0.07500000000000041
+          },
+          "remaining": 61,
+          "newPairs": [],
+          "budgetExceeded": false,
+          "uncertain": 0
+        },
+        {
+          "step": 2,
+          "type": "local",
+          "face": 143,
+          "rings": 1,
+          "deltaCm": -0.075,
+          "eligible": true,
+          "distortion": {
+            "valid": true,
+            "maxEdgeChange": 0.0121956688664826,
+            "maxAreaChange": 0.014377284412160352,
+            "minNormalCos": 0.999979859363947,
+            "maxShiftCm": 0.07500000000000041
+          },
+          "remaining": 44,
+          "newPairs": [],
+          "budgetExceeded": false,
+          "uncertain": 0
+        },
+        {
+          "step": 3,
+          "type": "rigid",
+          "component": 2,
+          "deltaCm": 0.075,
+          "eligible": true,
+          "distortion": {
+            "valid": true,
+            "maxEdgeChange": 0.0121956688664826,
+            "maxAreaChange": 0.014377284412160352,
+            "minNormalCos": 0.999979859363947,
+            "maxShiftCm": 0.07500000000000041
+          },
+          "remaining": 43,
+          "newPairs": [],
+          "budgetExceeded": false,
+          "uncertain": 0
+        }
+      ],
+      "attemptCount": 144,
+      "eligibleCount": 17,
+      "reasons": {
+        "eligible": 17,
+        "sem melhora segura": 44,
+        "limite cumulativo": 83
+      },
+      "distortion": {
+        "valid": true,
+        "maxEdgeChange": 0.0121956688664826,
+        "maxAreaChange": 0.014377284412160352,
+        "minNormalCos": 0.999979859363947,
+        "maxShiftCm": 0.07500000000000041
+      },
+      "exhausted": false,
+      "reason": null
+    },
+    {
+      "id": "v01-batman",
+      "baseline": 6,
+      "remaining": 3,
+      "previousBest": 3,
+      "history": [
+        {
+          "step": 1,
+          "type": "rigid",
+          "component": 1,
+          "deltaCm": -0.22499999999999998,
+          "eligible": true,
+          "distortion": {
+            "valid": true,
+            "maxEdgeChange": 2.220446049250313e-16,
+            "maxAreaChange": 4.440892098500626e-16,
+            "minNormalCos": 0.9999999999999996,
+            "maxShiftCm": 0.22500000000000064
+          },
+          "remaining": 3,
+          "newPairs": [],
+          "budgetExceeded": false,
+          "uncertain": 0
+        }
+      ],
+      "attemptCount": 80,
+      "eligibleCount": 12,
+      "reasons": {
+        "sem melhora segura": 12,
+        "eligible": 12,
+        "limite cumulativo": 56
+      },
+      "distortion": {
+        "valid": true,
+        "maxEdgeChange": 2.220446049250313e-16,
+        "maxAreaChange": 4.440892098500626e-16,
+        "minNormalCos": 0.9999999999999996,
+        "maxShiftCm": 0.22500000000000064
+      },
+      "exhausted": false,
+      "reason": null
+    },
+    {
+      "id": "v01-homem_ferro",
+      "baseline": 0,
+      "remaining": 0,
+      "previousBest": 0,
+      "history": [],
+      "attemptCount": 0,
+      "eligibleCount": 0,
+      "reasons": {},
+      "distortion": null,
+      "exhausted": false,
+      "reason": "Sem pares bloqueados"
+    },
+    {
+      "id": "v01-capacete_mercenario",
+      "baseline": 0,
+      "remaining": 0,
+      "previousBest": 0,
+      "history": [],
+      "attemptCount": 0,
+      "eligibleCount": 0,
+      "reasons": {},
+      "distortion": null,
+      "exhausted": false,
+      "reason": "Sem pares bloqueados"
+    },
+    {
+      "id": "v01-caveira",
+      "baseline": 0,
+      "remaining": 0,
+      "previousBest": 0,
+      "history": [],
+      "attemptCount": 0,
+      "eligibleCount": 0,
+      "reasons": {},
+      "distortion": null,
+      "exhausted": false,
+      "reason": "Sem pares bloqueados"
+    },
+    {
+      "id": "v01-coelho",
+      "baseline": 0,
+      "remaining": 0,
+      "previousBest": 0,
+      "history": [],
+      "attemptCount": 0,
+      "eligibleCount": 0,
+      "reasons": {},
+      "distortion": null,
+      "exhausted": false,
+      "reason": "Sem pares bloqueados"
+    },
+    {
+      "id": "v01-porco",
+      "baseline": 36,
+      "remaining": 0,
+      "previousBest": 36,
+      "history": [
+        {
+          "step": 1,
+          "type": "rigid",
+          "component": 1,
+          "deltaCm": -0.22499999999999998,
+          "eligible": true,
+          "distortion": {
+            "valid": true,
+            "maxEdgeChange": 0,
+            "maxAreaChange": 0,
+            "minNormalCos": 0.9999999999999996,
+            "maxShiftCm": 0.22499999999999984
+          },
+          "remaining": 0,
+          "newPairs": [],
+          "budgetExceeded": false,
+          "uncertain": 0
+        }
+      ],
+      "attemptCount": 48,
+      "eligibleCount": 11,
+      "reasons": {
+        "sem melhora segura": 13,
+        "eligible": 11,
+        "limite cumulativo": 24
+      },
+      "distortion": {
+        "valid": true,
+        "maxEdgeChange": 0,
+        "maxAreaChange": 0,
+        "minNormalCos": 0.9999999999999996,
+        "maxShiftCm": 0.22499999999999984
+      },
+      "exhausted": false,
+      "reason": null
+    },
+    {
+      "id": "v01-morcego",
+      "baseline": 0,
+      "remaining": 0,
+      "previousBest": 0,
+      "history": [],
+      "attemptCount": 0,
+      "eligibleCount": 0,
+      "reasons": {},
+      "distortion": null,
+      "exhausted": false,
+      "reason": "Sem pares bloqueados"
+    },
+    {
+      "id": "v01-borboleta",
+      "baseline": 0,
+      "remaining": 0,
+      "previousBest": 0,
+      "history": [],
+      "attemptCount": 0,
+      "eligibleCount": 0,
+      "reasons": {},
+      "distortion": null,
+      "exhausted": false,
+      "reason": "Sem pares bloqueados"
+    },
+    {
+      "id": "v01-dragao",
+      "baseline": 18,
+      "remaining": 16,
+      "previousBest": 2,
+      "history": [
+        {
+          "step": 1,
+          "type": "rigid",
+          "component": 2,
+          "deltaCm": -0.22499999999999998,
+          "eligible": true,
+          "distortion": {
+            "valid": true,
+            "maxEdgeChange": 0,
+            "maxAreaChange": 0,
+            "minNormalCos": 0.9999999999999998,
+            "maxShiftCm": 0.22500000000000145
+          },
+          "remaining": 16,
+          "newPairs": [],
+          "budgetExceeded": false,
+          "uncertain": 0
+        }
+      ],
+      "attemptCount": 96,
+      "eligibleCount": 3,
+      "reasons": {
+        "sem melhora segura": 66,
+        "eligible": 3,
+        "limite cumulativo": 27
+      },
+      "distortion": {
+        "valid": true,
+        "maxEdgeChange": 0,
+        "maxAreaChange": 0,
+        "minNormalCos": 0.9999999999999998,
+        "maxShiftCm": 0.22500000000000145
+      },
+      "exhausted": false,
+      "reason": null
+    },
+    {
+      "id": "v01-bufalo",
+      "baseline": 19,
+      "remaining": 19,
+      "previousBest": 0,
+      "history": [],
+      "attemptCount": 48,
+      "eligibleCount": 0,
+      "reasons": {
+        "sem melhora segura": 20,
+        "limite cumulativo": 28
+      },
+      "distortion": null,
+      "exhausted": false,
+      "reason": "Nenhuma melhora dentro dos limites cumulativos"
+    },
+    {
+      "id": "v01-cervo",
+      "baseline": 67,
+      "remaining": 52,
+      "previousBest": 15,
+      "history": [
+        {
+          "step": 1,
+          "type": "rigid",
+          "component": 1,
+          "deltaCm": -0.075,
+          "eligible": true,
+          "distortion": {
+            "valid": true,
+            "maxEdgeChange": 0,
+            "maxAreaChange": 0,
+            "minNormalCos": 0.9999999999999996,
+            "maxShiftCm": 0.07499999999999989
+          },
+          "remaining": 52,
+          "newPairs": [],
+          "budgetExceeded": false,
+          "uncertain": 0
+        }
+      ],
+      "attemptCount": 96,
+      "eligibleCount": 4,
+      "reasons": {
+        "eligible": 4,
+        "sem melhora segura": 28,
+        "limite cumulativo": 64
+      },
+      "distortion": {
+        "valid": true,
+        "maxEdgeChange": 0,
+        "maxAreaChange": 0,
+        "minNormalCos": 0.9999999999999996,
+        "maxShiftCm": 0.07499999999999989
+      },
+      "exhausted": false,
+      "reason": null
+    },
+    {
+      "id": "v01-urso",
+      "baseline": 30,
+      "remaining": 12,
+      "previousBest": 9,
+      "history": [
+        {
+          "step": 1,
+          "type": "local",
+          "face": 131,
+          "rings": 1,
+          "deltaCm": 0.075,
+          "eligible": true,
+          "distortion": {
+            "valid": true,
+            "maxEdgeChange": 0.018241914623460698,
+            "maxAreaChange": 0.019392251432579943,
+            "minNormalCos": 0.9996510866151688,
+            "maxShiftCm": 0.07500000000000037
+          },
+          "remaining": 21,
+          "newPairs": [],
+          "budgetExceeded": false,
+          "uncertain": 0
+        },
+        {
+          "step": 2,
+          "type": "local",
+          "face": 149,
+          "rings": 1,
+          "deltaCm": 0.075,
+          "eligible": true,
+          "distortion": {
+            "valid": true,
+            "maxEdgeChange": 0.018241914623460698,
+            "maxAreaChange": 0.019392251432579943,
+            "minNormalCos": 0.9996510866151688,
+            "maxShiftCm": 0.07500000000000037
+          },
+          "remaining": 12,
+          "newPairs": [],
+          "budgetExceeded": false,
+          "uncertain": 0
+        }
+      ],
+      "attemptCount": 96,
+      "eligibleCount": 4,
+      "reasons": {
+        "limite cumulativo": 92,
+        "eligible": 4
+      },
+      "distortion": {
+        "valid": true,
+        "maxEdgeChange": 0.018241914623460698,
+        "maxAreaChange": 0.019392251432579943,
+        "minNormalCos": 0.9996510866151688,
+        "maxShiftCm": 0.07500000000000037
+      },
+      "exhausted": false,
+      "reason": null
+    },
+    {
+      "id": "v01-panda",
+      "baseline": 30,
+      "remaining": 12,
+      "previousBest": 9,
+      "history": [
+        {
+          "step": 1,
+          "type": "local",
+          "face": 131,
+          "rings": 1,
+          "deltaCm": 0.075,
+          "eligible": true,
+          "distortion": {
+            "valid": true,
+            "maxEdgeChange": 0.018241914623460698,
+            "maxAreaChange": 0.019392251432579943,
+            "minNormalCos": 0.9996510866151688,
+            "maxShiftCm": 0.07500000000000037
+          },
+          "remaining": 21,
+          "newPairs": [],
+          "budgetExceeded": false,
+          "uncertain": 0
+        },
+        {
+          "step": 2,
+          "type": "local",
+          "face": 149,
+          "rings": 1,
+          "deltaCm": 0.075,
+          "eligible": true,
+          "distortion": {
+            "valid": true,
+            "maxEdgeChange": 0.018241914623460698,
+            "maxAreaChange": 0.019392251432579943,
+            "minNormalCos": 0.9996510866151688,
+            "maxShiftCm": 0.07500000000000037
+          },
+          "remaining": 12,
+          "newPairs": [],
+          "budgetExceeded": false,
+          "uncertain": 0
+        }
+      ],
+      "attemptCount": 96,
+      "eligibleCount": 4,
+      "reasons": {
+        "limite cumulativo": 92,
+        "eligible": 4
+      },
+      "distortion": {
+        "valid": true,
+        "maxEdgeChange": 0.018241914623460698,
+        "maxAreaChange": 0.019392251432579943,
+        "minNormalCos": 0.9996510866151688,
+        "maxShiftCm": 0.07500000000000037
+      },
+      "exhausted": false,
+      "reason": null
+    },
+    {
+      "id": "v01-coruja",
+      "baseline": 10,
+      "remaining": 5,
+      "previousBest": 5,
+      "history": [
+        {
+          "step": 1,
+          "type": "rigid",
+          "component": 1,
+          "deltaCm": -0.22499999999999998,
+          "eligible": true,
+          "distortion": {
+            "valid": true,
+            "maxEdgeChange": 0,
+            "maxAreaChange": 0,
+            "minNormalCos": 0.9999999999999996,
+            "maxShiftCm": 0.22499999999999984
+          },
+          "remaining": 5,
+          "newPairs": [],
+          "budgetExceeded": false,
+          "uncertain": 0
+        }
+      ],
+      "attemptCount": 96,
+      "eligibleCount": 11,
+      "reasons": {
+        "eligible": 11,
+        "sem melhora segura": 43,
+        "limite cumulativo": 42
+      },
+      "distortion": {
+        "valid": true,
+        "maxEdgeChange": 0,
+        "maxAreaChange": 0,
+        "minNormalCos": 0.9999999999999996,
+        "maxShiftCm": 0.22499999999999984
+      },
+      "exhausted": false,
+      "reason": null
+    },
+    {
+      "id": "v01-unicornio",
+      "baseline": 3,
+      "remaining": 1,
+      "previousBest": 2,
+      "history": [
+        {
+          "step": 1,
+          "type": "rigid",
+          "component": 1,
+          "deltaCm": -0.3,
+          "eligible": true,
+          "distortion": {
+            "valid": true,
+            "maxEdgeChange": 2.220446049250313e-16,
+            "maxAreaChange": 4.440892098500626e-16,
+            "minNormalCos": 0.9999999999999996,
+            "maxShiftCm": 0.3000000000000003
+          },
+          "remaining": 1,
+          "newPairs": [],
+          "budgetExceeded": false,
+          "uncertain": 0
+        }
+      ],
+      "attemptCount": 96,
+      "eligibleCount": 14,
+      "reasons": {
+        "eligible": 14,
+        "sem melhora segura": 27,
+        "limite cumulativo": 55
+      },
+      "distortion": {
+        "valid": true,
+        "maxEdgeChange": 2.220446049250313e-16,
+        "maxAreaChange": 4.440892098500626e-16,
+        "minNormalCos": 0.9999999999999996,
+        "maxShiftCm": 0.3000000000000003
+      },
+      "exhausted": false,
+      "reason": null
+    },
+    {
+      "id": "v01-tigre",
+      "baseline": 4,
+      "remaining": 0,
+      "previousBest": 4,
+      "history": [
+        {
+          "step": 1,
+          "type": "rigid",
+          "component": 1,
+          "deltaCm": -0.22499999999999998,
+          "eligible": true,
+          "distortion": {
+            "valid": true,
+            "maxEdgeChange": 0,
+            "maxAreaChange": 0,
+            "minNormalCos": 0.9999999999999996,
+            "maxShiftCm": 0.22499999999999984
+          },
+          "remaining": 0,
+          "newPairs": [],
+          "budgetExceeded": false,
+          "uncertain": 0
+        }
+      ],
+      "attemptCount": 48,
+      "eligibleCount": 20,
+      "reasons": {
+        "eligible": 20,
+        "limite cumulativo": 28
+      },
+      "distortion": {
+        "valid": true,
+        "maxEdgeChange": 0,
+        "maxAreaChange": 0,
+        "minNormalCos": 0.9999999999999996,
+        "maxShiftCm": 0.22499999999999984
+      },
+      "exhausted": false,
+      "reason": null
+    },
+    {
+      "id": "v01-cavaleiro",
+      "baseline": 0,
+      "remaining": 0,
+      "previousBest": 0,
+      "history": [],
+      "attemptCount": 0,
+      "eligibleCount": 0,
+      "reasons": {},
+      "distortion": null,
+      "exhausted": false,
+      "reason": "Sem pares bloqueados"
+    },
+    {
+      "id": "v01-colombina",
+      "baseline": 0,
+      "remaining": 0,
+      "previousBest": 0,
+      "history": [],
+      "attemptCount": 0,
+      "eligibleCount": 0,
+      "reasons": {},
+      "distortion": null,
+      "exhausted": false,
+      "reason": "Sem pares bloqueados"
+    },
+    {
+      "id": "v01-papai_noel",
+      "baseline": 123,
+      "remaining": 123,
+      "previousBest": 0,
+      "history": [],
+      "attemptCount": 48,
+      "eligibleCount": 0,
+      "reasons": {
+        "sem melhora segura": 16,
+        "limite cumulativo": 32
+      },
+      "distortion": null,
+      "exhausted": false,
+      "reason": "Nenhuma melhora dentro dos limites cumulativos"
+    },
+    {
+      "id": "v01-rena_natal",
+      "baseline": 155,
+      "remaining": 155,
+      "previousBest": 0,
+      "history": [],
+      "attemptCount": 48,
+      "eligibleCount": 0,
+      "reasons": {
+        "sem melhora segura": 16,
+        "limite cumulativo": 32
+      },
+      "distortion": null,
+      "exhausted": false,
+      "reason": "Nenhuma melhora dentro dos limites cumulativos"
+    },
+    {
+      "id": "v01-boneco_neve",
+      "baseline": 164,
+      "remaining": 146,
+      "previousBest": 9,
+      "history": [
+        {
+          "step": 1,
+          "type": "local",
+          "face": 188,
+          "rings": 1,
+          "deltaCm": -0.15,
+          "eligible": true,
+          "distortion": {
+            "valid": true,
+            "maxEdgeChange": 0.018128212450982062,
+            "maxAreaChange": 0.01813214205948266,
+            "minNormalCos": 0.9997768545746765,
+            "maxShiftCm": 0.15000000000000016
+          },
+          "remaining": 155,
+          "newPairs": [],
+          "budgetExceeded": false,
+          "uncertain": 0
+        },
+        {
+          "step": 2,
+          "type": "local",
+          "face": 208,
+          "rings": 1,
+          "deltaCm": 0.15,
+          "eligible": true,
+          "distortion": {
+            "valid": true,
+            "maxEdgeChange": 0.018128212450982062,
+            "maxAreaChange": 0.01813214205948266,
+            "minNormalCos": 0.9997768545746765,
+            "maxShiftCm": 0.15000000000000016
+          },
+          "remaining": 146,
+          "newPairs": [],
+          "budgetExceeded": false,
+          "uncertain": 0
+        }
+      ],
+      "attemptCount": 144,
+      "eligibleCount": 9,
+      "reasons": {
+        "sem melhora segura": 66,
+        "eligible": 9,
+        "limite cumulativo": 69
+      },
+      "distortion": {
+        "valid": true,
+        "maxEdgeChange": 0.018128212450982062,
+        "maxAreaChange": 0.01813214205948266,
+        "minNormalCos": 0.9997768545746765,
+        "maxShiftCm": 0.15000000000000016
+      },
+      "exhausted": false,
+      "reason": null
+    },
+    {
+      "id": "recuperado-enc003_gordo_v3",
+      "baseline": 35,
+      "remaining": 4,
+      "previousBest": 25,
+      "history": [
+        {
+          "step": 1,
+          "type": "rigid",
+          "component": 1,
+          "deltaCm": -0.3,
+          "eligible": true,
+          "distortion": {
+            "valid": true,
+            "maxEdgeChange": 2.220446049250313e-16,
+            "maxAreaChange": 3.3306690738754696e-16,
+            "minNormalCos": 0.9999999999999997,
+            "maxShiftCm": 0.3000000000000001
+          },
+          "remaining": 10,
+          "newPairs": [],
+          "budgetExceeded": false,
+          "uncertain": 0
+        },
+        {
+          "step": 2,
+          "type": "rigid",
+          "component": 4,
+          "deltaCm": 0.3,
+          "eligible": true,
+          "distortion": {
+            "valid": true,
+            "maxEdgeChange": 3.3306690738754696e-16,
+            "maxAreaChange": 5.551115123125783e-16,
+            "minNormalCos": 0.9999999999999996,
+            "maxShiftCm": 0.3000000000000001
+          },
+          "remaining": 4,
+          "newPairs": [],
+          "budgetExceeded": false,
+          "uncertain": 0
+        }
+      ],
+      "attemptCount": 144,
+      "eligibleCount": 17,
+      "reasons": {
+        "eligible": 17,
+        "sem melhora segura": 41,
+        "limite cumulativo": 86
+      },
+      "distortion": {
+        "valid": true,
+        "maxEdgeChange": 3.3306690738754696e-16,
+        "maxAreaChange": 5.551115123125783e-16,
+        "minNormalCos": 0.9999999999999996,
+        "maxShiftCm": 0.3000000000000001
+      },
+      "exhausted": false,
+      "reason": null
+    },
+    {
+      "id": "recuperado-enc003_magro_v3",
+      "baseline": 30,
+      "remaining": 0,
+      "previousBest": 30,
+      "history": [
+        {
+          "step": 1,
+          "type": "rigid",
+          "component": 1,
+          "deltaCm": -0.3,
+          "eligible": true,
+          "distortion": {
+            "valid": true,
+            "maxEdgeChange": 1.1102230246251565e-16,
+            "maxAreaChange": 2.220446049250313e-16,
+            "minNormalCos": 0.9999999999999996,
+            "maxShiftCm": 0.30000000000000004
+          },
+          "remaining": 0,
+          "newPairs": [],
+          "budgetExceeded": false,
+          "uncertain": 0
+        }
+      ],
+      "attemptCount": 48,
+      "eligibleCount": 10,
+      "reasons": {
+        "eligible": 10,
+        "sem melhora segura": 10,
+        "limite cumulativo": 28
+      },
+      "distortion": {
+        "valid": true,
+        "maxEdgeChange": 1.1102230246251565e-16,
+        "maxAreaChange": 2.220446049250313e-16,
+        "minNormalCos": 0.9999999999999996,
+        "maxShiftCm": 0.30000000000000004
+      },
+      "exhausted": false,
+      "reason": null
+    },
+    {
+      "id": "recuperado-enc003_longo_v3",
+      "baseline": 34,
+      "remaining": 0,
+      "previousBest": 24,
+      "history": [
+        {
+          "step": 1,
+          "type": "rigid",
+          "component": 1,
+          "deltaCm": -0.3,
+          "eligible": true,
+          "distortion": {
+            "valid": true,
+            "maxEdgeChange": 2.220446049250313e-16,
+            "maxAreaChange": 4.440892098500626e-16,
+            "minNormalCos": 0.9999999999999997,
+            "maxShiftCm": 0.3000000000000001
+          },
+          "remaining": 10,
+          "newPairs": [],
+          "budgetExceeded": false,
+          "uncertain": 0
+        },
+        {
+          "step": 2,
+          "type": "rigid",
+          "component": 4,
+          "deltaCm": 0.22499999999999998,
+          "eligible": true,
+          "distortion": {
+            "valid": true,
+            "maxEdgeChange": 3.3306690738754696e-16,
+            "maxAreaChange": 5.551115123125783e-16,
+            "minNormalCos": 0.9999999999999996,
+            "maxShiftCm": 0.3000000000000001
+          },
+          "remaining": 0,
+          "newPairs": [],
+          "budgetExceeded": false,
+          "uncertain": 0
+        }
+      ],
+      "attemptCount": 96,
+      "eligibleCount": 20,
+      "reasons": {
+        "eligible": 20,
+        "sem melhora segura": 28,
+        "limite cumulativo": 48
+      },
+      "distortion": {
+        "valid": true,
+        "maxEdgeChange": 3.3306690738754696e-16,
+        "maxAreaChange": 5.551115123125783e-16,
+        "minNormalCos": 0.9999999999999996,
+        "maxShiftCm": 0.3000000000000001
+      },
+      "exhausted": false,
+      "reason": null
+    },
+    {
+      "id": "recuperado-enc003_pedra_v3",
+      "baseline": 35,
+      "remaining": 0,
+      "previousBest": 25,
+      "history": [
+        {
+          "step": 1,
+          "type": "rigid",
+          "component": 1,
+          "deltaCm": -0.22499999999999998,
+          "eligible": true,
+          "distortion": {
+            "valid": true,
+            "maxEdgeChange": 2.220446049250313e-16,
+            "maxAreaChange": 2.220446049250313e-16,
+            "minNormalCos": 0.9999999999999997,
+            "maxShiftCm": 0.22500000000000006
+          },
+          "remaining": 10,
+          "newPairs": [],
+          "budgetExceeded": false,
+          "uncertain": 0
+        },
+        {
+          "step": 2,
+          "type": "rigid",
+          "component": 4,
+          "deltaCm": 0.3,
+          "eligible": true,
+          "distortion": {
+            "valid": true,
+            "maxEdgeChange": 2.220446049250313e-16,
+            "maxAreaChange": 3.3306690738754696e-16,
+            "minNormalCos": 0.9999999999999996,
+            "maxShiftCm": 0.3000000000000001
+          },
+          "remaining": 0,
+          "newPairs": [],
+          "budgetExceeded": false,
+          "uncertain": 0
+        }
+      ],
+      "attemptCount": 96,
+      "eligibleCount": 15,
+      "reasons": {
+        "eligible": 15,
+        "sem melhora segura": 28,
+        "limite cumulativo": 53
+      },
+      "distortion": {
+        "valid": true,
+        "maxEdgeChange": 2.220446049250313e-16,
+        "maxAreaChange": 3.3306690738754696e-16,
+        "minNormalCos": 0.9999999999999996,
+        "maxShiftCm": 0.3000000000000001
+      },
+      "exhausted": false,
+      "reason": null
+    },
+    {
+      "id": "recuperado-enc003_infantil_v1",
+      "baseline": 92,
+      "remaining": 3,
+      "previousBest": 89,
+      "history": [
+        {
+          "step": 1,
+          "type": "rigid",
+          "component": 6,
+          "deltaCm": 0.075,
+          "eligible": true,
+          "distortion": {
+            "valid": true,
+            "maxEdgeChange": 0,
+            "maxAreaChange": 0,
+            "minNormalCos": 1,
+            "maxShiftCm": 0.075
+          },
+          "remaining": 34,
+          "newPairs": [],
+          "budgetExceeded": false,
+          "uncertain": 0
+        },
+        {
+          "step": 2,
+          "type": "rigid",
+          "component": 5,
+          "deltaCm": 0.075,
+          "eligible": true,
+          "distortion": {
+            "valid": true,
+            "maxEdgeChange": 0,
+            "maxAreaChange": 0,
+            "minNormalCos": 1,
+            "maxShiftCm": 0.075
+          },
+          "remaining": 3,
+          "newPairs": [],
+          "budgetExceeded": false,
+          "uncertain": 0
+        }
+      ],
+      "attemptCount": 128,
+      "eligibleCount": 18,
+      "reasons": {
+        "limite cumulativo": 104,
+        "sem melhora segura": 6,
+        "eligible": 18
+      },
+      "distortion": {
+        "valid": true,
+        "maxEdgeChange": 0,
+        "maxAreaChange": 0,
+        "minNormalCos": 1,
+        "maxShiftCm": 0.075
+      },
+      "exhausted": false,
+      "reason": null
+    },
+    {
+      "id": "recuperado-porco_lowpoly_anterior",
+      "baseline": 36,
+      "remaining": 0,
+      "previousBest": 36,
+      "history": [
+        {
+          "step": 1,
+          "type": "rigid",
+          "component": 1,
+          "deltaCm": -0.22499999999999998,
+          "eligible": true,
+          "distortion": {
+            "valid": true,
+            "maxEdgeChange": 0,
+            "maxAreaChange": 0,
+            "minNormalCos": 0.9999999999999996,
+            "maxShiftCm": 0.22499999999999984
+          },
+          "remaining": 0,
+          "newPairs": [],
+          "budgetExceeded": false,
+          "uncertain": 0
+        }
+      ],
+      "attemptCount": 48,
+      "eligibleCount": 11,
+      "reasons": {
+        "sem melhora segura": 13,
+        "eligible": 11,
+        "limite cumulativo": 24
+      },
+      "distortion": {
+        "valid": true,
+        "maxEdgeChange": 0,
+        "maxAreaChange": 0,
+        "minNormalCos": 0.9999999999999996,
+        "maxShiftCm": 0.22499999999999984
+      },
+      "exhausted": false,
+      "reason": null
+    }
+  ],
+  "scope": "Busca gulosa independente em cópias. Nenhum modelo original substituído; sem certificação de montagem."
+}
