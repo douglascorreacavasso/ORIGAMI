@@ -52,7 +52,7 @@ function detect(P,faces,{thickness_m,activationDistance_m,contactArea_m2,mu=0,cr
  return result(true,'detected');
 }
 function advance({sheets,dt_s,gravity_m_s2=[0,0,0],metricTolerance=1e-5,solverIterations=100,proximity,ccd={}}){
- if(!Array.isArray(sheets)||!sheets.length||!pos(dt_s)||!vec(gravity_m_s2)||!Number.isFinite(metricTolerance)||metricTolerance<0)throw RangeError('invalid step');
+ if(!Array.isArray(sheets)||!sheets.length||!pos(dt_s)||!vec(gravity_m_s2)||!Number.isFinite(metricTolerance)||(metricTolerance<0||metricTolerance>1e-5))throw RangeError('invalid step');
  const reject=(reason,extra={})=>({accepted:false,reason,sheets,...extra});
  const uv=[],faces=[],P=[],velocities=[],masses_kg=[],parts=[];
  for(const s of sheets){
@@ -61,7 +61,10 @@ function advance({sheets,dt_s,gravity_m_s2=[0,0,0],metricTolerance=1e-5,solverIt
   parts.push({S,offset,n});uv.push(...S.uv);faces.push(...S.F.map(f=>f.map(i=>i+offset)));P.push(...s.positions);velocities.push(...s.velocities.map(v=>add(v,mul(gravity_m_s2,dt_s))));masses_kg.push(...s.masses_kg);
  }
  const detected=detect(P,faces,proximity);if(!detected.ok)return reject('proximity_'+detected.reason,{detected});
- const solved=I.solve({velocities,masses_kg,contacts:detected.contacts,dt_s,iterations:solverIterations});
+ // Activate only patches whose frozen-normal closing motion can reach clearance this step.
+ const pointVelocity=w=>w.reduce((v,x)=>add(v,mul(velocities[x.i],x.w)),[0,0,0]);
+ const activeContacts=detected.contacts.filter(c=>dot(sub(pointVelocity(c.a),pointVelocity(c.b)),c.normal)*dt_s+c.distance_m<=proximity.thickness_m+(proximity.numericMargin??1e-9));
+ const solved=I.solve({velocities,masses_kg,contacts:activeContacts,dt_s,iterations:solverIterations});
  if(!solved.accepted)return reject('impulse_'+solved.reason,{detected,solved});
  const Q=P.map((p,i)=>add(p,mul(solved.velocities[i],dt_s)));
  if(!Q.every(vec))return reject('numeric_range');
@@ -69,7 +72,7 @@ function advance({sheets,dt_s,gravity_m_s2=[0,0,0],metricTolerance=1e-5,solverIt
  // Audit the entire linear trajectory, even if the discrete detector found no contact.
  const speed=Q.map((p,i)=>norm(sub(p,P[i]))),audit=C.auditPath({uv,F:faces},t=>P.map((p,i)=>add(p,mul(sub(Q[i],p),t))),speed,{...ccd,thickness:proximity.thickness_m,numericMargin:proximity.numericMargin??1e-9,stopFirst:true});
  if(!audit.ok||metrics.some(m=>!m.ok))return reject(!audit.ok?'swept_contact':'metric_violation',{detected,solved,audit,metrics});
- return {accepted:true,reason:'accepted_linear_step',sheets:sheets.map((s,i)=>({...s,positions:Q.slice(parts[i].offset,parts[i].offset+parts[i].n),velocities:solved.velocities.slice(parts[i].offset,parts[i].offset+parts[i].n)})),detected,solved,audit,metrics,scope:'free nodal velocity step plus V08 metric and V09 swept gate; no shell integration or positional repair'};
+ return {accepted:true,reason:'accepted_linear_step',sheets:sheets.map((s,i)=>({...s,positions:Q.slice(parts[i].offset,parts[i].offset+parts[i].n),velocities:solved.velocities.slice(parts[i].offset,parts[i].offset+parts[i].n)})),detected,activeContacts,solved,audit,metrics,scope:'free nodal velocity step plus V08 metric and V09 swept gate; no shell integration or positional repair'};
 }
 const api={detect,advance};if(node)module.exports=api;else root.fisicaDinamicaV1=api;
 })(typeof window!=='undefined'?window:this);
