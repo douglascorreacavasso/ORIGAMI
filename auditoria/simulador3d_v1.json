@@ -61,6 +61,22 @@
     {
       "name": "geometry stretched",
       "passed": true
+    },
+    {
+      "name": "crossing",
+      "passed": true
+    },
+    {
+      "name": "separate",
+      "passed": true
+    },
+    {
+      "name": "adjacency",
+      "passed": true
+    },
+    {
+      "name": "budget",
+      "passed": true
     }
   ],
   "stress": {
@@ -75,5 +91,89 @@
     "OCROTA": "README inspected; not executed",
     "VOTRA": "README inspected; not executed"
   },
-  "neural_training": false
+  "neural_training": false,
+  "fixtures": [
+    {
+      "kind": "synthetic",
+      "positions": [
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0.5,
+        0.5,
+        -1,
+        0.5,
+        0.5,
+        1,
+        1.5,
+        0.2,
+        1
+      ],
+      "faces": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          3,
+          4,
+          5
+        ]
+      ],
+      "label": "strict_noncoplanar_crossing",
+      "expected": 1
+    },
+    {
+      "kind": "synthetic",
+      "positions": [
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        2,
+        0,
+        10.5,
+        0.5,
+        -1,
+        10.5,
+        0.5,
+        1,
+        11.5,
+        0.2,
+        1
+      ],
+      "faces": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          3,
+          4,
+          5
+        ]
+      ],
+      "label": "separated_triangles",
+      "expected": 0
+    }
+  ],
+  "source_blob": "d080d1814bfdb5e3f706835057e40cb28c920e9b",
+  "inline_script_syntax": {
+    "checked": 3,
+    "passed": 3
+  },
+  "status": "experimental; browser/GPU, catalog, desktop zip and auxiliary execution not validated",
+  "reproduce": "node testes/test_simulador3d_guard_v1.cjs",
+  "training_data_note": "Synthetic labeled fixtures for regression; not evidence of neural learning."
 }
