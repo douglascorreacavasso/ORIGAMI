@@ -14,4 +14,6 @@ return {total,fail,by};`;
 return new Function("M",harness+source.slice(a,b)+scenarios)(M);
 };
 const source=fs.readFileSync(path.join(__dirname,'../js/oficina.js'),'utf8'),M=require('../js/dobra_motor.js');
-const report=testFn(source,M);console.log(JSON.stringify(report,null,2));if(report.fail)process.exitCode=1;
+const report=testFn(source,M);console.log(JSON.stringify({source:report},null,2));if(report.fail)process.exitCode=1;
+if(process.argv.includes("--embedded")){const html=fs.readFileSync(path.join(__dirname,"../index.html"),"utf8");function block(name){const tag="<script>/* js/"+name+" */",a=html.indexOf(tag),b=html.indexOf("</script>",a+tag.length);if(a<0||b<0)throw Error("Missing "+name);return html.slice(a+tag.length,b);}const w={};new Function("window",block("dobra_motor.js"))(w);const e=testFn(block("oficina.js"),w.dobraMotor);console.log(JSON.stringify({embedded:e},null,2));if(e.fail)process.exitCode=1;}
+
