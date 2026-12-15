@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
     <script src="js/pacote_assets.js"></script>
+    <script src="js/simulador3d_guard_v1.js"></script>
 <script>/* js/api_estatica.js */
 // Versão site (GitHub Pages) do Origami Studio (Claude, 09/11).
 // No computador, os cálculos de física do papel (simulação, impacto, guia do pop-up) rodam no servidor em Python (servidor_v04.py).
@@ -21691,14 +21692,25 @@ function initThreeView(globals) {
     var renderer = new THREE.WebGLRenderer({antialias: true});
     // var svgRenderer = new THREE.SVGRenderer();
     var controls;
+    var contextLost = false;
 
     init();
 
     function init() {
 
         var container = $("#threeContainer");
-        renderer.setPixelRatio( window.devicePixelRatio );
-        renderer.setSize(window.innerWidth, window.innerHeight);
+        var dimensions = Origami3DGuard.renderDimensions(window.innerWidth, window.innerHeight, window.devicePixelRatio);
+        camera.aspect = dimensions.aspect;
+        camera.updateProjectionMatrix();
+        renderer.setPixelRatio(dimensions.pixelRatio);
+        renderer.setSize(dimensions.width, dimensions.height);
+        renderer.domElement.addEventListener('webglcontextlost', function(event){
+            event.preventDefault();
+            contextLost = true;
+            globals.simulationRunning = false;
+            console.error('Contexto WebGL perdido; recarregue o simulador.');
+            globals.warn('Contexto gráfico perdido. Salve os dados possíveis e recarregue o simulador.');
+        });
         container.append(renderer.domElement);
 
         scene.background = new THREE.Color(0xffffff);//new THREE.Color(0xe6e6e6);
@@ -21807,6 +21819,7 @@ function initThreeView(globals) {
     }
 
     function _loop(){
+        if (contextLost) return;
         if (globals.rotateModel !== null){
             if (globals.rotateModel == "x") modelWrapper.rotateX(globals.rotationSpeed);
             if (globals.rotateModel == "y") modelWrapper.rotateY(globals.rotationSpeed);
@@ -21838,16 +21851,16 @@ function initThreeView(globals) {
             return;
         }
 
-        camera.aspect = window.innerWidth / window.innerHeight;
+        var dimensions = Origami3DGuard.renderDimensions(window.innerWidth, window.innerHeight, window.devicePixelRatio, globals.shouldScaleCanvas ? globals.capturerScale : 1);
+        camera.aspect = dimensions.aspect;
         // camera.left = -window.innerWidth / 2;
         // camera.right = window.innerWidth / 2;
         // camera.top = window.innerHeight / 2;
         // camera.bottom = -window.innerHeight / 2;
         camera.updateProjectionMatrix();
 
-        var scale = 1;
-        if (globals.shouldScaleCanvas) scale = globals.capturerScale;
-        renderer.setSize(scale*window.innerWidth, scale*window.innerHeight);
+        renderer.setPixelRatio(dimensions.pixelRatio);
+        renderer.setSize(dimensions.width, dimensions.height);
         controls.handleResize();
     }
 
@@ -22640,6 +22653,8 @@ function initModel(globals){
     var nextCreaseParams, nextFold;//todo only nextFold, nextCreases?
 
     var inited = false;
+    var lastFinitePositions = null;
+    var frameFault = false;
 
     function setMeshMaterial() {
         var polygonOffset = 0.5;
@@ -22722,16 +22737,34 @@ function initModel(globals){
     }
 
     function resume(){
+        if (frameFault) { globals.warn('Reinicie a dobra antes de retomar a simulação.'); return; }
         globals.threeView.startSimulation();
     }
 
     function reset(){
         getSolver().reset();
+        frameFault = !Origami3DGuard.finitePositions(positions);
+        if (frameFault) { globals.threeView.pauseSimulation(); globals.warn('Reinício inválido; carregue o modelo novamente.'); return; }
         setGeoUpdates();
     }
 
     function step(numSteps){
-        getSolver().solve(numSteps);
+        if (frameFault || !positions || !positions.length) return;
+        if (!Origami3DGuard.finitePositions(positions)) { frameFault=true; globals.threeView.pauseSimulation(); globals.warn('Geometria inválida; reinicie a dobra.'); return; }
+        if (!lastFinitePositions || lastFinitePositions.length !== positions.length) lastFinitePositions = new Float32Array(positions.length);
+        lastFinitePositions.set(positions);
+        try {
+            getSolver().solve(numSteps);
+            if (!Origami3DGuard.finitePositions(positions)) throw new Error('coordenadas não finitas');
+        } catch(error) {
+            positions.set(lastFinitePositions);
+            frameFault = true;
+            globals.threeView.pauseSimulation();
+            setGeoUpdates();
+            console.error('Simulador 3D:', error);
+            globals.warn('Simulação interrompida; último quadro finito restaurado. Reinicie a dobra.');
+            return;
+        }
         setGeoUpdates();
     }
 
@@ -22756,6 +22789,8 @@ function initModel(globals){
 
     function buildModel(fold, creaseParams){
 
+        var invalid = Origami3DGuard.validateFold(fold, creaseParams);
+        if (invalid) { globals.warn(invalid); return; }
         if (fold.vertices_coords.length == 0) {
             globals.warn("No geometry found.");
             return;
@@ -22851,6 +22886,8 @@ function initModel(globals){
         }
 
         positions = new Float32Array(vertices.length*3);
+        lastFinitePositions = null;
+        frameFault = false;
         colors = new Float32Array(vertices.length*3);
         indices = new Uint16Array(faces.length*3);
 
