@@ -2,7 +2,7 @@
 Run from repository root, with sibling checkouts. Outputs are local unless explicitly published.
 No training, depth inference or automatic visual approval is performed.
 """
-import argparse, base64, hashlib, importlib.util, json, re
+import argparse, base64, hashlib, importlib.util, json, re, sys
 from pathlib import Path
 import cv2
 import numpy as np
@@ -23,7 +23,7 @@ def trace_mask(paths, w, h):
         if len(xy)>1: cv2.polylines(out,[xy],False,255,1)
     return out
 
-def audit(r, cis, ota, votra, out):
+def audit(r, cis, ota, votra, mrc, out):
     bgr = cv2.imdecode(np.frombuffer(base64.b64decode(r["photo"].split(",",1)[1],validate=True),np.uint8),cv2.IMREAD_COLOR)
     if bgr is None: raise ValueError("JPEG não decodificado")
     h,w = bgr.shape[:2]
@@ -38,7 +38,6 @@ def audit(r, cis, ota, votra, out):
     x1,y1 = min(w,x1+5),min(h,y1+5)
     roi = (int(x0),int(y0),int(x1-x0),int(y1-y0))
     median=cv2.medianBlur(bgr,3)
-    spread=cv2.dilate(gray,np.ones((3,3),np.uint8)).astype(np.int16)-cv2.erode(gray,np.ones((3,3),np.uint8)).astype(np.int16)
     # Conservative impulse correction: center differs from local median, and surrounding
     # pixels are nearly uniform (center excluded). The original remains unchanged.
     padded=np.pad(gray,1,mode="edge")
@@ -68,19 +67,23 @@ def audit(r, cis, ota, votra, out):
         region=votra.inspect_region(mask,[int(x0),int(y0),int(x1),int(y1)])
     except Exception as e:
         seg_error=str(e)
+    mrc_result=mrc.extrair_imagem(gray,lado=96)
+    mrc_trace=mrc.extrair_imagem(trace,lado=96)
+    mrc_patterns={"image_symmetry":mrc.simetria_2d(mrc_result["imagem"],np.random.default_rng(41226+r["id"])) if r.get("view")=="F" else [],"symmetry_tested":r.get("view")=="F","image_row_features_mean":mrc_result["linhas"][0].mean(axis=0).tolist(),"trace_row_features_mean":mrc_trace["linhas"][0].mean(axis=0).tolist(),"feature_names":mrc_result["linhas"][1]}
     overlay=bgr.copy(); overlay[trace>0]=(0,255,210)
     fg_view=bgr.copy(); fg_view[foreground]=(fg_view[foreground].astype(np.float32)*.6+np.array([30,180,30])*.4).astype(np.uint8)
     panels=[bgr,clean,overlay,cv2.cvtColor(edges,cv2.COLOR_GRAY2BGR),fg_view]
     panel=np.hstack([cv2.copyMakeBorder(p,24,0,0,0,cv2.BORDER_CONSTANT,value=(25,25,25)) for p in panels])
     for i,t in enumerate(["Original","Correcao local","Tracado","Bordas","OTA ROI"]): cv2.putText(panel,t,(i*w+4,16),cv2.FONT_HERSHEY_SIMPLEX,.45,(255,255,255),1,cv2.LINE_AA)
     if not cv2.imwrite(str(out/f"ref_{r['id']:02d}.png"),panel): raise IOError("Falha ao salvar painel")
-    return {"id":r["id"],"view":r.get("view"),"width":w,"height":h,"quality":quality,"trace_edge_coverage_before":before,"trace_edge_coverage_after":agreement,"ota_votra_region":region,"ota_segmentation_error":seg_error,"depth_status":"unknown","approval":"not_evaluated"}
+    return {"id":r["id"],"view":r.get("view"),"width":w,"height":h,"quality":quality,"trace_edge_coverage_before":before,"trace_edge_coverage_after":agreement,"mrc_patterns":mrc_patterns,"ota_votra_region":region,"ota_segmentation_error":seg_error,"depth_status":"unknown","approval":"not_evaluated"}
 
 def main():
     p=argparse.ArgumentParser()
     p.add_argument("--cis",required=True)
     p.add_argument("--ota",required=True)
     p.add_argument("--votra",required=True)
+    p.add_argument("--mrc",required=True)
     p.add_argument("--out",required=True)
     p.add_argument("--html",default="mesa_mimetismo/index.html")
     a=p.parse_args()
@@ -88,13 +91,16 @@ def main():
     cis,cs=load_module("cis_evaluator",Path(a.cis)/"avaliar.py")
     ota,os=load_module("ota_geometry",Path(a.ota)/"ota/visao3d.py")
     votra,vs=load_module("votra_quality",Path(a.votra)/"votra/ocrota_quality.py")
+    mrc_dir=Path(a.mrc)/"programa/motores/MCR_V6"
+    sys.path.insert(0,str(mrc_dir.resolve()))
+    mrc,ms=load_module("mrc_extractors",mrc_dir/"mcr6_extratores.py")
     html=Path(a.html).read_text(encoding="utf-8")
     refs=json.loads(re.search(r'<script id="refs" type="application/json">([\s\S]*?)</script>',html).group(1))
     rows=[]
     for r in refs:
-        try: rows.append(audit(r,cis,ota,votra,out))
+        try: rows.append(audit(r,cis,ota,votra,mrc,out))
         except Exception as e: rows.append({"id":r["id"],"error":str(e)})
-    report={"source_html_sha256":hashlib.sha256(html.encode()).hexdigest(),"auxiliary_git_blobs":{"cis":cs,"ota":os,"votra":vs},"count":len(rows),"processed":sum("error" not in r for r in rows),"segmentation_failures":sum(bool(r.get("ota_segmentation_error")) for r in rows),"training":False,"mrc_executed":False,"hip_executed":False,"rows":rows}
+    report={"source_html_sha256":hashlib.sha256(html.encode()).hexdigest(),"auxiliary_git_blobs":{"cis":cs,"ota":os,"votra":vs,"mrc":ms},"count":len(rows),"processed":sum("error" not in r for r in rows),"segmentation_failures":sum(bool(r.get("ota_segmentation_error")) for r in rows),"training":False,"mrc_integrated":True,"hip_executed":False,"rows":rows}
     (out/"report.json").write_text(json.dumps(report,ensure_ascii=False,indent=2,allow_nan=False),encoding="utf-8")
     print(json.dumps({k:v for k,v in report.items() if k!="rows"}))
     if report["processed"]!=len(refs): raise SystemExit(1)
