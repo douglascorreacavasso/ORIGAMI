@@ -40,14 +40,25 @@ function cortaCola(meia,phi,lado){var d=[Math.cos(phi*RAD),Math.sin(phi*RAD)*lad
 // cena: lista de peças {id, nome, pai (id ou null = páginas), lado:"E"/"D" (só para V sobre V: em qual painel do pai fica o vínculo; padrão = cume do pai), y0, a, phi, dir, forma:[[x,y]...] (cm), cor}
 // Auditoria 09/12: pais resolvidos por dependência, independentemente da ordem de entrada.
 // Hierarquias inválidas são marcadas e omitidas da geometria, nunca ancoradas silenciosamente no livro.
+// Pop-up V1: rejeita entradas não finitas ou sem contorno antes de criar malhas.
+function entradaInvalidaV1(p){
+    if(!p||typeof p!=="object")return "peça inválida";
+    if(!((typeof p.id==="number"&&Number.isFinite(p.id))||(typeof p.id==="string"&&p.id.trim())))return "identificador inválido";
+    if(!Number.isFinite(p.y0))return "posição na lombada inválida";
+    var angs=[p.aE!=null?p.aE:p.a,p.aD!=null?p.aD:p.a,p.phiE!=null?p.phiE:p.phi,p.phiD!=null?p.phiD:p.phi];
+    if(!angs.every(function(a){return Number.isFinite(a)&&a>=0&&a<=180;}))return "ângulo de cola/vinco inválido";
+    if(!Array.isArray(p.forma)||p.forma.length<3||!p.forma.every(function(q){return Array.isArray(q)&&q.length===2&&q.every(Number.isFinite);}))return "contorno inválido";
+    if(new Set(p.forma.map(function(q){return q.join(",");})).size<3)return "contorno degenerado";
+    return null;
+}
 function resolverCena(pecas,theta){var pg=paginas(theta),res=Object.create(null),livro={E:pg.E,D:pg.D},porId=Object.create(null),estado=Object.create(null),erros=[],invalidos=Object.create(null);
     function erro(p,m){if(!invalidos[p.id])erros.push({id:p.id,nome:p.nome,motivo:m});invalidos[p.id]=true;return null;}
-    pecas.forEach(function(p){if(p.id==null){erro(p,"identificador ausente");return;}if(porId[p.id])erro(p,"identificador duplicado");else porId[p.id]=p;});
-    function resolve(p){var id=p.id;if(invalidos[id])return null;if(estado[id]===2)return res[id];if(estado[id]===1)return erro(p,"ciclo na hierarquia");estado[id]=1;var pai=livro;
+    pecas.forEach(function(p){var motivo=entradaInvalidaV1(p);if(motivo){erro(p||{},motivo);return;}if(porId[p.id])erro(p,"identificador duplicado");else porId[p.id]=p;});
+    function resolve(p){if(!p||typeof p!=="object")return null;var id=p.id;if(invalidos[id])return null;if(estado[id]===2)return res[id];if(estado[id]===1)return erro(p,"ciclo na hierarquia");estado[id]=1;var pai=livro;
         if(p.pai!=null){var base=porId[p.pai];if(!base)return erro(p,"pai ausente: "+p.pai);var V=resolve(base);if(!V)return erro(p,"dependência inválida: "+p.pai);pai={E:V.E,D:V.D};}
-        estado[id]=2;return res[id]=resolverV(pai,p);}
+        var V=resolverV(pai,p);if(!V.ok)return erro(p,"articulação inviável a "+theta+"°");estado[id]=2;return res[id]=V;}
     pecas.forEach(resolve);return {pg:pg,V:res,erros:erros};}
-function poligonos3D(pecas,theta){var c=resolverCena(pecas,theta),out=[];pecas.forEach(function(p){var V=c.V[p.id];if(!V)return;var m=metades(p.forma);["E","D"].forEach(function(l){var meia=m[l];if(!meia)return;var vis=cortaCola(meia,l==="E"?(p.phiE!=null?p.phiE:p.phi):(p.phiD!=null?p.phiD:p.phi),l==="E"?1:-1);if(!vis)return;out.push({id:p.id,cor:p.cor,pts:vis.map(function(q){return ponto(V,q);})});});
+function poligonos3D(pecas,theta){var c=resolverCena(pecas,theta),out=[];pecas.forEach(function(p){if(!p)return;var V=c.V[p.id];if(!V)return;var m=metades(p.forma);["E","D"].forEach(function(l){var meia=m[l];if(!meia)return;var vis=cortaCola(meia,l==="E"?(p.phiE!=null?p.phiE:p.phi):(p.phiD!=null?p.phiD:p.phi),l==="E"?1:-1);if(!vis)return;out.push({id:p.id,cor:p.cor,pts:vis.map(function(q){return ponto(V,q);})});});
         if(p.fatias)fatiasPolis(V,p).forEach(function(q){out.push(q);});});return {polis:out,cena:c};}
 // ---------------------------------------------------------------- fatias de encaixe guiadas por um V (pedido do Douglas, 09/11)
 // "A base dela é um quadrado: em diagonal no meio do livro ela fecha junto e se monta de novo." Medido: funciona quando as fatias
@@ -103,7 +114,7 @@ function abaixoDaPagina(pecas,opc){var out=[],angs=(opc&&opc.angulos)||ANGULOS_C
         q.pts.forEach(function(v){var dE=-dot(v,nE),dD=-dot(v,nD),lado=v[0]<0?dE:dD;if(th>=179)lado=v[2]; /* normais apontam para baixo das páginas: o sinal trocado mede "acima" */if(lado<-.08&&!out.some(function(o){return o.id===q.id;}))out.push({id:q.id,angulo:th,prof:-lado});});});});return out;}
 // conferências: fechado tem de caber dentro do livro; aberto não pode passar para baixo das páginas; o V tem de conseguir subir (phi > a)
 function paginaNecessaria(pecas,margem){margem=margem==null?.5:margem;var W=0,H=0;poligonos3D(pecas,.6).polis.forEach(q=>q.pts.forEach(v=>{W=Math.max(W,Math.hypot(v[0],v[2]));H=Math.max(H,2*Math.abs(v[1]));}));return {largura:Math.ceil((W+margem)*10)/10,altura:Math.ceil((H+2*margem)*10)/10,nota:"Dimensões mínimas estimadas sem reduzir peças; não validam sustentação ou colisões."};}
-function conferir(pecas,livro,opc){var cena=resolverCena(pecas,180),avisos=cena.erros.map(function(e){return {id:e.id,grave:true,t:(e.nome||e.id)+": "+e.motivo,corrige:"hierarquia"};}),W=livro.largura,H=livro.altura;pecas=pecas.filter(function(p){return !!cena.V[p.id];});pecas.forEach(function(p){
+function conferir(pecas,livro,opc){var cena=resolverCena(pecas,180),avisos=cena.erros.map(function(e){return {id:e.id,grave:true,t:(e.nome||e.id)+": "+e.motivo,corrige:"hierarquia"};}),W=livro.largura,H=livro.altura;pecas=pecas.filter(function(p){return p&&!!cena.V[p.id];});pecas.forEach(function(p){
         if(p.phi<=p.a+.5)avisos.push({id:p.id,grave:true,t:p.nome+": o ângulo do vinco ("+p.phi+"°) tem de ser maior que o ângulo de cola ("+p.a+"°), senão o V não sobe.",corrige:"phi"});
         var fech=poligonos3D(pecas,.6).polis.filter(function(q){return q.id===p.id;}),x0=1e9,x1=-1e9,y0=1e9,y1=-1e9,zmax=0;fech.forEach(function(q){q.pts.forEach(function(v){var s=Math.hypot(v[0],v[2]);x1=Math.max(x1,s);y0=Math.min(y0,v[1]);y1=Math.max(y1,v[1]);});});
         if(x1>W+.05)avisos.push({id:p.id,grave:true,t:p.nome+": com o livro fechado ela passa "+(x1-W).toFixed(1)+" cm da borda lateral da página.",corrige:"tam"});
@@ -111,7 +122,10 @@ function conferir(pecas,livro,opc){var cena=resolverCena(pecas,180),avisos=cena.
         var ab=poligonos3D(pecas,180).polis.filter(function(q){return q.id===p.id;}),zmin=1e9;ab.forEach(function(q){q.pts.forEach(function(v){zmin=Math.min(zmin,v[2]);zmax=Math.max(zmax,v[2]);});});
         if(zmin<-.05)avisos.push({id:p.id,grave:true,t:p.nome+": aberta, ela passa por baixo da página.",corrige:"dir"});
         p.alturaAberto=zmax;});
-    if(!(opc&&opc.semCruzamento)){cruzamentos(pecas,opc).forEach(function(c){avisos.push({id:c.id,grave:true,t:c.nomeA+" atravessa "+c.nomeB+" com o livro a "+c.angulo+"°. Peça não pode passar por dentro de peça em nenhum ângulo.",corrige:"cruza",outro:c.outro,angulo:c.angulo});});
+    if(!(opc&&opc.semCruzamento)){
+        var inviaveis=Object.create(null),angulos=(opc&&opc.angulos)||ANGULOS_CRUZ;
+        [.6].concat(angulos).forEach(function(th){resolverCena(pecas,th).erros.forEach(function(e){if(inviaveis[e.id])return;inviaveis[e.id]=true;avisos.push({id:e.id,grave:true,t:(e.nome||e.id)+": "+e.motivo,corrige:"articulacao",angulo:th});});});
+        cruzamentos(pecas,opc).forEach(function(c){avisos.push({id:c.id,grave:true,t:c.nomeA+" atravessa "+c.nomeB+" com o livro a "+c.angulo+"°. Peça não pode passar por dentro de peça em nenhum ângulo.",corrige:"cruza",outro:c.outro,angulo:c.angulo});});
         abaixoDaPagina(pecas,opc).forEach(function(c){var p=pecas.filter(function(x){return x.id===c.id;})[0];avisos.push({id:c.id,grave:true,t:(p?p.nome:c.id)+": com o livro a "+c.angulo+"° ela passa "+c.prof.toFixed(1)+" cm por baixo da página.",corrige:"dir"});});}
     soltas(pecas).forEach(function(x){avisos.push({id:x.id,grave:true,t:x.nome+": a aba de cola do lado "+(x.lado==="E"?"esquerdo":"direito")+" fica só "+Math.round(x.dentro*100)+"% sobre o papel de "+(x.pai||"quem a segura")+": a peça fica solta no ar.",corrige:"solta"});});
     return avisos;}
