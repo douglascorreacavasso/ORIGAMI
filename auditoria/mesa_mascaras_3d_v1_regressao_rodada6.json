@@ -1,0 +1,28 @@
+{
+  "executedAfterPublication": [
+    {
+      "suite": "mesa_mascaras_3d_v1",
+      "passed": 13,
+      "stress": 1000
+    },
+    {
+      "suite": "mesa_mascaras_3d_revisao",
+      "passed": 12,
+      "stress": 500
+    },
+    {
+      "suite": "mesa_mascaras_3d_reparo",
+      "passed": 12,
+      "stress": 300
+    },
+    {
+      "suite": "mesa_mascaras_3d_local",
+      "passed": 12,
+      "stress": 200
+    }
+  ],
+  "totalReexecuted": 49,
+  "accumulatedUniqueTests": 81,
+  "accumulatedSyntheticTrials": 4000,
+  "scope": "Reexecução focal de quatro suítes; outras quatro não reexecutadas nesta rodada. Sem navegador ou homologação física."
+}
