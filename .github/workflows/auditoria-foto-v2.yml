@@ -59,7 +59,7 @@ jobs:
           path: origami/resultado_foto_v2/
           if-no-files-found: warn
   browser-v4:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
