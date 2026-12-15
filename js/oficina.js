@@ -209,14 +209,42 @@ function moverPadrao(f,a,b){var d=[b[0]-a[0],b[1]-a[1]],A=0,B=0,ca=[0,0],cb=[0,0
     function ponto(p){return p.reduce(function(m,q){return Math.abs(lado(q,a,d))>Math.abs(lado(m,a,d))?q:m;},p[0]);}
     var todos=[];f.forEach(function(x){todos=todos.concat(x.p);});var pos_=todos.filter(function(p){return lado(p,a,d)>1e-6;}),neg=todos.filter(function(p){return lado(p,a,d)<-1e-6;});
     if(!pos_.length||!neg.length)return null;var escolhido=(A<=B)?pos_:neg;if(invertido)escolhido=escolhido===pos_?neg:pos_;return ponto(escolhido);}
+// V1 Dobrar você mesmo: validar antes de alterar receita ou histórico.
 $("fazer").onclick=function(){
-    if(marca.length<2){$("aviso").textContent="Marque dois pontos primeiro.";return;}
-    if(atual!=="livre"){RECEITAS.livre.passos=receita().passos.slice(0,passo).map(function(x){return x;});RECEITAS.livre.w=receita().w;RECEITAS.livre.h=receita().h;atual="livre";$("receita").value="livre";calcular();}
-    var f=estados[estados.length-1],mv=moverPadrao(f,marca[0],marca[1]);
-    if(!mv){$("aviso").textContent="Essa linha não cruza o papel.";return;}
-    RECEITAS.livre.passos.push({t:($("tipo").value==="vale"?"Dobre em vale":"Dobre em montanha")+" na linha marcada"+($("camadas").value==="cima"?", só nas camadas de cima.":"."),p:marca[0],q:marca[1],mover:mv,tipo:$("tipo").value,camadas:$("camadas").value});
-    calcular();lista();ir(RECEITAS.livre.passos.length);marca=[];var c=camadas(estados[passo]);
-    $("aviso").textContent=c+" camadas no ponto mais grosso.";};
+    function rejeitar(msg){$("aviso").textContent=msg;return false;}
+    function pontoValido(p){return Array.isArray(p)&&p.length>=2&&Number.isFinite(p[0])&&Number.isFinite(p[1]);}
+    function areaMaterial(faces){
+        if(!Array.isArray(faces)||!faces.length)return NaN;
+        var total=0;
+        for(var j=0;j<faces.length;j++){var p=faces[j].p,s=0;
+            if(!Array.isArray(p)||p.length<3)return NaN;
+            for(var k=0;k<p.length;k++){var a=p[k],b=p[(k+1)%p.length];
+                if(!Array.isArray(a)||a.length<4||!a.every(Number.isFinite))return NaN;
+                s+=a[2]*b[3]-b[2]*a[3];
+            }total+=Math.abs(s)/2;
+        }return total;
+    }
+    if(marca.length!==2||!marca.every(pontoValido))return rejeitar("Marque dois pontos válidos.");
+    var r=receita(),a=marca[0].slice(0,2),b=marca[1].slice(0,2),tipo=$("tipo").value,cam=$("camadas").value;
+    if(!r||!Number.isFinite(r.w)||!Number.isFinite(r.h)||r.w<=0||r.h<=0)return rejeitar("Dimensões de papel inválidas.");
+    if(Math.hypot(a[0]-b[0],a[1]-b[1])<=Math.max(r.w,r.h)*1e-7)return rejeitar("Os pontos do vinco precisam ser diferentes.");
+    if(tipo!=="vale"&&tipo!=="montanha"||["todas","cima","baixo"].indexOf(cam)<0)return rejeitar("Ferramenta de dobra inválida.");
+    if(anim||+$("passoPct").value!==100)return rejeitar("Finalize ou pause a animação e selecione um passo completo antes de dobrar.");
+    if(atual==="livre"&&passo!==r.passos.length)return rejeitar("Vá ao último passo ou desfaça as dobras posteriores antes de editar; seu histórico foi preservado.");
+    var f=estados[passo],mv,proposta,novos;
+    if(!f||!f.length)return rejeitar("Não há papel neste passo.");
+    try{
+        mv=moverPadrao(f,a,b);
+        if(!pontoValido(mv))return rejeitar("Essa linha não cruza o papel.");
+        proposta=Object.assign({},RECEITAS.livre,{w:r.w,h:r.h,papel:r.papel,corParaBaixo:r.corParaBaixo,passos:r.passos.slice(0,passo).concat([{t:(tipo==="vale"?"Dobre em vale":"Dobre em montanha")+" na linha marcada"+(cam==="cima"?", só nas camadas de cima.":"."),p:a,q:b,mover:mv,tipo:tipo,camadas:cam}])});
+        novos=MO.estados(proposta,GAP);
+        var antes=areaMaterial(f),depois=areaMaterial(novos[novos.length-1]);
+        if(!Number.isFinite(antes)||!Number.isFinite(depois)||antes<=0||Math.abs(depois-antes)>Math.max(1e-10,antes*1e-6))return rejeitar("Dobra recusada: a área material não foi preservada.");
+    }catch(e){return rejeitar("Não foi possível calcular a dobra; o projeto anterior foi preservado.");}
+    Object.assign(RECEITAS.livre,proposta);atual="livre";$("receita").value="livre";estados=novos;
+    lista();ir(RECEITAS.livre.passos.length);marca=[];var c=camadas(estados[passo]);
+    $("aviso").textContent=c+" camadas no ponto mais grosso.";return true;
+};
 $("desfaz").onclick=function(){if(RECEITAS.livre.passos.length&&atual==="livre"){RECEITAS.livre.passos.pop();calcular();lista();ir(RECEITAS.livre.passos.length);}};
 $("limpar").onclick=function(){RECEITAS.livre.passos=[];RECEITAS.livre.w=RECEITAS.livre.h=1;$("receita").value="livre";escolher("livre");};
 Array.prototype.forEach.call(document.querySelectorAll("#visoes button"),function(b){b.onclick=function(){ver(b.getAttribute("data-v"));};});
