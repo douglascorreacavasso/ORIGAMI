@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ORIGAMI — Estúdio de Criação Livre V1</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b1424;color:#e6f2ff;font:15px system-ui,sans-serif}header,main{max-width:1500px;margin:auto;padding:20px}header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}h1{font-size:24px;margin:0}h2{font-size:18px}a{color:#76d7ff}main{display:grid;grid-template-columns:minmax(280px,1fr) minmax(280px,1fr) 320px;gap:12px}.panel{min-width:0;border:1px solid #37526b;background:#132238;border-radius:12px;padding:14px}canvas{width:100%;aspect-ratio:1;background:#07111d;border:1px solid #37526b;border-radius:8px;touch-action:none}button,input,select{background:#192f48;color:#eff9ff;border:1px solid #537796;border-radius:6px;padding:8px;font:inherit;max-width:100%}button{cursor:pointer}button:hover,button:focus-visible{border-color:#65e8ef}button.primary{background:#156278}label{display:block;margin:8px 0}input[type=number]{width:85px}input[type=range]{width:100%;padding:0}select#steps{width:100%}.row{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}small,p{color:#b5c7da;line-height:1.5}#status{white-space:pre-wrap;overflow-wrap:anywhere;color:#86e2e5}.bad{color:#ffb3b3!important}@media(max-width:1000px){main{grid-template-columns:1fr 1fr}.panel:last-child{grid-column:1/-1}}@media(max-width:620px){main{grid-template-columns:1fr}.panel:last-child{grid-column:auto}}
+</style></head><body>
+<header><div><small>ORIGAMI STUDIO / MÓDULO 19</small><h1>Estúdio de Criação Livre</h1></div><a href="index.html">Voltar ao ORIGAMI</a></header>
+<main><section class="panel"><h2>Desenho e vincos</h2><canvas id="plan" width="600" height="600" aria-label="Papel em vista superior"></canvas><p>Marque dois pontos do eixo e um ponto do lado que deve mover. O eixo é infinito; os pontos apenas definem sua direção.</p><label><input id="snap" type="checkbox" checked> Alinhar à grade (5% da folha)</label><div class="row"><button id="vertical">Meio vertical</button><button id="horizontal">Meio horizontal</button><button id="diagonal">Diagonal</button><button id="clear">Limpar seleção</button></div><p>As coordenadas também podem ser digitadas para uso pelo teclado.</p><div id="coords"></div></section>
+<section class="panel"><h2>Superfície e movimento</h2><canvas id="view" width="600" height="600" aria-label="Projeção tridimensional da superfície"></canvas><label>Andamento do passo <input id="progress" type="range" min="0" max="100" value="100"></label><label>Azimute <input id="az" type="range" min="-180" max="180" value="-35"></label><label>Elevação <input id="el" type="range" min="10" max="90" value="45"></label><div class="row"><button id="play">Animar último passo</button><button id="top">Vista superior</button><button id="persp">Perspectiva</button></div><p>Projeção ortográfica experimental, não inspeção óptica certificada. As três amostras intermediárias não garantem ausência de colisões entre amostras.</p></section>
+<section class="panel"><h2>Projeto e ferramentas</h2><label>Nome <input id="name" value="Minha dobradura" maxlength="100"></label><label>Largura (cm) <input id="w" type="number" min="2" max="40" value="20"> Altura (cm) <input id="h" type="number" min="2" max="40" value="20"></label><div class="row"><button id="new">Novo papel</button><button id="rename">Renomear</button></div>
+<label>Tipo <select id="type"><option value="vale">Vale</option><option value="montanha">Montanha</option></select></label><label>Camadas <select id="layers"><option value="todas">Todas</option><option value="cima">Superiores</option><option value="baixo">Inferiores</option></select></label><label><input id="crease" type="checkbox"> Apenas marcar vinco (dobrar/desdobrar)</label>
+<div class="row"><button id="flip">Trocar lado</button><button id="add" class="primary">Adicionar passo</button><button id="apply">Substituir selecionado</button></div>
+<label>Passos <select id="steps" size="6" aria-label="Selecionar passo"></select></label><div class="row"><button id="last">Nova operação</button><button id="remove">Excluir selecionado</button><button id="undo">Desfazer</button><button id="redo">Refazer</button></div>
+<h2>Transformar eixo</h2><label>Δ X <input id="dx" type="number" step=".05" value="0"> Δ Y <input id="dy" type="number" step=".05" value="0"></label><label>Rotação ° <input id="rot" type="number" value="90"> <input id="mirror" type="checkbox"> Espelhar</label><button id="transform">Transformar rascunho</button>
+<h2>Arquivos</h2><div class="row"><button id="save">Exportar JSON</button><button id="svg">Exportar padrão SVG</button></div><label>Importar JSON <input id="load" type="file" accept=".json,application/json"></label><p id="status" role="status" aria-live="polite"></p></section></main>
+<script src="js/dobra_motor.js"></script><script src="js/estudio_livre_v1.js"></script><script>
+(function(){
+"use strict";
+const $=id=>document.getElementById(id),M=window.dobraMotor,E=window.EstudioLivre;
+if(!M||!E){$("status").textContent="Motor indisponível. Abra o projeto a partir da pasta completa.";return;}
+const initial={version:1,nome:"Minha dobradura",w:1,h:1,passos:[]};
+let ed=E.editor(M,initial),draft=[],selection=-1,animation=0,space={};
+function msg(s,bad){$("status").textContent=s;$("status").classList.toggle("bad",!!bad);}
+function run(f){try{f();}catch(e){msg(e.message,true);}}
+function props(){const v=ed.get();return {p:v.project,st:v.states,rs:v.reports};}
+function context(){const {st}=props();return st[selection>=0?selection:st.length-1];}
+function bounds(f){const b=M.caixa(f);return [b.x0,b.y0,b.x1,b.y1];}
+function mapping(b,c){const [x,y,X,Y]=b,span=Math.max(X-x,Y-y,.05),s=(c.width-80)/span;return {s,ox:c.width/2-(X+x)*s/2,oy:c.height/2+(Y+y)*s/2};}
+function coords(){for(let i=0;i<3;i++)for(let j=0;j<2;j++)$("c"+i+j).value=draft[i]?draft[i][j].toFixed(6):"";}
+for(let i=0;i<3;i++){const lab=document.createElement("label");lab.textContent=["Eixo A ","Eixo B ","Lado móvel "][i];for(let j=0;j<2;j++){const inp=document.createElement("input");inp.type="number";inp.step=".01";inp.id="c"+i+j;inp.setAttribute("aria-label",["Eixo A","Eixo B","Lado móvel"][i]+" "+["X","Y"][j]);inp.onchange=()=>{const v=[0,1,2].map(k=>[0,1].map(n=>$("c"+k+n).value));draft=[];for(const q of v){if(q.some(a=>a===""))break;draft.push(q.map(Number));}renderPlan();};lab.appendChild(inp);} $("coords").appendChild(lab);}
+function polygon(g,pts,fill,stroke){if(pts.length<2)return;g.beginPath();pts.forEach((p,i)=>i?g.lineTo(...p):g.moveTo(...p));g.closePath();g.fillStyle=fill;g.fill();g.strokeStyle=stroke;g.stroke();}
+function renderPlan(){const c=$("plan"),g=c.getContext("2d"),f=context();space=mapping(bounds(f),c);const {s,ox,oy}=space,to=p=>[ox+p[0]*s,oy-p[1]*s];g.clearRect(0,0,c.width,c.height);g.lineWidth=1.5;
+ f.slice().sort((a,b)=>a.c-b.c).forEach(a=>polygon(g,a.p.map(to),a.virada?"#98abc3":"#d8e7ed","#23415d"));
+ if(draft.length>=2){g.beginPath();g.moveTo(...to(draft[0]));g.lineTo(...to(draft[1]));g.strokeStyle=$("type").value==="vale"?"#2563eb":"#dc2626";g.lineWidth=3;g.stroke();}
+ draft.forEach((p,i)=>{g.beginPath();g.arc(...to(p),6,0,Math.PI*2);g.fillStyle=i===2?"#16a34a":"#d97706";g.fill();});
+}
+function render3(){const c=$("view"),g=c.getContext("2d"),{p,st}=props(),i=selection>=0?selection:p.passos.length-1,u=+$("progress").value/100;let ps=i>=0?M.quadro(st[i],E.clean(p.passos[i]),i+1,u,E.GAP):M.poligonos(st[0],E.GAP);
+ const a=+$("az").value*Math.PI/180,b=+$("el").value*Math.PI/180,ca=Math.cos(a),sa=Math.sin(a),cb=Math.cos(b),sb=Math.sin(b);
+ const t=v=>{const x=v[0]*ca-v[1]*sa,y=v[0]*sa+v[1]*ca;return [x,y*sb+v[2]*cb,y*cb-v[2]*sb];};
+ const faces=ps.map(f=>({pts:f.pts.map(t),flip:f.virada})),all=faces.flatMap(f=>f.pts);if(!all.length)return;
+ let box=[Math.min(...all.map(p=>p[0])),Math.min(...all.map(p=>p[1])),Math.max(...all.map(p=>p[0])),Math.max(...all.map(p=>p[1]))];const {s,ox,oy}=mapping(box,c);
+ g.clearRect(0,0,c.width,c.height);g.lineWidth=1.5;const depth=f=>f.pts.reduce((a,p)=>a+p[2],0)/f.pts.length;
+ faces.sort((a,b)=>depth(b)-depth(a)).forEach(f=>polygon(g,f.pts.map(p=>[ox+p[0]*s,oy-p[1]*s]),f.flip?"#90abc9":"#e1f4ef","#42617b"));
+}
+function sync(){animation++;const {p,rs}=props();$("name").value=p.nome;$("w").value=p.w*20;$("h").value=p.h*20;$("steps").replaceChildren();p.passos.forEach((s,i)=>{const o=document.createElement("option");o.value=i;o.textContent=(i+1)+" · "+s.tipo+(s.vinco?" · vinco":"");$("steps").appendChild(o);});selection=-1;$("steps").selectedIndex=-1;draft=[];coords();$("progress").value=100;renderPlan();render3();msg(p.passos.length+" passos · "+(rs.at(-1)?.faces||1)+" faces · área material preservada nos estados aceitos.\nAuditoria do motor: 3 quadros internos por passo; validação externa pendente.");}
+function operation(){return E.clean({p:draft[0],q:draft[1],mover:draft[2],tipo:$("type").value,camadas:$("layers").value,vinco:$("crease").checked});}
+function showDraft(d){draft=d;coords();renderPlan();}
+$("plan").addEventListener("pointerdown",e=>run(()=>{const c=$("plan"),r=c.getBoundingClientRect(),p=[((e.clientX-r.left)*c.width/r.width-space.ox)/space.s,(space.oy-(e.clientY-r.top)*c.height/r.height)/space.s];if($("snap").checked){const step=Math.max(props().p.w,props().p.h)/20;for(let i=0;i<2;i++)p[i]=Math.round(p[i]/step)*step;}if(draft.length===3)draft=[];showDraft([...draft,p]);}));
+function pattern(kind){const [x,y,X,Y]=bounds(context()),cx=(x+X)/2,cy=(y+Y)/2;showDraft(kind===0?[[cx,y],[cx,Y],[(cx+X)/2,cy]]:kind===1?[[x,cy],[X,cy],[cx,(cy+Y)/2]]:[[x,y],[X,Y],[X,y]]);}
+$("vertical").onclick=()=>pattern(0);$("horizontal").onclick=()=>pattern(1);$("diagonal").onclick=()=>pattern(2);$("clear").onclick=()=>showDraft([]);
+$("flip").onclick=()=>run(()=>{const s=operation();showDraft([s.p,s.q,M.refletir(s.mover,s.p,[s.q[0]-s.p[0],s.q[1]-s.p[1]])]);});
+$("type").onchange=renderPlan;
+$("add").onclick=()=>run(()=>{if(selection>=0)throw Error("Selecione Nova operação antes de acrescentar ao fim.");ed.add(operation());sync();});
+$("apply").onclick=()=>run(()=>{ed.edit(selection,operation());sync();});
+$("remove").onclick=()=>run(()=>{ed.remove(selection);sync();});
+$("steps").onchange=()=>run(()=>{animation++;selection=+$("steps").value;const s=props().p.passos[selection];$("type").value=s.tipo;$("layers").value=s.camadas;$("crease").checked=s.vinco;showDraft([s.p,s.q,s.mover]);$("progress").value=100;render3();});
+$("last").onclick=()=>sync();$("undo").onclick=()=>run(()=>{ed.undo();sync();});$("redo").onclick=()=>run(()=>{ed.redo();sync();});
+$("new").onclick=()=>run(()=>{ed.commit({version:1,nome:$("name").value,w:+$("w").value/20,h:+$("h").value/20,passos:[]});sync();});
+$("rename").onclick=()=>run(()=>{ed.commit({...props().p,nome:$("name").value});sync();});
+$("transform").onclick=()=>run(()=>{const s=E.transform(operation(),+$("dx").value,+$("dy").value,+$("rot").value,$("mirror").checked);showDraft([s.p,s.q,s.mover]);});
+for(const k of ["progress","az","el"])$(k).oninput=()=>run(()=>{animation++;render3();});
+$("top").onclick=()=>run(()=>{$("az").value=0;$("el").value=90;render3();});$("persp").onclick=()=>run(()=>{$("az").value=-35;$("el").value=45;render3();});
+$("play").onclick=()=>run(()=>{const key=++animation,start=performance.now();function frame(now){if(key!==animation)return;try{$("progress").value=Math.min(100,(now-start)/18);render3();if(+$("progress").value<100)requestAnimationFrame(frame);}catch(e){msg(e.message,true);}}requestAnimationFrame(frame);});
+function download(body,type,name){const u=URL.createObjectURL(new Blob([body],{type})),a=document.createElement("a");a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);}
+$("save").onclick=()=>run(()=>download(JSON.stringify(props().p,null,2),"application/json","origami-estudio.json"));
+$("load").onchange=async()=>{try{const f=$("load").files[0];if(!f)return;if(f.size>200000)throw Error("Arquivo acima do limite");ed.commit(JSON.parse(await f.text()));sync();}catch(e){msg(e.message,true);}finally{$("load").value="";}};
+$("svg").onclick=()=>run(()=>{const {p,st}=props(),lines=[];p.passos.forEach((s,i)=>M.vincos(st[i],E.clean(s)).forEach(v=>lines.push('<line x1="'+v.a[0]*200+'" y1="'+(p.h-v.a[1])*200+'" x2="'+v.b[0]*200+'" y2="'+(p.h-v.b[1])*200+'" stroke="'+(v.m?"#dc2626":"#2563eb")+'"/>')));download('<svg xmlns="http://www.w3.org/2000/svg" width="'+p.w*200+'mm" height="'+p.h*200+'mm" viewBox="0 0 '+p.w*200+' '+p.h*200+'"><rect width="100%" height="100%" fill="white" stroke="black"/>'+lines.join("")+'</svg>',"image/svg+xml","vincos.svg");});
+run(sync);
+})();
+</script></body></html>
