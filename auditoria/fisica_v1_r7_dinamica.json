@@ -1,0 +1,52 @@
+{
+  "execution": "V8, módulos V08 V09 e contato recuperados do GitHub",
+  "checked": 3207,
+  "failed": 0,
+  "groups": {
+    "parallel_contact": {
+      "passed": 800,
+      "failed": 0
+    },
+    "normal_weights": {
+      "passed": 800,
+      "failed": 0
+    },
+    "far": {
+      "passed": 800,
+      "failed": 0
+    },
+    "penetration": {
+      "passed": 800,
+      "failed": 0
+    },
+    "coupled_contact": {
+      "passed": 1,
+      "failed": 0
+    },
+    "preserved_input": {
+      "passed": 1,
+      "failed": 0
+    },
+    "tunneling_rollback": {
+      "passed": 1,
+      "failed": 0
+    },
+    "gravity": {
+      "passed": 1,
+      "failed": 0
+    },
+    "stretch_rollback": {
+      "passed": 1,
+      "failed": 0
+    },
+    "edge_edge": {
+      "passed": 1,
+      "failed": 0
+    },
+    "budget": {
+      "passed": 1,
+      "failed": 0
+    }
+  },
+  "scope": "800 pares sintéticos e sete verificações de integração; sem solver de casca"
+}
