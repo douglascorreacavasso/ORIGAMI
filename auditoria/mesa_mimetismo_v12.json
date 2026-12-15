@@ -1,0 +1,56 @@
+{
+  "version": "V12 candidate",
+  "base": "20497fc37e4522812072caee77d1038b694e39c8",
+  "fixtures": [
+    {
+      "name": "known pinhole frontal projection",
+      "pass": true
+    },
+    {
+      "name": "exact mixed",
+      "pass": true
+    },
+    {
+      "name": "pure perspective",
+      "pass": true
+    },
+    {
+      "name": "behind camera",
+      "pass": true
+    },
+    {
+      "name": "parallel rejected",
+      "pass": true
+    },
+    {
+      "name": "invalid calibration",
+      "pass": true
+    },
+    {
+      "name": "scaled click coordinates",
+      "pass": true
+    },
+    {
+      "name": "outside photo rejected",
+      "pass": true
+    },
+    {
+      "name": "mark upsert preserves other nodes",
+      "pass": true
+    }
+  ],
+  "simulations": {
+    "exact": 1200,
+    "noisy": 1200,
+    "outlierRejected": 1200,
+    "maxExactErrorMM": 4.263256414560601e-14,
+    "meanNoisyErrorMM": 0.11833285818398541,
+    "maxNoisyErrorMM": 0.48365343106424064
+  },
+  "scope": "synthetic calibrated pinhole and orthographic cameras, fixed true XY, known scale/pose, bounded ±0.6px noise; click mapping tested numerically",
+  "limitations": [
+    "No actual DOM interaction or real photo calibration",
+    "No automatic matching, roll or lens distortion",
+    "No neural training or auxiliary execution"
+  ]
+}

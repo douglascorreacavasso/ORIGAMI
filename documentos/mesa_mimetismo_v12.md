@@ -1,0 +1,6 @@
+# V12 — câmera perspectiva e marcação visual
+Continuação das fases 6/7 do plano diretor. Adiciona modelo pinhole calibrado com fx/fy, distância à origem, centro e yaw/pitch, combinado com câmeras ortográficas. Câmera apontada à origem, sem roll, distorção ou calibração automática; X/Y permanece fixo. Reprojeção valida o resultado, sem certificação métrica. As entradas V11 sem model continuam no motor V11. O novo modelo usa mínimos quadrados iterativamente ponderados pela distância de projeção.
+## Marcação visual
+Volume 3D > Pré-volume > Marcos multivista > Marcação visual. Gere JSON, defina câmeras, carregue lista de câmeras, escolha câmera/nó, importe foto local e clique no ponto. O clique é convertido para pixels originais independentemente da escala de exibição. O marco substitui apenas a mesma combinação nó/câmera. Excluir linhas não medidas e calcular prévia antes da aplicação. Fotos temporárias não são persistidas, coordenadas ficam no JSON. Não detecta automaticamente olhos, focinhos ou correspondências.
+## Testes executados
+9 cenários, 1200 reconstruções exatas, 1200 com ruído sintético, 1200 rejeições de inconsistência. Erro médio 0.11833285818398541 mm; máximo 0.48365343106424064 mm, sob premissas sintéticas. Teste node tests/mesa_mimetismo_v12.test.cjs. Sem homologação DOM, fotos reais calibradas, motores auxiliares ou treinamento neural.
