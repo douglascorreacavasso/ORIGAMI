@@ -61,6 +61,7 @@ jobs:
           node mesa_mimetismo/depth_v12.test.cjs
           python mesa_mimetismo/treinar_rotulos_v5.py --selftest
           python mesa_mimetismo/auditar_auxiliares.py --cis ../cis --ota ../ota --votra ../votra --mrc ../mrc --out resultado_foto_v2
+          python mesa_mimetismo/treinar_rotulos_v5.py --feature-selftest --mrc ../mrc --out resultado_foto_v2/atributos_linhas_v12.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
