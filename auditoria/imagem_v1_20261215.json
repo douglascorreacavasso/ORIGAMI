@@ -1,0 +1,744 @@
+{
+  "date": "2026-12-15",
+  "scope": "synthetic pixels, real ORIGAMI JS engines in simulated worker; no real photos, OCR, browser, external engines or neural training",
+  "baseline": {
+    "vision_blob": "bb3d390449acdd6dcac7c971027a0d729a46ec18",
+    "fold_blob": "56a45afac3ddef37ab678c7d1839ec50e18f3953",
+    "worker_blob": "44c300e2558c9e530384aefe8c16805e22dd7579"
+  },
+  "stress": {
+    "count": 72,
+    "threshold_iou": 0.8,
+    "passed": 68,
+    "failed": 4,
+    "cases": [
+      {
+        "size": 48,
+        "kind": "square",
+        "bg": 240,
+        "fg": 50,
+        "angle": 0,
+        "stretch": 1,
+        "iou": 1,
+        "area": 784
+      },
+      {
+        "size": 48,
+        "kind": "square",
+        "bg": 240,
+        "fg": 50,
+        "angle": 0,
+        "stretch": 0.65,
+        "iou": 1,
+        "area": 504
+      },
+      {
+        "size": 48,
+        "kind": "square",
+        "bg": 240,
+        "fg": 50,
+        "angle": 0.35,
+        "stretch": 1,
+        "iou": 0.9948,
+        "area": 772
+      },
+      {
+        "size": 48,
+        "kind": "square",
+        "bg": 240,
+        "fg": 50,
+        "angle": 0.35,
+        "stretch": 0.65,
+        "iou": 0.9841,
+        "area": 496
+      },
+      {
+        "size": 48,
+        "kind": "square",
+        "bg": 40,
+        "fg": 200,
+        "angle": 0,
+        "stretch": 1,
+        "iou": 1,
+        "area": 784
+      },
+      {
+        "size": 48,
+        "kind": "square",
+        "bg": 40,
+        "fg": 200,
+        "angle": 0,
+        "stretch": 0.65,
+        "iou": 1,
+        "area": 504
+      },
+      {
+        "size": 48,
+        "kind": "square",
+        "bg": 40,
+        "fg": 200,
+        "angle": 0.35,
+        "stretch": 1,
+        "iou": 0.9948,
+        "area": 772
+      },
+      {
+        "size": 48,
+        "kind": "square",
+        "bg": 40,
+        "fg": 200,
+        "angle": 0.35,
+        "stretch": 0.65,
+        "iou": 0.9841,
+        "area": 496
+      },
+      {
+        "size": 48,
+        "kind": "square",
+        "bg": 130,
+        "fg": 115,
+        "angle": 0,
+        "stretch": 1,
+        "iou": 0.949,
+        "area": 744
+      },
+      {
+        "size": 48,
+        "kind": "square",
+        "bg": 130,
+        "fg": 115,
+        "angle": 0,
+        "stretch": 0.65,
+        "iou": 0.9345,
+        "area": 471
+      },
+      {
+        "size": 48,
+        "kind": "square",
+        "bg": 130,
+        "fg": 115,
+        "angle": 0.35,
+        "stretch": 1,
+        "iou": 0.9407,
+        "area": 730
+      },
+      {
+        "size": 48,
+        "kind": "square",
+        "bg": 130,
+        "fg": 115,
+        "angle": 0.35,
+        "stretch": 0.65,
+        "iou": 0.9266,
+        "area": 467
+      },
+      {
+        "size": 48,
+        "kind": "triangle",
+        "bg": 240,
+        "fg": 50,
+        "angle": 0,
+        "stretch": 1,
+        "iou": 0.9841,
+        "area": 372
+      },
+      {
+        "size": 48,
+        "kind": "triangle",
+        "bg": 240,
+        "fg": 50,
+        "angle": 0,
+        "stretch": 0.65,
+        "iou": 0.9683,
+        "area": 244
+      },
+      {
+        "size": 48,
+        "kind": "triangle",
+        "bg": 240,
+        "fg": 50,
+        "angle": 0.35,
+        "stretch": 1,
+        "iou": 0.9742,
+        "area": 378
+      },
+      {
+        "size": 48,
+        "kind": "triangle",
+        "bg": 240,
+        "fg": 50,
+        "angle": 0.35,
+        "stretch": 0.65,
+        "iou": 0.9484,
+        "area": 239
+      },
+      {
+        "size": 48,
+        "kind": "triangle",
+        "bg": 40,
+        "fg": 200,
+        "angle": 0,
+        "stretch": 1,
+        "iou": 0.9841,
+        "area": 372
+      },
+      {
+        "size": 48,
+        "kind": "triangle",
+        "bg": 40,
+        "fg": 200,
+        "angle": 0,
+        "stretch": 0.65,
+        "iou": 0.9683,
+        "area": 244
+      },
+      {
+        "size": 48,
+        "kind": "triangle",
+        "bg": 40,
+        "fg": 200,
+        "angle": 0.35,
+        "stretch": 1,
+        "iou": 0.9742,
+        "area": 378
+      },
+      {
+        "size": 48,
+        "kind": "triangle",
+        "bg": 40,
+        "fg": 200,
+        "angle": 0.35,
+        "stretch": 0.65,
+        "iou": 0.9484,
+        "area": 239
+      },
+      {
+        "size": 48,
+        "kind": "triangle",
+        "bg": 130,
+        "fg": 115,
+        "angle": 0,
+        "stretch": 1,
+        "iou": 0.8704,
+        "area": 329
+      },
+      {
+        "size": 48,
+        "kind": "triangle",
+        "bg": 130,
+        "fg": 115,
+        "angle": 0,
+        "stretch": 0.65,
+        "iou": 0.8214,
+        "area": 207
+      },
+      {
+        "size": 48,
+        "kind": "triangle",
+        "bg": 130,
+        "fg": 115,
+        "angle": 0.35,
+        "stretch": 1,
+        "iou": 0.8866,
+        "area": 344
+      },
+      {
+        "size": 48,
+        "kind": "triangle",
+        "bg": 130,
+        "fg": 115,
+        "angle": 0.35,
+        "stretch": 0.65,
+        "iou": 0.8651,
+        "area": 218
+      },
+      {
+        "size": 96,
+        "kind": "square",
+        "bg": 240,
+        "fg": 50,
+        "angle": 0,
+        "stretch": 1,
+        "iou": 1,
+        "area": 3136
+      },
+      {
+        "size": 96,
+        "kind": "square",
+        "bg": 240,
+        "fg": 50,
+        "angle": 0,
+        "stretch": 0.65,
+        "iou": 1,
+        "area": 2016
+      },
+      {
+        "size": 96,
+        "kind": "square",
+        "bg": 240,
+        "fg": 50,
+        "angle": 0.35,
+        "stretch": 1,
+        "iou": 0.9987,
+        "area": 3100
+      },
+      {
+        "size": 96,
+        "kind": "square",
+        "bg": 240,
+        "fg": 50,
+        "angle": 0.35,
+        "stretch": 0.65,
+        "iou": 1,
+        "area": 2016
+      },
+      {
+        "size": 96,
+        "kind": "square",
+        "bg": 40,
+        "fg": 200,
+        "angle": 0,
+        "stretch": 1,
+        "iou": 1,
+        "area": 3136
+      },
+      {
+        "size": 96,
+        "kind": "square",
+        "bg": 40,
+        "fg": 200,
+        "angle": 0,
+        "stretch": 0.65,
+        "iou": 1,
+        "area": 2016
+      },
+      {
+        "size": 96,
+        "kind": "square",
+        "bg": 40,
+        "fg": 200,
+        "angle": 0.35,
+        "stretch": 1,
+        "iou": 0.9987,
+        "area": 3100
+      },
+      {
+        "size": 96,
+        "kind": "square",
+        "bg": 40,
+        "fg": 200,
+        "angle": 0.35,
+        "stretch": 0.65,
+        "iou": 1,
+        "area": 2016
+      },
+      {
+        "size": 96,
+        "kind": "square",
+        "bg": 130,
+        "fg": 115,
+        "angle": 0,
+        "stretch": 1,
+        "iou": 0.8568,
+        "area": 2687
+      },
+      {
+        "size": 96,
+        "kind": "square",
+        "bg": 130,
+        "fg": 115,
+        "angle": 0,
+        "stretch": 0.65,
+        "iou": 0.8189,
+        "area": 1651
+      },
+      {
+        "size": 96,
+        "kind": "square",
+        "bg": 130,
+        "fg": 115,
+        "angle": 0.35,
+        "stretch": 1,
+        "iou": 0.8463,
+        "area": 2627
+      },
+      {
+        "size": 96,
+        "kind": "square",
+        "bg": 130,
+        "fg": 115,
+        "angle": 0.35,
+        "stretch": 0.65,
+        "iou": 0.814,
+        "area": 1641
+      },
+      {
+        "size": 96,
+        "kind": "triangle",
+        "bg": 240,
+        "fg": 50,
+        "angle": 0,
+        "stretch": 1,
+        "iou": 0.9961,
+        "area": 1534
+      },
+      {
+        "size": 96,
+        "kind": "triangle",
+        "bg": 240,
+        "fg": 50,
+        "angle": 0,
+        "stretch": 0.65,
+        "iou": 0.995,
+        "area": 1003
+      },
+      {
+        "size": 96,
+        "kind": "triangle",
+        "bg": 240,
+        "fg": 50,
+        "angle": 0.35,
+        "stretch": 1,
+        "iou": 0.9948,
+        "area": 1544
+      },
+      {
+        "size": 96,
+        "kind": "triangle",
+        "bg": 240,
+        "fg": 50,
+        "angle": 0.35,
+        "stretch": 0.65,
+        "iou": 0.995,
+        "area": 1003
+      },
+      {
+        "size": 96,
+        "kind": "triangle",
+        "bg": 40,
+        "fg": 200,
+        "angle": 0,
+        "stretch": 1,
+        "iou": 0.9961,
+        "area": 1534
+      },
+      {
+        "size": 96,
+        "kind": "triangle",
+        "bg": 40,
+        "fg": 200,
+        "angle": 0,
+        "stretch": 0.65,
+        "iou": 0.995,
+        "area": 1003
+      },
+      {
+        "size": 96,
+        "kind": "triangle",
+        "bg": 40,
+        "fg": 200,
+        "angle": 0.35,
+        "stretch": 1,
+        "iou": 0.9948,
+        "area": 1544
+      },
+      {
+        "size": 96,
+        "kind": "triangle",
+        "bg": 40,
+        "fg": 200,
+        "angle": 0.35,
+        "stretch": 0.65,
+        "iou": 0.995,
+        "area": 1003
+      },
+      {
+        "size": 96,
+        "kind": "triangle",
+        "bg": 130,
+        "fg": 115,
+        "angle": 0,
+        "stretch": 1,
+        "iou": 0.7539,
+        "area": 1161
+      },
+      {
+        "size": 96,
+        "kind": "triangle",
+        "bg": 130,
+        "fg": 115,
+        "angle": 0,
+        "stretch": 0.65,
+        "iou": 0.6548,
+        "area": 660
+      },
+      {
+        "size": 96,
+        "kind": "triangle",
+        "bg": 130,
+        "fg": 115,
+        "angle": 0.35,
+        "stretch": 1,
+        "iou": 0.7255,
+        "area": 1126
+      },
+      {
+        "size": 96,
+        "kind": "triangle",
+        "bg": 130,
+        "fg": 115,
+        "angle": 0.35,
+        "stretch": 0.65,
+        "iou": 0.6706,
+        "area": 676
+      },
+      {
+        "size": 220,
+        "kind": "square",
+        "bg": 240,
+        "fg": 50,
+        "angle": 0,
+        "stretch": 1,
+        "iou": 1,
+        "area": 16384
+      },
+      {
+        "size": 220,
+        "kind": "square",
+        "bg": 240,
+        "fg": 50,
+        "angle": 0,
+        "stretch": 0.65,
+        "iou": 1,
+        "area": 10496
+      },
+      {
+        "size": 220,
+        "kind": "square",
+        "bg": 240,
+        "fg": 50,
+        "angle": 0.35,
+        "stretch": 1,
+        "iou": 0.9998,
+        "area": 16276
+      },
+      {
+        "size": 220,
+        "kind": "square",
+        "bg": 240,
+        "fg": 50,
+        "angle": 0.35,
+        "stretch": 0.65,
+        "iou": 0.9987,
+        "area": 10570
+      },
+      {
+        "size": 220,
+        "kind": "square",
+        "bg": 40,
+        "fg": 200,
+        "angle": 0,
+        "stretch": 1,
+        "iou": 1,
+        "area": 16384
+      },
+      {
+        "size": 220,
+        "kind": "square",
+        "bg": 40,
+        "fg": 200,
+        "angle": 0,
+        "stretch": 0.65,
+        "iou": 1,
+        "area": 10496
+      },
+      {
+        "size": 220,
+        "kind": "square",
+        "bg": 40,
+        "fg": 200,
+        "angle": 0.35,
+        "stretch": 1,
+        "iou": 0.9998,
+        "area": 16276
+      },
+      {
+        "size": 220,
+        "kind": "square",
+        "bg": 40,
+        "fg": 200,
+        "angle": 0.35,
+        "stretch": 0.65,
+        "iou": 0.9987,
+        "area": 10570
+      },
+      {
+        "size": 220,
+        "kind": "square",
+        "bg": 130,
+        "fg": 115,
+        "angle": 0,
+        "stretch": 1,
+        "iou": 0.9999,
+        "area": 16383
+      },
+      {
+        "size": 220,
+        "kind": "square",
+        "bg": 130,
+        "fg": 115,
+        "angle": 0,
+        "stretch": 0.65,
+        "iou": 0.9998,
+        "area": 10494
+      },
+      {
+        "size": 220,
+        "kind": "square",
+        "bg": 130,
+        "fg": 115,
+        "angle": 0.35,
+        "stretch": 1,
+        "iou": 0.991,
+        "area": 16133
+      },
+      {
+        "size": 220,
+        "kind": "square",
+        "bg": 130,
+        "fg": 115,
+        "angle": 0.35,
+        "stretch": 0.65,
+        "iou": 0.9878,
+        "area": 10455
+      },
+      {
+        "size": 220,
+        "kind": "triangle",
+        "bg": 240,
+        "fg": 50,
+        "angle": 0,
+        "stretch": 1,
+        "iou": 0.9975,
+        "area": 8108
+      },
+      {
+        "size": 220,
+        "kind": "triangle",
+        "bg": 240,
+        "fg": 50,
+        "angle": 0,
+        "stretch": 0.65,
+        "iou": 0.996,
+        "area": 5227
+      },
+      {
+        "size": 220,
+        "kind": "triangle",
+        "bg": 240,
+        "fg": 50,
+        "angle": 0.35,
+        "stretch": 1,
+        "iou": 0.9966,
+        "area": 8112
+      },
+      {
+        "size": 220,
+        "kind": "triangle",
+        "bg": 240,
+        "fg": 50,
+        "angle": 0.35,
+        "stretch": 0.65,
+        "iou": 0.9936,
+        "area": 5258
+      },
+      {
+        "size": 220,
+        "kind": "triangle",
+        "bg": 40,
+        "fg": 200,
+        "angle": 0,
+        "stretch": 1,
+        "iou": 0.9975,
+        "area": 8108
+      },
+      {
+        "size": 220,
+        "kind": "triangle",
+        "bg": 40,
+        "fg": 200,
+        "angle": 0,
+        "stretch": 0.65,
+        "iou": 0.996,
+        "area": 5227
+      },
+      {
+        "size": 220,
+        "kind": "triangle",
+        "bg": 40,
+        "fg": 200,
+        "angle": 0.35,
+        "stretch": 1,
+        "iou": 0.9966,
+        "area": 8112
+      },
+      {
+        "size": 220,
+        "kind": "triangle",
+        "bg": 40,
+        "fg": 200,
+        "angle": 0.35,
+        "stretch": 0.65,
+        "iou": 0.9936,
+        "area": 5258
+      },
+      {
+        "size": 220,
+        "kind": "triangle",
+        "bg": 130,
+        "fg": 115,
+        "angle": 0,
+        "stretch": 1,
+        "iou": 0.9892,
+        "area": 8040
+      },
+      {
+        "size": 220,
+        "kind": "triangle",
+        "bg": 130,
+        "fg": 115,
+        "angle": 0,
+        "stretch": 0.65,
+        "iou": 0.9853,
+        "area": 5171
+      },
+      {
+        "size": 220,
+        "kind": "triangle",
+        "bg": 130,
+        "fg": 115,
+        "angle": 0.35,
+        "stretch": 1,
+        "iou": 0.9816,
+        "area": 7990
+      },
+      {
+        "size": 220,
+        "kind": "triangle",
+        "bg": 130,
+        "fg": 115,
+        "angle": 0.35,
+        "stretch": 0.65,
+        "iou": 0.9732,
+        "area": 5150
+      }
+    ]
+  },
+  "worker": {
+    "invalid_total": 13,
+    "invalid_rejected": 13,
+    "valid_message": "fim",
+    "valid_verdict": "coerente",
+    "valid_steps": 1
+  }
+}
