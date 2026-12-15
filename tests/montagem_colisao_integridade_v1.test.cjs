@@ -1,0 +1,14 @@
+'use strict';
+function run(A,K,M,real=true){
+ const tri=[[0,0,0],[1,0,0],[0,1,0]],shift=(T,d)=>T.map(p=>p.map((x,i)=>x+d[i])),copy=x=>JSON.parse(JSON.stringify(x));
+ const mesh={V:[[0,0,0],[1,0,0],[0,1,0],[1,-1,0]],F:[[0,1,2],[1,0,3]]};
+ const q={r:{mesh,pieces:[{i:0,faces:[0]},{i:1,faces:[1]}]},faces:mesh.F.map(f=>f.map(v=>mesh.V[v])),owner:new Map([[0,0],[1,1]]),plan:{start:0,steps:[{stage:'join',addPiece:1,num:1}]}};
+ const tests=[['NaN vertex',()=>{let t=copy(tri);t[0][0]=NaN;return A.sweep(t,tri,[0,0,0]);}],['null vertex',()=>{let t=copy(tri);t[0][0]=null;return A.sweep(t,tri,[0,0,0]);}],['infinite displacement',()=>A.sweep(tri,tri,[Infinity,0,0])],['NaN displacement',()=>A.sweep(tri,tri,[NaN,0,0])],['short displacement',()=>A.sweep(tri,tri,[0,0])],['string displacement',()=>A.sweep(tri,tri,['0',0,0])],['NaN gap',()=>A.sweep(tri,tri,[0,0,0],NaN)],['negative gap',()=>A.sweep(tri,tri,[0,0,0],-1)],['infinite gap',()=>A.sweep(tri,tri,[0,0,0],Infinity)],['null gap',()=>A.sweep(tri,tri,[0,0,0],null)],['degenerate triangle',()=>A.sweep([[0,0,0],[0,0,0],[1,0,0]],tri,[0,0,0])],['sparse vertex',()=>A.sweep([[0,,0],[1,0,0],[0,1,0]],tri,[0,0,0])],['overflow triangle',()=>A.sweep([[0,0,0],[1e200,0,0],[0,1e200,0]],tri,[0,0,0])],['empty shown',()=>A.approach(q,1,[],[0,-1,0])],['unknown shown',()=>A.approach(q,1,[999],[0,-1,0])],['duplicate shown',()=>A.approach(q,1,[0,0],[0,-1,0])],['zero distance',()=>A.approach(q,1,[0],[0,-1,0],{distance:0})],['negative distance',()=>A.approach(q,1,[0],[0,-1,0],{distance:-1})],['NaN distance',()=>A.approach(q,1,[0],[0,-1,0],{distance:NaN})],['NaN budget',()=>A.approach(q,1,[0],[0,-1,0],{maxPairs:NaN})],['infinite budget',()=>A.approach(q,1,[0],[0,-1,0],{maxPairs:Infinity})],['incomplete plan',()=>A.plan({...q,plan:{start:0,steps:[]}})],['unknown start',()=>A.plan({...q,plan:{start:9,steps:[]}})]];
+ let accepted=[];for(let [n,f] of tests){try{let r=f();if(r===null||r?.ok!==false)accepted.push(n);}catch(e){}}
+ let passed=0;for(let i=0;i<1000;i++){let h=.05+i*.003,s=shift(tri,[0,0,h]);let r=A.sweep(s,tri,[0,0,-2*h]);if(!r||Math.abs(r.enter-.5)>1e-9||r.enter>r.exit)throw Error('crossing '+i);if(A.sweep(s,tri,[2,0,0])!==null)throw Error('separation '+i);passed+=2;}
+ if(!A.approach(q,1,[0],[0,-1,0]).ok||A.approach(q,1,[0],[0,1,0]).ok||!A.plan(q).ok)throw Error('seam regression');passed+=3;
+ let actual=[];if(real){for(let width of [15,22]){let r=K.unfold(K.base(),{width,margin:.5}),c=M.compile(r),p=A.plan(c);actual.push({width,pages:r.pages.length,pieces:r.pieces.length,joins:p.steps.filter(s=>s.ok).length,ok:p.ok});}}
+ return {invalid:tests.length,accepted,validChecks:passed,actual};
+}
+module.exports=run;
+if(typeof require==='function'&&require.main===module){let r=run(require('../js/montagem_colisao_v18'),require('../js/mesa_papel_v17'),require('../js/mesa_montagem_v17'));console.log(JSON.stringify(r,null,2));if(r.accepted.length||r.actual.some(x=>!x.ok))process.exitCode=1;}
