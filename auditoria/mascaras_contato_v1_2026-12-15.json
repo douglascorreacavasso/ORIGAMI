@@ -1,0 +1,8318 @@
+{
+  "date": "2026-12-15",
+  "sourceBlobs": {
+    "js/folha_v08.js": "bfd2363aeee90c3876edf69dc981045d7fd34c81",
+    "js/folha_v09.js": "157c3e74c445bfe87dc8f82d47b74a2b60654bfe",
+    "js/origami_v02.js": "7e607db92c790aefaa8a918f1ecf2fe50cb6f21b",
+    "dados/mascaras_fixadas_v15.js": "ab7046f617d41aa56bc60b2bccd91a12b855108b",
+    "dados/mascaras_reparo_candidatos_v1.json": "2d1c7dbe2bb16716e830ed82222ee17ad6dd61b7"
+  },
+  "summary": {
+    "models": 36,
+    "candidates": 2,
+    "checks": 909,
+    "states": {
+      "contacts_to_review": 29,
+      "no_proximity_detected": 7,
+      "topology_blocked": 1,
+      "invalid_mesh": 1
+    },
+    "screenedPairs": 40497,
+    "scope": "Static feature screening, not physical certification; groups are author metadata, not proven glue joints. Threshold 0.001 mesh units. Original data unchanged."
+  },
+  "rows": [
+    {
+      "id": "v01-gato",
+      "kind": "original",
+      "status": "contacts_to_review",
+      "topology": {
+        "vertices": 88,
+        "faces": 124,
+        "bad": 0,
+        "degenerate": 0,
+        "duplicates": 0,
+        "nonManifold": 0,
+        "orientation": 0,
+        "nonManifoldVertices": 0,
+        "boundaryLoops": [
+          {
+            "vertices": 32,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          }
+        ],
+        "ok": true
+      },
+      "tested": 694,
+      "counts": {
+        "sameGroupNonincident": 0,
+        "sameGroupIncident": 0,
+        "betweenGroups": 3,
+        "unknownGroup": 0
+      },
+      "total": 3,
+      "flaggedFaces": 5,
+      "uncertain": 0,
+      "budget": false,
+      "examples": {
+        "betweenGroups": [
+          {
+            "faces": [
+              120,
+              103
+            ],
+            "groups": [
+              1,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              103,
+              119
+            ],
+            "groups": [
+              0,
+              1
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              115,
+              122
+            ],
+            "groups": [
+              0,
+              2
+            ],
+            "shared": 0,
+            "distance": 0
+          }
+        ]
+      },
+      "gap": 0.001,
+      "certified": false,
+      "scope": "Static feature proximity; excludes physical crease thickness and does not distinguish intended glue contacts or prove absence of global collisions."
+    },
+    {
+      "id": "v01-raposa",
+      "kind": "original",
+      "status": "contacts_to_review",
+      "topology": {
+        "vertices": 93,
+        "faces": 128,
+        "bad": 0,
+        "degenerate": 0,
+        "duplicates": 0,
+        "nonManifold": 0,
+        "orientation": 0,
+        "nonManifoldVertices": 0,
+        "boundaryLoops": [
+          {
+            "vertices": 32,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          }
+        ],
+        "ok": true
+      },
+      "tested": 748,
+      "counts": {
+        "sameGroupNonincident": 0,
+        "sameGroupIncident": 0,
+        "betweenGroups": 22,
+        "unknownGroup": 0
+      },
+      "total": 22,
+      "flaggedFaces": 23,
+      "uncertain": 0,
+      "budget": false,
+      "examples": {
+        "betweenGroups": [
+          {
+            "faces": [
+              100,
+              124
+            ],
+            "groups": [
+              0,
+              2
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              101,
+              124
+            ],
+            "groups": [
+              0,
+              2
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              124,
+              103
+            ],
+            "groups": [
+              2,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              123,
+              103
+            ],
+            "groups": [
+              2,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              42,
+              119
+            ],
+            "groups": [
+              0,
+              1
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              43,
+              119
+            ],
+            "groups": [
+              0,
+              1
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              43,
+              118
+            ],
+            "groups": [
+              0,
+              1
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              25,
+              119
+            ],
+            "groups": [
+              0,
+              1
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              24,
+              119
+            ],
+            "groups": [
+              0,
+              1
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              24,
+              120
+            ],
+            "groups": [
+              0,
+              1
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              120,
+              26
+            ],
+            "groups": [
+              1,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              120,
+              27
+            ],
+            "groups": [
+              1,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              120,
+              29
+            ],
+            "groups": [
+              1,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              118,
+              45
+            ],
+            "groups": [
+              1,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              118,
+              44
+            ],
+            "groups": [
+              1,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              27,
+              121
+            ],
+            "groups": [
+              0,
+              1
+            ],
+            "shared": 0,
+            "distance": 0
+          }
+        ]
+      },
+      "gap": 0.001,
+      "certified": false,
+      "scope": "Static feature proximity; excludes physical crease thickness and does not distinguish intended glue contacts or prove absence of global collisions."
+    },
+    {
+      "id": "v01-lobo",
+      "kind": "original",
+      "status": "contacts_to_review",
+      "topology": {
+        "vertices": 94,
+        "faces": 129,
+        "bad": 0,
+        "degenerate": 0,
+        "duplicates": 0,
+        "nonManifold": 0,
+        "orientation": 0,
+        "nonManifoldVertices": 0,
+        "boundaryLoops": [
+          {
+            "vertices": 32,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 5,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          }
+        ],
+        "ok": true
+      },
+      "tested": 757,
+      "counts": {
+        "sameGroupNonincident": 0,
+        "sameGroupIncident": 0,
+        "betweenGroups": 26,
+        "unknownGroup": 0
+      },
+      "total": 26,
+      "flaggedFaces": 28,
+      "uncertain": 0,
+      "budget": false,
+      "examples": {
+        "betweenGroups": [
+          {
+            "faces": [
+              100,
+              125
+            ],
+            "groups": [
+              0,
+              2
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              101,
+              123
+            ],
+            "groups": [
+              0,
+              2
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              101,
+              125
+            ],
+            "groups": [
+              0,
+              2
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              125,
+              102
+            ],
+            "groups": [
+              2,
+              0
+            ],
+            "shared": 0,
+            "distance": 0.00031032403325539237
+          },
+          {
+            "faces": [
+              125,
+              103
+            ],
+            "groups": [
+              2,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              124,
+              103
+            ],
+            "groups": [
+              2,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              124,
+              105
+            ],
+            "groups": [
+              2,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              42,
+              119
+            ],
+            "groups": [
+              0,
+              1
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              42,
+              120
+            ],
+            "groups": [
+              0,
+              1
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              43,
+              119
+            ],
+            "groups": [
+              0,
+              1
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              25,
+              120
+            ],
+            "groups": [
+              0,
+              1
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              24,
+              120
+            ],
+            "groups": [
+              0,
+              1
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              119,
+              45
+            ],
+            "groups": [
+              1,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              120,
+              26
+            ],
+            "groups": [
+              1,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              45,
+              118
+            ],
+            "groups": [
+              0,
+              1
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              118,
+              44
+            ],
+            "groups": [
+              1,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          }
+        ]
+      },
+      "gap": 0.001,
+      "certified": false,
+      "scope": "Static feature proximity; excludes physical crease thickness and does not distinguish intended glue contacts or prove absence of global collisions."
+    },
+    {
+      "id": "v01-anubis",
+      "kind": "original",
+      "status": "contacts_to_review",
+      "topology": {
+        "vertices": 101,
+        "faces": 145,
+        "bad": 0,
+        "degenerate": 0,
+        "duplicates": 0,
+        "nonManifold": 0,
+        "orientation": 0,
+        "nonManifoldVertices": 0,
+        "boundaryLoops": [
+          {
+            "vertices": 34,
+            "closed": true
+          },
+          {
+            "vertices": 5,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          }
+        ],
+        "ok": true
+      },
+      "tested": 890,
+      "counts": {
+        "sameGroupNonincident": 0,
+        "sameGroupIncident": 1,
+        "betweenGroups": 17,
+        "unknownGroup": 0
+      },
+      "total": 18,
+      "flaggedFaces": 20,
+      "uncertain": 0,
+      "budget": false,
+      "examples": {
+        "betweenGroups": [
+          {
+            "faces": [
+              119,
+              141
+            ],
+            "groups": [
+              0,
+              2
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              120,
+              139
+            ],
+            "groups": [
+              0,
+              2
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              120,
+              141
+            ],
+            "groups": [
+              0,
+              2
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              43,
+              136
+            ],
+            "groups": [
+              0,
+              1
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              43,
+              137
+            ],
+            "groups": [
+              0,
+              1
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              60,
+              136
+            ],
+            "groups": [
+              0,
+              1
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              60,
+              135
+            ],
+            "groups": [
+              0,
+              1
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              137,
+              45
+            ],
+            "groups": [
+              1,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              137,
+              44
+            ],
+            "groups": [
+              1,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              137,
+              46
+            ],
+            "groups": [
+              1,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              135,
+              62
+            ],
+            "groups": [
+              1,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              135,
+              63
+            ],
+            "groups": [
+              1,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              135,
+              65
+            ],
+            "groups": [
+              1,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              138,
+              46
+            ],
+            "groups": [
+              1,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              138,
+              47
+            ],
+            "groups": [
+              1,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              138,
+              64
+            ],
+            "groups": [
+              1,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          }
+        ],
+        "sameGroupIncident": [
+          {
+            "faces": [
+              75,
+              89
+            ],
+            "groups": [
+              0,
+              0
+            ],
+            "shared": 1,
+            "distance": 0
+          }
+        ]
+      },
+      "gap": 0.001,
+      "certified": false,
+      "scope": "Static feature proximity; excludes physical crease thickness and does not distinguish intended glue contacts or prove absence of global collisions."
+    },
+    {
+      "id": "v01-vasto_lorde",
+      "kind": "original",
+      "status": "contacts_to_review",
+      "topology": {
+        "vertices": 157,
+        "faces": 258,
+        "bad": 0,
+        "degenerate": 0,
+        "duplicates": 0,
+        "nonManifold": 0,
+        "orientation": 0,
+        "nonManifoldVertices": 0,
+        "boundaryLoops": [
+          {
+            "vertices": 36,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          },
+          {
+            "vertices": 5,
+            "closed": true
+          },
+          {
+            "vertices": 5,
+            "closed": true
+          }
+        ],
+        "ok": true
+      },
+      "tested": 1671,
+      "counts": {
+        "sameGroupNonincident": 0,
+        "sameGroupIncident": 0,
+        "betweenGroups": 27,
+        "unknownGroup": 0
+      },
+      "total": 27,
+      "flaggedFaces": 25,
+      "uncertain": 0,
+      "budget": false,
+      "examples": {
+        "betweenGroups": [
+          {
+            "faces": [
+              150,
+              91
+            ],
+            "groups": [
+              1,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              150,
+              110
+            ],
+            "groups": [
+              1,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              151,
+              110
+            ],
+            "groups": [
+              1,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              148,
+              109
+            ],
+            "groups": [
+              1,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              148,
+              110
+            ],
+            "groups": [
+              1,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              148,
+              111
+            ],
+            "groups": [
+              1,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              149,
+              108
+            ],
+            "groups": [
+              1,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              149,
+              109
+            ],
+            "groups": [
+              1,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              108,
+              156
+            ],
+            "groups": [
+              0,
+              1
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              156,
+              109
+            ],
+            "groups": [
+              1,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              156,
+              128
+            ],
+            "groups": [
+              1,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              157,
+              128
+            ],
+            "groups": [
+              1,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              157,
+              130
+            ],
+            "groups": [
+              1,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              154,
+              130
+            ],
+            "groups": [
+              1,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              124,
+              205
+            ],
+            "groups": [
+              0,
+              2
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              125,
+              209
+            ],
+            "groups": [
+              0,
+              2
+            ],
+            "shared": 0,
+            "distance": 0
+          }
+        ]
+      },
+      "gap": 0.001,
+      "certified": false,
+      "scope": "Static feature proximity; excludes physical crease thickness and does not distinguish intended glue contacts or prove absence of global collisions."
+    },
+    {
+      "id": "v01-oni",
+      "kind": "original",
+      "status": "contacts_to_review",
+      "topology": {
+        "vertices": 146,
+        "faces": 229,
+        "bad": 0,
+        "degenerate": 0,
+        "duplicates": 0,
+        "nonManifold": 0,
+        "orientation": 0,
+        "nonManifoldVertices": 0,
+        "boundaryLoops": [
+          {
+            "vertices": 34,
+            "closed": true
+          },
+          {
+            "vertices": 5,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          }
+        ],
+        "ok": true
+      },
+      "tested": 1472,
+      "counts": {
+        "sameGroupNonincident": 0,
+        "sameGroupIncident": 0,
+        "betweenGroups": 16,
+        "unknownGroup": 0
+      },
+      "total": 16,
+      "flaggedFaces": 21,
+      "uncertain": 0,
+      "budget": false,
+      "examples": {
+        "betweenGroups": [
+          {
+            "faces": [
+              119,
+              135
+            ],
+            "groups": [
+              0,
+              1
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              120,
+              135
+            ],
+            "groups": [
+              0,
+              1
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              22,
+              225
+            ],
+            "groups": [
+              0,
+              3
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              22,
+              224
+            ],
+            "groups": [
+              0,
+              3
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              23,
+              224
+            ],
+            "groups": [
+              0,
+              3
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              139,
+              122
+            ],
+            "groups": [
+              1,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              223,
+              25
+            ],
+            "groups": [
+              3,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              223,
+              24
+            ],
+            "groups": [
+              3,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              25,
+              224
+            ],
+            "groups": [
+              0,
+              3
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              224,
+              24
+            ],
+            "groups": [
+              3,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              13,
+              228
+            ],
+            "groups": [
+              0,
+              4
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              13,
+              227
+            ],
+            "groups": [
+              0,
+              4
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              30,
+              228
+            ],
+            "groups": [
+              0,
+              4
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              130,
+              181
+            ],
+            "groups": [
+              0,
+              2
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              185,
+              132
+            ],
+            "groups": [
+              2,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              132,
+              186
+            ],
+            "groups": [
+              0,
+              2
+            ],
+            "shared": 0,
+            "distance": 0
+          }
+        ]
+      },
+      "gap": 0.001,
+      "certified": false,
+      "scope": "Static feature proximity; excludes physical crease thickness and does not distinguish intended glue contacts or prove absence of global collisions."
+    },
+    {
+      "id": "v01-leao",
+      "kind": "original",
+      "status": "contacts_to_review",
+      "topology": {
+        "vertices": 132,
+        "faces": 157,
+        "bad": 0,
+        "degenerate": 0,
+        "duplicates": 0,
+        "nonManifold": 0,
+        "orientation": 0,
+        "nonManifoldVertices": 0,
+        "boundaryLoops": [
+          {
+            "vertices": 32,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          }
+        ],
+        "ok": true
+      },
+      "tested": 850,
+      "counts": {
+        "sameGroupNonincident": 0,
+        "sameGroupIncident": 0,
+        "betweenGroups": 22,
+        "unknownGroup": 0
+      },
+      "total": 22,
+      "flaggedFaces": 24,
+      "uncertain": 0,
+      "budget": false,
+      "examples": {
+        "betweenGroups": [
+          {
+            "faces": [
+              124,
+              83
+            ],
+            "groups": [
+              3,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              124,
+              100
+            ],
+            "groups": [
+              3,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              124,
+              101
+            ],
+            "groups": [
+              3,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              125,
+              101
+            ],
+            "groups": [
+              3,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              126,
+              82
+            ],
+            "groups": [
+              3,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              127,
+              100
+            ],
+            "groups": [
+              4,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              127,
+              101
+            ],
+            "groups": [
+              4,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              129,
+              100
+            ],
+            "groups": [
+              4,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              129,
+              101
+            ],
+            "groups": [
+              4,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              103,
+              130
+            ],
+            "groups": [
+              0,
+              5
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              103,
+              132
+            ],
+            "groups": [
+              0,
+              5
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              133,
+              136
+            ],
+            "groups": [
+              6,
+              7
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              133,
+              138
+            ],
+            "groups": [
+              6,
+              7
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              134,
+              136
+            ],
+            "groups": [
+              6,
+              7
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              134,
+              138
+            ],
+            "groups": [
+              6,
+              7
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              142,
+              117
+            ],
+            "groups": [
+              9,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          }
+        ]
+      },
+      "gap": 0.001,
+      "certified": false,
+      "scope": "Static feature proximity; excludes physical crease thickness and does not distinguish intended glue contacts or prove absence of global collisions."
+    },
+    {
+      "id": "v01-medico_peste",
+      "kind": "original",
+      "status": "contacts_to_review",
+      "topology": {
+        "vertices": 109,
+        "faces": 170,
+        "bad": 0,
+        "degenerate": 0,
+        "duplicates": 0,
+        "nonManifold": 0,
+        "orientation": 0,
+        "nonManifoldVertices": 0,
+        "boundaryLoops": [
+          {
+            "vertices": 32,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          }
+        ],
+        "ok": true
+      },
+      "tested": 1128,
+      "counts": {
+        "sameGroupNonincident": 0,
+        "sameGroupIncident": 0,
+        "betweenGroups": 5,
+        "unknownGroup": 0
+      },
+      "total": 5,
+      "flaggedFaces": 5,
+      "uncertain": 0,
+      "budget": false,
+      "examples": {
+        "betweenGroups": [
+          {
+            "faces": [
+              118,
+              27
+            ],
+            "groups": [
+              1,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              118,
+              44
+            ],
+            "groups": [
+              1,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              27,
+              120
+            ],
+            "groups": [
+              0,
+              1
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              27,
+              121
+            ],
+            "groups": [
+              0,
+              1
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              44,
+              120
+            ],
+            "groups": [
+              0,
+              1
+            ],
+            "shared": 0,
+            "distance": 0
+          }
+        ]
+      },
+      "gap": 0.001,
+      "certified": false,
+      "scope": "Static feature proximity; excludes physical crease thickness and does not distinguish intended glue contacts or prove absence of global collisions."
+    },
+    {
+      "id": "v01-abobora",
+      "kind": "original",
+      "status": "contacts_to_review",
+      "topology": {
+        "vertices": 107,
+        "faces": 168,
+        "bad": 0,
+        "degenerate": 0,
+        "duplicates": 0,
+        "nonManifold": 0,
+        "orientation": 0,
+        "nonManifoldVertices": 0,
+        "boundaryLoops": [
+          {
+            "vertices": 12,
+            "closed": true
+          },
+          {
+            "vertices": 8,
+            "closed": true
+          },
+          {
+            "vertices": 24,
+            "closed": true
+          }
+        ],
+        "ok": true
+      },
+      "tested": 1139,
+      "counts": {
+        "sameGroupNonincident": 54,
+        "sameGroupIncident": 12,
+        "betweenGroups": 23,
+        "unknownGroup": 0
+      },
+      "total": 89,
+      "flaggedFaces": 22,
+      "uncertain": 0,
+      "budget": false,
+      "examples": {
+        "sameGroupIncident": [
+          {
+            "faces": [
+              144,
+              145
+            ],
+            "groups": [
+              0,
+              0
+            ],
+            "shared": 1,
+            "distance": 0
+          },
+          {
+            "faces": [
+              144,
+              143
+            ],
+            "groups": [
+              0,
+              0
+            ],
+            "shared": 1,
+            "distance": 0
+          },
+          {
+            "faces": [
+              145,
+              146
+            ],
+            "groups": [
+              0,
+              0
+            ],
+            "shared": 1,
+            "distance": 0
+          },
+          {
+            "faces": [
+              146,
+              147
+            ],
+            "groups": [
+              0,
+              0
+            ],
+            "shared": 1,
+            "distance": 0
+          },
+          {
+            "faces": [
+              143,
+              142
+            ],
+            "groups": [
+              0,
+              0
+            ],
+            "shared": 1,
+            "distance": 0
+          },
+          {
+            "faces": [
+              147,
+              136
+            ],
+            "groups": [
+              0,
+              0
+            ],
+            "shared": 1,
+            "distance": 0
+          },
+          {
+            "faces": [
+              142,
+              141
+            ],
+            "groups": [
+              0,
+              0
+            ],
+            "shared": 1,
+            "distance": 0
+          },
+          {
+            "faces": [
+              136,
+              137
+            ],
+            "groups": [
+              0,
+              0
+            ],
+            "shared": 1,
+            "distance": 0
+          },
+          {
+            "faces": [
+              141,
+              140
+            ],
+            "groups": [
+              0,
+              0
+            ],
+            "shared": 1,
+            "distance": 0
+          },
+          {
+            "faces": [
+              140,
+              139
+            ],
+            "groups": [
+              0,
+              0
+            ],
+            "shared": 1,
+            "distance": 0
+          },
+          {
+            "faces": [
+              137,
+              138
+            ],
+            "groups": [
+              0,
+              0
+            ],
+            "shared": 1,
+            "distance": 0
+          },
+          {
+            "faces": [
+              139,
+              138
+            ],
+            "groups": [
+              0,
+              0
+            ],
+            "shared": 1,
+            "distance": 0
+          }
+        ],
+        "sameGroupNonincident": [
+          {
+            "faces": [
+              144,
+              146
+            ],
+            "groups": [
+              0,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              144,
+              147
+            ],
+            "groups": [
+              0,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              144,
+              142
+            ],
+            "groups": [
+              0,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              144,
+              136
+            ],
+            "groups": [
+              0,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              144,
+              141
+            ],
+            "groups": [
+              0,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              144,
+              140
+            ],
+            "groups": [
+              0,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              144,
+              137
+            ],
+            "groups": [
+              0,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              144,
+              139
+            ],
+            "groups": [
+              0,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              144,
+              138
+            ],
+            "groups": [
+              0,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              145,
+              143
+            ],
+            "groups": [
+              0,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              145,
+              147
+            ],
+            "groups": [
+              0,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              145,
+              142
+            ],
+            "groups": [
+              0,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              145,
+              136
+            ],
+            "groups": [
+              0,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              145,
+              141
+            ],
+            "groups": [
+              0,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              145,
+              140
+            ],
+            "groups": [
+              0,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              145,
+              137
+            ],
+            "groups": [
+              0,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          }
+        ],
+        "betweenGroups": [
+          {
+            "faces": [
+              144,
+              156
+            ],
+            "groups": [
+              0,
+              1
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              145,
+              156
+            ],
+            "groups": [
+              0,
+              1
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              145,
+              157
+            ],
+            "groups": [
+              0,
+              1
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              146,
+              152
+            ],
+            "groups": [
+              0,
+              1
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              146,
+              157
+            ],
+            "groups": [
+              0,
+              1
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              143,
+              156
+            ],
+            "groups": [
+              0,
+              1
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              143,
+              160
+            ],
+            "groups": [
+              0,
+              1
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              143,
+              161
+            ],
+            "groups": [
+              0,
+              1
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              147,
+              152
+            ],
+            "groups": [
+              0,
+              1
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              142,
+              160
+            ],
+            "groups": [
+              0,
+              1
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              152,
+              136
+            ],
+            "groups": [
+              1,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              153,
+              136
+            ],
+            "groups": [
+              1,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              160,
+              141
+            ],
+            "groups": [
+              1,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              136,
+              148
+            ],
+            "groups": [
+              0,
+              1
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              141,
+              165
+            ],
+            "groups": [
+              0,
+              1
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              140,
+              164
+            ],
+            "groups": [
+              0,
+              1
+            ],
+            "shared": 0,
+            "distance": 0
+          }
+        ]
+      },
+      "gap": 0.001,
+      "certified": false,
+      "scope": "Static feature proximity; excludes physical crease thickness and does not distinguish intended glue contacts or prove absence of global collisions."
+    },
+    {
+      "id": "v01-batman",
+      "kind": "original",
+      "status": "contacts_to_review",
+      "topology": {
+        "vertices": 98,
+        "faces": 132,
+        "bad": 0,
+        "degenerate": 0,
+        "duplicates": 0,
+        "nonManifold": 0,
+        "orientation": 0,
+        "nonManifoldVertices": 0,
+        "boundaryLoops": [
+          {
+            "vertices": 44,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          }
+        ],
+        "ok": true
+      },
+      "tested": 722,
+      "counts": {
+        "sameGroupNonincident": 1,
+        "sameGroupIncident": 2,
+        "betweenGroups": 3,
+        "unknownGroup": 0
+      },
+      "total": 6,
+      "flaggedFaces": 11,
+      "uncertain": 0,
+      "budget": false,
+      "examples": {
+        "sameGroupIncident": [
+          {
+            "faces": [
+              69,
+              58
+            ],
+            "groups": [
+              0,
+              0
+            ],
+            "shared": 1,
+            "distance": 0
+          },
+          {
+            "faces": [
+              62,
+              82
+            ],
+            "groups": [
+              0,
+              0
+            ],
+            "shared": 1,
+            "distance": 0
+          }
+        ],
+        "sameGroupNonincident": [
+          {
+            "faces": [
+              73,
+              59
+            ],
+            "groups": [
+              0,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          }
+        ],
+        "betweenGroups": [
+          {
+            "faces": [
+              111,
+              127
+            ],
+            "groups": [
+              0,
+              1
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              113,
+              127
+            ],
+            "groups": [
+              0,
+              1
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              119,
+              130
+            ],
+            "groups": [
+              0,
+              2
+            ],
+            "shared": 0,
+            "distance": 0
+          }
+        ]
+      },
+      "gap": 0.001,
+      "certified": false,
+      "scope": "Static feature proximity; excludes physical crease thickness and does not distinguish intended glue contacts or prove absence of global collisions."
+    },
+    {
+      "id": "v01-homem_ferro",
+      "kind": "original",
+      "status": "no_proximity_detected",
+      "topology": {
+        "vertices": 110,
+        "faces": 176,
+        "bad": 0,
+        "degenerate": 0,
+        "duplicates": 0,
+        "nonManifold": 0,
+        "orientation": 0,
+        "nonManifoldVertices": 0,
+        "boundaryLoops": [
+          {
+            "vertices": 38,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          }
+        ],
+        "ok": true
+      },
+      "tested": 1097,
+      "counts": {
+        "sameGroupNonincident": 0,
+        "sameGroupIncident": 0,
+        "betweenGroups": 0,
+        "unknownGroup": 0
+      },
+      "total": 0,
+      "flaggedFaces": 0,
+      "uncertain": 0,
+      "budget": false,
+      "examples": {},
+      "gap": 0.001,
+      "certified": false,
+      "scope": "Static feature proximity; excludes physical crease thickness and does not distinguish intended glue contacts or prove absence of global collisions."
+    },
+    {
+      "id": "v01-capacete_mercenario",
+      "kind": "original",
+      "status": "no_proximity_detected",
+      "topology": {
+        "vertices": 110,
+        "faces": 178,
+        "bad": 0,
+        "degenerate": 0,
+        "duplicates": 0,
+        "nonManifold": 0,
+        "orientation": 0,
+        "nonManifoldVertices": 0,
+        "boundaryLoops": [
+          {
+            "vertices": 38,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          }
+        ],
+        "ok": true
+      },
+      "tested": 1120,
+      "counts": {
+        "sameGroupNonincident": 0,
+        "sameGroupIncident": 0,
+        "betweenGroups": 0,
+        "unknownGroup": 0
+      },
+      "total": 0,
+      "flaggedFaces": 0,
+      "uncertain": 0,
+      "budget": false,
+      "examples": {},
+      "gap": 0.001,
+      "certified": false,
+      "scope": "Static feature proximity; excludes physical crease thickness and does not distinguish intended glue contacts or prove absence of global collisions."
+    },
+    {
+      "id": "v01-caveira",
+      "kind": "original",
+      "status": "topology_blocked",
+      "topology": {
+        "vertices": 84,
+        "faces": 124,
+        "bad": 0,
+        "degenerate": 0,
+        "duplicates": 0,
+        "nonManifold": 0,
+        "orientation": 0,
+        "nonManifoldVertices": 2,
+        "boundaryLoops": [
+          {
+            "vertices": 32,
+            "closed": true
+          },
+          {
+            "vertices": 14,
+            "closed": false
+          }
+        ],
+        "ok": false
+      },
+      "tested": 707,
+      "counts": {
+        "sameGroupNonincident": 0,
+        "sameGroupIncident": 0,
+        "betweenGroups": 0,
+        "unknownGroup": 0
+      },
+      "total": 0,
+      "flaggedFaces": 0,
+      "uncertain": 0,
+      "budget": false,
+      "examples": {},
+      "gap": 0.001,
+      "certified": false,
+      "scope": "Static feature proximity; excludes physical crease thickness and does not distinguish intended glue contacts or prove absence of global collisions."
+    },
+    {
+      "id": "v01-coelho",
+      "kind": "original",
+      "status": "no_proximity_detected",
+      "topology": {
+        "vertices": 88,
+        "faces": 124,
+        "bad": 0,
+        "degenerate": 0,
+        "duplicates": 0,
+        "nonManifold": 0,
+        "orientation": 0,
+        "nonManifoldVertices": 0,
+        "boundaryLoops": [
+          {
+            "vertices": 32,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          }
+        ],
+        "ok": true
+      },
+      "tested": 691,
+      "counts": {
+        "sameGroupNonincident": 0,
+        "sameGroupIncident": 0,
+        "betweenGroups": 0,
+        "unknownGroup": 0
+      },
+      "total": 0,
+      "flaggedFaces": 0,
+      "uncertain": 0,
+      "budget": false,
+      "examples": {},
+      "gap": 0.001,
+      "certified": false,
+      "scope": "Static feature proximity; excludes physical crease thickness and does not distinguish intended glue contacts or prove absence of global collisions."
+    },
+    {
+      "id": "v01-porco",
+      "kind": "original",
+      "status": "contacts_to_review",
+      "topology": {
+        "vertices": 102,
+        "faces": 148,
+        "bad": 0,
+        "degenerate": 0,
+        "duplicates": 0,
+        "nonManifold": 0,
+        "orientation": 0,
+        "nonManifoldVertices": 0,
+        "boundaryLoops": [
+          {
+            "vertices": 32,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          }
+        ],
+        "ok": true
+      },
+      "tested": 881,
+      "counts": {
+        "sameGroupNonincident": 0,
+        "sameGroupIncident": 0,
+        "betweenGroups": 17,
+        "unknownGroup": 0
+      },
+      "total": 17,
+      "flaggedFaces": 15,
+      "uncertain": 0,
+      "budget": false,
+      "examples": {
+        "betweenGroups": [
+          {
+            "faces": [
+              100,
+              142
+            ],
+            "groups": [
+              0,
+              2
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              100,
+              144
+            ],
+            "groups": [
+              0,
+              2
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              101,
+              142
+            ],
+            "groups": [
+              0,
+              2
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              142,
+              102
+            ],
+            "groups": [
+              2,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              142,
+              103
+            ],
+            "groups": [
+              2,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              142,
+              105
+            ],
+            "groups": [
+              2,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              143,
+              103
+            ],
+            "groups": [
+              2,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              143,
+              105
+            ],
+            "groups": [
+              2,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              144,
+              102
+            ],
+            "groups": [
+              2,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              113,
+              145
+            ],
+            "groups": [
+              0,
+              3
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              113,
+              147
+            ],
+            "groups": [
+              0,
+              3
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              145,
+              115
+            ],
+            "groups": [
+              3,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              145,
+              117
+            ],
+            "groups": [
+              3,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              147,
+              114
+            ],
+            "groups": [
+              3,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              147,
+              115
+            ],
+            "groups": [
+              3,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              115,
+              146
+            ],
+            "groups": [
+              0,
+              3
+            ],
+            "shared": 0,
+            "distance": 0
+          }
+        ]
+      },
+      "gap": 0.001,
+      "certified": false,
+      "scope": "Static feature proximity; excludes physical crease thickness and does not distinguish intended glue contacts or prove absence of global collisions."
+    },
+    {
+      "id": "v01-morcego",
+      "kind": "original",
+      "status": "no_proximity_detected",
+      "topology": {
+        "vertices": 58,
+        "faces": 69,
+        "bad": 0,
+        "degenerate": 0,
+        "duplicates": 0,
+        "nonManifold": 0,
+        "orientation": 0,
+        "nonManifoldVertices": 0,
+        "boundaryLoops": [
+          {
+            "vertices": 45,
+            "closed": true
+          }
+        ],
+        "ok": true
+      },
+      "tested": 372,
+      "counts": {
+        "sameGroupNonincident": 0,
+        "sameGroupIncident": 0,
+        "betweenGroups": 0,
+        "unknownGroup": 0
+      },
+      "total": 0,
+      "flaggedFaces": 0,
+      "uncertain": 0,
+      "budget": false,
+      "examples": {},
+      "gap": 0.001,
+      "certified": false,
+      "scope": "Static feature proximity; excludes physical crease thickness and does not distinguish intended glue contacts or prove absence of global collisions."
+    },
+    {
+      "id": "v01-borboleta",
+      "kind": "original",
+      "status": "no_proximity_detected",
+      "topology": {
+        "vertices": 117,
+        "faces": 166,
+        "bad": 0,
+        "degenerate": 0,
+        "duplicates": 0,
+        "nonManifold": 0,
+        "orientation": 0,
+        "nonManifoldVertices": 0,
+        "boundaryLoops": [
+          {
+            "vertices": 46,
+            "closed": true
+          },
+          {
+            "vertices": 12,
+            "closed": true
+          },
+          {
+            "vertices": 12,
+            "closed": true
+          }
+        ],
+        "ok": true
+      },
+      "tested": 896,
+      "counts": {
+        "sameGroupNonincident": 0,
+        "sameGroupIncident": 0,
+        "betweenGroups": 0,
+        "unknownGroup": 0
+      },
+      "total": 0,
+      "flaggedFaces": 0,
+      "uncertain": 0,
+      "budget": false,
+      "examples": {},
+      "gap": 0.001,
+      "certified": false,
+      "scope": "Static feature proximity; excludes physical crease thickness and does not distinguish intended glue contacts or prove absence of global collisions."
+    },
+    {
+      "id": "v01-dragao",
+      "kind": "original",
+      "status": "contacts_to_review",
+      "topology": {
+        "vertices": 136,
+        "faces": 211,
+        "bad": 0,
+        "degenerate": 0,
+        "duplicates": 0,
+        "nonManifold": 0,
+        "orientation": 0,
+        "nonManifoldVertices": 0,
+        "boundaryLoops": [
+          {
+            "vertices": 32,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 5,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          }
+        ],
+        "ok": true
+      },
+      "tested": 1325,
+      "counts": {
+        "sameGroupNonincident": 0,
+        "sameGroupIncident": 0,
+        "betweenGroups": 18,
+        "unknownGroup": 0
+      },
+      "total": 18,
+      "flaggedFaces": 18,
+      "uncertain": 0,
+      "budget": false,
+      "examples": {
+        "betweenGroups": [
+          {
+            "faces": [
+              103,
+              125
+            ],
+            "groups": [
+              0,
+              2
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              42,
+              119
+            ],
+            "groups": [
+              0,
+              1
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              42,
+              120
+            ],
+            "groups": [
+              0,
+              1
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              43,
+              119
+            ],
+            "groups": [
+              0,
+              1
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              43,
+              118
+            ],
+            "groups": [
+              0,
+              1
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              25,
+              120
+            ],
+            "groups": [
+              0,
+              1
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              24,
+              120
+            ],
+            "groups": [
+              0,
+              1
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              120,
+              26
+            ],
+            "groups": [
+              1,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              118,
+              45
+            ],
+            "groups": [
+              1,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              118,
+              44
+            ],
+            "groups": [
+              1,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              118,
+              46
+            ],
+            "groups": [
+              1,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              118,
+              47
+            ],
+            "groups": [
+              1,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              26,
+              121
+            ],
+            "groups": [
+              0,
+              1
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              27,
+              121
+            ],
+            "groups": [
+              0,
+              1
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              121,
+              29
+            ],
+            "groups": [
+              1,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              122,
+              29
+            ],
+            "groups": [
+              1,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          }
+        ]
+      },
+      "gap": 0.001,
+      "certified": false,
+      "scope": "Static feature proximity; excludes physical crease thickness and does not distinguish intended glue contacts or prove absence of global collisions."
+    },
+    {
+      "id": "v01-bufalo",
+      "kind": "original",
+      "status": "contacts_to_review",
+      "topology": {
+        "vertices": 142,
+        "faces": 228,
+        "bad": 0,
+        "degenerate": 0,
+        "duplicates": 0,
+        "nonManifold": 0,
+        "orientation": 0,
+        "nonManifoldVertices": 0,
+        "boundaryLoops": [
+          {
+            "vertices": 32,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 5,
+            "closed": true
+          },
+          {
+            "vertices": 5,
+            "closed": true
+          }
+        ],
+        "ok": true
+      },
+      "tested": 1445,
+      "counts": {
+        "sameGroupNonincident": 0,
+        "sameGroupIncident": 0,
+        "betweenGroups": 18,
+        "unknownGroup": 0
+      },
+      "total": 18,
+      "flaggedFaces": 19,
+      "uncertain": 0,
+      "budget": false,
+      "examples": {
+        "betweenGroups": [
+          {
+            "faces": [
+              120,
+              83
+            ],
+            "groups": [
+              1,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              120,
+              85
+            ],
+            "groups": [
+              1,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              121,
+              83
+            ],
+            "groups": [
+              1,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              118,
+              83
+            ],
+            "groups": [
+              1,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              118,
+              100
+            ],
+            "groups": [
+              1,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              119,
+              100
+            ],
+            "groups": [
+              1,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              119,
+              101
+            ],
+            "groups": [
+              1,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              127,
+              100
+            ],
+            "groups": [
+              1,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              127,
+              101
+            ],
+            "groups": [
+              1,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              100,
+              124
+            ],
+            "groups": [
+              0,
+              1
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              96,
+              175
+            ],
+            "groups": [
+              0,
+              2
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              117,
+              179
+            ],
+            "groups": [
+              0,
+              2
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              179,
+              116
+            ],
+            "groups": [
+              2,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              180,
+              116
+            ],
+            "groups": [
+              2,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              175,
+              98
+            ],
+            "groups": [
+              2,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              175,
+              99
+            ],
+            "groups": [
+              2,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          }
+        ]
+      },
+      "gap": 0.001,
+      "certified": false,
+      "scope": "Static feature proximity; excludes physical crease thickness and does not distinguish intended glue contacts or prove absence of global collisions."
+    },
+    {
+      "id": "v01-cervo",
+      "kind": "original",
+      "status": "contacts_to_review",
+      "topology": {
+        "vertices": 169,
+        "faces": 256,
+        "bad": 0,
+        "degenerate": 0,
+        "duplicates": 0,
+        "nonManifold": 0,
+        "orientation": 0,
+        "nonManifoldVertices": 0,
+        "boundaryLoops": [
+          {
+            "vertices": 32,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          }
+        ],
+        "ok": true
+      },
+      "tested": 1745,
+      "counts": {
+        "sameGroupNonincident": 0,
+        "sameGroupIncident": 0,
+        "betweenGroups": 60,
+        "unknownGroup": 0
+      },
+      "total": 60,
+      "flaggedFaces": 54,
+      "uncertain": 0,
+      "budget": false,
+      "examples": {
+        "betweenGroups": [
+          {
+            "faces": [
+              122,
+              83
+            ],
+            "groups": [
+              2,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              122,
+              100
+            ],
+            "groups": [
+              2,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              122,
+              85
+            ],
+            "groups": [
+              2,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              122,
+              102
+            ],
+            "groups": [
+              2,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              154,
+              172
+            ],
+            "groups": [
+              4,
+              5
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              154,
+              175
+            ],
+            "groups": [
+              4,
+              5
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              154,
+              174
+            ],
+            "groups": [
+              4,
+              5
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              158,
+              172
+            ],
+            "groups": [
+              4,
+              5
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              159,
+              172
+            ],
+            "groups": [
+              4,
+              5
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              156,
+              172
+            ],
+            "groups": [
+              4,
+              5
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              156,
+              175
+            ],
+            "groups": [
+              4,
+              5
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              156,
+              174
+            ],
+            "groups": [
+              4,
+              5
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              174,
+              147
+            ],
+            "groups": [
+              5,
+              4
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              174,
+              146
+            ],
+            "groups": [
+              5,
+              4
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              174,
+              149
+            ],
+            "groups": [
+              5,
+              4
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              177,
+              146
+            ],
+            "groups": [
+              5,
+              4
+            ],
+            "shared": 0,
+            "distance": 0.000259838334204813
+          }
+        ]
+      },
+      "gap": 0.001,
+      "certified": false,
+      "scope": "Static feature proximity; excludes physical crease thickness and does not distinguish intended glue contacts or prove absence of global collisions."
+    },
+    {
+      "id": "v01-urso",
+      "kind": "original",
+      "status": "contacts_to_review",
+      "topology": {
+        "vertices": 116,
+        "faces": 154,
+        "bad": 0,
+        "degenerate": 0,
+        "duplicates": 0,
+        "nonManifold": 0,
+        "orientation": 0,
+        "nonManifoldVertices": 0,
+        "boundaryLoops": [
+          {
+            "vertices": 32,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 12,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 12,
+            "closed": true
+          }
+        ],
+        "ok": true
+      },
+      "tested": 852,
+      "counts": {
+        "sameGroupNonincident": 18,
+        "sameGroupIncident": 12,
+        "betweenGroups": 0,
+        "unknownGroup": 0
+      },
+      "total": 30,
+      "flaggedFaces": 12,
+      "uncertain": 0,
+      "budget": false,
+      "examples": {
+        "sameGroupIncident": [
+          {
+            "faces": [
+              133,
+              134
+            ],
+            "groups": [
+              1,
+              1
+            ],
+            "shared": 1,
+            "distance": 0
+          },
+          {
+            "faces": [
+              133,
+              132
+            ],
+            "groups": [
+              1,
+              1
+            ],
+            "shared": 1,
+            "distance": 0
+          },
+          {
+            "faces": [
+              134,
+              135
+            ],
+            "groups": [
+              1,
+              1
+            ],
+            "shared": 1,
+            "distance": 0
+          },
+          {
+            "faces": [
+              135,
+              130
+            ],
+            "groups": [
+              1,
+              1
+            ],
+            "shared": 1,
+            "distance": 0
+          },
+          {
+            "faces": [
+              130,
+              131
+            ],
+            "groups": [
+              1,
+              1
+            ],
+            "shared": 1,
+            "distance": 0
+          },
+          {
+            "faces": [
+              131,
+              132
+            ],
+            "groups": [
+              1,
+              1
+            ],
+            "shared": 1,
+            "distance": 0
+          },
+          {
+            "faces": [
+              151,
+              152
+            ],
+            "groups": [
+              2,
+              2
+            ],
+            "shared": 1,
+            "distance": 0
+          },
+          {
+            "faces": [
+              151,
+              150
+            ],
+            "groups": [
+              2,
+              2
+            ],
+            "shared": 1,
+            "distance": 0
+          },
+          {
+            "faces": [
+              152,
+              153
+            ],
+            "groups": [
+              2,
+              2
+            ],
+            "shared": 1,
+            "distance": 0
+          },
+          {
+            "faces": [
+              153,
+              148
+            ],
+            "groups": [
+              2,
+              2
+            ],
+            "shared": 1,
+            "distance": 0
+          },
+          {
+            "faces": [
+              148,
+              149
+            ],
+            "groups": [
+              2,
+              2
+            ],
+            "shared": 1,
+            "distance": 0
+          },
+          {
+            "faces": [
+              149,
+              150
+            ],
+            "groups": [
+              2,
+              2
+            ],
+            "shared": 1,
+            "distance": 0
+          }
+        ],
+        "sameGroupNonincident": [
+          {
+            "faces": [
+              133,
+              135
+            ],
+            "groups": [
+              1,
+              1
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              133,
+              130
+            ],
+            "groups": [
+              1,
+              1
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              133,
+              131
+            ],
+            "groups": [
+              1,
+              1
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              134,
+              130
+            ],
+            "groups": [
+              1,
+              1
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              134,
+              131
+            ],
+            "groups": [
+              1,
+              1
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              134,
+              132
+            ],
+            "groups": [
+              1,
+              1
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              135,
+              131
+            ],
+            "groups": [
+              1,
+              1
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              135,
+              132
+            ],
+            "groups": [
+              1,
+              1
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              130,
+              132
+            ],
+            "groups": [
+              1,
+              1
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              151,
+              153
+            ],
+            "groups": [
+              2,
+              2
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              151,
+              148
+            ],
+            "groups": [
+              2,
+              2
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              151,
+              149
+            ],
+            "groups": [
+              2,
+              2
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              152,
+              148
+            ],
+            "groups": [
+              2,
+              2
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              152,
+              149
+            ],
+            "groups": [
+              2,
+              2
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              152,
+              150
+            ],
+            "groups": [
+              2,
+              2
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              153,
+              149
+            ],
+            "groups": [
+              2,
+              2
+            ],
+            "shared": 0,
+            "distance": 0
+          }
+        ]
+      },
+      "gap": 0.001,
+      "certified": false,
+      "scope": "Static feature proximity; excludes physical crease thickness and does not distinguish intended glue contacts or prove absence of global collisions."
+    },
+    {
+      "id": "v01-panda",
+      "kind": "original",
+      "status": "contacts_to_review",
+      "topology": {
+        "vertices": 116,
+        "faces": 154,
+        "bad": 0,
+        "degenerate": 0,
+        "duplicates": 0,
+        "nonManifold": 0,
+        "orientation": 0,
+        "nonManifoldVertices": 0,
+        "boundaryLoops": [
+          {
+            "vertices": 32,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 12,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 12,
+            "closed": true
+          }
+        ],
+        "ok": true
+      },
+      "tested": 852,
+      "counts": {
+        "sameGroupNonincident": 18,
+        "sameGroupIncident": 12,
+        "betweenGroups": 0,
+        "unknownGroup": 0
+      },
+      "total": 30,
+      "flaggedFaces": 12,
+      "uncertain": 0,
+      "budget": false,
+      "examples": {
+        "sameGroupIncident": [
+          {
+            "faces": [
+              133,
+              134
+            ],
+            "groups": [
+              1,
+              1
+            ],
+            "shared": 1,
+            "distance": 0
+          },
+          {
+            "faces": [
+              133,
+              132
+            ],
+            "groups": [
+              1,
+              1
+            ],
+            "shared": 1,
+            "distance": 0
+          },
+          {
+            "faces": [
+              134,
+              135
+            ],
+            "groups": [
+              1,
+              1
+            ],
+            "shared": 1,
+            "distance": 0
+          },
+          {
+            "faces": [
+              135,
+              130
+            ],
+            "groups": [
+              1,
+              1
+            ],
+            "shared": 1,
+            "distance": 0
+          },
+          {
+            "faces": [
+              130,
+              131
+            ],
+            "groups": [
+              1,
+              1
+            ],
+            "shared": 1,
+            "distance": 0
+          },
+          {
+            "faces": [
+              131,
+              132
+            ],
+            "groups": [
+              1,
+              1
+            ],
+            "shared": 1,
+            "distance": 0
+          },
+          {
+            "faces": [
+              151,
+              152
+            ],
+            "groups": [
+              2,
+              2
+            ],
+            "shared": 1,
+            "distance": 0
+          },
+          {
+            "faces": [
+              151,
+              150
+            ],
+            "groups": [
+              2,
+              2
+            ],
+            "shared": 1,
+            "distance": 0
+          },
+          {
+            "faces": [
+              152,
+              153
+            ],
+            "groups": [
+              2,
+              2
+            ],
+            "shared": 1,
+            "distance": 0
+          },
+          {
+            "faces": [
+              153,
+              148
+            ],
+            "groups": [
+              2,
+              2
+            ],
+            "shared": 1,
+            "distance": 0
+          },
+          {
+            "faces": [
+              148,
+              149
+            ],
+            "groups": [
+              2,
+              2
+            ],
+            "shared": 1,
+            "distance": 0
+          },
+          {
+            "faces": [
+              149,
+              150
+            ],
+            "groups": [
+              2,
+              2
+            ],
+            "shared": 1,
+            "distance": 0
+          }
+        ],
+        "sameGroupNonincident": [
+          {
+            "faces": [
+              133,
+              135
+            ],
+            "groups": [
+              1,
+              1
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              133,
+              130
+            ],
+            "groups": [
+              1,
+              1
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              133,
+              131
+            ],
+            "groups": [
+              1,
+              1
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              134,
+              130
+            ],
+            "groups": [
+              1,
+              1
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              134,
+              131
+            ],
+            "groups": [
+              1,
+              1
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              134,
+              132
+            ],
+            "groups": [
+              1,
+              1
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              135,
+              131
+            ],
+            "groups": [
+              1,
+              1
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              135,
+              132
+            ],
+            "groups": [
+              1,
+              1
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              130,
+              132
+            ],
+            "groups": [
+              1,
+              1
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              151,
+              153
+            ],
+            "groups": [
+              2,
+              2
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              151,
+              148
+            ],
+            "groups": [
+              2,
+              2
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              151,
+              149
+            ],
+            "groups": [
+              2,
+              2
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              152,
+              148
+            ],
+            "groups": [
+              2,
+              2
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              152,
+              149
+            ],
+            "groups": [
+              2,
+              2
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              152,
+              150
+            ],
+            "groups": [
+              2,
+              2
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              153,
+              149
+            ],
+            "groups": [
+              2,
+              2
+            ],
+            "shared": 0,
+            "distance": 0
+          }
+        ]
+      },
+      "gap": 0.001,
+      "certified": false,
+      "scope": "Static feature proximity; excludes physical crease thickness and does not distinguish intended glue contacts or prove absence of global collisions."
+    },
+    {
+      "id": "v01-coruja",
+      "kind": "original",
+      "status": "contacts_to_review",
+      "topology": {
+        "vertices": 90,
+        "faces": 119,
+        "bad": 0,
+        "degenerate": 0,
+        "duplicates": 0,
+        "nonManifold": 0,
+        "orientation": 0,
+        "nonManifoldVertices": 0,
+        "boundaryLoops": [
+          {
+            "vertices": 32,
+            "closed": true
+          },
+          {
+            "vertices": 8,
+            "closed": true
+          },
+          {
+            "vertices": 8,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          }
+        ],
+        "ok": true
+      },
+      "tested": 645,
+      "counts": {
+        "sameGroupNonincident": 0,
+        "sameGroupIncident": 0,
+        "betweenGroups": 9,
+        "unknownGroup": 0
+      },
+      "total": 9,
+      "flaggedFaces": 11,
+      "uncertain": 0,
+      "budget": false,
+      "examples": {
+        "betweenGroups": [
+          {
+            "faces": [
+              92,
+              115
+            ],
+            "groups": [
+              0,
+              2
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              115,
+              94
+            ],
+            "groups": [
+              2,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              45,
+              110
+            ],
+            "groups": [
+              0,
+              1
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              45,
+              111
+            ],
+            "groups": [
+              0,
+              1
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              45,
+              112
+            ],
+            "groups": [
+              0,
+              1
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              111,
+              44
+            ],
+            "groups": [
+              1,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              44,
+              112
+            ],
+            "groups": [
+              0,
+              1
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              107,
+              117
+            ],
+            "groups": [
+              0,
+              3
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              117,
+              109
+            ],
+            "groups": [
+              3,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          }
+        ]
+      },
+      "gap": 0.001,
+      "certified": false,
+      "scope": "Static feature proximity; excludes physical crease thickness and does not distinguish intended glue contacts or prove absence of global collisions."
+    },
+    {
+      "id": "v01-unicornio",
+      "kind": "original",
+      "status": "contacts_to_review",
+      "topology": {
+        "vertices": 114,
+        "faces": 169,
+        "bad": 0,
+        "degenerate": 0,
+        "duplicates": 0,
+        "nonManifold": 0,
+        "orientation": 0,
+        "nonManifoldVertices": 0,
+        "boundaryLoops": [
+          {
+            "vertices": 32,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 5,
+            "closed": true
+          }
+        ],
+        "ok": true
+      },
+      "tested": 999,
+      "counts": {
+        "sameGroupNonincident": 0,
+        "sameGroupIncident": 0,
+        "betweenGroups": 3,
+        "unknownGroup": 0
+      },
+      "total": 3,
+      "flaggedFaces": 5,
+      "uncertain": 0,
+      "budget": false,
+      "examples": {
+        "betweenGroups": [
+          {
+            "faces": [
+              109,
+              132
+            ],
+            "groups": [
+              0,
+              3
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              110,
+              128
+            ],
+            "groups": [
+              0,
+              3
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              111,
+              128
+            ],
+            "groups": [
+              0,
+              3
+            ],
+            "shared": 0,
+            "distance": 0
+          }
+        ]
+      },
+      "gap": 0.001,
+      "certified": false,
+      "scope": "Static feature proximity; excludes physical crease thickness and does not distinguish intended glue contacts or prove absence of global collisions."
+    },
+    {
+      "id": "v01-tigre",
+      "kind": "original",
+      "status": "contacts_to_review",
+      "topology": {
+        "vertices": 88,
+        "faces": 124,
+        "bad": 0,
+        "degenerate": 0,
+        "duplicates": 0,
+        "nonManifold": 0,
+        "orientation": 0,
+        "nonManifoldVertices": 0,
+        "boundaryLoops": [
+          {
+            "vertices": 32,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          }
+        ],
+        "ok": true
+      },
+      "tested": 694,
+      "counts": {
+        "sameGroupNonincident": 0,
+        "sameGroupIncident": 0,
+        "betweenGroups": 3,
+        "unknownGroup": 0
+      },
+      "total": 3,
+      "flaggedFaces": 5,
+      "uncertain": 0,
+      "budget": false,
+      "examples": {
+        "betweenGroups": [
+          {
+            "faces": [
+              120,
+              103
+            ],
+            "groups": [
+              1,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              103,
+              119
+            ],
+            "groups": [
+              0,
+              1
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              115,
+              122
+            ],
+            "groups": [
+              0,
+              2
+            ],
+            "shared": 0,
+            "distance": 0
+          }
+        ]
+      },
+      "gap": 0.001,
+      "certified": false,
+      "scope": "Static feature proximity; excludes physical crease thickness and does not distinguish intended glue contacts or prove absence of global collisions."
+    },
+    {
+      "id": "v01-cavaleiro",
+      "kind": "original",
+      "status": "no_proximity_detected",
+      "topology": {
+        "vertices": 110,
+        "faces": 176,
+        "bad": 0,
+        "degenerate": 0,
+        "duplicates": 0,
+        "nonManifold": 0,
+        "orientation": 0,
+        "nonManifoldVertices": 0,
+        "boundaryLoops": [
+          {
+            "vertices": 38,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          }
+        ],
+        "ok": true
+      },
+      "tested": 1098,
+      "counts": {
+        "sameGroupNonincident": 0,
+        "sameGroupIncident": 0,
+        "betweenGroups": 0,
+        "unknownGroup": 0
+      },
+      "total": 0,
+      "flaggedFaces": 0,
+      "uncertain": 0,
+      "budget": false,
+      "examples": {},
+      "gap": 0.001,
+      "certified": false,
+      "scope": "Static feature proximity; excludes physical crease thickness and does not distinguish intended glue contacts or prove absence of global collisions."
+    },
+    {
+      "id": "v01-colombina",
+      "kind": "original",
+      "status": "no_proximity_detected",
+      "topology": {
+        "vertices": 69,
+        "faces": 80,
+        "bad": 0,
+        "degenerate": 0,
+        "duplicates": 0,
+        "nonManifold": 0,
+        "orientation": 0,
+        "nonManifoldVertices": 0,
+        "boundaryLoops": [
+          {
+            "vertices": 40,
+            "closed": true
+          },
+          {
+            "vertices": 10,
+            "closed": true
+          },
+          {
+            "vertices": 10,
+            "closed": true
+          }
+        ],
+        "ok": true
+      },
+      "tested": 334,
+      "counts": {
+        "sameGroupNonincident": 0,
+        "sameGroupIncident": 0,
+        "betweenGroups": 0,
+        "unknownGroup": 0
+      },
+      "total": 0,
+      "flaggedFaces": 0,
+      "uncertain": 0,
+      "budget": false,
+      "examples": {},
+      "gap": 0.001,
+      "certified": false,
+      "scope": "Static feature proximity; excludes physical crease thickness and does not distinguish intended glue contacts or prove absence of global collisions."
+    },
+    {
+      "id": "v01-papai_noel",
+      "kind": "original",
+      "status": "contacts_to_review",
+      "topology": {
+        "vertices": 223,
+        "faces": 326,
+        "bad": 0,
+        "degenerate": 0,
+        "duplicates": 0,
+        "nonManifold": 0,
+        "orientation": 0,
+        "nonManifoldVertices": 0,
+        "boundaryLoops": [
+          {
+            "vertices": 28,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 9,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 12,
+            "closed": true
+          },
+          {
+            "vertices": 12,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 5,
+            "closed": true
+          },
+          {
+            "vertices": 5,
+            "closed": true
+          }
+        ],
+        "ok": true
+      },
+      "tested": 2392,
+      "counts": {
+        "sameGroupNonincident": 18,
+        "sameGroupIncident": 12,
+        "betweenGroups": 91,
+        "unknownGroup": 0
+      },
+      "total": 121,
+      "flaggedFaces": 77,
+      "uncertain": 0,
+      "budget": false,
+      "examples": {
+        "betweenGroups": [
+          {
+            "faces": [
+              82,
+              97
+            ],
+            "groups": [
+              1,
+              2
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              82,
+              98
+            ],
+            "groups": [
+              1,
+              2
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              82,
+              109
+            ],
+            "groups": [
+              1,
+              2
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              82,
+              209
+            ],
+            "groups": [
+              1,
+              3
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              90,
+              95
+            ],
+            "groups": [
+              1,
+              2
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              90,
+              97
+            ],
+            "groups": [
+              1,
+              2
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              90,
+              98
+            ],
+            "groups": [
+              1,
+              2
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              90,
+              209
+            ],
+            "groups": [
+              1,
+              3
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              90,
+              210
+            ],
+            "groups": [
+              1,
+              3
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              90,
+              205
+            ],
+            "groups": [
+              1,
+              3
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              90,
+              206
+            ],
+            "groups": [
+              1,
+              3
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              0,
+              243
+            ],
+            "groups": [
+              0,
+              4
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              1,
+              241
+            ],
+            "groups": [
+              0,
+              4
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              241,
+              3
+            ],
+            "groups": [
+              4,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              241,
+              2
+            ],
+            "groups": [
+              4,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              241,
+              244
+            ],
+            "groups": [
+              4,
+              5
+            ],
+            "shared": 0,
+            "distance": 0
+          }
+        ],
+        "sameGroupIncident": [
+          {
+            "faces": [
+              208,
+              209
+            ],
+            "groups": [
+              3,
+              3
+            ],
+            "shared": 1,
+            "distance": 0
+          },
+          {
+            "faces": [
+              208,
+              207
+            ],
+            "groups": [
+              3,
+              3
+            ],
+            "shared": 1,
+            "distance": 0
+          },
+          {
+            "faces": [
+              209,
+              210
+            ],
+            "groups": [
+              3,
+              3
+            ],
+            "shared": 1,
+            "distance": 0
+          },
+          {
+            "faces": [
+              210,
+              205
+            ],
+            "groups": [
+              3,
+              3
+            ],
+            "shared": 1,
+            "distance": 0
+          },
+          {
+            "faces": [
+              238,
+              239
+            ],
+            "groups": [
+              3,
+              3
+            ],
+            "shared": 1,
+            "distance": 0
+          },
+          {
+            "faces": [
+              238,
+              237
+            ],
+            "groups": [
+              3,
+              3
+            ],
+            "shared": 1,
+            "distance": 0
+          },
+          {
+            "faces": [
+              239,
+              240
+            ],
+            "groups": [
+              3,
+              3
+            ],
+            "shared": 1,
+            "distance": 0
+          },
+          {
+            "faces": [
+              240,
+              235
+            ],
+            "groups": [
+              3,
+              3
+            ],
+            "shared": 1,
+            "distance": 0
+          },
+          {
+            "faces": [
+              205,
+              206
+            ],
+            "groups": [
+              3,
+              3
+            ],
+            "shared": 1,
+            "distance": 0
+          },
+          {
+            "faces": [
+              206,
+              207
+            ],
+            "groups": [
+              3,
+              3
+            ],
+            "shared": 1,
+            "distance": 0
+          },
+          {
+            "faces": [
+              235,
+              236
+            ],
+            "groups": [
+              3,
+              3
+            ],
+            "shared": 1,
+            "distance": 0
+          },
+          {
+            "faces": [
+              236,
+              237
+            ],
+            "groups": [
+              3,
+              3
+            ],
+            "shared": 1,
+            "distance": 0
+          }
+        ],
+        "sameGroupNonincident": [
+          {
+            "faces": [
+              208,
+              210
+            ],
+            "groups": [
+              3,
+              3
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              208,
+              205
+            ],
+            "groups": [
+              3,
+              3
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              208,
+              206
+            ],
+            "groups": [
+              3,
+              3
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              209,
+              205
+            ],
+            "groups": [
+              3,
+              3
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              209,
+              206
+            ],
+            "groups": [
+              3,
+              3
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              209,
+              207
+            ],
+            "groups": [
+              3,
+              3
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              210,
+              206
+            ],
+            "groups": [
+              3,
+              3
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              210,
+              207
+            ],
+            "groups": [
+              3,
+              3
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              238,
+              240
+            ],
+            "groups": [
+              3,
+              3
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              238,
+              235
+            ],
+            "groups": [
+              3,
+              3
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              238,
+              236
+            ],
+            "groups": [
+              3,
+              3
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              239,
+              235
+            ],
+            "groups": [
+              3,
+              3
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              239,
+              236
+            ],
+            "groups": [
+              3,
+              3
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              239,
+              237
+            ],
+            "groups": [
+              3,
+              3
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              240,
+              236
+            ],
+            "groups": [
+              3,
+              3
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              240,
+              237
+            ],
+            "groups": [
+              3,
+              3
+            ],
+            "shared": 0,
+            "distance": 0
+          }
+        ]
+      },
+      "gap": 0.001,
+      "certified": false,
+      "scope": "Static feature proximity; excludes physical crease thickness and does not distinguish intended glue contacts or prove absence of global collisions."
+    },
+    {
+      "id": "v01-rena_natal",
+      "kind": "original",
+      "status": "contacts_to_review",
+      "topology": {
+        "vertices": 245,
+        "faces": 362,
+        "bad": 0,
+        "degenerate": 0,
+        "duplicates": 0,
+        "nonManifold": 0,
+        "orientation": 0,
+        "nonManifoldVertices": 0,
+        "boundaryLoops": [
+          {
+            "vertices": 32,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 16,
+            "closed": true
+          },
+          {
+            "vertices": 16,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          }
+        ],
+        "ok": true
+      },
+      "tested": 2671,
+      "counts": {
+        "sameGroupNonincident": 40,
+        "sameGroupIncident": 16,
+        "betweenGroups": 91,
+        "unknownGroup": 0
+      },
+      "total": 147,
+      "flaggedFaces": 104,
+      "uncertain": 0,
+      "budget": false,
+      "examples": {
+        "betweenGroups": [
+          {
+            "faces": [
+              228,
+              258
+            ],
+            "groups": [
+              5,
+              7
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              228,
+              260
+            ],
+            "groups": [
+              5,
+              7
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              228,
+              261
+            ],
+            "groups": [
+              5,
+              7
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              231,
+              260
+            ],
+            "groups": [
+              5,
+              7
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              232,
+              258
+            ],
+            "groups": [
+              5,
+              7
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              233,
+              258
+            ],
+            "groups": [
+              5,
+              7
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              230,
+              258
+            ],
+            "groups": [
+              5,
+              7
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              230,
+              260
+            ],
+            "groups": [
+              5,
+              7
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              230,
+              261
+            ],
+            "groups": [
+              5,
+              7
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              188,
+              83
+            ],
+            "groups": [
+              3,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              188,
+              100
+            ],
+            "groups": [
+              3,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              188,
+              85
+            ],
+            "groups": [
+              3,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              188,
+              102
+            ],
+            "groups": [
+              3,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              220,
+              262
+            ],
+            "groups": [
+              5,
+              7
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              223,
+              262
+            ],
+            "groups": [
+              5,
+              7
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              262,
+              225
+            ],
+            "groups": [
+              7,
+              5
+            ],
+            "shared": 0,
+            "distance": 0
+          }
+        ],
+        "sameGroupIncident": [
+          {
+            "faces": [
+              129,
+              130
+            ],
+            "groups": [
+              2,
+              2
+            ],
+            "shared": 1,
+            "distance": 0
+          },
+          {
+            "faces": [
+              129,
+              128
+            ],
+            "groups": [
+              2,
+              2
+            ],
+            "shared": 1,
+            "distance": 0
+          },
+          {
+            "faces": [
+              130,
+              131
+            ],
+            "groups": [
+              2,
+              2
+            ],
+            "shared": 1,
+            "distance": 0
+          },
+          {
+            "faces": [
+              185,
+              186
+            ],
+            "groups": [
+              2,
+              2
+            ],
+            "shared": 1,
+            "distance": 0
+          },
+          {
+            "faces": [
+              185,
+              184
+            ],
+            "groups": [
+              2,
+              2
+            ],
+            "shared": 1,
+            "distance": 0
+          },
+          {
+            "faces": [
+              186,
+              187
+            ],
+            "groups": [
+              2,
+              2
+            ],
+            "shared": 1,
+            "distance": 0
+          },
+          {
+            "faces": [
+              131,
+              124
+            ],
+            "groups": [
+              2,
+              2
+            ],
+            "shared": 1,
+            "distance": 0
+          },
+          {
+            "faces": [
+              187,
+              180
+            ],
+            "groups": [
+              2,
+              2
+            ],
+            "shared": 1,
+            "distance": 0
+          },
+          {
+            "faces": [
+              128,
+              127
+            ],
+            "groups": [
+              2,
+              2
+            ],
+            "shared": 1,
+            "distance": 0
+          },
+          {
+            "faces": [
+              184,
+              183
+            ],
+            "groups": [
+              2,
+              2
+            ],
+            "shared": 1,
+            "distance": 0
+          },
+          {
+            "faces": [
+              124,
+              125
+            ],
+            "groups": [
+              2,
+              2
+            ],
+            "shared": 1,
+            "distance": 0
+          },
+          {
+            "faces": [
+              180,
+              181
+            ],
+            "groups": [
+              2,
+              2
+            ],
+            "shared": 1,
+            "distance": 0
+          },
+          {
+            "faces": [
+              183,
+              182
+            ],
+            "groups": [
+              2,
+              2
+            ],
+            "shared": 1,
+            "distance": 0
+          },
+          {
+            "faces": [
+              125,
+              126
+            ],
+            "groups": [
+              2,
+              2
+            ],
+            "shared": 1,
+            "distance": 0
+          },
+          {
+            "faces": [
+              127,
+              126
+            ],
+            "groups": [
+              2,
+              2
+            ],
+            "shared": 1,
+            "distance": 0
+          },
+          {
+            "faces": [
+              182,
+              181
+            ],
+            "groups": [
+              2,
+              2
+            ],
+            "shared": 1,
+            "distance": 0
+          }
+        ],
+        "sameGroupNonincident": [
+          {
+            "faces": [
+              129,
+              131
+            ],
+            "groups": [
+              2,
+              2
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              129,
+              124
+            ],
+            "groups": [
+              2,
+              2
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              129,
+              125
+            ],
+            "groups": [
+              2,
+              2
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              129,
+              127
+            ],
+            "groups": [
+              2,
+              2
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              129,
+              126
+            ],
+            "groups": [
+              2,
+              2
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              130,
+              128
+            ],
+            "groups": [
+              2,
+              2
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              130,
+              124
+            ],
+            "groups": [
+              2,
+              2
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              130,
+              125
+            ],
+            "groups": [
+              2,
+              2
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              130,
+              127
+            ],
+            "groups": [
+              2,
+              2
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              130,
+              126
+            ],
+            "groups": [
+              2,
+              2
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              185,
+              187
+            ],
+            "groups": [
+              2,
+              2
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              185,
+              180
+            ],
+            "groups": [
+              2,
+              2
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              185,
+              183
+            ],
+            "groups": [
+              2,
+              2
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              185,
+              182
+            ],
+            "groups": [
+              2,
+              2
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              185,
+              181
+            ],
+            "groups": [
+              2,
+              2
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              186,
+              184
+            ],
+            "groups": [
+              2,
+              2
+            ],
+            "shared": 0,
+            "distance": 0
+          }
+        ]
+      },
+      "gap": 0.001,
+      "certified": false,
+      "scope": "Static feature proximity; excludes physical crease thickness and does not distinguish intended glue contacts or prove absence of global collisions."
+    },
+    {
+      "id": "v01-boneco_neve",
+      "kind": "original",
+      "status": "contacts_to_review",
+      "topology": {
+        "vertices": 226,
+        "faces": 357,
+        "bad": 0,
+        "degenerate": 0,
+        "duplicates": 0,
+        "nonManifold": 0,
+        "orientation": 0,
+        "nonManifoldVertices": 0,
+        "boundaryLoops": [
+          {
+            "vertices": 32,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          }
+        ],
+        "ok": true
+      },
+      "tested": 2587,
+      "counts": {
+        "sameGroupNonincident": 0,
+        "sameGroupIncident": 0,
+        "betweenGroups": 157,
+        "unknownGroup": 0
+      },
+      "total": 157,
+      "flaggedFaces": 98,
+      "uncertain": 0,
+      "budget": false,
+      "examples": {
+        "betweenGroups": [
+          {
+            "faces": [
+              146,
+              100
+            ],
+            "groups": [
+              2,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              146,
+              101
+            ],
+            "groups": [
+              2,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              147,
+              188
+            ],
+            "groups": [
+              2,
+              3
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              147,
+              193
+            ],
+            "groups": [
+              2,
+              3
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              151,
+              188
+            ],
+            "groups": [
+              2,
+              3
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              151,
+              192
+            ],
+            "groups": [
+              2,
+              3
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              151,
+              193
+            ],
+            "groups": [
+              2,
+              3
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              100,
+              142
+            ],
+            "groups": [
+              0,
+              2
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              155,
+              192
+            ],
+            "groups": [
+              2,
+              3
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              155,
+              196
+            ],
+            "groups": [
+              2,
+              3
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              155,
+              197
+            ],
+            "groups": [
+              2,
+              3
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              142,
+              102
+            ],
+            "groups": [
+              2,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              142,
+              103
+            ],
+            "groups": [
+              2,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              142,
+              105
+            ],
+            "groups": [
+              2,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              143,
+              188
+            ],
+            "groups": [
+              2,
+              3
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              143,
+              189
+            ],
+            "groups": [
+              2,
+              3
+            ],
+            "shared": 0,
+            "distance": 0
+          }
+        ]
+      },
+      "gap": 0.001,
+      "certified": false,
+      "scope": "Static feature proximity; excludes physical crease thickness and does not distinguish intended glue contacts or prove absence of global collisions."
+    },
+    {
+      "id": "recuperado-enc003_gordo_v3",
+      "kind": "original",
+      "status": "contacts_to_review",
+      "topology": {
+        "vertices": 132,
+        "faces": 188,
+        "bad": 0,
+        "degenerate": 0,
+        "duplicates": 0,
+        "nonManifold": 0,
+        "orientation": 0,
+        "nonManifoldVertices": 0,
+        "boundaryLoops": [
+          {
+            "vertices": 30,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 10,
+            "closed": true
+          },
+          {
+            "vertices": 8,
+            "closed": true
+          },
+          {
+            "vertices": 8,
+            "closed": true
+          }
+        ],
+        "ok": true
+      },
+      "tested": 1233,
+      "counts": {
+        "sameGroupNonincident": 0,
+        "sameGroupIncident": 0,
+        "betweenGroups": 32,
+        "unknownGroup": 0
+      },
+      "total": 32,
+      "flaggedFaces": 31,
+      "uncertain": 0,
+      "budget": false,
+      "examples": {
+        "betweenGroups": [
+          {
+            "faces": [
+              78,
+              124
+            ],
+            "groups": [
+              0,
+              3
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              78,
+              126
+            ],
+            "groups": [
+              0,
+              3
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              124,
+              65
+            ],
+            "groups": [
+              3,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              124,
+              80
+            ],
+            "groups": [
+              3,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              126,
+              80
+            ],
+            "groups": [
+              3,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              125,
+              65
+            ],
+            "groups": [
+              3,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              125,
+              80
+            ],
+            "groups": [
+              3,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              80,
+              128
+            ],
+            "groups": [
+              0,
+              3
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              80,
+              129
+            ],
+            "groups": [
+              0,
+              3
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              64,
+              120
+            ],
+            "groups": [
+              0,
+              3
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              128,
+              96
+            ],
+            "groups": [
+              3,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              96,
+              130
+            ],
+            "groups": [
+              0,
+              3
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              96,
+              131
+            ],
+            "groups": [
+              0,
+              3
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              130,
+              98
+            ],
+            "groups": [
+              3,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              130,
+              99
+            ],
+            "groups": [
+              3,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              130,
+              100
+            ],
+            "groups": [
+              3,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          }
+        ]
+      },
+      "gap": 0.001,
+      "certified": false,
+      "scope": "Static feature proximity; excludes physical crease thickness and does not distinguish intended glue contacts or prove absence of global collisions."
+    },
+    {
+      "id": "recuperado-enc003_magro_v3",
+      "kind": "original",
+      "status": "contacts_to_review",
+      "topology": {
+        "vertices": 124,
+        "faces": 180,
+        "bad": 0,
+        "degenerate": 0,
+        "duplicates": 0,
+        "nonManifold": 0,
+        "orientation": 0,
+        "nonManifoldVertices": 0,
+        "boundaryLoops": [
+          {
+            "vertices": 30,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 10,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          }
+        ],
+        "ok": true
+      },
+      "tested": 1174,
+      "counts": {
+        "sameGroupNonincident": 0,
+        "sameGroupIncident": 0,
+        "betweenGroups": 16,
+        "unknownGroup": 0
+      },
+      "total": 16,
+      "flaggedFaces": 18,
+      "uncertain": 0,
+      "budget": false,
+      "examples": {
+        "betweenGroups": [
+          {
+            "faces": [
+              64,
+              120
+            ],
+            "groups": [
+              0,
+              3
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              128,
+              96
+            ],
+            "groups": [
+              3,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              96,
+              130
+            ],
+            "groups": [
+              0,
+              3
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              96,
+              131
+            ],
+            "groups": [
+              0,
+              3
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              130,
+              98
+            ],
+            "groups": [
+              3,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              130,
+              99
+            ],
+            "groups": [
+              3,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              130,
+              100
+            ],
+            "groups": [
+              3,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              130,
+              101
+            ],
+            "groups": [
+              3,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              130,
+              102
+            ],
+            "groups": [
+              3,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              120,
+              66
+            ],
+            "groups": [
+              3,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              120,
+              67
+            ],
+            "groups": [
+              3,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              120,
+              68
+            ],
+            "groups": [
+              3,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              120,
+              69
+            ],
+            "groups": [
+              3,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              120,
+              70
+            ],
+            "groups": [
+              3,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              102,
+              133
+            ],
+            "groups": [
+              0,
+              3
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              102,
+              132
+            ],
+            "groups": [
+              0,
+              3
+            ],
+            "shared": 0,
+            "distance": 0
+          }
+        ]
+      },
+      "gap": 0.001,
+      "certified": false,
+      "scope": "Static feature proximity; excludes physical crease thickness and does not distinguish intended glue contacts or prove absence of global collisions."
+    },
+    {
+      "id": "recuperado-enc003_longo_v3",
+      "kind": "original",
+      "status": "contacts_to_review",
+      "topology": {
+        "vertices": 122,
+        "faces": 178,
+        "bad": 0,
+        "degenerate": 0,
+        "duplicates": 0,
+        "nonManifold": 0,
+        "orientation": 0,
+        "nonManifoldVertices": 0,
+        "boundaryLoops": [
+          {
+            "vertices": 30,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 10,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          }
+        ],
+        "ok": true
+      },
+      "tested": 1167,
+      "counts": {
+        "sameGroupNonincident": 0,
+        "sameGroupIncident": 0,
+        "betweenGroups": 30,
+        "unknownGroup": 0
+      },
+      "total": 30,
+      "flaggedFaces": 30,
+      "uncertain": 0,
+      "budget": false,
+      "examples": {
+        "betweenGroups": [
+          {
+            "faces": [
+              78,
+              124
+            ],
+            "groups": [
+              0,
+              3
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              78,
+              126
+            ],
+            "groups": [
+              0,
+              3
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              124,
+              65
+            ],
+            "groups": [
+              3,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              124,
+              80
+            ],
+            "groups": [
+              3,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              126,
+              80
+            ],
+            "groups": [
+              3,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              80,
+              128
+            ],
+            "groups": [
+              0,
+              3
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              80,
+              129
+            ],
+            "groups": [
+              0,
+              3
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              64,
+              120
+            ],
+            "groups": [
+              0,
+              3
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              128,
+              96
+            ],
+            "groups": [
+              3,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              96,
+              130
+            ],
+            "groups": [
+              0,
+              3
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              96,
+              131
+            ],
+            "groups": [
+              0,
+              3
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              130,
+              98
+            ],
+            "groups": [
+              3,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              130,
+              99
+            ],
+            "groups": [
+              3,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              130,
+              100
+            ],
+            "groups": [
+              3,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              130,
+              101
+            ],
+            "groups": [
+              3,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              130,
+              102
+            ],
+            "groups": [
+              3,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          }
+        ]
+      },
+      "gap": 0.001,
+      "certified": false,
+      "scope": "Static feature proximity; excludes physical crease thickness and does not distinguish intended glue contacts or prove absence of global collisions."
+    },
+    {
+      "id": "recuperado-enc003_pedra_v3",
+      "kind": "original",
+      "status": "contacts_to_review",
+      "topology": {
+        "vertices": 128,
+        "faces": 184,
+        "bad": 0,
+        "degenerate": 0,
+        "duplicates": 0,
+        "nonManifold": 0,
+        "orientation": 0,
+        "nonManifoldVertices": 0,
+        "boundaryLoops": [
+          {
+            "vertices": 30,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 10,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          }
+        ],
+        "ok": true
+      },
+      "tested": 1195,
+      "counts": {
+        "sameGroupNonincident": 0,
+        "sameGroupIncident": 0,
+        "betweenGroups": 32,
+        "unknownGroup": 0
+      },
+      "total": 32,
+      "flaggedFaces": 31,
+      "uncertain": 0,
+      "budget": false,
+      "examples": {
+        "betweenGroups": [
+          {
+            "faces": [
+              78,
+              124
+            ],
+            "groups": [
+              0,
+              3
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              78,
+              126
+            ],
+            "groups": [
+              0,
+              3
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              124,
+              65
+            ],
+            "groups": [
+              3,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              124,
+              80
+            ],
+            "groups": [
+              3,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              126,
+              80
+            ],
+            "groups": [
+              3,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              125,
+              65
+            ],
+            "groups": [
+              3,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              125,
+              80
+            ],
+            "groups": [
+              3,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              80,
+              128
+            ],
+            "groups": [
+              0,
+              3
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              80,
+              129
+            ],
+            "groups": [
+              0,
+              3
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              64,
+              120
+            ],
+            "groups": [
+              0,
+              3
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              128,
+              96
+            ],
+            "groups": [
+              3,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              96,
+              130
+            ],
+            "groups": [
+              0,
+              3
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              96,
+              131
+            ],
+            "groups": [
+              0,
+              3
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              130,
+              98
+            ],
+            "groups": [
+              3,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              130,
+              99
+            ],
+            "groups": [
+              3,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              130,
+              100
+            ],
+            "groups": [
+              3,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          }
+        ]
+      },
+      "gap": 0.001,
+      "certified": false,
+      "scope": "Static feature proximity; excludes physical crease thickness and does not distinguish intended glue contacts or prove absence of global collisions."
+    },
+    {
+      "id": "recuperado-enc003_infantil_v1",
+      "kind": "original",
+      "status": "invalid_mesh",
+      "topology": {
+        "vertices": 116,
+        "faces": 112,
+        "bad": 0,
+        "degenerate": 1,
+        "duplicates": 0,
+        "nonManifold": 0,
+        "orientation": 0,
+        "nonManifoldVertices": 0,
+        "boundaryLoops": [
+          {
+            "vertices": 18,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          },
+          {
+            "vertices": 21,
+            "closed": true
+          },
+          {
+            "vertices": 21,
+            "closed": true
+          },
+          {
+            "vertices": 12,
+            "closed": true
+          },
+          {
+            "vertices": 8,
+            "closed": true
+          },
+          {
+            "vertices": 8,
+            "closed": true
+          },
+          {
+            "vertices": 10,
+            "closed": true
+          },
+          {
+            "vertices": 10,
+            "closed": true
+          }
+        ],
+        "ok": false
+      },
+      "certified": false
+    },
+    {
+      "id": "recuperado-porco_lowpoly_anterior",
+      "kind": "original",
+      "status": "contacts_to_review",
+      "topology": {
+        "vertices": 102,
+        "faces": 148,
+        "bad": 0,
+        "degenerate": 0,
+        "duplicates": 0,
+        "nonManifold": 0,
+        "orientation": 0,
+        "nonManifoldVertices": 0,
+        "boundaryLoops": [
+          {
+            "vertices": 32,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          }
+        ],
+        "ok": true
+      },
+      "tested": 881,
+      "counts": {
+        "sameGroupNonincident": 0,
+        "sameGroupIncident": 0,
+        "betweenGroups": 17,
+        "unknownGroup": 0
+      },
+      "total": 17,
+      "flaggedFaces": 15,
+      "uncertain": 0,
+      "budget": false,
+      "examples": {
+        "betweenGroups": [
+          {
+            "faces": [
+              100,
+              142
+            ],
+            "groups": [
+              0,
+              2
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              100,
+              144
+            ],
+            "groups": [
+              0,
+              2
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              101,
+              142
+            ],
+            "groups": [
+              0,
+              2
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              142,
+              102
+            ],
+            "groups": [
+              2,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              142,
+              103
+            ],
+            "groups": [
+              2,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              142,
+              105
+            ],
+            "groups": [
+              2,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              143,
+              103
+            ],
+            "groups": [
+              2,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              143,
+              105
+            ],
+            "groups": [
+              2,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              144,
+              102
+            ],
+            "groups": [
+              2,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              113,
+              145
+            ],
+            "groups": [
+              0,
+              3
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              113,
+              147
+            ],
+            "groups": [
+              0,
+              3
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              145,
+              115
+            ],
+            "groups": [
+              3,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              145,
+              117
+            ],
+            "groups": [
+              3,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              147,
+              114
+            ],
+            "groups": [
+              3,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              147,
+              115
+            ],
+            "groups": [
+              3,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              115,
+              146
+            ],
+            "groups": [
+              0,
+              3
+            ],
+            "shared": 0,
+            "distance": 0
+          }
+        ]
+      },
+      "gap": 0.001,
+      "certified": false,
+      "scope": "Static feature proximity; excludes physical crease thickness and does not distinguish intended glue contacts or prove absence of global collisions."
+    },
+    {
+      "id": "v01-caveira",
+      "kind": "candidate",
+      "status": "contacts_to_review",
+      "topology": {
+        "vertices": 86,
+        "faces": 124,
+        "bad": 0,
+        "degenerate": 0,
+        "duplicates": 0,
+        "nonManifold": 0,
+        "orientation": 0,
+        "nonManifoldVertices": 0,
+        "boundaryLoops": [
+          {
+            "vertices": 32,
+            "closed": true
+          },
+          {
+            "vertices": 16,
+            "closed": true
+          }
+        ],
+        "ok": true
+      },
+      "tested": 707,
+      "counts": {
+        "sameGroupNonincident": 5,
+        "sameGroupIncident": 0,
+        "betweenGroups": 0,
+        "unknownGroup": 0
+      },
+      "total": 5,
+      "flaggedFaces": 5,
+      "uncertain": 0,
+      "budget": false,
+      "examples": {
+        "sameGroupNonincident": [
+          {
+            "faces": [
+              51,
+              65
+            ],
+            "groups": [
+              0,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              51,
+              64
+            ],
+            "groups": [
+              0,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              50,
+              65
+            ],
+            "groups": [
+              0,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              50,
+              64
+            ],
+            "groups": [
+              0,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              64,
+              53
+            ],
+            "groups": [
+              0,
+              0
+            ],
+            "shared": 0,
+            "distance": 0
+          }
+        ]
+      },
+      "gap": 0.001,
+      "certified": false,
+      "scope": "Static feature proximity; excludes physical crease thickness and does not distinguish intended glue contacts or prove absence of global collisions."
+    },
+    {
+      "id": "recuperado-enc003_infantil_v1",
+      "kind": "candidate",
+      "status": "contacts_to_review",
+      "topology": {
+        "vertices": 116,
+        "faces": 112,
+        "bad": 0,
+        "degenerate": 0,
+        "duplicates": 0,
+        "nonManifold": 0,
+        "orientation": 0,
+        "nonManifoldVertices": 0,
+        "boundaryLoops": [
+          {
+            "vertices": 18,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          },
+          {
+            "vertices": 21,
+            "closed": true
+          },
+          {
+            "vertices": 21,
+            "closed": true
+          },
+          {
+            "vertices": 12,
+            "closed": true
+          },
+          {
+            "vertices": 8,
+            "closed": true
+          },
+          {
+            "vertices": 8,
+            "closed": true
+          },
+          {
+            "vertices": 10,
+            "closed": true
+          },
+          {
+            "vertices": 10,
+            "closed": true
+          }
+        ],
+        "ok": true
+      },
+      "tested": 666,
+      "counts": {
+        "sameGroupNonincident": 0,
+        "sameGroupIncident": 0,
+        "betweenGroups": 88,
+        "unknownGroup": 0
+      },
+      "total": 88,
+      "flaggedFaces": 34,
+      "uncertain": 0,
+      "budget": false,
+      "examples": {
+        "betweenGroups": [
+          {
+            "faces": [
+              99,
+              68
+            ],
+            "groups": [
+              4,
+              3
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              99,
+              91
+            ],
+            "groups": [
+              4,
+              3
+            ],
+            "shared": 0,
+            "distance": 1.1102230246251565e-16
+          },
+          {
+            "faces": [
+              102,
+              67
+            ],
+            "groups": [
+              4,
+              3
+            ],
+            "shared": 0,
+            "distance": 3.1401849173675503e-16
+          },
+          {
+            "faces": [
+              102,
+              68
+            ],
+            "groups": [
+              4,
+              3
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              102,
+              76
+            ],
+            "groups": [
+              4,
+              3
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              102,
+              83
+            ],
+            "groups": [
+              4,
+              3
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              102,
+              85
+            ],
+            "groups": [
+              4,
+              3
+            ],
+            "shared": 0,
+            "distance": 3.1401849173675503e-16
+          },
+          {
+            "faces": [
+              102,
+              87
+            ],
+            "groups": [
+              4,
+              3
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              102,
+              89
+            ],
+            "groups": [
+              4,
+              3
+            ],
+            "shared": 0,
+            "distance": 3.1401849173675503e-16
+          },
+          {
+            "faces": [
+              102,
+              91
+            ],
+            "groups": [
+              4,
+              3
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              67,
+              103
+            ],
+            "groups": [
+              3,
+              4
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              67,
+              97
+            ],
+            "groups": [
+              3,
+              4
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              67,
+              101
+            ],
+            "groups": [
+              3,
+              4
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              76,
+              103
+            ],
+            "groups": [
+              3,
+              4
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              76,
+              97
+            ],
+            "groups": [
+              3,
+              4
+            ],
+            "shared": 0,
+            "distance": 0
+          },
+          {
+            "faces": [
+              76,
+              101
+            ],
+            "groups": [
+              3,
+              4
+            ],
+            "shared": 0,
+            "distance": 4.440892098500626e-16
+          }
+        ]
+      },
+      "gap": 0.001,
+      "certified": false,
+      "scope": "Static feature proximity; excludes physical crease thickness and does not distinguish intended glue contacts or prove absence of global collisions."
+    }
+  ]
+}
