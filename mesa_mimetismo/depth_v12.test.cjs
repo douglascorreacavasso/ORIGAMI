@@ -1,0 +1,6 @@
+"use strict";
+const assert=require("node:assert/strict"),S=require("./depth_v12.js"),V11=require("./depth_v11.js"),V10=require("./solid_v10.js"),V9=require("./solid_v9.js"),V8=require("./solid_v8.js"),R=require("./repair_v7.js"),E={clear:require("./clear_v6.js"),geo:require("./geo_v3.js"),adj:require("./adj_v5.js"),top:require("./audit_v2.js")};
+let checks=0;const ck=v=>{assert.ok(v);checks++};
+for(let i=0;i<40;i++){let w=.5+i*.012,h=5*w,V=[[-w,-w,0],[w,-w,0],[w,w,0],[-w,w,0],[0,0,h]],F=[[0,1,4],[1,2,4],[2,3,4],[3,0,4]],z=V.map(p=>p[2]),build=q=>({vertices:V.map((p,i)=>[p[0],p[1],q[i]]),triangles:F});for(let maxMove of [.001,.5,2]){let o={thickness:.3,maxMove,maxTrials:60},a=V11.search(z,build,E,R,V8,V9,V10,{...o,maxTrials:30}),b=S.search(z,build,E,R,V8,V9,V10,V11,o);ck(b.after<=a.after);ck(a.status!=="solid_candidate"||b.status==="solid_candidate");ck(!b.depths||b.depths.every((v,j)=>Math.abs(v-z[j])<=maxMove+1e-9));ck(b.afterRows.every(p=>b.beforeRows.some(q=>q.vertex===p.vertex)));ck(z[4]===h&&z.slice(0,4).every(v=>v===0));ck(b.extraTrials<=60)}
+let q=S.search(z,build,E,R,V8,V9,V10,V11,{thickness:.3,editable:[]});ck(q.depths===null&&q.status==="no_improvement");}
+console.log(JSON.stringify({checks,failures:0}));
