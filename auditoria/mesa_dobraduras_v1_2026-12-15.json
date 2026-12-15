@@ -1,0 +1,170 @@
+{
+  "scope": "Trechos reais de js/oficina.js executados com DOM simulado e js/dobra_motor.js real em JavaScript. Sem renderização, CIS, MRC, HIP, OTA ou VOTRA executados; sem treinamento neural.",
+  "source_sha": "c60f01df33aeec2c6fbf53acc76c9d2157c6df8c",
+  "motor_sha": "56a45afac3ddef37ab678c7d1839ec50e18f3953",
+  "before": {
+    "total": 1540,
+    "fail": 1028,
+    "by": {
+      "linha_externa_preserva": {
+        "pass": 0,
+        "fail": 512
+      },
+      "pontos_iguais_preservam": {
+        "pass": 0,
+        "fail": 512
+      },
+      "vinco_valido": {
+        "pass": 512,
+        "fail": 0
+      },
+      "historico_posterior_preservado": {
+        "pass": 0,
+        "fail": 1
+      },
+      "quadro_parcial_preservado": {
+        "pass": 0,
+        "fail": 1
+      },
+      "nan_preservado": {
+        "pass": 0,
+        "fail": 1
+      },
+      "falha_motor_preserva": {
+        "pass": 0,
+        "fail": 1
+      }
+    }
+  },
+  "after": {
+    "total": 1540,
+    "fail": 0,
+    "by": {
+      "linha_externa_preserva": {
+        "pass": 512,
+        "fail": 0
+      },
+      "pontos_iguais_preservam": {
+        "pass": 512,
+        "fail": 0
+      },
+      "vinco_valido": {
+        "pass": 512,
+        "fail": 0
+      },
+      "historico_posterior_preservado": {
+        "pass": 1,
+        "fail": 0
+      },
+      "quadro_parcial_preservado": {
+        "pass": 1,
+        "fail": 0
+      },
+      "nan_preservado": {
+        "pass": 1,
+        "fail": 0
+      },
+      "falha_motor_preserva": {
+        "pass": 1,
+        "fail": 0
+      }
+    }
+  },
+  "update_commit": "e757b7356c2c1574d005d0e0a61b89526aca4f44",
+  "test_commit": "b8488b4f2958c2abedafc476f04ffb2dc3aa266f",
+  "embedded_in_memory": {
+    "before": {
+      "total": 1540,
+      "fail": 1028,
+      "by": {
+        "linha_externa_preserva": {
+          "pass": 0,
+          "fail": 512
+        },
+        "pontos_iguais_preservam": {
+          "pass": 0,
+          "fail": 512
+        },
+        "vinco_valido": {
+          "pass": 512,
+          "fail": 0
+        },
+        "historico_posterior_preservado": {
+          "pass": 0,
+          "fail": 1
+        },
+        "quadro_parcial_preservado": {
+          "pass": 0,
+          "fail": 1
+        },
+        "nan_preservado": {
+          "pass": 0,
+          "fail": 1
+        },
+        "falha_motor_preserva": {
+          "pass": 0,
+          "fail": 1
+        }
+      }
+    },
+    "after": {
+      "total": 1540,
+      "fail": 0,
+      "by": {
+        "linha_externa_preserva": {
+          "pass": 512,
+          "fail": 0
+        },
+        "pontos_iguais_preservam": {
+          "pass": 512,
+          "fail": 0
+        },
+        "vinco_valido": {
+          "pass": 512,
+          "fail": 0
+        },
+        "historico_posterior_preservado": {
+          "pass": 1,
+          "fail": 0
+        },
+        "quadro_parcial_preservado": {
+          "pass": 1,
+          "fail": 0
+        },
+        "nan_preservado": {
+          "pass": 1,
+          "fail": 0
+        },
+        "falha_motor_preserva": {
+          "pass": 1,
+          "fail": 0
+        }
+      }
+    },
+    "verified_same_counts": true,
+    "original_index_sha": "eed121195a7df39e540f13d9133e1607767a087f",
+    "source_and_embedded_motor_differ": true,
+    "persisted": false,
+    "blocker": "update_file de index.html (8,65 milhões de caracteres) falhou com erro h2; SHA remoto permaneceu igual"
+  },
+  "synchronizer": {
+    "path": "scripts/sincronizar_mesa_dobraduras_v1.cjs",
+    "tests": [
+      "aplicação no HTML real",
+      "idempotência",
+      "rejeição de conflito"
+    ],
+    "passed": 3
+  },
+  "prior_audit": {
+    "steps": 387,
+    "frames": 1935,
+    "flaggedFrames": 33,
+    "unknownContact": 5,
+    "errors": 0
+  },
+  "training": {
+    "status": "not_run",
+    "data": "Resultados de regressão disponíveis como experiências candidatas; não enviados a motores auxiliares não executados."
+  }
+}
