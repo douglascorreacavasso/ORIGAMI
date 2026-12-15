@@ -1,0 +1,40 @@
+{
+  "execution": "V8, módulos integrais recuperados do GitHub e candidato",
+  "checked": 2503,
+  "failed": 0,
+  "groups": {
+    "direct_tunnel_rejected": {
+      "passed": 500,
+      "failed": 0
+    },
+    "adaptive_full_time": {
+      "passed": 500,
+      "failed": 0
+    },
+    "clearance": {
+      "passed": 500,
+      "failed": 0
+    },
+    "input_unchanged": {
+      "passed": 500,
+      "failed": 0
+    },
+    "budget_rollback": {
+      "passed": 500,
+      "failed": 0
+    },
+    "partial_rollback": {
+      "passed": 1,
+      "failed": 0
+    },
+    "initial_invalid_no_retry": {
+      "passed": 1,
+      "failed": 0
+    },
+    "direct_accepted": {
+      "passed": 1,
+      "failed": 0
+    }
+  },
+  "scope": "500 colisões sintéticas e três verificações adicionais; avanço rígido, não solver de casca"
+}
