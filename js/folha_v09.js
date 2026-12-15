@@ -24,6 +24,26 @@ function hinge(S,P,spec){if(!S.report.ok||!base.metric(S,P).ok)throw Error('inva
 return {at:t=>P.map((p,v)=>moving.has(v)?rodrigues(p,o,e,angle*t):p.slice()),speeds:P.map((p,v)=>moving.has(v)?Math.abs(angle)*radius(p):0)};}
 function fold(S,P,spec,opts={}){let attempts=[];const initial=staticContact(S,P,{...opts,stopFirst:true});if(!initial.ok)return {accepted:false,reason:'initial_contact',P,initial,attempts};for(let k=0;k<=(opts.retries??10);k++){let alpha=2**(-k),h=hinge(S,P,{...spec,angle:spec.angle*alpha}),Q=h.at(1),m=base.metric(S,Q,opts.tolerance??1e-5),c=auditPath(S,h.at,h.speeds,{...opts,stopFirst:true});attempts.push({alpha,metric:m,contact:c});if(m.ok&&c.ok)return {accepted:true,alpha,P:Q,angle:spec.angle*alpha,attempts};}return {accepted:false,reason:'no_safe_angular_step',P,attempts};}
 // Local contact law for a supplied contact impulse (not a mesh-wide pressure/friction solver).
-function frictionImpulse(normalImpulse,tangentTrial,mu){if(!Number.isFinite(normalImpulse)||normalImpulse<0||!Number.isFinite(mu)||mu<0||!valid(tangentTrial))throw Error('invalid contact impulse');const cap=mu*normalImpulse,n=norm(tangentTrial);return {mode:n<=cap?'stick':'slide',impulse:n>cap&&n>0?mul(tangentTrial,cap/n):tangentTrial.slice(),limit:cap};}
-const api={featureDistance,auditPath,staticContact,hinge,fold,frictionImpulse};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.folhaV09=api;
+function frictionImpulse(normalImpulse,tangentTrial,mu){
+ if(!Number.isFinite(normalImpulse)||normalImpulse<0||!Number.isFinite(mu)||mu<0||!valid(tangentTrial))throw Error('invalid contact impulse');
+ const cap=mu*normalImpulse,n=norm(tangentTrial);
+ if(!Number.isFinite(cap)||!Number.isFinite(n))throw Error('contact impulse overflow');
+ return {mode:n<=cap?'stick':'slide',impulse:n>cap&&n>0?mul(tangentTrial,cap/n):tangentTrial.slice(),limit:cap};
+}
+// Local isotropic Coulomb contact with supplied normal impulse and scalar effective mass.
+// Normal velocity is left intact; this is not a mesh-wide constraint/contact solver.
+function contactFriction({normal,relativeVelocity,effectiveMass,normalImpulse,muStatic,muKinetic}){
+ if(!valid(normal)||!valid(relativeVelocity)||![effectiveMass,normalImpulse,muStatic,muKinetic].every(Number.isFinite)||effectiveMass<=0||normalImpulse<0||muKinetic<0||muStatic<muKinetic)throw Error('invalid friction parameters');
+ const n=norm(normal);if(!Number.isFinite(n)||n<1e-12)throw Error('invalid normal');
+ const unit=normal.map(x=>x/n),vn=dot(relativeVelocity,unit),vt=sub(relativeVelocity,mul(unit,vn)),speed=norm(vt);
+ const demand=effectiveMass*speed,staticLimit=muStatic*normalImpulse,kineticLimit=muKinetic*normalImpulse;
+ if(![vn,speed,demand,staticLimit,kineticLimit].every(Number.isFinite))throw Error('friction overflow');
+ const stick=demand<=staticLimit,mag=stick?demand:Math.min(demand,kineticLimit);
+ const impulse=speed>0?vt.map(x=>-(x/speed)*mag):[0,0,0],remaining=stick?0:Math.max(0,speed-mag/effectiveMass);
+ const tangentialVelocityAfter=speed>0?vt.map(x=>(x/speed)*remaining):[0,0,0];
+ const dissipatedEnergy_J=.5*mag*(speed+remaining);
+ if(!Number.isFinite(dissipatedEnergy_J)||!valid(impulse)||!valid(tangentialVelocityAfter))throw Error('friction result overflow');
+ return {mode:stick?'stick':'slide',impulse,tangentialVelocityAfter,dissipatedEnergy_J,normalVelocity:vn,staticLimit,kineticLimit,scope:'local scalar effective mass, supplied normal impulse; no contact solver'};
+}
+const api={featureDistance,auditPath,staticContact,hinge,fold,frictionImpulse,contactFriction};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.folhaV09=api;
 })(typeof window!=='undefined'?window:this);
