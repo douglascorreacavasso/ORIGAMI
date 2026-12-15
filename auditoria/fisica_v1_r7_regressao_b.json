@@ -1,0 +1,229 @@
+{
+  "date": "2026-12-15",
+  "execution": "V8, módulos e funções run recuperados da branch",
+  "total": 37924,
+  "failed": 0,
+  "metrics": {
+    "flambagem": {
+      "checked": 7504,
+      "failed": 0,
+      "groups": {
+        "euler_reference": {
+          "passed": 1500,
+          "failed": 0
+        },
+        "end_conditions": {
+          "passed": 1500,
+          "failed": 0
+        },
+        "thickness_scaling": {
+          "passed": 1500,
+          "failed": 0
+        },
+        "plate_mode_bruteforce": {
+          "passed": 1500,
+          "failed": 0
+        },
+        "screen": {
+          "passed": 1500,
+          "failed": 0
+        },
+        "square_isotropic": {
+          "passed": 1,
+          "failed": 0
+        },
+        "invalid": {
+          "passed": 3,
+          "failed": 0
+        }
+      }
+    },
+    "fadiga": {
+      "checked": 6008,
+      "failed": 0,
+      "groups": {
+        "loglog": {
+          "passed": 2000,
+          "failed": 0
+        },
+        "damage_additive": {
+          "passed": 2000,
+          "failed": 0
+        },
+        "history_fraction": {
+          "passed": 2000,
+          "failed": 0
+        },
+        "no_extrapolation": {
+          "passed": 1,
+          "failed": 0
+        },
+        "limit": {
+          "passed": 1,
+          "failed": 0
+        },
+        "unknown": {
+          "passed": 1,
+          "failed": 0
+        },
+        "budget_rollback": {
+          "passed": 1,
+          "failed": 0
+        },
+        "budget_accept": {
+          "passed": 1,
+          "failed": 0
+        },
+        "invalid": {
+          "passed": 3,
+          "failed": 0
+        }
+      }
+    },
+    "contato": {
+      "checked": 6004,
+      "failed": 0,
+      "groups": {
+        "normal": {
+          "passed": 1500,
+          "failed": 0
+        },
+        "friction": {
+          "passed": 1500,
+          "failed": 0
+        },
+        "momentum": {
+          "passed": 1500,
+          "failed": 0
+        },
+        "energy_pressure": {
+          "passed": 1500,
+          "failed": 0
+        },
+        "coupled_stack": {
+          "passed": 1,
+          "failed": 0
+        },
+        "rollback": {
+          "passed": 1,
+          "failed": 0
+        },
+        "distributed": {
+          "passed": 1,
+          "failed": 0
+        },
+        "no_attraction": {
+          "passed": 1,
+          "failed": 0
+        }
+      }
+    },
+    "calibracao": {
+      "checked": 4003,
+      "failed": 0,
+      "groups": {
+        "bilinear": {
+          "passed": 2000,
+          "failed": 0
+        },
+        "loading_curve": {
+          "passed": 2000,
+          "failed": 0
+        },
+        "outside_environment": {
+          "passed": 1,
+          "failed": 0
+        },
+        "outside_pressure": {
+          "passed": 1,
+          "failed": 0
+        },
+        "incomplete_grid": {
+          "passed": 1,
+          "failed": 0
+        }
+      }
+    },
+    "ruptura": {
+      "checked": 3603,
+      "failed": 0,
+      "groups": {
+        "topology": {
+          "passed": 600,
+          "failed": 0
+        },
+        "mass_area": {
+          "passed": 600,
+          "failed": 0
+        },
+        "face_partition": {
+          "passed": 600,
+          "failed": 0
+        },
+        "energy": {
+          "passed": 600,
+          "failed": 0
+        },
+        "rollback": {
+          "passed": 600,
+          "failed": 0
+        },
+        "seam_duplicate": {
+          "passed": 600,
+          "failed": 0
+        },
+        "diagonal": {
+          "passed": 1,
+          "failed": 0
+        },
+        "boundary_edge_rejected": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat_rejected": {
+          "passed": 1,
+          "failed": 0
+        }
+      }
+    },
+    "esmagamento": {
+      "checked": 10802,
+      "failed": 0,
+      "groups": {
+        "elastic": {
+          "passed": 1800,
+          "failed": 0
+        },
+        "plastic": {
+          "passed": 1800,
+          "failed": 0
+        },
+        "unloading": {
+          "passed": 1800,
+          "failed": 0
+        },
+        "reload": {
+          "passed": 1800,
+          "failed": 0
+        },
+        "dissipation": {
+          "passed": 1800,
+          "failed": 0
+        },
+        "rollback": {
+          "passed": 1800,
+          "failed": 0
+        },
+        "negative": {
+          "passed": 1,
+          "failed": 0
+        },
+        "nonfinite": {
+          "passed": 1,
+          "failed": 0
+        }
+      }
+    }
+  },
+  "scope": "seis baterias R4–R6"
+}
