@@ -1,0 +1,584 @@
+{
+  "date": "2026-12-15",
+  "beforeBlob": "9bf2a1ffe3dc54a4b387f09fd5c63acedf38102e",
+  "afterBlob": "c7dd50cf41a733651a4ce42cfb4ceb17e595e42b",
+  "historicalBlob": "ab7046f617d41aa56bc60b2bccd91a12b855108b",
+  "before": {
+    "invalid": 16,
+    "accepted": [
+      "pentagram",
+      "heptagram",
+      "NaN coordinate",
+      "infinite coordinate",
+      "null coordinate",
+      "sparse coordinate",
+      "quad passed to triangle audit"
+    ],
+    "valid": 513,
+    "history": [
+      {
+        "id": "v01-gato",
+        "ok": false,
+        "issues": [
+          "componentes separados: declarar costuras de montagem antes de importar"
+        ],
+        "nonManifoldVertices": null
+      },
+      {
+        "id": "v01-raposa",
+        "ok": false,
+        "issues": [
+          "componentes separados: declarar costuras de montagem antes de importar"
+        ],
+        "nonManifoldVertices": null
+      },
+      {
+        "id": "v01-lobo",
+        "ok": false,
+        "issues": [
+          "componentes separados: declarar costuras de montagem antes de importar"
+        ],
+        "nonManifoldVertices": null
+      },
+      {
+        "id": "v01-anubis",
+        "ok": false,
+        "issues": [
+          "componentes separados: declarar costuras de montagem antes de importar"
+        ],
+        "nonManifoldVertices": null
+      },
+      {
+        "id": "v01-vasto_lorde",
+        "ok": false,
+        "issues": [
+          "componentes separados: declarar costuras de montagem antes de importar"
+        ],
+        "nonManifoldVertices": null
+      },
+      {
+        "id": "v01-oni",
+        "ok": false,
+        "issues": [
+          "componentes separados: declarar costuras de montagem antes de importar"
+        ],
+        "nonManifoldVertices": null
+      },
+      {
+        "id": "v01-leao",
+        "ok": false,
+        "issues": [
+          "componentes separados: declarar costuras de montagem antes de importar"
+        ],
+        "nonManifoldVertices": null
+      },
+      {
+        "id": "v01-medico_peste",
+        "ok": false,
+        "issues": [
+          "componentes separados: declarar costuras de montagem antes de importar"
+        ],
+        "nonManifoldVertices": null
+      },
+      {
+        "id": "v01-abobora",
+        "ok": false,
+        "issues": [
+          "componentes separados: declarar costuras de montagem antes de importar"
+        ],
+        "nonManifoldVertices": null
+      },
+      {
+        "id": "v01-batman",
+        "ok": false,
+        "issues": [
+          "componentes separados: declarar costuras de montagem antes de importar"
+        ],
+        "nonManifoldVertices": null
+      },
+      {
+        "id": "v01-homem_ferro",
+        "ok": true,
+        "issues": [],
+        "nonManifoldVertices": null
+      },
+      {
+        "id": "v01-capacete_mercenario",
+        "ok": true,
+        "issues": [],
+        "nonManifoldVertices": null
+      },
+      {
+        "id": "v01-caveira",
+        "ok": false,
+        "issues": [
+          "superfície inválida ou orientação inconsistente"
+        ],
+        "nonManifoldVertices": null
+      },
+      {
+        "id": "v01-coelho",
+        "ok": false,
+        "issues": [
+          "componentes separados: declarar costuras de montagem antes de importar"
+        ],
+        "nonManifoldVertices": null
+      },
+      {
+        "id": "v01-porco",
+        "ok": false,
+        "issues": [
+          "componentes separados: declarar costuras de montagem antes de importar"
+        ],
+        "nonManifoldVertices": null
+      },
+      {
+        "id": "v01-morcego",
+        "ok": true,
+        "issues": [],
+        "nonManifoldVertices": null
+      },
+      {
+        "id": "v01-borboleta",
+        "ok": true,
+        "issues": [],
+        "nonManifoldVertices": null
+      },
+      {
+        "id": "v01-dragao",
+        "ok": false,
+        "issues": [
+          "componentes separados: declarar costuras de montagem antes de importar"
+        ],
+        "nonManifoldVertices": null
+      },
+      {
+        "id": "v01-bufalo",
+        "ok": false,
+        "issues": [
+          "componentes separados: declarar costuras de montagem antes de importar"
+        ],
+        "nonManifoldVertices": null
+      },
+      {
+        "id": "v01-cervo",
+        "ok": false,
+        "issues": [
+          "componentes separados: declarar costuras de montagem antes de importar"
+        ],
+        "nonManifoldVertices": null
+      },
+      {
+        "id": "v01-urso",
+        "ok": false,
+        "issues": [
+          "componentes separados: declarar costuras de montagem antes de importar"
+        ],
+        "nonManifoldVertices": null
+      },
+      {
+        "id": "v01-panda",
+        "ok": false,
+        "issues": [
+          "componentes separados: declarar costuras de montagem antes de importar"
+        ],
+        "nonManifoldVertices": null
+      },
+      {
+        "id": "v01-coruja",
+        "ok": false,
+        "issues": [
+          "componentes separados: declarar costuras de montagem antes de importar"
+        ],
+        "nonManifoldVertices": null
+      },
+      {
+        "id": "v01-unicornio",
+        "ok": false,
+        "issues": [
+          "componentes separados: declarar costuras de montagem antes de importar"
+        ],
+        "nonManifoldVertices": null
+      },
+      {
+        "id": "v01-tigre",
+        "ok": false,
+        "issues": [
+          "componentes separados: declarar costuras de montagem antes de importar"
+        ],
+        "nonManifoldVertices": null
+      },
+      {
+        "id": "v01-cavaleiro",
+        "ok": true,
+        "issues": [],
+        "nonManifoldVertices": null
+      },
+      {
+        "id": "v01-colombina",
+        "ok": true,
+        "issues": [],
+        "nonManifoldVertices": null
+      },
+      {
+        "id": "v01-papai_noel",
+        "ok": false,
+        "issues": [
+          "componentes separados: declarar costuras de montagem antes de importar"
+        ],
+        "nonManifoldVertices": null
+      },
+      {
+        "id": "v01-rena_natal",
+        "ok": false,
+        "issues": [
+          "componentes separados: declarar costuras de montagem antes de importar"
+        ],
+        "nonManifoldVertices": null
+      },
+      {
+        "id": "v01-boneco_neve",
+        "ok": false,
+        "issues": [
+          "componentes separados: declarar costuras de montagem antes de importar"
+        ],
+        "nonManifoldVertices": null
+      },
+      {
+        "id": "recuperado-enc003_gordo_v3",
+        "ok": false,
+        "issues": [
+          "componentes separados: declarar costuras de montagem antes de importar"
+        ],
+        "nonManifoldVertices": null
+      },
+      {
+        "id": "recuperado-enc003_magro_v3",
+        "ok": false,
+        "issues": [
+          "componentes separados: declarar costuras de montagem antes de importar"
+        ],
+        "nonManifoldVertices": null
+      },
+      {
+        "id": "recuperado-enc003_longo_v3",
+        "ok": false,
+        "issues": [
+          "componentes separados: declarar costuras de montagem antes de importar"
+        ],
+        "nonManifoldVertices": null
+      },
+      {
+        "id": "recuperado-enc003_pedra_v3",
+        "ok": false,
+        "issues": [
+          "componentes separados: declarar costuras de montagem antes de importar"
+        ],
+        "nonManifoldVertices": null
+      },
+      {
+        "id": "recuperado-enc003_infantil_v1",
+        "ok": false,
+        "issues": [
+          "superfície inválida ou orientação inconsistente",
+          "componentes separados: declarar costuras de montagem antes de importar"
+        ],
+        "nonManifoldVertices": null
+      },
+      {
+        "id": "recuperado-porco_lowpoly_anterior",
+        "ok": false,
+        "issues": [
+          "componentes separados: declarar costuras de montagem antes de importar"
+        ],
+        "nonManifoldVertices": null
+      }
+    ]
+  },
+  "after": {
+    "invalid": 16,
+    "accepted": [],
+    "valid": 513,
+    "history": [
+      {
+        "id": "v01-gato",
+        "ok": false,
+        "issues": [
+          "componentes separados: declarar costuras de montagem antes de importar"
+        ],
+        "nonManifoldVertices": 0
+      },
+      {
+        "id": "v01-raposa",
+        "ok": false,
+        "issues": [
+          "componentes separados: declarar costuras de montagem antes de importar"
+        ],
+        "nonManifoldVertices": 0
+      },
+      {
+        "id": "v01-lobo",
+        "ok": false,
+        "issues": [
+          "componentes separados: declarar costuras de montagem antes de importar"
+        ],
+        "nonManifoldVertices": 0
+      },
+      {
+        "id": "v01-anubis",
+        "ok": false,
+        "issues": [
+          "componentes separados: declarar costuras de montagem antes de importar"
+        ],
+        "nonManifoldVertices": 0
+      },
+      {
+        "id": "v01-vasto_lorde",
+        "ok": false,
+        "issues": [
+          "componentes separados: declarar costuras de montagem antes de importar"
+        ],
+        "nonManifoldVertices": 0
+      },
+      {
+        "id": "v01-oni",
+        "ok": false,
+        "issues": [
+          "componentes separados: declarar costuras de montagem antes de importar"
+        ],
+        "nonManifoldVertices": 0
+      },
+      {
+        "id": "v01-leao",
+        "ok": false,
+        "issues": [
+          "componentes separados: declarar costuras de montagem antes de importar"
+        ],
+        "nonManifoldVertices": 0
+      },
+      {
+        "id": "v01-medico_peste",
+        "ok": false,
+        "issues": [
+          "componentes separados: declarar costuras de montagem antes de importar"
+        ],
+        "nonManifoldVertices": 0
+      },
+      {
+        "id": "v01-abobora",
+        "ok": false,
+        "issues": [
+          "componentes separados: declarar costuras de montagem antes de importar"
+        ],
+        "nonManifoldVertices": 0
+      },
+      {
+        "id": "v01-batman",
+        "ok": false,
+        "issues": [
+          "componentes separados: declarar costuras de montagem antes de importar"
+        ],
+        "nonManifoldVertices": 0
+      },
+      {
+        "id": "v01-homem_ferro",
+        "ok": true,
+        "issues": [],
+        "nonManifoldVertices": 0
+      },
+      {
+        "id": "v01-capacete_mercenario",
+        "ok": true,
+        "issues": [],
+        "nonManifoldVertices": 0
+      },
+      {
+        "id": "v01-caveira",
+        "ok": false,
+        "issues": [
+          "vértice com leques desconectados",
+          "superfície inválida ou orientação inconsistente"
+        ],
+        "nonManifoldVertices": 2
+      },
+      {
+        "id": "v01-coelho",
+        "ok": false,
+        "issues": [
+          "componentes separados: declarar costuras de montagem antes de importar"
+        ],
+        "nonManifoldVertices": 0
+      },
+      {
+        "id": "v01-porco",
+        "ok": false,
+        "issues": [
+          "componentes separados: declarar costuras de montagem antes de importar"
+        ],
+        "nonManifoldVertices": 0
+      },
+      {
+        "id": "v01-morcego",
+        "ok": true,
+        "issues": [],
+        "nonManifoldVertices": 0
+      },
+      {
+        "id": "v01-borboleta",
+        "ok": true,
+        "issues": [],
+        "nonManifoldVertices": 0
+      },
+      {
+        "id": "v01-dragao",
+        "ok": false,
+        "issues": [
+          "componentes separados: declarar costuras de montagem antes de importar"
+        ],
+        "nonManifoldVertices": 0
+      },
+      {
+        "id": "v01-bufalo",
+        "ok": false,
+        "issues": [
+          "componentes separados: declarar costuras de montagem antes de importar"
+        ],
+        "nonManifoldVertices": 0
+      },
+      {
+        "id": "v01-cervo",
+        "ok": false,
+        "issues": [
+          "componentes separados: declarar costuras de montagem antes de importar"
+        ],
+        "nonManifoldVertices": 0
+      },
+      {
+        "id": "v01-urso",
+        "ok": false,
+        "issues": [
+          "componentes separados: declarar costuras de montagem antes de importar"
+        ],
+        "nonManifoldVertices": 0
+      },
+      {
+        "id": "v01-panda",
+        "ok": false,
+        "issues": [
+          "componentes separados: declarar costuras de montagem antes de importar"
+        ],
+        "nonManifoldVertices": 0
+      },
+      {
+        "id": "v01-coruja",
+        "ok": false,
+        "issues": [
+          "componentes separados: declarar costuras de montagem antes de importar"
+        ],
+        "nonManifoldVertices": 0
+      },
+      {
+        "id": "v01-unicornio",
+        "ok": false,
+        "issues": [
+          "componentes separados: declarar costuras de montagem antes de importar"
+        ],
+        "nonManifoldVertices": 0
+      },
+      {
+        "id": "v01-tigre",
+        "ok": false,
+        "issues": [
+          "componentes separados: declarar costuras de montagem antes de importar"
+        ],
+        "nonManifoldVertices": 0
+      },
+      {
+        "id": "v01-cavaleiro",
+        "ok": true,
+        "issues": [],
+        "nonManifoldVertices": 0
+      },
+      {
+        "id": "v01-colombina",
+        "ok": true,
+        "issues": [],
+        "nonManifoldVertices": 0
+      },
+      {
+        "id": "v01-papai_noel",
+        "ok": false,
+        "issues": [
+          "componentes separados: declarar costuras de montagem antes de importar"
+        ],
+        "nonManifoldVertices": 0
+      },
+      {
+        "id": "v01-rena_natal",
+        "ok": false,
+        "issues": [
+          "componentes separados: declarar costuras de montagem antes de importar"
+        ],
+        "nonManifoldVertices": 0
+      },
+      {
+        "id": "v01-boneco_neve",
+        "ok": false,
+        "issues": [
+          "componentes separados: declarar costuras de montagem antes de importar"
+        ],
+        "nonManifoldVertices": 0
+      },
+      {
+        "id": "recuperado-enc003_gordo_v3",
+        "ok": false,
+        "issues": [
+          "componentes separados: declarar costuras de montagem antes de importar"
+        ],
+        "nonManifoldVertices": 0
+      },
+      {
+        "id": "recuperado-enc003_magro_v3",
+        "ok": false,
+        "issues": [
+          "componentes separados: declarar costuras de montagem antes de importar"
+        ],
+        "nonManifoldVertices": 0
+      },
+      {
+        "id": "recuperado-enc003_longo_v3",
+        "ok": false,
+        "issues": [
+          "componentes separados: declarar costuras de montagem antes de importar"
+        ],
+        "nonManifoldVertices": 0
+      },
+      {
+        "id": "recuperado-enc003_pedra_v3",
+        "ok": false,
+        "issues": [
+          "componentes separados: declarar costuras de montagem antes de importar"
+        ],
+        "nonManifoldVertices": 0
+      },
+      {
+        "id": "recuperado-enc003_infantil_v1",
+        "ok": false,
+        "issues": [
+          "superfície inválida ou orientação inconsistente",
+          "componentes separados: declarar costuras de montagem antes de importar"
+        ],
+        "nonManifoldVertices": 0
+      },
+      {
+        "id": "recuperado-porco_lowpoly_anterior",
+        "ok": false,
+        "issues": [
+          "componentes separados: declarar costuras de montagem antes de importar"
+        ],
+        "nonManifoldVertices": 0
+      }
+    ]
+  },
+  "scope": "Execução V8 do importador e auditor de topologia. Não certifica auto-interseção global 3D, ajuste, ventilação ou impressão."
+}
