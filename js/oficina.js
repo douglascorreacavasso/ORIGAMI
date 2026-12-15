@@ -278,19 +278,28 @@ var SOL={tetra:function(){var a=[[1,1,1],[1,-1,-1],[-1,1,-1],[-1,-1,1]];return {
     SOL.tabua_bipir5=function(){return tabua(bipir(5));};SOL.tabua_cubocta=function(){return tabua(cubocta());};SOL.tabua_dodeca=function(){return tabua(dodeca());};
     SOL.tabua_cubo=function(){return tabua({v:cubo.v.map(N),f:cubo.f});};})();
 function sub(a,b){return [a[0]-b[0],a[1]-b[1],a[2]-b[2]];}function cruz(a,b){return [a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];}function nrm(a){var l=Math.hypot(a[0],a[1],a[2]);return [a[0]/l,a[1]/l,a[2]/l];}
-var modDados=null,modTimer=null;
-function modMontar(soDesenho){soDesenho=soDesenho===true;var sv=$("solido").value;
+function auditarModularV1(s,mods,con){
+    var E=Object.create(null),erros=[],L=[],K=function(a,b){return Math.min(a,b)+":"+Math.max(a,b);};
+    s.f.forEach(function(f,j){if(f.length<3||new Set(f).size!==f.length){erros.push("face "+j);return;}f.forEach(function(a,i){var b=f[(i+1)%f.length],k=K(a,b);(E[k]=E[k]||[]).push({f:j,dir:a<b?1:-1});});});
+    Object.keys(E).forEach(function(k){var e=E[k],p=k.split(":").map(Number),l=Math.hypot.apply(0,sub(s.v[p[0]],s.v[p[1]]));if(l>1e-10&&Number.isFinite(l))L.push(l);else erros.push("aresta degenerada "+k);if(e.length!==2||e[0].dir===e[1].dir)erros.push("incidencia/orientacao "+k);});
+    var vistos=new Set();mods.forEach(function(m,i){var k=K(m.a,m.b),e=E[k];if(vistos.has(k)||!e||m.fs.length!==e.length||!e.every(function(x){return m.fs.indexOf(x.f)>=0;}))erros.push("modulo "+i);vistos.add(k);});if(vistos.size!==Object.keys(E).length)erros.push("cobertura");
+    if(s.tipo!=="tabua"){var entradas=new Set(),saidas=new Set(),cont=s.f.map(function(){return 0;});(con||[]).forEach(function(c){var a=mods[c.de],b=mods[c.para],ka=c.f+":"+c.de,kb=c.f+":"+c.para;if(!a||!b||a===b||!s.f[c.f]||a.fs.indexOf(c.f)<0||b.fs.indexOf(c.f)<0||saidas.has(ka)||entradas.has(kb)){erros.push("conexao "+ka);return;}saidas.add(ka);entradas.add(kb);cont[c.f]++;});s.f.forEach(function(f,i){if(cont[i]!==f.length)erros.push("ciclo "+i);});mods.forEach(function(m,i){m.fs.forEach(function(j){if(!entradas.has(j+":"+i)||!saidas.has(j+":"+i))erros.push("aba/bolso "+i+":"+j);});});}
+    var ratio=L.length?Math.max.apply(0,L)/Math.min.apply(0,L):null;return {modulos:mods.length,faces:s.f.length,conexoes:con?con.length:0,razaoArestas:ratio,erros:erros,certificacaoFisica:false};
+}
+function avisoModularV1(d){if(!d||!d.auditoria)return "";var a=d.auditoria;return (a.erros.length?"Grafo inválido.":"Grafo estrutural verificado.")+(a.razaoArestas>1.01?" Arestas desiguais ("+a.razaoArestas.toFixed(2)+"×); módulos iguais não demonstrados.":"")+" Visualização esquemática: colisões, espessura e retenção não homologadas.";}
+var modDados=null,modTimer=null,modPedidoV1=0;
+function modMontar(soDesenho){soDesenho=soDesenho===true;var sv=$("solido").value,pedido=++modPedidoV1;if(!soDesenho){clearInterval(modAnimT);modAnimT=null;clearInterval(modTimer);modTimer=null;}
     if(window.encaixe&&/^enc_/.test(sv)){modDados=window.encaixe.montar(sv,soDesenho);if(!soDesenho){cam.position.set(2.5,-3.5,2.5);ctl.target.set(0,0,0);ctl.update();modVer();}else modDesenhar(modDados.mods.length,1);return;} // peças de encaixe (fendas), js/encaixe.js
     var s=SOL[sv](),arestas={},ap=[];
     var ac=Math.hypot.apply(0,sub(s.v[s.f[0][0]],s.v[s.f[0][1]]));
     s.f.forEach(function(f,i){var c=[0,1,2].map(function(k){var t=0;f.forEach(function(q){t+=s.v[q][k];});return t/f.length;}),n=s.nf?s.nf[i]:nrm(c),h=s.tipo==="tabua"?0:ac/Math.sqrt(6);ap.push([c[0]+n[0]*h,c[1]+n[1]*h,c[2]+n[2]*h]);
         f.forEach(function(_,e){var a=f[e],b=f[(e+1)%f.length],k=Math.min(a,b)+"-"+Math.max(a,b);(arestas[k]=arestas[k]||{a:a,b:b,fs:[]}).fs.push(i);});});
-    modDados={s:s,ap:ap,mods:Object.keys(arestas).map(function(k){return arestas[k];})};ordenarSonobe(modDados);
+    modDados={s:s,ap:ap,mods:Object.keys(arestas).map(function(k){return arestas[k];})};ordenarSonobe(modDados);modDados.auditoria=auditarModularV1(s,modDados.mods,modDados.con);
     var n=modDados.mods.length;$("modSl").max=n;$("modSl").value=soDesenho?n:Math.min(1,n); /* 06/12 (doug): abre no 1º módulo, não pronto */
     var ol=$("modLista");ol.innerHTML="";modDados.mods.forEach(function(m,i){var li=document.createElement("li");var viz=[];modDados.mods.slice(0,i).forEach(function(o,j){if(o.fs.some(function(x){return m.fs.indexOf(x)>=0;}))viz.push(j+1);});
-        li.textContent=modDados.con?textoModulo(modDados,i):(i?("Peça "+(i+1)+": a ponta dela entra na bolsa da peça "+(viz.length?viz[viz.length-1]:i)+" até encostar no fim da dobra."):"Peça 1: comece com ela na mão, bolsa para cima.");li.onclick=function(){$("modSl").value=i+1;modVer();};ol.appendChild(li);});
+        li.textContent=s.tipo==="tabua"?("Tábua "+(i+1)+": posicione na aresta prevista; encaixe físico não modelado."):modDados.con?textoModulo(modDados,i):(i?("Peça "+(i+1)+": a ponta dela entra na bolsa da peça "+(viz.length?viz[viz.length-1]:i)+" até encostar no fim da dobra."):"Peça 1: comece com ela na mão, bolsa para cima.");li.onclick=function(){$("modSl").value=i+1;modVer();};ol.appendChild(li);});
     if(soDesenho){modDesenhar(n,1);return;}
-    api({op:"modular",faces:s.f.length,arestas:n,vertices:s.v.length,regra:"por_aresta",lado_folha_mm:+$("modL").value,gramatura:+$("modG").value}).then(function(r){if($("solido").value!==sv)return; /* resposta atrasada de outro sólido (ex.: trocou para o encaixe) */$("modBom").innerHTML="<b>"+r.modulos+" módulos</b> = "+r.folhas+" folhas<br>"+r.massa_total_g+" g de papel · "+r.area_papel_m2+" m²<br>Cada módulo tem duas pontas, uma em cada pirâmide vizinha.";}).catch(function(e){$("modBom").textContent=e.message;});
+    api({op:"modular",faces:s.f.length,arestas:n,vertices:s.v.length,regra:"por_aresta",lado_folha_mm:+$("modL").value,gramatura:+$("modG").value}).then(function(r){if(pedido!==modPedidoV1||$("solido").value!==sv)return; /* resposta atrasada de outro sólido (ex.: trocou para o encaixe) */$("modBom").innerHTML="<b>"+r.modulos+" módulos</b> = "+r.folhas+" folhas<br>"+r.massa_total_g+" g de papel · "+r.area_papel_m2+" m²<br>Cada módulo tem duas pontas, uma em cada pirâmide vizinha.";}).catch(function(e){if(pedido===modPedidoV1)$("modBom").textContent=e.message;});
     cam.position.set(2.5,-3.5,2.5);ctl.target.set(0,0,0);ctl.update();modVer();}
 // 06/12 (doug + especificação do GPT para o Sonobe): a montagem segue as PIRÂMIDES (a 1ª fecha com 3 módulos, as vizinhas usam
 // módulos já colocados) e cada encaixe é uma ABA de um módulo entrando no BOLSO de outro, na mesma pirâmide, em ciclo:
@@ -341,7 +350,7 @@ var ROT3D={};function rotulo3d(txt,pos,cor,larg){var k=txt+"|"+cor,t=ROT3D[k];if
         g.fillStyle="rgba(255,255,255,.92)";g.strokeStyle=cor;g.lineWidth=6;var r=16;g.beginPath();g.moveTo(r,3);g.lineTo(w-r,3);g.quadraticCurveTo(w-3,3,w-3,r);g.lineTo(w-3,67-r);g.quadraticCurveTo(w-3,67,w-r,67);g.lineTo(r,67);g.quadraticCurveTo(3,67,3,67-r);g.lineTo(3,r);g.quadraticCurveTo(3,3,r,3);g.closePath();g.fill();g.stroke();
         g.fillStyle=cor;g.textBaseline="middle";g.fillText(txt,18,37);t=ROT3D[k]={tex:new THREE.CanvasTexture(c),ar:w/70};}
     var m=new THREE.SpriteMaterial({map:t.tex,depthTest:false,transparent:true}),s=new THREE.Sprite(m),L=larg||.42;s.scale.set(L,L/t.ar,1);s.position.set(pos[0],pos[1],pos[2]);s.renderOrder=12;grupo.add(s);return s;}
-function modDesenhar(n,u){var d=modDados;if(d&&d.enc){window.encaixe.desenhar(n,u);return;}limparGrupo();BOLSO_PULSO=u<1?.3+.55*Math.abs(Math.sin(u*Math.PI*6)):.6;var viz=n?vizinho(n):-1,I=!MOD_MINI&&u<1?modInsercao(n):null,deslNovo=[0,0,0],w=1;
+function modDesenhar(n,u){var d=modDados;if(!d)return;n=Math.max(0,Math.min(d.mods.length,Math.floor(Number(n)||0)));u=Number.isFinite(u)?Math.max(0,Math.min(1,u)):1;if(d.auditoria&&(d.auditoria.erros.length||modConexoes(n).length>1||d.s.tipo==="tabua"))u=1;if(d&&d.enc){window.encaixe.desenhar(n,u);return;}limparGrupo();BOLSO_PULSO=u<1?.3+.55*Math.abs(Math.sin(u*Math.PI*6)):.6;var viz=n?vizinho(n):-1,I=!MOD_MINI&&u<1?modInsercao(n):null,deslNovo=[0,0,0],w=1;
     d.mods.slice(0,n).forEach(function(m,i){var cor=CORES[i%CORES.length],deslo=[0,0,0];if(i===viz)cor=0xffffff;
         if(EXPLODE){var md=nrm([0,1,2].map(function(k){return (d.s.v[m.a][k]+d.s.v[m.b][k])/2;}));deslo=[md[0]*EXPLODE,md[1]*EXPLODE,md[2]*EXPLODE];}
         if(i===n-1&&u<1){var mm=nrm([0,1,2].map(function(k){return (d.s.v[m.a][k]+d.s.v[m.b][k])/2;}));
@@ -370,16 +379,16 @@ function modDetalhe(n,u){if(modDados&&modDados.enc){window.encaixe.detalhe(n,u);
 var modAnimT=null;
 // 07/12: legenda do que está acontecendo agora no encaixe (fica em cima da vista 3D da página Modulares)
 function modFase(n,u){var el=document.getElementById("mdFase"),d=modDados;if(!el||!d)return;if(d.enc||!n){el.textContent="";el.className="mdFase";return;}
-    var I=modInsercao(n),t,cl="mdFase";if(n===1)t=u<1?"Módulo 1 chegando: segure com os bolsos virados para cima.":"Módulo 1 na mão: os dois bolsos para cima, as duas abas livres.";
+    if(d.auditoria&&(d.auditoria.erros.length||modConexoes(n).length>1||d.s.tipo==="tabua")){el.textContent="Posição prevista; trajetória de encaixe não demonstrada. "+avisoModularV1(d);el.className="mdFase";return;}var I=modInsercao(n),t,cl="mdFase";if(n===1)t=u<1?"Módulo 1 chegando: segure com os bolsos virados para cima.":"Módulo 1 na mão: os dois bolsos para cima, as duas abas livres.";
     else if(!I)t=u<1?"Módulo "+n+" chegando.":"Módulo "+n+" no lugar.";
     else{var outro=(I.sg>0?I.pc.para:I.pc.de)+1;if(u<.35)t="1 · Aproxime o módulo "+n+" do módulo "+outro+".";
         else if(u<1){t=I.sg>0?"2 · Enfiando a ponta amarela do módulo "+n+" dentro da ABA azul do módulo "+outro+" (a bolsa de papel que pisca), pela boca vermelha, no sentido da seta.":"2 · A ponta amarela do módulo "+outro+" entra dentro da ABA azul do módulo "+n+" (a bolsa de papel que pisca), pela boca vermelha, no sentido da seta.";cl+=" mexendo";}
         else{t="Módulo "+n+" na posição prevista: inserção física e retenção ainda não validadas.";var P=modProgresso(n),P0=modProgresso(n-1);if(P&&P0&&P.pir>P0.pir)t+=" Grafo: "+(P.pir-P0.pir===1?"uma pirâmide prevista":(P.pir-P0.pir)+" pirâmides previstas")+".";cl+=" pronto";}}
-    if(n>1&&d.con){var C=modConexoes(n);if(C.length)t+=" Conexões previstas: "+C.map(function(x){return "aba M"+(x.de+1)+" → bolso M"+(x.para+1);}).join("; ")+".";}el.textContent=t;el.className=cl;}
-function modVer(){var n=+$("modSl").value,d=modDados;$("modN").textContent=n+" de "+d.mods.length;var t=$("modLista").children;Array.prototype.forEach.call(t,function(li,i){li.className=i===n-1?"on":"";});
-    $("modTxt").textContent=n?t[n-1].textContent:"Sem módulos: vá encaixando um a um.";if(modAnimT)clearInterval(modAnimT);
+    if(n>1&&d.con){var C=modConexoes(n);if(C.length)t+=" Conexões previstas: "+C.map(function(x){return "aba M"+(x.de+1)+" → bolso M"+(x.para+1);}).join("; ")+".";}el.textContent=t+" "+avisoModularV1(d);el.className=cl;}
+function modVer(){var d=modDados;if(!d)return;var n=Math.max(0,Math.min(d.mods.length,Math.floor(Number($("modSl").value)||0)));$("modSl").value=n;$("modN").textContent=n+" de "+d.mods.length;var t=$("modLista").children;Array.prototype.forEach.call(t,function(li,i){li.className=i===n-1?"on":"";});
+    $("modTxt").textContent=n&&t[n-1]?t[n-1].textContent:"Sem módulos: vá encaixando um a um.";if(modAnimT)clearInterval(modAnimT);
     try{document.dispatchEvent(new CustomEvent("modulo",{detail:n}));}catch(e){} /* 07/12: a página acende o quadradinho do passo */
-    if(!n){modDesenhar(n,1);modDetalhe(n,1);modFase(n,1);return;}var u=0,vc=modCameraEncaixe(n);modAnimT=setInterval(function(){u+=n===1?.03:.012;if(u>=1){u=1;clearInterval(modAnimT);}if(vc)vc(u);modDesenhar(n,u);modDetalhe(n,u);modFase(n,u);},30);}
+    if(!n||(d.auditoria&&(d.auditoria.erros.length||modConexoes(n).length>1||d.s.tipo==="tabua"))){modDesenhar(n,1);modDetalhe(n,1);modFase(n,1);return;}var u=0,vc=modCameraEncaixe(n);modAnimT=setInterval(function(){u+=n===1?.03:.012;if(u>=1){u=1;clearInterval(modAnimT);}if(vc)vc(u);modDesenhar(n,u);modDetalhe(n,u);modFase(n,u);},30);}
 // 07/12: no começo de cada encaixe a câmera vai, devagar, para a frente da face onde a aba entra no bolso (olhando de frente para a
 // face, um pouco de fora), para dar para ver a aba deslizar; a pessoa pode girar de novo quando quiser. Não mexe na Vista 360°.
 function modCameraEncaixe(n){var I=modInsercao(n);if(!I||EXPLODE||ctl.autoRotate||(modDados&&modDados.enc))return null;var V=function(v){return [v.x,v.y,v.z];},p0=V(cam.position),t0=V(ctl.target),

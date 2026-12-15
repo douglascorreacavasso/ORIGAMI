@@ -1,0 +1,244 @@
+{
+  "base": "c00ed0b167020c1d65c83380b699a55483b340e4",
+  "data": "2026-12-15",
+  "metodo": "Funções JS executadas no runtime; sem navegador",
+  "models": [
+    {
+      "id": "tetra",
+      "modulos": 6,
+      "faces": 4,
+      "conexoes": 12,
+      "razaoArestas": 1,
+      "erros": [],
+      "certificacaoFisica": false
+    },
+    {
+      "id": "octa",
+      "modulos": 12,
+      "faces": 8,
+      "conexoes": 24,
+      "razaoArestas": 1,
+      "erros": [],
+      "certificacaoFisica": false
+    },
+    {
+      "id": "icosa",
+      "modulos": 30,
+      "faces": 20,
+      "conexoes": 60,
+      "razaoArestas": 1.0000000000000002,
+      "erros": [],
+      "certificacaoFisica": false
+    },
+    {
+      "id": "bipir3",
+      "modulos": 9,
+      "faces": 6,
+      "conexoes": 18,
+      "razaoArestas": 1.0820035616009192,
+      "erros": [],
+      "certificacaoFisica": false
+    },
+    {
+      "id": "bipir5",
+      "modulos": 15,
+      "faces": 10,
+      "conexoes": 30,
+      "razaoArestas": 1.361705702137698,
+      "erros": [],
+      "certificacaoFisica": false
+    },
+    {
+      "id": "kiscubo",
+      "modulos": 36,
+      "faces": 24,
+      "conexoes": 72,
+      "razaoArestas": 1.1578341842531967,
+      "erros": [],
+      "certificacaoFisica": false
+    },
+    {
+      "id": "sonobe90",
+      "modulos": 90,
+      "faces": 60,
+      "conexoes": 180,
+      "razaoArestas": 1.0639013657072085,
+      "erros": [],
+      "certificacaoFisica": false
+    },
+    {
+      "id": "geo120",
+      "modulos": 120,
+      "faces": 80,
+      "conexoes": 240,
+      "razaoArestas": 1.1308263606396547,
+      "erros": [],
+      "certificacaoFisica": false
+    },
+    {
+      "id": "geo270",
+      "modulos": 270,
+      "faces": 180,
+      "conexoes": 540,
+      "razaoArestas": 1.1829981814789354,
+      "erros": [],
+      "certificacaoFisica": false
+    },
+    {
+      "id": "bipir6",
+      "modulos": 18,
+      "faces": 12,
+      "conexoes": 36,
+      "razaoArestas": 1.6007810593582126,
+      "erros": [],
+      "certificacaoFisica": false
+    },
+    {
+      "id": "geo480",
+      "modulos": 480,
+      "faces": 320,
+      "conexoes": 960,
+      "razaoArestas": 1.283331220159247,
+      "erros": [],
+      "certificacaoFisica": false
+    },
+    {
+      "id": "pc_cruz",
+      "modulos": 180,
+      "faces": 120,
+      "conexoes": 360,
+      "razaoArestas": 1.3942784663329013,
+      "erros": [],
+      "certificacaoFisica": false
+    },
+    {
+      "id": "pc_L",
+      "modulos": 132,
+      "faces": 88,
+      "conexoes": 264,
+      "razaoArestas": 1.3942784663329015,
+      "erros": [],
+      "certificacaoFisica": false
+    },
+    {
+      "id": "pc_zigue",
+      "modulos": 156,
+      "faces": 104,
+      "conexoes": 312,
+      "razaoArestas": 1.3942784663329013,
+      "erros": [],
+      "certificacaoFisica": false
+    },
+    {
+      "id": "pc_quadro",
+      "modulos": 192,
+      "faces": 128,
+      "conexoes": 384,
+      "razaoArestas": 1.3942784663329015,
+      "erros": [],
+      "certificacaoFisica": false
+    },
+    {
+      "id": "pc_escada",
+      "modulos": 216,
+      "faces": 144,
+      "conexoes": 432,
+      "razaoArestas": 1.3942784663329018,
+      "erros": [],
+      "certificacaoFisica": false
+    },
+    {
+      "id": "tabua_tetra",
+      "modulos": 6,
+      "faces": 4,
+      "conexoes": 0,
+      "razaoArestas": 1,
+      "erros": [],
+      "certificacaoFisica": false
+    },
+    {
+      "id": "tabua_octa",
+      "modulos": 12,
+      "faces": 8,
+      "conexoes": 0,
+      "razaoArestas": 1,
+      "erros": [],
+      "certificacaoFisica": false
+    },
+    {
+      "id": "tabua_icosa",
+      "modulos": 30,
+      "faces": 20,
+      "conexoes": 0,
+      "razaoArestas": 1.0000000000000002,
+      "erros": [],
+      "certificacaoFisica": false
+    },
+    {
+      "id": "tabua_bipir5",
+      "modulos": 15,
+      "faces": 10,
+      "conexoes": 0,
+      "razaoArestas": 1.361705702137698,
+      "erros": [],
+      "certificacaoFisica": false
+    },
+    {
+      "id": "tabua_cubocta",
+      "modulos": 24,
+      "faces": 14,
+      "conexoes": 0,
+      "razaoArestas": 1,
+      "erros": [],
+      "certificacaoFisica": false
+    },
+    {
+      "id": "tabua_dodeca",
+      "modulos": 30,
+      "faces": 12,
+      "conexoes": 0,
+      "razaoArestas": 1,
+      "erros": [],
+      "certificacaoFisica": false
+    },
+    {
+      "id": "tabua_cubo",
+      "modulos": 12,
+      "faces": 6,
+      "conexoes": 0,
+      "razaoArestas": 1,
+      "erros": [],
+      "certificacaoFisica": false
+    }
+  ],
+  "cases": 230,
+  "steps": 20910,
+  "mutants": [
+    {
+      "type": "modulo_ausente",
+      "erros": 11
+    },
+    {
+      "type": "aba_duplicada",
+      "erros": 1
+    },
+    {
+      "type": "face_invertida",
+      "erros": 3
+    },
+    {
+      "type": "face_degenerada",
+      "erros": 7
+    },
+    {
+      "type": "conexao_ausente",
+      "erros": 3
+    }
+  ],
+  "limites": [
+    "Index e pacote desktop ainda precisam sincronização/rebuild",
+    "Sem execução de CIS, MRC, HIP, OTA/OCROTA ou VOTRA",
+    "Sem treinamento neural",
+    "Sem colisão contínua ou certificação física, nem encaixe Eiffel"
+  ]
+}
