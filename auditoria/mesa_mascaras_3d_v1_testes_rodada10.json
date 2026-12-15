@@ -1,0 +1,27 @@
+{
+  "newTests": [
+    {
+      "suite": "mesa_mascaras_3d_regioes",
+      "passed": 12,
+      "stress": 100
+    },
+    {
+      "suite": "mesa_mascaras_3d_regioes_ui",
+      "passed": 8,
+      "stress": 0
+    }
+  ],
+  "previousUIReexecuted": [
+    {
+      "suite": "mesa_mascaras_3d_fechamento_ui",
+      "passed": 8
+    },
+    {
+      "suite": "mesa_mascaras_3d_espelho_ui",
+      "passed": 6
+    }
+  ],
+  "accumulatedUniqueTests": 149,
+  "accumulatedSyntheticTrials": 4400,
+  "scope": "34 testes executados nesta rodada (20 novos e 14 anteriores). DOM/Canvas simulados; outras suítes não reexecutadas. Sem navegador real ou homologação física/neural."
+}
