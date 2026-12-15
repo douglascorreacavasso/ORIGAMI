@@ -1,0 +1,36 @@
+{
+  "execution": "V8, fontes integrais recuperadas e candidato",
+  "checked": 3500,
+  "failed": 0,
+  "groups": {
+    "hinge_angle": {
+      "passed": 500,
+      "failed": 0
+    },
+    "energy": {
+      "passed": 500,
+      "failed": 0
+    },
+    "rigid_rotation": {
+      "passed": 500,
+      "failed": 0
+    },
+    "force_balance": {
+      "passed": 500,
+      "failed": 0
+    },
+    "torque_balance": {
+      "passed": 500,
+      "failed": 0
+    },
+    "energy_gradient": {
+      "passed": 500,
+      "failed": 0
+    },
+    "rest_angle": {
+      "passed": 500,
+      "failed": 0
+    }
+  },
+  "scope": "500 dobradiças sintéticas; rigidez escalar fornecida, sem calibração"
+}
