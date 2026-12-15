@@ -4,10 +4,13 @@
 const dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0),add=(a,b)=>a.map((x,i)=>x+b[i]),sub=(a,b)=>a.map((x,i)=>x-b[i]),mul=(a,k)=>a.map(x=>x*k),norm=a=>Math.hypot(...a);
 const vec=a=>Array.isArray(a)&&a.length===3&&Array.from(a).every(Number.isFinite);
 const positive=x=>Number.isFinite(x)&&x>0;
-function solve({velocities,masses_kg,contacts,dt_s,iterations=100,tolerance_m_s=1e-8}){
+function solve({velocities,masses_kg,contacts,dt_s,iterations=100,tolerance_m_s=1e-8,fixed=[]}){
  if(!Array.isArray(velocities)||!velocities.length||!Array.from(velocities).every(vec)||!Array.isArray(masses_kg)||masses_kg.length!==velocities.length||!Array.from(masses_kg).every(positive)||!Array.isArray(contacts)||contacts.length>10000||!positive(dt_s)||!positive(tolerance_m_s)||!Number.isSafeInteger(iterations)||iterations<1||iterations>1000)throw RangeError('invalid contact input');
- const v=velocities.map(x=>x.slice()),inv=masses_kg.map(x=>1/x);
- if(!inv.every(positive))throw RangeError('invalid inverse mass');
+ if(!Array.isArray(fixed)||!Array.from(fixed).every(i=>Number.isInteger(i)&&i>=0&&i<velocities.length)||new Set(fixed).size!==fixed.length)throw RangeError('invalid fixed nodes');
+ const pins=new Set(fixed);
+ if(fixed.some(i=>velocities[i].some(x=>x!==0)))throw RangeError('fixed nodes require zero velocity');
+ const v=velocities.map(x=>x.slice()),inv=masses_kg.map((x,i)=>pins.has(i)?0:1/x);
+ if(!inv.every((x,i)=>pins.has(i)?x===0:positive(x)))throw RangeError('invalid inverse mass');
  const patches=Array.from(contacts,c=>{
   if(!c||!vec(c.normal)||!positive(norm(c.normal))||!positive(c.area_m2)||!Number.isFinite(c.mu)||c.mu<0||(c.crushLimit_Pa!=null&&!positive(c.crushLimit_Pa)))throw RangeError('invalid patch');
   const weights=new Map();
@@ -51,7 +54,7 @@ function solve({velocities,masses_kg,contacts,dt_s,iterations=100,tolerance_m_s=
  const finite=[before,after,residual,...results.flatMap(p=>[p.normalImpulse_N_s,p.averagePressure_Pa,...p.tangentImpulse_N_s])].every(Number.isFinite);
  const energyOK=finite&&after<=before+1e-10*Math.max(before,1e-20);
  const accepted=finite&&residual<=tolerance_m_s&&energyOK;
- return {accepted,reason:accepted?'converged':!finite?'numeric_range':!energyOK?'energy_increase':'nonconverged',velocities:accepted?v:velocities,iterations:used,residual_m_s:Number.isFinite(residual)?residual:null,energyBefore_J:Number.isFinite(before)?before:null,energyAfter_J:Number.isFinite(after)?after:null,patches:accepted?results:[],scope:'given contact patches, lumped free masses, inelastic velocity solve; no geometric or crush deformation guarantee'};
+ return {accepted,reason:accepted?'converged':!finite?'numeric_range':!energyOK?'energy_increase':'nonconverged',velocities:accepted?v:velocities,iterations:used,residual_m_s:Number.isFinite(residual)?residual:null,energyBefore_J:Number.isFinite(before)?before:null,energyAfter_J:Number.isFinite(after)?after:null,patches:accepted?results:[],scope:'given contact patches, lumped masses with optional stationary pins, inelastic velocity solve; no geometric or crush deformation guarantee'};
 }
 const api={solve};if(typeof module==='object'&&module.exports)module.exports=api;else root.fisicaContatoV1=api;
 })(typeof window!=='undefined'?window:this);
