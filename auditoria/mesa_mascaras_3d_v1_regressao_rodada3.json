@@ -1,0 +1,39 @@
+{
+  "regression": [
+    {
+      "suite": "mesa_mascaras_3d_v1",
+      "passed": 13,
+      "stress": 1000
+    },
+    {
+      "suite": "mesa_mascaras_3d_topologia",
+      "passed": 11,
+      "stress": 1000
+    },
+    {
+      "suite": "mesa_mascaras_3d_costuras",
+      "passed": 7,
+      "stress": 500
+    },
+    {
+      "suite": "mesa_mascaras_3d_componentes",
+      "passed": 10,
+      "stress": 500
+    }
+  ],
+  "extra": {
+    "passed": 4,
+    "tests": {
+      "first_width_cm": true,
+      "second_position_cm": true,
+      "original_unchanged": true,
+      "reject_invalid_index": true
+    }
+  },
+  "ui": {
+    "syntax": "pass",
+    "missingLiteralIds": [],
+    "browser": "not_run"
+  },
+  "scope": "Reexecução das quatro suítes focadas, não regressão integral do programa."
+}
