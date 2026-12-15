@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-15",
+  "scope": "Auditoria contínua de dobramento individual de peças reais V17 após correção V18; orçamento 20000 avaliações por peça; sem abas ou espessura local de vinco",
+  "rows": [
+    {
+      "width": 15,
+      "total": 12,
+      "passed": 12,
+      "blocked": []
+    },
+    {
+      "width": 22,
+      "total": 15,
+      "passed": 15,
+      "blocked": []
+    }
+  ]
+}
