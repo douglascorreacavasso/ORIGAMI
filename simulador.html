@@ -22654,6 +22654,7 @@ function initModel(globals){
 
     var inited = false;
     var lastFinitePositions = null;
+    var referencePositions = null;
     var frameFault = false;
 
     function setMeshMaterial() {
@@ -22958,6 +22959,7 @@ function initModel(globals){
             vertices[i].multiplyScalar(scale);
         }
 
+        referencePositions = new Float32Array(positions);
         //update vertices and edges
         for (var i=0;i<vertices.length;i++){
             nodes[i].setOriginalPosition(positions[3*i], positions[3*i+1], positions[3*i+2]);
@@ -22996,6 +22998,11 @@ function initModel(globals){
         return creases;
     }
 
+    function auditCurrentGeometry(){
+        if (!fold || !Origami3DGuard.finitePositions(positions)) return {status:'invalid',reason:'Sem malha válida'};
+        return {geometry:Origami3DGuard.auditGeometry(positions,faces,fold.edges_vertices,referencePositions),crossings:Origami3DGuard.auditCrossings(positions,faces)};
+    }
+
     function getDimensions(){
         geometry.computeBoundingBox();
         return geometry.boundingBox.max.clone().sub(geometry.boundingBox.min);
@@ -23012,6 +23019,7 @@ function initModel(globals){
         getFaces: getFaces,
         getCreases: getCreases,
         getGeometry: getGeometry,//for save stl
+        auditCurrentGeometry: auditCurrentGeometry,
         getPositionsArray: getPositionsArray,
         getColorsArray: getColorsArray,
         getMesh: getMesh,
@@ -33158,6 +33166,10 @@ $(function() {
     globals.videoAnimator = initVideoAnimator(globals);
 
     globals.curvedFolding = initCurvedFolding(globals);//for curved folding
+    $('#audit3DGuard').on('click',function(){
+        var report = globals.model.auditCurrentGeometry();
+        $('#audit3DGuardResult').text(JSON.stringify(report,null,2)).show();
+    });
 
     // Load demo model: waterbomb unless model specified in URL via ?model=FILE
     // where FILE is the data-url attribute of an <a class="demo">.
@@ -33532,6 +33544,8 @@ $(function() {
         <a href="#" id="start" class="paddingBottom btn btn-lg btn-success">Start Simulation</a>
         <a href="#" id="pause" class="paddingBottom btn btn-lg btn-warning">Pausar simulação</a>
         <a href="#" id="reset" class="paddingBottom btn btn-lg btn-default">Reiniciar</a>
+        <button type="button" id="audit3DGuard" class="btn btn-default">Auditar malha 3D</button>
+        <pre id="audit3DGuardResult" aria-live="polite" style="display:none;max-height:180px;overflow:auto;text-align:left;white-space:pre-wrap"></pre>
     </div>
     <div class="fullWidth">
         <a href="#" class="seeMore closed" data-id="simulationSettings"><span class="fui-triangle-down"></span><b>Simulation Settings:</b></a><a class="about" href="#" id="aboutStiffness"><span class="fui-question-circle"></span></a><br/>
