@@ -10,6 +10,7 @@ const MesaDepthV11=(function makeDepthV11(){
   if(!base.complete){result.status="incomplete_audit";return result}if(!d.blocked){result.status="no_local_constraints";return result}
   const keys=new Set(base.c.examples.map(p=>key(p.a,p.b))),gkeys=new Set(base.g.examples.map(p=>key(...p))),akeys=new Set(base.a.examples.map(p=>key(p.a,p.b)+":"+p.type)),tk=["badVertices","invalid","degenerate","duplicates","boundary","nonManifold","orientation","components","unused"];
   let adj=Array.from({length:z.length},()=>new Set());for(let f of m.triangles)for(let i=0;i<3;i++){let a=f[i],b=f[(i+1)%3];if(a<z.length&&b<z.length){adj[a].add(b);adj[b].add(a)}}
+  const critical=new Set(d.rows.map(p=>p.vertex));
   const seed=new Set(d.rows.flatMap(p=>[p.vertex,...p.faces.flatMap(i=>m.triangles[i]||[])]).filter(i=>i<z.length)),ring=new Set([...seed,...[...seed].flatMap(i=>[...adj[i]])]),cost=q=>q.reduce((s,v,i)=>s+Math.abs(v-z[i]),0);
   let best=z.slice(),bestD=d,bestCost=0,bestMesh=m,seen=new Set();
   function trial(q){
@@ -17,7 +18,7 @@ const MesaDepthV11=(function makeDepthV11(){
    const k=q.map(v=>v.toFixed(8)).join(",");if(seen.has(k))return false;seen.add(k);result.trials++;
    if(q.some((v,i)=>!Number.isFinite(v)||Math.abs(v-z[i])>maxMove+1e-9||v!==z[i]&&!allowed.has(i)))return false;
    try{let v=build(q.slice());if(JSON.stringify(v.triangles)!==sig||v.vertices.length!==m.vertices.length||!v.vertices.every((p,i)=>Math.abs(p[0]-m.vertices[i][0])<1e-8&&Math.abs(p[1]-m.vertices[i][1])<1e-8))return false;
-    let dd=V10.diagnose(v,V8,thickness),c=cost(q);if(dd.blocked>=d.blocked||dd.blocked>bestD.blocked||dd.blocked===bestD.blocked&&c>=bestCost)return false;
+    let dd=V10.diagnose(v,V8,thickness),c=cost(q);if(dd.rows.some(p=>!critical.has(p.vertex))||dd.blocked>=d.blocked||dd.blocked>bestD.blocked||dd.blocked===bestD.blocked&&c>=bestCost)return false;
     let a=audit(v),tt=E.top.meshReport(v.vertices,v.triangles);if(!a.complete||!tk.every(k=>tt[k]===t[k])||!a.c.examples.every(p=>keys.has(key(p.a,p.b)))||!a.g.examples.every(p=>gkeys.has(key(...p)))||!a.a.examples.every(p=>akeys.has(key(p.a,p.b)+":"+p.type)))return false;
     best=q.slice();bestD=dd;bestCost=c;bestMesh=v;return true
    }catch(e){result.failedTrials++;return false}
