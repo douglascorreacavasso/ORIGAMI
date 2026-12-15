@@ -1,0 +1,112 @@
+{
+  "version": "Mesa de Pop-up V1",
+  "date": "2026-12-15",
+  "source": {
+    "file": "index.html",
+    "blob": "eed121195a7df39e540f13d9133e1607767a087f",
+    "module": "js/popup3d.js embutido"
+  },
+  "status": "patches validados isoladamente; não integrados ao index",
+  "rectangular_cutouts": {
+    "seed": 20261215,
+    "oracle": "contagem independente de centros de células de 1 mm²",
+    "cases": 1000,
+    "before_failures": 639,
+    "after_failures": 0,
+    "groups": [
+      {
+        "holes": 1,
+        "cases": 250,
+        "before": 0,
+        "after": 0
+      },
+      {
+        "holes": 4,
+        "cases": 250,
+        "before": 139,
+        "after": 0
+      },
+      {
+        "holes": 16,
+        "cases": 250,
+        "before": 250,
+        "after": 0
+      },
+      {
+        "holes": 64,
+        "cases": 250,
+        "before": 250,
+        "after": 0
+      }
+    ],
+    "example": {
+      "expected_area_mm2": 500,
+      "old": 600,
+      "new": 500
+    }
+  },
+  "collision": {
+    "cases": [
+      {
+        "pieces": 8,
+        "old": 16,
+        "new": 28,
+        "coincident": 12
+      },
+      {
+        "pieces": 32,
+        "old": 256,
+        "new": 496,
+        "coincident": 240
+      },
+      {
+        "pieces": 128,
+        "old": 4096,
+        "new": 8128,
+        "coincident": 4032
+      }
+    ],
+    "separated_false_positives": 0,
+    "existing_models": 13,
+    "changes_in_existing_collision_counts": 0,
+    "scope": "frentes retangulares integrais, mecanismos de página, sobreposição lateral >0,5 mm, h/d iguais; não é teste geral de interseção de malhas"
+  },
+  "kinematics": {
+    "frames": 6878,
+    "models": 13,
+    "synthetic_scenes": 6,
+    "angle_step_deg": 1,
+    "range_deg": [
+      0,
+      180
+    ],
+    "dimension_violations": 0,
+    "max_error_mm": 2.842170943040401e-14,
+    "scope": "funções F/quadro executadas isoladamente em JavaScript; sem renderização; cenas sintéticas não representam página padrão"
+  },
+  "patterns": [
+    {
+      "defect": "alternância de paridade reintroduz papel em interseção de furos",
+      "solution": "união de intervalos de recorte antes de gerar faixas sólidas"
+    },
+    {
+      "defect": "cruzamento transversal não identifica superfícies coplanares coincidentes",
+      "solution": "regra restrita a mecanismos retangulares integrais com mesma altura e profundidade"
+    }
+  ],
+  "auxiliary": {
+    "CIS": "README e INTERFACE consultados, não executado",
+    "MRC": "README consultado, não executado",
+    "HIP": "repositório exato não localizado",
+    "OTA": "README consultado, não executado",
+    "OCROTA": "repositório localizado, não executado",
+    "VOTRA": "README consultado, não executado",
+    "training": "nenhum treinamento de pesos; registros são candidatos a treinamento, sem publicação nos auxiliares"
+  },
+  "limitations": [
+    "Atualização direta do index.html falhou por erro h2; leitura posterior confirmou blob original.",
+    "Sem navegador/Three.js, imagens, validação de contornos de recorte, colisão contínua de malhas, espessura, vínculos cíclicos, sincronização real ou prova física.",
+    "Amostras retangulares não homologam arcos, recortes em tolerâncias submilimétricas, outros modelos ou instaladores.",
+    "A base main e acervo não foram alterados por esta rodada."
+  ]
+}
