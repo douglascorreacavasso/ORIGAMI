@@ -1,0 +1,636 @@
+{
+  "sourceBlob": "ab7046f617d41aa56bc60b2bccd91a12b855108b",
+  "reportBlob": "26e556608a266429b31bc607289920c14e087caf",
+  "thicknessMm": 0.1,
+  "limits": {
+    "shiftCm": 0.3,
+    "edge": 0.02,
+    "area": 0.04,
+    "normalDegrees": 15
+  },
+  "recipes": [
+    {
+      "id": "v01-gato",
+      "widthCm": 20,
+      "baseline": 4,
+      "remaining": 0,
+      "steps": [
+        {
+          "type": "rigid",
+          "component": 1,
+          "deltaCm": -0.22499999999999998,
+          "remaining": 0
+        }
+      ],
+      "distortion": {
+        "valid": true,
+        "maxEdgeChange": 0,
+        "maxAreaChange": 0,
+        "minNormalCos": 0.9999999999999996,
+        "maxShiftCm": 0.22499999999999984
+      }
+    },
+    {
+      "id": "v01-raposa",
+      "widthCm": 20,
+      "baseline": 22,
+      "remaining": 14,
+      "steps": [
+        {
+          "type": "rigid",
+          "component": 1,
+          "deltaCm": 0.22499999999999998,
+          "remaining": 14
+        }
+      ],
+      "distortion": {
+        "valid": true,
+        "maxEdgeChange": 0,
+        "maxAreaChange": 0,
+        "minNormalCos": 0.9999999999999996,
+        "maxShiftCm": 0.22499999999999984
+      }
+    },
+    {
+      "id": "v01-lobo",
+      "widthCm": 21,
+      "baseline": 27,
+      "remaining": 15,
+      "steps": [
+        {
+          "type": "rigid",
+          "component": 1,
+          "deltaCm": 0.15,
+          "remaining": 15
+        }
+      ],
+      "distortion": {
+        "valid": true,
+        "maxEdgeChange": 2.220446049250313e-16,
+        "maxAreaChange": 2.220446049250313e-16,
+        "minNormalCos": 0.9999999999999996,
+        "maxShiftCm": 0.15000000000000074
+      }
+    },
+    {
+      "id": "v01-anubis",
+      "widthCm": 22,
+      "baseline": 20,
+      "remaining": 15,
+      "steps": [
+        {
+          "type": "rigid",
+          "component": 1,
+          "deltaCm": 0.15,
+          "remaining": 15
+        }
+      ],
+      "distortion": {
+        "valid": true,
+        "maxEdgeChange": 2.220446049250313e-16,
+        "maxAreaChange": 4.440892098500626e-16,
+        "minNormalCos": 0.9999999999999996,
+        "maxShiftCm": 0.1500000000000007
+      }
+    },
+    {
+      "id": "v01-oni",
+      "widthCm": 21,
+      "baseline": 17,
+      "remaining": 14,
+      "steps": [
+        {
+          "type": "rigid",
+          "component": 4,
+          "deltaCm": 0.075,
+          "remaining": 14
+        }
+      ],
+      "distortion": {
+        "valid": true,
+        "maxEdgeChange": 0,
+        "maxAreaChange": 0,
+        "minNormalCos": 0.9999999999999997,
+        "maxShiftCm": 0.07500000000000033
+      }
+    },
+    {
+      "id": "v01-leao",
+      "widthCm": 28,
+      "baseline": 23,
+      "remaining": 12,
+      "steps": [
+        {
+          "type": "rigid",
+          "component": 1,
+          "deltaCm": 0.15,
+          "remaining": 18
+        },
+        {
+          "type": "rigid",
+          "component": 4,
+          "deltaCm": -0.22499999999999998,
+          "remaining": 14
+        },
+        {
+          "type": "local",
+          "face": 100,
+          "rings": 1,
+          "deltaCm": 0.075,
+          "remaining": 12
+        }
+      ],
+      "distortion": {
+        "valid": true,
+        "maxEdgeChange": 0.01326877072966659,
+        "maxAreaChange": 0.02393295790424599,
+        "minNormalCos": 0.9988833492208443,
+        "maxShiftCm": 0.22500000000000012
+      }
+    },
+    {
+      "id": "v01-medico_peste",
+      "widthCm": 20,
+      "baseline": 5,
+      "remaining": 0,
+      "steps": [
+        {
+          "type": "rigid",
+          "component": 1,
+          "deltaCm": -0.15,
+          "remaining": 0
+        }
+      ],
+      "distortion": {
+        "valid": true,
+        "maxEdgeChange": 0,
+        "maxAreaChange": 0,
+        "minNormalCos": 0.9999999999999996,
+        "maxShiftCm": 0.15000000000000016
+      }
+    },
+    {
+      "id": "v01-abobora",
+      "widthCm": 30,
+      "baseline": 89,
+      "remaining": 43,
+      "steps": [
+        {
+          "type": "local",
+          "face": 136,
+          "rings": 1,
+          "deltaCm": 0.075,
+          "remaining": 61
+        },
+        {
+          "type": "local",
+          "face": 143,
+          "rings": 1,
+          "deltaCm": -0.075,
+          "remaining": 44
+        },
+        {
+          "type": "rigid",
+          "component": 2,
+          "deltaCm": 0.075,
+          "remaining": 43
+        }
+      ],
+      "distortion": {
+        "valid": true,
+        "maxEdgeChange": 0.0121956688664826,
+        "maxAreaChange": 0.014377284412160352,
+        "minNormalCos": 0.999979859363947,
+        "maxShiftCm": 0.07500000000000041
+      }
+    },
+    {
+      "id": "v01-batman",
+      "widthCm": 21,
+      "baseline": 6,
+      "remaining": 3,
+      "steps": [
+        {
+          "type": "rigid",
+          "component": 1,
+          "deltaCm": -0.22499999999999998,
+          "remaining": 3
+        }
+      ],
+      "distortion": {
+        "valid": true,
+        "maxEdgeChange": 2.220446049250313e-16,
+        "maxAreaChange": 4.440892098500626e-16,
+        "minNormalCos": 0.9999999999999996,
+        "maxShiftCm": 0.22500000000000064
+      }
+    },
+    {
+      "id": "v01-porco",
+      "widthCm": 20,
+      "baseline": 36,
+      "remaining": 0,
+      "steps": [
+        {
+          "type": "rigid",
+          "component": 1,
+          "deltaCm": -0.22499999999999998,
+          "remaining": 0
+        }
+      ],
+      "distortion": {
+        "valid": true,
+        "maxEdgeChange": 0,
+        "maxAreaChange": 0,
+        "minNormalCos": 0.9999999999999996,
+        "maxShiftCm": 0.22499999999999984
+      }
+    },
+    {
+      "id": "v01-dragao",
+      "widthCm": 22,
+      "baseline": 18,
+      "remaining": 16,
+      "steps": [
+        {
+          "type": "rigid",
+          "component": 2,
+          "deltaCm": -0.22499999999999998,
+          "remaining": 16
+        }
+      ],
+      "distortion": {
+        "valid": true,
+        "maxEdgeChange": 0,
+        "maxAreaChange": 0,
+        "minNormalCos": 0.9999999999999998,
+        "maxShiftCm": 0.22500000000000145
+      }
+    },
+    {
+      "id": "v01-cervo",
+      "widthCm": 20,
+      "baseline": 67,
+      "remaining": 52,
+      "steps": [
+        {
+          "type": "rigid",
+          "component": 1,
+          "deltaCm": -0.075,
+          "remaining": 52
+        }
+      ],
+      "distortion": {
+        "valid": true,
+        "maxEdgeChange": 0,
+        "maxAreaChange": 0,
+        "minNormalCos": 0.9999999999999996,
+        "maxShiftCm": 0.07499999999999989
+      }
+    },
+    {
+      "id": "v01-urso",
+      "widthCm": 21,
+      "baseline": 30,
+      "remaining": 12,
+      "steps": [
+        {
+          "type": "local",
+          "face": 131,
+          "rings": 1,
+          "deltaCm": 0.075,
+          "remaining": 21
+        },
+        {
+          "type": "local",
+          "face": 149,
+          "rings": 1,
+          "deltaCm": 0.075,
+          "remaining": 12
+        }
+      ],
+      "distortion": {
+        "valid": true,
+        "maxEdgeChange": 0.018241914623460698,
+        "maxAreaChange": 0.019392251432579943,
+        "minNormalCos": 0.9996510866151688,
+        "maxShiftCm": 0.07500000000000037
+      }
+    },
+    {
+      "id": "v01-panda",
+      "widthCm": 21,
+      "baseline": 30,
+      "remaining": 12,
+      "steps": [
+        {
+          "type": "local",
+          "face": 131,
+          "rings": 1,
+          "deltaCm": 0.075,
+          "remaining": 21
+        },
+        {
+          "type": "local",
+          "face": 149,
+          "rings": 1,
+          "deltaCm": 0.075,
+          "remaining": 12
+        }
+      ],
+      "distortion": {
+        "valid": true,
+        "maxEdgeChange": 0.018241914623460698,
+        "maxAreaChange": 0.019392251432579943,
+        "minNormalCos": 0.9996510866151688,
+        "maxShiftCm": 0.07500000000000037
+      }
+    },
+    {
+      "id": "v01-coruja",
+      "widthCm": 20,
+      "baseline": 10,
+      "remaining": 5,
+      "steps": [
+        {
+          "type": "rigid",
+          "component": 1,
+          "deltaCm": -0.22499999999999998,
+          "remaining": 5
+        }
+      ],
+      "distortion": {
+        "valid": true,
+        "maxEdgeChange": 0,
+        "maxAreaChange": 0,
+        "minNormalCos": 0.9999999999999996,
+        "maxShiftCm": 0.22499999999999984
+      }
+    },
+    {
+      "id": "v01-unicornio",
+      "widthCm": 20,
+      "baseline": 3,
+      "remaining": 1,
+      "steps": [
+        {
+          "type": "rigid",
+          "component": 1,
+          "deltaCm": -0.3,
+          "remaining": 1
+        }
+      ],
+      "distortion": {
+        "valid": true,
+        "maxEdgeChange": 2.220446049250313e-16,
+        "maxAreaChange": 4.440892098500626e-16,
+        "minNormalCos": 0.9999999999999996,
+        "maxShiftCm": 0.3000000000000003
+      }
+    },
+    {
+      "id": "v01-tigre",
+      "widthCm": 20,
+      "baseline": 4,
+      "remaining": 0,
+      "steps": [
+        {
+          "type": "rigid",
+          "component": 1,
+          "deltaCm": -0.22499999999999998,
+          "remaining": 0
+        }
+      ],
+      "distortion": {
+        "valid": true,
+        "maxEdgeChange": 0,
+        "maxAreaChange": 0,
+        "minNormalCos": 0.9999999999999996,
+        "maxShiftCm": 0.22499999999999984
+      }
+    },
+    {
+      "id": "v01-boneco_neve",
+      "widthCm": 20,
+      "baseline": 164,
+      "remaining": 146,
+      "steps": [
+        {
+          "type": "local",
+          "face": 188,
+          "rings": 1,
+          "deltaCm": -0.15,
+          "remaining": 155
+        },
+        {
+          "type": "local",
+          "face": 208,
+          "rings": 1,
+          "deltaCm": 0.15,
+          "remaining": 146
+        }
+      ],
+      "distortion": {
+        "valid": true,
+        "maxEdgeChange": 0.018128212450982062,
+        "maxAreaChange": 0.01813214205948266,
+        "minNormalCos": 0.9997768545746765,
+        "maxShiftCm": 0.15000000000000016
+      }
+    },
+    {
+      "id": "recuperado-enc003_gordo_v3",
+      "widthCm": 30.2,
+      "baseline": 35,
+      "remaining": 4,
+      "steps": [
+        {
+          "type": "rigid",
+          "component": 1,
+          "deltaCm": -0.3,
+          "remaining": 10
+        },
+        {
+          "type": "rigid",
+          "component": 4,
+          "deltaCm": 0.3,
+          "remaining": 4
+        }
+      ],
+      "distortion": {
+        "valid": true,
+        "maxEdgeChange": 3.3306690738754696e-16,
+        "maxAreaChange": 5.551115123125783e-16,
+        "minNormalCos": 0.9999999999999996,
+        "maxShiftCm": 0.3000000000000001
+      }
+    },
+    {
+      "id": "recuperado-enc003_magro_v3",
+      "widthCm": 21,
+      "baseline": 30,
+      "remaining": 0,
+      "steps": [
+        {
+          "type": "rigid",
+          "component": 1,
+          "deltaCm": -0.3,
+          "remaining": 0
+        }
+      ],
+      "distortion": {
+        "valid": true,
+        "maxEdgeChange": 1.1102230246251565e-16,
+        "maxAreaChange": 2.220446049250313e-16,
+        "minNormalCos": 0.9999999999999996,
+        "maxShiftCm": 0.30000000000000004
+      }
+    },
+    {
+      "id": "recuperado-enc003_longo_v3",
+      "widthCm": 29.3,
+      "baseline": 34,
+      "remaining": 0,
+      "steps": [
+        {
+          "type": "rigid",
+          "component": 1,
+          "deltaCm": -0.3,
+          "remaining": 10
+        },
+        {
+          "type": "rigid",
+          "component": 4,
+          "deltaCm": 0.22499999999999998,
+          "remaining": 0
+        }
+      ],
+      "distortion": {
+        "valid": true,
+        "maxEdgeChange": 3.3306690738754696e-16,
+        "maxAreaChange": 5.551115123125783e-16,
+        "minNormalCos": 0.9999999999999996,
+        "maxShiftCm": 0.3000000000000001
+      }
+    },
+    {
+      "id": "recuperado-enc003_pedra_v3",
+      "widthCm": 30.2,
+      "baseline": 35,
+      "remaining": 0,
+      "steps": [
+        {
+          "type": "rigid",
+          "component": 1,
+          "deltaCm": -0.22499999999999998,
+          "remaining": 10
+        },
+        {
+          "type": "rigid",
+          "component": 4,
+          "deltaCm": 0.3,
+          "remaining": 0
+        }
+      ],
+      "distortion": {
+        "valid": true,
+        "maxEdgeChange": 2.220446049250313e-16,
+        "maxAreaChange": 3.3306690738754696e-16,
+        "minNormalCos": 0.9999999999999996,
+        "maxShiftCm": 0.3000000000000001
+      }
+    },
+    {
+      "id": "recuperado-enc003_infantil_v1",
+      "widthCm": 20,
+      "baseline": 92,
+      "remaining": 3,
+      "steps": [
+        {
+          "type": "rigid",
+          "component": 6,
+          "deltaCm": 0.075,
+          "remaining": 34
+        },
+        {
+          "type": "rigid",
+          "component": 5,
+          "deltaCm": 0.075,
+          "remaining": 3
+        }
+      ],
+      "distortion": {
+        "valid": true,
+        "maxEdgeChange": 0,
+        "maxAreaChange": 0,
+        "minNormalCos": 1,
+        "maxShiftCm": 0.075
+      }
+    },
+    {
+      "id": "recuperado-porco_lowpoly_anterior",
+      "widthCm": 20,
+      "baseline": 36,
+      "remaining": 0,
+      "steps": [
+        {
+          "type": "rigid",
+          "component": 1,
+          "deltaCm": -0.22499999999999998,
+          "remaining": 0
+        }
+      ],
+      "distortion": {
+        "valid": true,
+        "maxEdgeChange": 0,
+        "maxAreaChange": 0,
+        "minNormalCos": 0.9999999999999996,
+        "maxShiftCm": 0.22499999999999984
+      }
+    }
+  ],
+  "replay": {
+    "passed": 24,
+    "steps": 35,
+    "tests": [
+      {
+        "suite": "mesa_mascaras_3d_local",
+        "passed": 12,
+        "rows": {
+          "falloff across graph": "pass",
+          "protected vertex stays fixed": "pass",
+          "local correction removes overlap": "pass",
+          "preserves topology and XY": "pass",
+          "reject excessive deformation": "pass",
+          "all seeds locked": "pass",
+          "reject invalid face": "pass",
+          "reject XY change": "pass",
+          "rigid shift has zero edge strain": "pass",
+          "rank actual blocked faces": "pass",
+          "budget fails closed": "pass",
+          "200 scaled local repairs": "pass"
+        },
+        "stress": 200
+      },
+      {
+        "suite": "mesa_mascaras_3d_hibrido",
+        "passed": 11,
+        "rows": {
+          "two independent conflicts require successive steps": "pass",
+          "one step still reports residual": "pass",
+          "cumulative bounds and immutable input": "pass",
+          "protected nodes exact": "pass",
+          "all locked fails closed": "pass",
+          "no new blocked pairs": "pass",
+          "budget stops": "pass",
+          "trial cap explicit": "pass",
+          "invalid options rejected": "pass",
+          "already clear no action": "pass",
+          "100 scaled two-step repairs": "pass"
+        },
+        "stress": 100
+      }
+    ]
+  },
+  "scope": "Receitas reproduzidas em cópias com verificação de cada etapa. Índices de face base zero, componentes base um. Não homologadas."
+}
