@@ -46,6 +46,36 @@ function auditGeometry(p,faces,edges,reference) {
     }
     return {status:invalid||degenerate?"warning":"measured",invalid,degenerate,edgeDrift,checkedEdges,collision:"not-tested"};
 }
-const api={validateFold,finitePositions,renderDimensions,auditGeometry};
+function auditCrossings(p,faces,maxPairs=100000) {
+    if(!finitePositions(p)||!Array.isArray(faces)||!Number.isInteger(maxPairs)||maxPairs<1) return {status:"invalid"};
+    const n=p.length/3, valid=f=>Array.isArray(f)&&f.length===3&&f.every(i=>Number.isInteger(i)&&i>=0&&i<n);
+    if(!faces.every(valid))return {status:"invalid"};
+    const v=i=>[p[3*i],p[3*i+1],p[3*i+2]];
+    const sub=(a,b)=>a.map((x,i)=>x-b[i]), dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0);
+    const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+    function pierces(a,b,t) {
+        const d=sub(b,a), u=sub(t[1],t[0]), w=sub(t[2],t[0]), h=cross(d,w), det=dot(u,h);
+        const scale=Math.hypot(...d)*Math.hypot(...u)*Math.hypot(...w);
+        if(scale===0||Math.abs(det)<=scale*1e-10)return false;
+        const s=sub(a,t[0]), q=cross(s,u), x=dot(s,h)/det, y=dot(d,q)/det, z=dot(w,q)/det, eps=1e-8;
+        return x>eps&&y>eps&&x+y<1-eps&&z>eps&&z<1-eps;
+    }
+    const tri=faces.map(f=>f.map(v));
+    const boxes=tri.map(t=>[0,1,2].map(k=>[Math.min(...t.map(x=>x[k])),Math.max(...t.map(x=>x[k]))]));
+    let pairs=0,crossings=0,skippedAdjacent=0,candidates=0;const examples=[];
+    for(let i=0;i<tri.length;i++)for(let j=i+1;j<tri.length;j++){
+        if(pairs>=maxPairs)return {status:"partial",pairs,candidates,crossings,skippedAdjacent,examples,scope:"strict noncoplanar crossings only"};
+        pairs++;
+        if(faces[i].some(x=>faces[j].includes(x))){skippedAdjacent++;continue;}
+        if(boxes[i].some((x,k)=>x[1]<boxes[j][k][0]||boxes[j][k][1]<x[0]))continue;
+        candidates++;
+        const a=tri[i],b=tri[j];
+        if(a.some((x,k)=>pierces(x,a[(k+1)%3],b))||b.some((x,k)=>pierces(x,b[(k+1)%3],a))){
+            crossings++;if(examples.length<20)examples.push([i,j]);
+        }
+    }
+    return {status:"measured",pairs,candidates,crossings,skippedAdjacent,examples,scope:"strict noncoplanar crossings only"};
+}
+const api={validateFold,finitePositions,renderDimensions,auditGeometry,auditCrossings};
 if(typeof module!=="undefined"&&module.exports) module.exports=api; else root.Origami3DGuard=api;
 })(typeof globalThis!=="undefined"?globalThis:this);
