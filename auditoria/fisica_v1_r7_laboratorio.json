@@ -1,0 +1,12 @@
+{
+  "execution": "V8, CommonJS e scripts globais carregados na ordem do HTML, DOM simulado",
+  "commonJS": {
+    "checked": 64,
+    "failed": 0
+  },
+  "browserGlobals": {
+    "checked": 64,
+    "failed": 0
+  },
+  "scope": "não é navegador real, nem inspeção visual"
+}
