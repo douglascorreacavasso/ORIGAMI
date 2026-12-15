@@ -57,6 +57,7 @@ jobs:
           node mesa_mimetismo/solid_v8.test.cjs
           node mesa_mimetismo/solid_v9.test.cjs
           node mesa_mimetismo/solid_v10.test.cjs
+          node mesa_mimetismo/depth_v11.test.cjs
           python mesa_mimetismo/treinar_rotulos_v5.py --selftest
           python mesa_mimetismo/auditar_auxiliares.py --cis ../cis --ota ../ota --votra ../votra --mrc ../mrc --out resultado_foto_v2
       - uses: actions/upload-artifact@v4
@@ -65,7 +66,7 @@ jobs:
           name: auditoria-fotografica-v2
           path: origami/resultado_foto_v2/
           if-no-files-found: warn
-  browser-v10:
+  browser-v11:
     strategy:
       fail-fast: false
       matrix:
@@ -85,10 +86,10 @@ jobs:
       - if: runner.os == 'Windows'
         run: python -m playwright install chromium
       - name: Chromium real, acervo e malhas
-        run: python mesa_mimetismo/auditar_browser_v10.py
+        run: python mesa_mimetismo/auditar_browser_v11.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: auditoria-browser-v10-${{ matrix.os }}
-          path: resultado_browser_v10/
+          name: auditoria-browser-v11-${{ matrix.os }}
+          path: resultado_browser_v11/
           if-no-files-found: warn
