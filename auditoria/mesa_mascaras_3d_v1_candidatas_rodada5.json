@@ -1,0 +1,53 @@
+{
+  "sourceBlob": "ab7046f617d41aa56bc60b2bccd91a12b855108b",
+  "sourceReport": "6c8e00228df35e867877918ace4b1c8d9ef89000",
+  "thicknessMm": 0.1,
+  "maxShiftCm": 0.3,
+  "recipes": [
+    {
+      "id": "v01-gato",
+      "component": 1,
+      "deltaCm": -0.075,
+      "blockedBefore": 4,
+      "blockedAfter": 0
+    },
+    {
+      "id": "v01-medico_peste",
+      "component": 1,
+      "deltaCm": -0.075,
+      "blockedBefore": 5,
+      "blockedAfter": 0
+    },
+    {
+      "id": "v01-porco",
+      "component": 1,
+      "deltaCm": -0.22499999999999998,
+      "blockedBefore": 36,
+      "blockedAfter": 0
+    },
+    {
+      "id": "v01-tigre",
+      "component": 1,
+      "deltaCm": -0.075,
+      "blockedBefore": 4,
+      "blockedAfter": 0
+    },
+    {
+      "id": "recuperado-enc003_magro_v3",
+      "component": 1,
+      "deltaCm": -0.3,
+      "blockedBefore": 30,
+      "blockedAfter": 0
+    },
+    {
+      "id": "recuperado-porco_lowpoly_anterior",
+      "component": 1,
+      "deltaCm": -0.22499999999999998,
+      "blockedBefore": 36,
+      "blockedAfter": 0
+    }
+  ],
+  "apply": "D.compact(h.mesh); R.translate(m,component,deltaCm,h.larg); R.pairAudit(copy,h.larg,.1)",
+  "status": "experimental_non_homologated",
+  "scope": "Receitas reproduzíveis de cópias; não substituem o acervo nem aprovam montagem."
+}
