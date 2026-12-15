@@ -1,0 +1,29 @@
+{
+  "source": "eed121195a7df39e540f13d9133e1607767a087f",
+  "changes": 25,
+  "syntax": "passed",
+  "fixture": "synthetic steps from translation dictionary; no browser, no speech voice",
+  "before": {
+    "total": 10000,
+    "duplicates": 0,
+    "invalid": 0,
+    "audio": 2000
+  },
+  "after": {
+    "total": 10000,
+    "duplicates": 0,
+    "invalid": 0,
+    "audio": 0
+  },
+  "capture": {
+    "rapidSwitchPairs": 1000,
+    "rapidPassed": true,
+    "closedPassed": true,
+    "errorRecoveryPassed": true,
+    "fixture": "mock renderer, mock timer and synthetic JPEG marker; no actual geometry"
+  },
+  "baseModule": {
+    "length": 77716,
+    "fnv": 922096245
+  }
+}
