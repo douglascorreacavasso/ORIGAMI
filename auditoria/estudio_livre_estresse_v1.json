@@ -1,0 +1,18 @@
+{
+  "seed": 191215,
+  "projects": 24,
+  "attempts": 192,
+  "accepted": 126,
+  "rejected": 66,
+  "maxCommittedDepth": 6,
+  "reasons": {
+    "Passo 1: eixo sem vinco útil ou camada inexistente": 17,
+    "Passo 3: eixo sem vinco útil ou camada inexistente": 9,
+    "Passo 6: eixo sem vinco útil ou camada inexistente": 9,
+    "Passo 4: eixo sem vinco útil ou camada inexistente": 13,
+    "Passo 7: eixo sem vinco útil ou camada inexistente": 11,
+    "Passo 2: eixo sem vinco útil ou camada inexistente": 3,
+    "Passo 5: eixo sem vinco útil ou camada inexistente": 3,
+    "Passo 6: quadro 0.25 reprovado": 1
+  }
+}
