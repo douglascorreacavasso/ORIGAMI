@@ -14,5 +14,16 @@
     "duplicates": 0,
     "invalid": 0,
     "audio": 0
+  },
+  "capture": {
+    "rapidSwitchPairs": 1000,
+    "rapidPassed": true,
+    "closedPassed": true,
+    "errorRecoveryPassed": true,
+    "fixture": "mock renderer, mock timer and synthetic JPEG marker; no actual geometry"
+  },
+  "baseModule": {
+    "length": 77716,
+    "fnv": 922096245
   }
 }
