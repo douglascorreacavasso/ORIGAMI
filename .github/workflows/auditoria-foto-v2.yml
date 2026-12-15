@@ -32,19 +32,24 @@ jobs:
           repository: douglascorreacavasso/VOTRA-Vis-o-ptica-Tridimensional-em-Rob-s-e-Ambientes
           path: votra
           persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: douglascorreacavasso/MRC
+          path: mrc
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: python -m pip install numpy==2.2.6 opencv-python-headless==4.12.0.88
+      - run: python -m pip install numpy==2.2.6 scipy==1.15.3 opencv-python-headless==4.12.0.88
       - name: Testes do núcleo e auditoria de fotografias
         working-directory: origami
         run: |
           node mesa_mimetismo/foto_v1.test.cjs
           node mesa_mimetismo/audit_v2.test.cjs
-          python mesa_mimetismo/auditar_auxiliares.py --cis ../cis --ota ../ota --votra ../votra --out resultado_foto_v2
+          python mesa_mimetismo/auditar_auxiliares.py --cis ../cis --ota ../ota --votra ../votra --mrc ../mrc --out resultado_foto_v2
       - uses: actions/upload-artifact@v4
         if: always()
         with:
