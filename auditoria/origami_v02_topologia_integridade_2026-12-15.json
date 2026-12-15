@@ -1,0 +1,2835 @@
+{
+  "date": "2026-12-15",
+  "beforeBlob": "113a68b37a7849a710816a6c982f14a7e6c486d9",
+  "afterBlob": "7e607db92c790aefaa8a918f1ecf2fe50cb6f21b",
+  "historicalBlob": "ab7046f617d41aa56bc60b2bccd91a12b855108b",
+  "before": {
+    "invalid": 11,
+    "accepted": [
+      "empty",
+      "string index",
+      "sparse point",
+      "2D point",
+      "4D point",
+      "huge cross product",
+      "pinched closed fans"
+    ],
+    "exceptions": [],
+    "valid": 1000,
+    "historical": [
+      {
+        "id": "v01-gato",
+        "vertices": 88,
+        "faces": 124,
+        "bad": 0,
+        "degenerate": 0,
+        "duplicates": 0,
+        "nonManifold": 0,
+        "orientation": 0,
+        "boundaryLoops": [
+          {
+            "vertices": 32,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          }
+        ],
+        "ok": true
+      },
+      {
+        "id": "v01-raposa",
+        "vertices": 93,
+        "faces": 128,
+        "bad": 0,
+        "degenerate": 0,
+        "duplicates": 0,
+        "nonManifold": 0,
+        "orientation": 0,
+        "boundaryLoops": [
+          {
+            "vertices": 32,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          }
+        ],
+        "ok": true
+      },
+      {
+        "id": "v01-lobo",
+        "vertices": 94,
+        "faces": 129,
+        "bad": 0,
+        "degenerate": 0,
+        "duplicates": 0,
+        "nonManifold": 0,
+        "orientation": 0,
+        "boundaryLoops": [
+          {
+            "vertices": 32,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 5,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          }
+        ],
+        "ok": true
+      },
+      {
+        "id": "v01-anubis",
+        "vertices": 101,
+        "faces": 145,
+        "bad": 0,
+        "degenerate": 0,
+        "duplicates": 0,
+        "nonManifold": 0,
+        "orientation": 0,
+        "boundaryLoops": [
+          {
+            "vertices": 34,
+            "closed": true
+          },
+          {
+            "vertices": 5,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          }
+        ],
+        "ok": true
+      },
+      {
+        "id": "v01-vasto_lorde",
+        "vertices": 157,
+        "faces": 258,
+        "bad": 0,
+        "degenerate": 0,
+        "duplicates": 0,
+        "nonManifold": 0,
+        "orientation": 0,
+        "boundaryLoops": [
+          {
+            "vertices": 36,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          },
+          {
+            "vertices": 5,
+            "closed": true
+          },
+          {
+            "vertices": 5,
+            "closed": true
+          }
+        ],
+        "ok": true
+      },
+      {
+        "id": "v01-oni",
+        "vertices": 146,
+        "faces": 229,
+        "bad": 0,
+        "degenerate": 0,
+        "duplicates": 0,
+        "nonManifold": 0,
+        "orientation": 0,
+        "boundaryLoops": [
+          {
+            "vertices": 34,
+            "closed": true
+          },
+          {
+            "vertices": 5,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          }
+        ],
+        "ok": true
+      },
+      {
+        "id": "v01-leao",
+        "vertices": 132,
+        "faces": 157,
+        "bad": 0,
+        "degenerate": 0,
+        "duplicates": 0,
+        "nonManifold": 0,
+        "orientation": 0,
+        "boundaryLoops": [
+          {
+            "vertices": 32,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          }
+        ],
+        "ok": true
+      },
+      {
+        "id": "v01-medico_peste",
+        "vertices": 109,
+        "faces": 170,
+        "bad": 0,
+        "degenerate": 0,
+        "duplicates": 0,
+        "nonManifold": 0,
+        "orientation": 0,
+        "boundaryLoops": [
+          {
+            "vertices": 32,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          }
+        ],
+        "ok": true
+      },
+      {
+        "id": "v01-abobora",
+        "vertices": 107,
+        "faces": 168,
+        "bad": 0,
+        "degenerate": 0,
+        "duplicates": 0,
+        "nonManifold": 0,
+        "orientation": 0,
+        "boundaryLoops": [
+          {
+            "vertices": 12,
+            "closed": true
+          },
+          {
+            "vertices": 8,
+            "closed": true
+          },
+          {
+            "vertices": 24,
+            "closed": true
+          }
+        ],
+        "ok": true
+      },
+      {
+        "id": "v01-batman",
+        "vertices": 98,
+        "faces": 132,
+        "bad": 0,
+        "degenerate": 0,
+        "duplicates": 0,
+        "nonManifold": 0,
+        "orientation": 0,
+        "boundaryLoops": [
+          {
+            "vertices": 44,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          }
+        ],
+        "ok": true
+      },
+      {
+        "id": "v01-homem_ferro",
+        "vertices": 110,
+        "faces": 176,
+        "bad": 0,
+        "degenerate": 0,
+        "duplicates": 0,
+        "nonManifold": 0,
+        "orientation": 0,
+        "boundaryLoops": [
+          {
+            "vertices": 38,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          }
+        ],
+        "ok": true
+      },
+      {
+        "id": "v01-capacete_mercenario",
+        "vertices": 110,
+        "faces": 178,
+        "bad": 0,
+        "degenerate": 0,
+        "duplicates": 0,
+        "nonManifold": 0,
+        "orientation": 0,
+        "boundaryLoops": [
+          {
+            "vertices": 38,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          }
+        ],
+        "ok": true
+      },
+      {
+        "id": "v01-caveira",
+        "vertices": 84,
+        "faces": 124,
+        "bad": 0,
+        "degenerate": 0,
+        "duplicates": 0,
+        "nonManifold": 0,
+        "orientation": 0,
+        "boundaryLoops": [
+          {
+            "vertices": 32,
+            "closed": true
+          },
+          {
+            "vertices": 14,
+            "closed": false
+          }
+        ],
+        "ok": false
+      },
+      {
+        "id": "v01-coelho",
+        "vertices": 88,
+        "faces": 124,
+        "bad": 0,
+        "degenerate": 0,
+        "duplicates": 0,
+        "nonManifold": 0,
+        "orientation": 0,
+        "boundaryLoops": [
+          {
+            "vertices": 32,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          }
+        ],
+        "ok": true
+      },
+      {
+        "id": "v01-porco",
+        "vertices": 102,
+        "faces": 148,
+        "bad": 0,
+        "degenerate": 0,
+        "duplicates": 0,
+        "nonManifold": 0,
+        "orientation": 0,
+        "boundaryLoops": [
+          {
+            "vertices": 32,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          }
+        ],
+        "ok": true
+      },
+      {
+        "id": "v01-morcego",
+        "vertices": 58,
+        "faces": 69,
+        "bad": 0,
+        "degenerate": 0,
+        "duplicates": 0,
+        "nonManifold": 0,
+        "orientation": 0,
+        "boundaryLoops": [
+          {
+            "vertices": 45,
+            "closed": true
+          }
+        ],
+        "ok": true
+      },
+      {
+        "id": "v01-borboleta",
+        "vertices": 117,
+        "faces": 166,
+        "bad": 0,
+        "degenerate": 0,
+        "duplicates": 0,
+        "nonManifold": 0,
+        "orientation": 0,
+        "boundaryLoops": [
+          {
+            "vertices": 46,
+            "closed": true
+          },
+          {
+            "vertices": 12,
+            "closed": true
+          },
+          {
+            "vertices": 12,
+            "closed": true
+          }
+        ],
+        "ok": true
+      },
+      {
+        "id": "v01-dragao",
+        "vertices": 136,
+        "faces": 211,
+        "bad": 0,
+        "degenerate": 0,
+        "duplicates": 0,
+        "nonManifold": 0,
+        "orientation": 0,
+        "boundaryLoops": [
+          {
+            "vertices": 32,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 5,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          }
+        ],
+        "ok": true
+      },
+      {
+        "id": "v01-bufalo",
+        "vertices": 142,
+        "faces": 228,
+        "bad": 0,
+        "degenerate": 0,
+        "duplicates": 0,
+        "nonManifold": 0,
+        "orientation": 0,
+        "boundaryLoops": [
+          {
+            "vertices": 32,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 5,
+            "closed": true
+          },
+          {
+            "vertices": 5,
+            "closed": true
+          }
+        ],
+        "ok": true
+      },
+      {
+        "id": "v01-cervo",
+        "vertices": 169,
+        "faces": 256,
+        "bad": 0,
+        "degenerate": 0,
+        "duplicates": 0,
+        "nonManifold": 0,
+        "orientation": 0,
+        "boundaryLoops": [
+          {
+            "vertices": 32,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          }
+        ],
+        "ok": true
+      },
+      {
+        "id": "v01-urso",
+        "vertices": 116,
+        "faces": 154,
+        "bad": 0,
+        "degenerate": 0,
+        "duplicates": 0,
+        "nonManifold": 0,
+        "orientation": 0,
+        "boundaryLoops": [
+          {
+            "vertices": 32,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 12,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 12,
+            "closed": true
+          }
+        ],
+        "ok": true
+      },
+      {
+        "id": "v01-panda",
+        "vertices": 116,
+        "faces": 154,
+        "bad": 0,
+        "degenerate": 0,
+        "duplicates": 0,
+        "nonManifold": 0,
+        "orientation": 0,
+        "boundaryLoops": [
+          {
+            "vertices": 32,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 12,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 12,
+            "closed": true
+          }
+        ],
+        "ok": true
+      },
+      {
+        "id": "v01-coruja",
+        "vertices": 90,
+        "faces": 119,
+        "bad": 0,
+        "degenerate": 0,
+        "duplicates": 0,
+        "nonManifold": 0,
+        "orientation": 0,
+        "boundaryLoops": [
+          {
+            "vertices": 32,
+            "closed": true
+          },
+          {
+            "vertices": 8,
+            "closed": true
+          },
+          {
+            "vertices": 8,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          }
+        ],
+        "ok": true
+      },
+      {
+        "id": "v01-unicornio",
+        "vertices": 114,
+        "faces": 169,
+        "bad": 0,
+        "degenerate": 0,
+        "duplicates": 0,
+        "nonManifold": 0,
+        "orientation": 0,
+        "boundaryLoops": [
+          {
+            "vertices": 32,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 5,
+            "closed": true
+          }
+        ],
+        "ok": true
+      },
+      {
+        "id": "v01-tigre",
+        "vertices": 88,
+        "faces": 124,
+        "bad": 0,
+        "degenerate": 0,
+        "duplicates": 0,
+        "nonManifold": 0,
+        "orientation": 0,
+        "boundaryLoops": [
+          {
+            "vertices": 32,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          }
+        ],
+        "ok": true
+      },
+      {
+        "id": "v01-cavaleiro",
+        "vertices": 110,
+        "faces": 176,
+        "bad": 0,
+        "degenerate": 0,
+        "duplicates": 0,
+        "nonManifold": 0,
+        "orientation": 0,
+        "boundaryLoops": [
+          {
+            "vertices": 38,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          }
+        ],
+        "ok": true
+      },
+      {
+        "id": "v01-colombina",
+        "vertices": 69,
+        "faces": 80,
+        "bad": 0,
+        "degenerate": 0,
+        "duplicates": 0,
+        "nonManifold": 0,
+        "orientation": 0,
+        "boundaryLoops": [
+          {
+            "vertices": 40,
+            "closed": true
+          },
+          {
+            "vertices": 10,
+            "closed": true
+          },
+          {
+            "vertices": 10,
+            "closed": true
+          }
+        ],
+        "ok": true
+      },
+      {
+        "id": "v01-papai_noel",
+        "vertices": 223,
+        "faces": 326,
+        "bad": 0,
+        "degenerate": 0,
+        "duplicates": 0,
+        "nonManifold": 0,
+        "orientation": 0,
+        "boundaryLoops": [
+          {
+            "vertices": 28,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 9,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 12,
+            "closed": true
+          },
+          {
+            "vertices": 12,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 5,
+            "closed": true
+          },
+          {
+            "vertices": 5,
+            "closed": true
+          }
+        ],
+        "ok": true
+      },
+      {
+        "id": "v01-rena_natal",
+        "vertices": 245,
+        "faces": 362,
+        "bad": 0,
+        "degenerate": 0,
+        "duplicates": 0,
+        "nonManifold": 0,
+        "orientation": 0,
+        "boundaryLoops": [
+          {
+            "vertices": 32,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 16,
+            "closed": true
+          },
+          {
+            "vertices": 16,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          }
+        ],
+        "ok": true
+      },
+      {
+        "id": "v01-boneco_neve",
+        "vertices": 226,
+        "faces": 357,
+        "bad": 0,
+        "degenerate": 0,
+        "duplicates": 0,
+        "nonManifold": 0,
+        "orientation": 0,
+        "boundaryLoops": [
+          {
+            "vertices": 32,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          }
+        ],
+        "ok": true
+      },
+      {
+        "id": "recuperado-enc003_gordo_v3",
+        "vertices": 132,
+        "faces": 188,
+        "bad": 0,
+        "degenerate": 0,
+        "duplicates": 0,
+        "nonManifold": 0,
+        "orientation": 0,
+        "boundaryLoops": [
+          {
+            "vertices": 30,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 10,
+            "closed": true
+          },
+          {
+            "vertices": 8,
+            "closed": true
+          },
+          {
+            "vertices": 8,
+            "closed": true
+          }
+        ],
+        "ok": true
+      },
+      {
+        "id": "recuperado-enc003_magro_v3",
+        "vertices": 124,
+        "faces": 180,
+        "bad": 0,
+        "degenerate": 0,
+        "duplicates": 0,
+        "nonManifold": 0,
+        "orientation": 0,
+        "boundaryLoops": [
+          {
+            "vertices": 30,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 10,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          }
+        ],
+        "ok": true
+      },
+      {
+        "id": "recuperado-enc003_longo_v3",
+        "vertices": 122,
+        "faces": 178,
+        "bad": 0,
+        "degenerate": 0,
+        "duplicates": 0,
+        "nonManifold": 0,
+        "orientation": 0,
+        "boundaryLoops": [
+          {
+            "vertices": 30,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 10,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          }
+        ],
+        "ok": true
+      },
+      {
+        "id": "recuperado-enc003_pedra_v3",
+        "vertices": 128,
+        "faces": 184,
+        "bad": 0,
+        "degenerate": 0,
+        "duplicates": 0,
+        "nonManifold": 0,
+        "orientation": 0,
+        "boundaryLoops": [
+          {
+            "vertices": 30,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 10,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          }
+        ],
+        "ok": true
+      },
+      {
+        "id": "recuperado-enc003_infantil_v1",
+        "vertices": 116,
+        "faces": 112,
+        "bad": 0,
+        "degenerate": 1,
+        "duplicates": 0,
+        "nonManifold": 0,
+        "orientation": 0,
+        "boundaryLoops": [
+          {
+            "vertices": 18,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          },
+          {
+            "vertices": 21,
+            "closed": true
+          },
+          {
+            "vertices": 21,
+            "closed": true
+          },
+          {
+            "vertices": 12,
+            "closed": true
+          },
+          {
+            "vertices": 8,
+            "closed": true
+          },
+          {
+            "vertices": 8,
+            "closed": true
+          },
+          {
+            "vertices": 10,
+            "closed": true
+          },
+          {
+            "vertices": 10,
+            "closed": true
+          }
+        ],
+        "ok": false
+      },
+      {
+        "id": "recuperado-porco_lowpoly_anterior",
+        "vertices": 102,
+        "faces": 148,
+        "bad": 0,
+        "degenerate": 0,
+        "duplicates": 0,
+        "nonManifold": 0,
+        "orientation": 0,
+        "boundaryLoops": [
+          {
+            "vertices": 32,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          }
+        ],
+        "ok": true
+      }
+    ],
+    "assembly": null,
+    "repair": {
+      "ok": true,
+      "unchanged": true,
+      "changed": 0
+    }
+  },
+  "after": {
+    "invalid": 11,
+    "accepted": [],
+    "exceptions": [],
+    "valid": 1000,
+    "historical": [
+      {
+        "id": "v01-gato",
+        "vertices": 88,
+        "faces": 124,
+        "bad": 0,
+        "degenerate": 0,
+        "duplicates": 0,
+        "nonManifold": 0,
+        "orientation": 0,
+        "nonManifoldVertices": 0,
+        "boundaryLoops": [
+          {
+            "vertices": 32,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          }
+        ],
+        "ok": true
+      },
+      {
+        "id": "v01-raposa",
+        "vertices": 93,
+        "faces": 128,
+        "bad": 0,
+        "degenerate": 0,
+        "duplicates": 0,
+        "nonManifold": 0,
+        "orientation": 0,
+        "nonManifoldVertices": 0,
+        "boundaryLoops": [
+          {
+            "vertices": 32,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          }
+        ],
+        "ok": true
+      },
+      {
+        "id": "v01-lobo",
+        "vertices": 94,
+        "faces": 129,
+        "bad": 0,
+        "degenerate": 0,
+        "duplicates": 0,
+        "nonManifold": 0,
+        "orientation": 0,
+        "nonManifoldVertices": 0,
+        "boundaryLoops": [
+          {
+            "vertices": 32,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 5,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          }
+        ],
+        "ok": true
+      },
+      {
+        "id": "v01-anubis",
+        "vertices": 101,
+        "faces": 145,
+        "bad": 0,
+        "degenerate": 0,
+        "duplicates": 0,
+        "nonManifold": 0,
+        "orientation": 0,
+        "nonManifoldVertices": 0,
+        "boundaryLoops": [
+          {
+            "vertices": 34,
+            "closed": true
+          },
+          {
+            "vertices": 5,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          }
+        ],
+        "ok": true
+      },
+      {
+        "id": "v01-vasto_lorde",
+        "vertices": 157,
+        "faces": 258,
+        "bad": 0,
+        "degenerate": 0,
+        "duplicates": 0,
+        "nonManifold": 0,
+        "orientation": 0,
+        "nonManifoldVertices": 0,
+        "boundaryLoops": [
+          {
+            "vertices": 36,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          },
+          {
+            "vertices": 5,
+            "closed": true
+          },
+          {
+            "vertices": 5,
+            "closed": true
+          }
+        ],
+        "ok": true
+      },
+      {
+        "id": "v01-oni",
+        "vertices": 146,
+        "faces": 229,
+        "bad": 0,
+        "degenerate": 0,
+        "duplicates": 0,
+        "nonManifold": 0,
+        "orientation": 0,
+        "nonManifoldVertices": 0,
+        "boundaryLoops": [
+          {
+            "vertices": 34,
+            "closed": true
+          },
+          {
+            "vertices": 5,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          }
+        ],
+        "ok": true
+      },
+      {
+        "id": "v01-leao",
+        "vertices": 132,
+        "faces": 157,
+        "bad": 0,
+        "degenerate": 0,
+        "duplicates": 0,
+        "nonManifold": 0,
+        "orientation": 0,
+        "nonManifoldVertices": 0,
+        "boundaryLoops": [
+          {
+            "vertices": 32,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          }
+        ],
+        "ok": true
+      },
+      {
+        "id": "v01-medico_peste",
+        "vertices": 109,
+        "faces": 170,
+        "bad": 0,
+        "degenerate": 0,
+        "duplicates": 0,
+        "nonManifold": 0,
+        "orientation": 0,
+        "nonManifoldVertices": 0,
+        "boundaryLoops": [
+          {
+            "vertices": 32,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          }
+        ],
+        "ok": true
+      },
+      {
+        "id": "v01-abobora",
+        "vertices": 107,
+        "faces": 168,
+        "bad": 0,
+        "degenerate": 0,
+        "duplicates": 0,
+        "nonManifold": 0,
+        "orientation": 0,
+        "nonManifoldVertices": 0,
+        "boundaryLoops": [
+          {
+            "vertices": 12,
+            "closed": true
+          },
+          {
+            "vertices": 8,
+            "closed": true
+          },
+          {
+            "vertices": 24,
+            "closed": true
+          }
+        ],
+        "ok": true
+      },
+      {
+        "id": "v01-batman",
+        "vertices": 98,
+        "faces": 132,
+        "bad": 0,
+        "degenerate": 0,
+        "duplicates": 0,
+        "nonManifold": 0,
+        "orientation": 0,
+        "nonManifoldVertices": 0,
+        "boundaryLoops": [
+          {
+            "vertices": 44,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          }
+        ],
+        "ok": true
+      },
+      {
+        "id": "v01-homem_ferro",
+        "vertices": 110,
+        "faces": 176,
+        "bad": 0,
+        "degenerate": 0,
+        "duplicates": 0,
+        "nonManifold": 0,
+        "orientation": 0,
+        "nonManifoldVertices": 0,
+        "boundaryLoops": [
+          {
+            "vertices": 38,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          }
+        ],
+        "ok": true
+      },
+      {
+        "id": "v01-capacete_mercenario",
+        "vertices": 110,
+        "faces": 178,
+        "bad": 0,
+        "degenerate": 0,
+        "duplicates": 0,
+        "nonManifold": 0,
+        "orientation": 0,
+        "nonManifoldVertices": 0,
+        "boundaryLoops": [
+          {
+            "vertices": 38,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          }
+        ],
+        "ok": true
+      },
+      {
+        "id": "v01-caveira",
+        "vertices": 84,
+        "faces": 124,
+        "bad": 0,
+        "degenerate": 0,
+        "duplicates": 0,
+        "nonManifold": 0,
+        "orientation": 0,
+        "nonManifoldVertices": 2,
+        "boundaryLoops": [
+          {
+            "vertices": 32,
+            "closed": true
+          },
+          {
+            "vertices": 14,
+            "closed": false
+          }
+        ],
+        "ok": false
+      },
+      {
+        "id": "v01-coelho",
+        "vertices": 88,
+        "faces": 124,
+        "bad": 0,
+        "degenerate": 0,
+        "duplicates": 0,
+        "nonManifold": 0,
+        "orientation": 0,
+        "nonManifoldVertices": 0,
+        "boundaryLoops": [
+          {
+            "vertices": 32,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          }
+        ],
+        "ok": true
+      },
+      {
+        "id": "v01-porco",
+        "vertices": 102,
+        "faces": 148,
+        "bad": 0,
+        "degenerate": 0,
+        "duplicates": 0,
+        "nonManifold": 0,
+        "orientation": 0,
+        "nonManifoldVertices": 0,
+        "boundaryLoops": [
+          {
+            "vertices": 32,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          }
+        ],
+        "ok": true
+      },
+      {
+        "id": "v01-morcego",
+        "vertices": 58,
+        "faces": 69,
+        "bad": 0,
+        "degenerate": 0,
+        "duplicates": 0,
+        "nonManifold": 0,
+        "orientation": 0,
+        "nonManifoldVertices": 0,
+        "boundaryLoops": [
+          {
+            "vertices": 45,
+            "closed": true
+          }
+        ],
+        "ok": true
+      },
+      {
+        "id": "v01-borboleta",
+        "vertices": 117,
+        "faces": 166,
+        "bad": 0,
+        "degenerate": 0,
+        "duplicates": 0,
+        "nonManifold": 0,
+        "orientation": 0,
+        "nonManifoldVertices": 0,
+        "boundaryLoops": [
+          {
+            "vertices": 46,
+            "closed": true
+          },
+          {
+            "vertices": 12,
+            "closed": true
+          },
+          {
+            "vertices": 12,
+            "closed": true
+          }
+        ],
+        "ok": true
+      },
+      {
+        "id": "v01-dragao",
+        "vertices": 136,
+        "faces": 211,
+        "bad": 0,
+        "degenerate": 0,
+        "duplicates": 0,
+        "nonManifold": 0,
+        "orientation": 0,
+        "nonManifoldVertices": 0,
+        "boundaryLoops": [
+          {
+            "vertices": 32,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 5,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          }
+        ],
+        "ok": true
+      },
+      {
+        "id": "v01-bufalo",
+        "vertices": 142,
+        "faces": 228,
+        "bad": 0,
+        "degenerate": 0,
+        "duplicates": 0,
+        "nonManifold": 0,
+        "orientation": 0,
+        "nonManifoldVertices": 0,
+        "boundaryLoops": [
+          {
+            "vertices": 32,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 5,
+            "closed": true
+          },
+          {
+            "vertices": 5,
+            "closed": true
+          }
+        ],
+        "ok": true
+      },
+      {
+        "id": "v01-cervo",
+        "vertices": 169,
+        "faces": 256,
+        "bad": 0,
+        "degenerate": 0,
+        "duplicates": 0,
+        "nonManifold": 0,
+        "orientation": 0,
+        "nonManifoldVertices": 0,
+        "boundaryLoops": [
+          {
+            "vertices": 32,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          }
+        ],
+        "ok": true
+      },
+      {
+        "id": "v01-urso",
+        "vertices": 116,
+        "faces": 154,
+        "bad": 0,
+        "degenerate": 0,
+        "duplicates": 0,
+        "nonManifold": 0,
+        "orientation": 0,
+        "nonManifoldVertices": 0,
+        "boundaryLoops": [
+          {
+            "vertices": 32,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 12,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 12,
+            "closed": true
+          }
+        ],
+        "ok": true
+      },
+      {
+        "id": "v01-panda",
+        "vertices": 116,
+        "faces": 154,
+        "bad": 0,
+        "degenerate": 0,
+        "duplicates": 0,
+        "nonManifold": 0,
+        "orientation": 0,
+        "nonManifoldVertices": 0,
+        "boundaryLoops": [
+          {
+            "vertices": 32,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 12,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 12,
+            "closed": true
+          }
+        ],
+        "ok": true
+      },
+      {
+        "id": "v01-coruja",
+        "vertices": 90,
+        "faces": 119,
+        "bad": 0,
+        "degenerate": 0,
+        "duplicates": 0,
+        "nonManifold": 0,
+        "orientation": 0,
+        "nonManifoldVertices": 0,
+        "boundaryLoops": [
+          {
+            "vertices": 32,
+            "closed": true
+          },
+          {
+            "vertices": 8,
+            "closed": true
+          },
+          {
+            "vertices": 8,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          }
+        ],
+        "ok": true
+      },
+      {
+        "id": "v01-unicornio",
+        "vertices": 114,
+        "faces": 169,
+        "bad": 0,
+        "degenerate": 0,
+        "duplicates": 0,
+        "nonManifold": 0,
+        "orientation": 0,
+        "nonManifoldVertices": 0,
+        "boundaryLoops": [
+          {
+            "vertices": 32,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 5,
+            "closed": true
+          }
+        ],
+        "ok": true
+      },
+      {
+        "id": "v01-tigre",
+        "vertices": 88,
+        "faces": 124,
+        "bad": 0,
+        "degenerate": 0,
+        "duplicates": 0,
+        "nonManifold": 0,
+        "orientation": 0,
+        "nonManifoldVertices": 0,
+        "boundaryLoops": [
+          {
+            "vertices": 32,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          }
+        ],
+        "ok": true
+      },
+      {
+        "id": "v01-cavaleiro",
+        "vertices": 110,
+        "faces": 176,
+        "bad": 0,
+        "degenerate": 0,
+        "duplicates": 0,
+        "nonManifold": 0,
+        "orientation": 0,
+        "nonManifoldVertices": 0,
+        "boundaryLoops": [
+          {
+            "vertices": 38,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          }
+        ],
+        "ok": true
+      },
+      {
+        "id": "v01-colombina",
+        "vertices": 69,
+        "faces": 80,
+        "bad": 0,
+        "degenerate": 0,
+        "duplicates": 0,
+        "nonManifold": 0,
+        "orientation": 0,
+        "nonManifoldVertices": 0,
+        "boundaryLoops": [
+          {
+            "vertices": 40,
+            "closed": true
+          },
+          {
+            "vertices": 10,
+            "closed": true
+          },
+          {
+            "vertices": 10,
+            "closed": true
+          }
+        ],
+        "ok": true
+      },
+      {
+        "id": "v01-papai_noel",
+        "vertices": 223,
+        "faces": 326,
+        "bad": 0,
+        "degenerate": 0,
+        "duplicates": 0,
+        "nonManifold": 0,
+        "orientation": 0,
+        "nonManifoldVertices": 0,
+        "boundaryLoops": [
+          {
+            "vertices": 28,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 9,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 12,
+            "closed": true
+          },
+          {
+            "vertices": 12,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 5,
+            "closed": true
+          },
+          {
+            "vertices": 5,
+            "closed": true
+          }
+        ],
+        "ok": true
+      },
+      {
+        "id": "v01-rena_natal",
+        "vertices": 245,
+        "faces": 362,
+        "bad": 0,
+        "degenerate": 0,
+        "duplicates": 0,
+        "nonManifold": 0,
+        "orientation": 0,
+        "nonManifoldVertices": 0,
+        "boundaryLoops": [
+          {
+            "vertices": 32,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 16,
+            "closed": true
+          },
+          {
+            "vertices": 16,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          }
+        ],
+        "ok": true
+      },
+      {
+        "id": "v01-boneco_neve",
+        "vertices": 226,
+        "faces": 357,
+        "bad": 0,
+        "degenerate": 0,
+        "duplicates": 0,
+        "nonManifold": 0,
+        "orientation": 0,
+        "nonManifoldVertices": 0,
+        "boundaryLoops": [
+          {
+            "vertices": 32,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          }
+        ],
+        "ok": true
+      },
+      {
+        "id": "recuperado-enc003_gordo_v3",
+        "vertices": 132,
+        "faces": 188,
+        "bad": 0,
+        "degenerate": 0,
+        "duplicates": 0,
+        "nonManifold": 0,
+        "orientation": 0,
+        "nonManifoldVertices": 0,
+        "boundaryLoops": [
+          {
+            "vertices": 30,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 10,
+            "closed": true
+          },
+          {
+            "vertices": 8,
+            "closed": true
+          },
+          {
+            "vertices": 8,
+            "closed": true
+          }
+        ],
+        "ok": true
+      },
+      {
+        "id": "recuperado-enc003_magro_v3",
+        "vertices": 124,
+        "faces": 180,
+        "bad": 0,
+        "degenerate": 0,
+        "duplicates": 0,
+        "nonManifold": 0,
+        "orientation": 0,
+        "nonManifoldVertices": 0,
+        "boundaryLoops": [
+          {
+            "vertices": 30,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 10,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          }
+        ],
+        "ok": true
+      },
+      {
+        "id": "recuperado-enc003_longo_v3",
+        "vertices": 122,
+        "faces": 178,
+        "bad": 0,
+        "degenerate": 0,
+        "duplicates": 0,
+        "nonManifold": 0,
+        "orientation": 0,
+        "nonManifoldVertices": 0,
+        "boundaryLoops": [
+          {
+            "vertices": 30,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 10,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          }
+        ],
+        "ok": true
+      },
+      {
+        "id": "recuperado-enc003_pedra_v3",
+        "vertices": 128,
+        "faces": 184,
+        "bad": 0,
+        "degenerate": 0,
+        "duplicates": 0,
+        "nonManifold": 0,
+        "orientation": 0,
+        "nonManifoldVertices": 0,
+        "boundaryLoops": [
+          {
+            "vertices": 30,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 10,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          }
+        ],
+        "ok": true
+      },
+      {
+        "id": "recuperado-enc003_infantil_v1",
+        "vertices": 116,
+        "faces": 112,
+        "bad": 0,
+        "degenerate": 1,
+        "duplicates": 0,
+        "nonManifold": 0,
+        "orientation": 0,
+        "nonManifoldVertices": 0,
+        "boundaryLoops": [
+          {
+            "vertices": 18,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          },
+          {
+            "vertices": 21,
+            "closed": true
+          },
+          {
+            "vertices": 21,
+            "closed": true
+          },
+          {
+            "vertices": 12,
+            "closed": true
+          },
+          {
+            "vertices": 8,
+            "closed": true
+          },
+          {
+            "vertices": 8,
+            "closed": true
+          },
+          {
+            "vertices": 10,
+            "closed": true
+          },
+          {
+            "vertices": 10,
+            "closed": true
+          }
+        ],
+        "ok": false
+      },
+      {
+        "id": "recuperado-porco_lowpoly_anterior",
+        "vertices": 102,
+        "faces": 148,
+        "bad": 0,
+        "degenerate": 0,
+        "duplicates": 0,
+        "nonManifold": 0,
+        "orientation": 0,
+        "nonManifoldVertices": 0,
+        "boundaryLoops": [
+          {
+            "vertices": 32,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          }
+        ],
+        "ok": true
+      }
+    ],
+    "assembly": [
+      1,
+      0
+    ],
+    "repair": {
+      "ok": false,
+      "unchanged": true,
+      "changed": 0
+    }
+  },
+  "newly": [],
+  "scope": "V8, código fonte real, sem DOM; montagem antiga com todas as peças dependentes não executada para evitar laço; nova executada. Não é validação óptica nem certificação de colisões globais. Acervo intacto."
+}
