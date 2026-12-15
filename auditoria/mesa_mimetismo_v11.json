@@ -1,0 +1,65 @@
+{
+  "version": "V11 candidate",
+  "base": "58e169585e5a83f1cbc636e44f5011c36645d5a4",
+  "fixtures": [
+    {
+      "name": "exact three-view",
+      "pass": true
+    },
+    {
+      "name": "missing node unchanged",
+      "pass": true
+    },
+    {
+      "name": "inconsistent observation",
+      "pass": true
+    },
+    {
+      "name": "parallel views reject",
+      "pass": true
+    },
+    {
+      "name": "single observation rejects",
+      "pass": true
+    },
+    {
+      "name": "duplicate rejects",
+      "pass": true
+    },
+    {
+      "name": "unfilled camera rejects",
+      "pass": true
+    },
+    {
+      "name": "out of range rejects",
+      "pass": true
+    },
+    {
+      "name": "no false metric claim",
+      "pass": true
+    }
+  ],
+  "simulations": {
+    "exact": 1000,
+    "noisy": 1000,
+    "outlierRejected": 1000,
+    "maxExactErrorMM": 4.263256414560601e-14,
+    "meanNoisyErrorMM": 0.089063869338683,
+    "maxNoisyErrorMM": 0.28720559705326565
+  },
+  "scope": "synthetic orthographic projections, known cameras, fixed true XY, ±0.6px coordinate noise; no real calibrated capture",
+  "localRepairExperiment": {
+    "references": 45,
+    "widthMM": 220,
+    "thicknessMM": 1.2,
+    "recoveredGeometry": 5,
+    "recoveredWithin25Percent": 0,
+    "promoted": false,
+    "scope": "blend adjusted normal and axial rear vertices identified by audit, four weights; exploratory test"
+  },
+  "limitations": [
+    "No DOM validation",
+    "No independent real calibration or automatic landmark detection",
+    "No auxiliary engine execution or neural training"
+  ]
+}
