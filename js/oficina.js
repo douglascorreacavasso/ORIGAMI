@@ -211,13 +211,33 @@ function moverPadrao(f,a,b){var d=[b[0]-a[0],b[1]-a[1]],A=0,B=0,ca=[0,0],cb=[0,0
     var todos=[];f.forEach(function(x){todos=todos.concat(x.p);});var pos_=todos.filter(function(p){return lado(p,a,d)>1e-6;}),neg=todos.filter(function(p){return lado(p,a,d)<-1e-6;});
     if(!pos_.length||!neg.length)return null;var escolhido=(A<=B)?pos_:neg;if(invertido)escolhido=escolhido===pos_?neg:pos_;return ponto(escolhido);}
 $("fazer").onclick=function(){
-    if(marca.length<2){$("aviso").textContent="Marque dois pontos primeiro.";return;}
-    if(atual!=="livre"){RECEITAS.livre.passos=receita().passos.slice(0,passo).map(function(x){return x;});RECEITAS.livre.w=receita().w;RECEITAS.livre.h=receita().h;atual="livre";$("receita").value="livre";calcular();}
-    var f=estados[estados.length-1],mv=moverPadrao(f,marca[0],marca[1]);
-    if(!mv){$("aviso").textContent="Essa linha não cruza o papel.";return;}
-    RECEITAS.livre.passos.push({t:($("tipo").value==="vale"?"Dobre em vale":"Dobre em montanha")+" na linha marcada"+($("camadas").value==="cima"?", só nas camadas de cima.":"."),p:marca[0],q:marca[1],mover:mv,tipo:$("tipo").value,camadas:$("camadas").value});
-    calcular();lista();ir(RECEITAS.livre.passos.length);marca=[];var c=camadas(estados[passo]);
-    $("aviso").textContent=c+" camadas no ponto mais grosso.";};
+    if(marca.length!==2||!marca.every(function(p){return Array.isArray(p)&&p.length===2&&p.every(Number.isFinite);})||
+        !Number.isFinite(Math.hypot(marca[1][0]-marca[0][0],marca[1][1]-marca[0][1]))||
+        Math.hypot(marca[1][0]-marca[0][0],marca[1][1]-marca[0][1])<=1e-6){
+        $("aviso").textContent="Marque dois pontos distintos e válidos.";return;}
+    var r=receita(),livre=RECEITAS.livre;
+    if(passo>0&&+$("passoPct").value<100){$("aviso").textContent="Conclua a etapa antes de marcar outra dobra.";return;}
+    if(atual==="livre"&&passo!==r.passos.length){$("aviso").textContent="Avance até a última etapa ou desfaça as etapas posteriores.";return;}
+    var novo,resultado;
+    try{
+        var f=estados[passo];
+        if(!f||!f.length)throw Error("Estado da folha indisponível.");
+        var mv=moverPadrao(f,marca[0],marca[1]);
+        if(!mv){$("aviso").textContent="Essa linha não cruza o papel.";return;}
+        var tipo=$("tipo").value,cam=$("camadas").value;
+        novo=Object.assign({},livre,{w:r.w,h:r.h,passos:r.passos.slice(0,passo)});
+        novo.passos.push({t:(tipo==="vale"?"Dobre em vale":"Dobre em montanha")+" na linha marcada"+(cam==="cima"?", só nas camadas de cima.":"."),p:marca[0].slice(),q:marca[1].slice(),mover:mv.slice(),tipo:tipo,camadas:cam});
+        resultado=MO.estados(novo,GAP);
+        if(!Array.isArray(resultado)||resultado.length!==novo.passos.length+1||
+            !Array.isArray(resultado[resultado.length-1])||!resultado[resultado.length-1].length||
+            !resultado[resultado.length-1].every(function(face){return Array.isArray(face.p)&&face.p.length>=3&&face.p.every(function(p){return Array.isArray(p)&&p.length>=4&&Array.from(p).every(Number.isFinite);});}))
+            throw Error("O motor não devolveu uma folha válida.");
+    }catch(e){$("aviso").textContent="Dobra não aplicada: "+String(e.message||e);return;}
+    // Só altera o projeto após validar a operação; preserva a receita original e as etapas futuras.
+    pararAnimacaoDobras();RECEITAS.livre=novo;atual="livre";$("receita").value="livre";estados=resultado;
+    marca=[];marcando=false;ctl.enabled=true;$("marcar").className="";
+    lista();ir(novo.passos.length);
+    $("aviso").textContent=camadas(estados[passo])+" camadas no ponto mais grosso.";};
 $("desfaz").onclick=function(){if(RECEITAS.livre.passos.length&&atual==="livre"){RECEITAS.livre.passos.pop();calcular();lista();ir(RECEITAS.livre.passos.length);}};
 $("limpar").onclick=function(){RECEITAS.livre.passos=[];RECEITAS.livre.w=RECEITAS.livre.h=1;$("receita").value="livre";escolher("livre");};
 Array.prototype.forEach.call(document.querySelectorAll("#visoes button"),function(b){b.onclick=function(){ver(b.getAttribute("data-v"));};});
