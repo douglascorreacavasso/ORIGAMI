@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-15",
+  "scope": "Motor V17 real com módulos JS originais, sem navegador",
+  "cases": [
+    {
+      "width": 15,
+      "pages": 1,
+      "pieces": 12,
+      "seams": 25,
+      "minDistance": 0.16039996808173373,
+      "method": "contorno raster conservador",
+      "ok": true
+    },
+    {
+      "width": 22,
+      "pages": 2,
+      "pieces": 15,
+      "seams": 28,
+      "minDistance": 0.23681316928421556,
+      "method": "contorno raster conservador",
+      "ok": true
+    }
+  ]
+}
