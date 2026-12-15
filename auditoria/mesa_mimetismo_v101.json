@@ -1,0 +1,63 @@
+{
+  "version": "V10.1 candidate",
+  "base": "a5f443ca3b4f54be9715611cc30a71cc996365a6",
+  "fixtures": [
+    {
+      "name": "valid to valid",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "valid to overlap",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "name": "repair to valid",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "unchanged invalid draft",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "category increase",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "name": "inconclusive after",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "name": "unavailable before and invalid after",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "name": "disabled",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "inconclusive before to valid",
+      "expected": true,
+      "actual": true
+    }
+  ],
+  "stress": {
+    "transforms": 500,
+    "decisions": 1500,
+    "unexpected": 0
+  },
+  "scope": "pure static surface audit and decision policy; not browser handlers",
+  "limitations": [
+    "No DOM tests",
+    "No swept collision checks",
+    "No thickness during editing",
+    "Equal defect counts can hide relocation"
+  ]
+}
