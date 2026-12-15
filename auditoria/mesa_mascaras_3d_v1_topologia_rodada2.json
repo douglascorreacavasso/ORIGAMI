@@ -1,0 +1,2464 @@
+{
+  "sourceBlob": "ab7046f617d41aa56bc60b2bccd91a12b855108b",
+  "scope": "Cópias experimentais; sem mudanças no acervo; sem homologação visual ou física",
+  "tests": {
+    "passed": 11,
+    "rows": {
+      "connected and boundary loop": "pass",
+      "separate by edges": "pass",
+      "extract without changing original": "pass",
+      "exact welding recovers connection": "pass",
+      "orientation repair": "pass",
+      "weld degeneracy rejected": "pass",
+      "weld duplicate face rejected": "pass",
+      "vertex edit copies input": "pass",
+      "nonfinite coordinate rejected": "pass",
+      "nonmanifold reorientation rejected": "pass",
+      "1000 disconnected copies repaired": "pass"
+    },
+    "stress": 1000
+  },
+  "summary": {
+    "models": 36,
+    "withMultiple": 29,
+    "weldMerged": 3,
+    "componentReduction": 0,
+    "contactClear": 6,
+    "rejected": 30
+  },
+  "rows": [
+    {
+      "id": "v01-gato",
+      "original": {
+        "components": [
+          {
+            "id": 1,
+            "faces": 118,
+            "vertices": 80
+          },
+          {
+            "id": 2,
+            "faces": 3,
+            "vertices": 4
+          },
+          {
+            "id": 3,
+            "faces": 3,
+            "vertices": 4
+          }
+        ],
+        "boundaryEdges": 50,
+        "boundaryGroups": [
+          {
+            "vertices": 32,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          }
+        ],
+        "nonManifoldEdges": 0,
+        "orientationConflicts": 0,
+        "coincidentCoordinates": 0,
+        "scope": "Componentes por aresta; contornos não identificados automaticamente como olhos, boca ou abertura para vestir."
+      },
+      "weld": {
+        "merged": 0,
+        "components": 3
+      },
+      "flipped": 0,
+      "validation": "componentes separados: declarar costuras de montagem antes de importar"
+    },
+    {
+      "id": "v01-raposa",
+      "original": {
+        "components": [
+          {
+            "id": 1,
+            "faces": 118,
+            "vertices": 80
+          },
+          {
+            "id": 2,
+            "faces": 4,
+            "vertices": 5
+          },
+          {
+            "id": 3,
+            "faces": 3,
+            "vertices": 4
+          },
+          {
+            "id": 4,
+            "faces": 3,
+            "vertices": 4
+          }
+        ],
+        "boundaryEdges": 54,
+        "boundaryGroups": [
+          {
+            "vertices": 32,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          }
+        ],
+        "nonManifoldEdges": 0,
+        "orientationConflicts": 0,
+        "coincidentCoordinates": 0,
+        "scope": "Componentes por aresta; contornos não identificados automaticamente como olhos, boca ou abertura para vestir."
+      },
+      "weld": {
+        "merged": 0,
+        "components": 4
+      },
+      "flipped": 0,
+      "validation": "componentes separados: declarar costuras de montagem antes de importar"
+    },
+    {
+      "id": "v01-lobo",
+      "original": {
+        "components": [
+          {
+            "id": 1,
+            "faces": 118,
+            "vertices": 80
+          },
+          {
+            "id": 2,
+            "faces": 5,
+            "vertices": 6
+          },
+          {
+            "id": 3,
+            "faces": 3,
+            "vertices": 4
+          },
+          {
+            "id": 4,
+            "faces": 3,
+            "vertices": 4
+          }
+        ],
+        "boundaryEdges": 55,
+        "boundaryGroups": [
+          {
+            "vertices": 32,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 5,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          }
+        ],
+        "nonManifoldEdges": 0,
+        "orientationConflicts": 0,
+        "coincidentCoordinates": 0,
+        "scope": "Componentes por aresta; contornos não identificados automaticamente como olhos, boca ou abertura para vestir."
+      },
+      "weld": {
+        "merged": 0,
+        "components": 4
+      },
+      "flipped": 0,
+      "validation": "componentes separados: declarar costuras de montagem antes de importar"
+    },
+    {
+      "id": "v01-anubis",
+      "original": {
+        "components": [
+          {
+            "id": 1,
+            "faces": 135,
+            "vertices": 88
+          },
+          {
+            "id": 2,
+            "faces": 4,
+            "vertices": 5
+          },
+          {
+            "id": 3,
+            "faces": 3,
+            "vertices": 4
+          },
+          {
+            "id": 4,
+            "faces": 3,
+            "vertices": 4
+          }
+        ],
+        "boundaryEdges": 53,
+        "boundaryGroups": [
+          {
+            "vertices": 34,
+            "closed": true
+          },
+          {
+            "vertices": 5,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          }
+        ],
+        "nonManifoldEdges": 0,
+        "orientationConflicts": 0,
+        "coincidentCoordinates": 0,
+        "scope": "Componentes por aresta; contornos não identificados automaticamente como olhos, boca ou abertura para vestir."
+      },
+      "weld": {
+        "merged": 0,
+        "components": 4
+      },
+      "flipped": 0,
+      "validation": "componentes separados: declarar costuras de montagem antes de importar"
+    },
+    {
+      "id": "v01-vasto_lorde",
+      "original": {
+        "components": [
+          {
+            "id": 1,
+            "faces": 148,
+            "vertices": 95
+          },
+          {
+            "id": 2,
+            "faces": 55,
+            "vertices": 31
+          },
+          {
+            "id": 3,
+            "faces": 55,
+            "vertices": 31
+          }
+        ],
+        "boundaryEdges": 54,
+        "boundaryGroups": [
+          {
+            "vertices": 36,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          },
+          {
+            "vertices": 5,
+            "closed": true
+          },
+          {
+            "vertices": 5,
+            "closed": true
+          }
+        ],
+        "nonManifoldEdges": 0,
+        "orientationConflicts": 0,
+        "coincidentCoordinates": 0,
+        "scope": "Componentes por aresta; contornos não identificados automaticamente como olhos, boca ou abertura para vestir."
+      },
+      "weld": {
+        "merged": 0,
+        "components": 3
+      },
+      "flipped": 0,
+      "validation": "componentes separados: declarar costuras de montagem antes de importar"
+    },
+    {
+      "id": "v01-oni",
+      "original": {
+        "components": [
+          {
+            "id": 1,
+            "faces": 135,
+            "vertices": 88
+          },
+          {
+            "id": 2,
+            "faces": 44,
+            "vertices": 25
+          },
+          {
+            "id": 3,
+            "faces": 44,
+            "vertices": 25
+          },
+          {
+            "id": 4,
+            "faces": 3,
+            "vertices": 4
+          },
+          {
+            "id": 5,
+            "faces": 3,
+            "vertices": 4
+          }
+        ],
+        "boundaryEdges": 57,
+        "boundaryGroups": [
+          {
+            "vertices": 34,
+            "closed": true
+          },
+          {
+            "vertices": 5,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          }
+        ],
+        "nonManifoldEdges": 0,
+        "orientationConflicts": 0,
+        "coincidentCoordinates": 0,
+        "scope": "Componentes por aresta; contornos não identificados automaticamente como olhos, boca ou abertura para vestir."
+      },
+      "weld": {
+        "merged": 0,
+        "components": 5
+      },
+      "flipped": 0,
+      "validation": "componentes separados: declarar costuras de montagem antes de importar"
+    },
+    {
+      "id": "v01-leao",
+      "original": {
+        "components": [
+          {
+            "id": 1,
+            "faces": 118,
+            "vertices": 80
+          },
+          {
+            "id": 2,
+            "faces": 3,
+            "vertices": 4
+          },
+          {
+            "id": 3,
+            "faces": 3,
+            "vertices": 4
+          },
+          {
+            "id": 4,
+            "faces": 3,
+            "vertices": 4
+          },
+          {
+            "id": 5,
+            "faces": 3,
+            "vertices": 4
+          },
+          {
+            "id": 6,
+            "faces": 3,
+            "vertices": 4
+          },
+          {
+            "id": 7,
+            "faces": 3,
+            "vertices": 4
+          },
+          {
+            "id": 8,
+            "faces": 3,
+            "vertices": 4
+          },
+          {
+            "id": 9,
+            "faces": 3,
+            "vertices": 4
+          },
+          {
+            "id": 10,
+            "faces": 3,
+            "vertices": 4
+          },
+          {
+            "id": 11,
+            "faces": 3,
+            "vertices": 4
+          },
+          {
+            "id": 12,
+            "faces": 3,
+            "vertices": 4
+          },
+          {
+            "id": 13,
+            "faces": 3,
+            "vertices": 4
+          },
+          {
+            "id": 14,
+            "faces": 3,
+            "vertices": 4
+          }
+        ],
+        "boundaryEdges": 83,
+        "boundaryGroups": [
+          {
+            "vertices": 32,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          }
+        ],
+        "nonManifoldEdges": 0,
+        "orientationConflicts": 0,
+        "coincidentCoordinates": 0,
+        "scope": "Componentes por aresta; contornos não identificados automaticamente como olhos, boca ou abertura para vestir."
+      },
+      "weld": {
+        "merged": 0,
+        "components": 14
+      },
+      "flipped": 0,
+      "validation": "componentes separados: declarar costuras de montagem antes de importar"
+    },
+    {
+      "id": "v01-medico_peste",
+      "original": {
+        "components": [
+          {
+            "id": 1,
+            "faces": 118,
+            "vertices": 80
+          },
+          {
+            "id": 2,
+            "faces": 52,
+            "vertices": 29
+          }
+        ],
+        "boundaryEdges": 48,
+        "boundaryGroups": [
+          {
+            "vertices": 32,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          }
+        ],
+        "nonManifoldEdges": 0,
+        "orientationConflicts": 0,
+        "coincidentCoordinates": 0,
+        "scope": "Componentes por aresta; contornos não identificados automaticamente como olhos, boca ou abertura para vestir."
+      },
+      "weld": {
+        "merged": 0,
+        "components": 2
+      },
+      "flipped": 0,
+      "validation": "componentes separados: declarar costuras de montagem antes de importar"
+    },
+    {
+      "id": "v01-abobora",
+      "original": {
+        "components": [
+          {
+            "id": 1,
+            "faces": 148,
+            "vertices": 95
+          },
+          {
+            "id": 2,
+            "faces": 20,
+            "vertices": 12
+          }
+        ],
+        "boundaryEdges": 44,
+        "boundaryGroups": [
+          {
+            "vertices": 12,
+            "closed": true
+          },
+          {
+            "vertices": 8,
+            "closed": true
+          },
+          {
+            "vertices": 24,
+            "closed": true
+          }
+        ],
+        "nonManifoldEdges": 0,
+        "orientationConflicts": 0,
+        "coincidentCoordinates": 0,
+        "scope": "Componentes por aresta; contornos não identificados automaticamente como olhos, boca ou abertura para vestir."
+      },
+      "weld": {
+        "merged": 0,
+        "components": 2
+      },
+      "flipped": 0,
+      "validation": "componentes separados: declarar costuras de montagem antes de importar"
+    },
+    {
+      "id": "v01-batman",
+      "original": {
+        "components": [
+          {
+            "id": 1,
+            "faces": 126,
+            "vertices": 90
+          },
+          {
+            "id": 2,
+            "faces": 3,
+            "vertices": 4
+          },
+          {
+            "id": 3,
+            "faces": 3,
+            "vertices": 4
+          }
+        ],
+        "boundaryEdges": 62,
+        "boundaryGroups": [
+          {
+            "vertices": 44,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          }
+        ],
+        "nonManifoldEdges": 0,
+        "orientationConflicts": 0,
+        "coincidentCoordinates": 0,
+        "scope": "Componentes por aresta; contornos não identificados automaticamente como olhos, boca ou abertura para vestir."
+      },
+      "weld": {
+        "merged": 0,
+        "components": 3
+      },
+      "flipped": 0,
+      "validation": "componentes separados: declarar costuras de montagem antes de importar"
+    },
+    {
+      "id": "v01-homem_ferro",
+      "original": {
+        "components": [
+          {
+            "id": 1,
+            "faces": 176,
+            "vertices": 110
+          }
+        ],
+        "boundaryEdges": 46,
+        "boundaryGroups": [
+          {
+            "vertices": 38,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          }
+        ],
+        "nonManifoldEdges": 0,
+        "orientationConflicts": 0,
+        "coincidentCoordinates": 0,
+        "scope": "Componentes por aresta; contornos não identificados automaticamente como olhos, boca ou abertura para vestir."
+      },
+      "weld": {
+        "merged": 0,
+        "components": 1
+      },
+      "flipped": 0,
+      "contact": {
+        "ok": true,
+        "blocked": 0,
+        "uncertain": 0,
+        "budgetExceeded": false,
+        "tested": 1097,
+        "adjacent": 1040,
+        "evaluations": 2194,
+        "examples": [],
+        "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+      }
+    },
+    {
+      "id": "v01-capacete_mercenario",
+      "original": {
+        "components": [
+          {
+            "id": 1,
+            "faces": 178,
+            "vertices": 110
+          }
+        ],
+        "boundaryEdges": 42,
+        "boundaryGroups": [
+          {
+            "vertices": 38,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          }
+        ],
+        "nonManifoldEdges": 0,
+        "orientationConflicts": 0,
+        "coincidentCoordinates": 0,
+        "scope": "Componentes por aresta; contornos não identificados automaticamente como olhos, boca ou abertura para vestir."
+      },
+      "weld": {
+        "merged": 0,
+        "components": 1
+      },
+      "flipped": 0,
+      "contact": {
+        "ok": true,
+        "blocked": 0,
+        "uncertain": 0,
+        "budgetExceeded": false,
+        "tested": 1120,
+        "adjacent": 1067,
+        "evaluations": 2240,
+        "examples": [],
+        "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+      }
+    },
+    {
+      "id": "v01-caveira",
+      "original": {
+        "components": [
+          {
+            "id": 1,
+            "faces": 124,
+            "vertices": 84
+          }
+        ],
+        "boundaryEdges": 48,
+        "boundaryGroups": [
+          {
+            "vertices": 32,
+            "closed": true
+          },
+          {
+            "vertices": 14,
+            "closed": false
+          }
+        ],
+        "nonManifoldEdges": 0,
+        "orientationConflicts": 0,
+        "coincidentCoordinates": 0,
+        "scope": "Componentes por aresta; contornos não identificados automaticamente como olhos, boca ou abertura para vestir."
+      },
+      "weld": {
+        "merged": 0,
+        "components": 1
+      },
+      "flipped": 0,
+      "validation": "superfície inválida ou orientação inconsistente"
+    },
+    {
+      "id": "v01-coelho",
+      "original": {
+        "components": [
+          {
+            "id": 1,
+            "faces": 118,
+            "vertices": 80
+          },
+          {
+            "id": 2,
+            "faces": 3,
+            "vertices": 4
+          },
+          {
+            "id": 3,
+            "faces": 3,
+            "vertices": 4
+          }
+        ],
+        "boundaryEdges": 50,
+        "boundaryGroups": [
+          {
+            "vertices": 32,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          }
+        ],
+        "nonManifoldEdges": 0,
+        "orientationConflicts": 0,
+        "coincidentCoordinates": 0,
+        "scope": "Componentes por aresta; contornos não identificados automaticamente como olhos, boca ou abertura para vestir."
+      },
+      "weld": {
+        "merged": 0,
+        "components": 3
+      },
+      "flipped": 0,
+      "validation": "componentes separados: declarar costuras de montagem antes de importar"
+    },
+    {
+      "id": "v01-porco",
+      "original": {
+        "components": [
+          {
+            "id": 1,
+            "faces": 118,
+            "vertices": 80
+          },
+          {
+            "id": 2,
+            "faces": 24,
+            "vertices": 14
+          },
+          {
+            "id": 3,
+            "faces": 3,
+            "vertices": 4
+          },
+          {
+            "id": 4,
+            "faces": 3,
+            "vertices": 4
+          }
+        ],
+        "boundaryEdges": 50,
+        "boundaryGroups": [
+          {
+            "vertices": 32,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          }
+        ],
+        "nonManifoldEdges": 0,
+        "orientationConflicts": 0,
+        "coincidentCoordinates": 0,
+        "scope": "Componentes por aresta; contornos não identificados automaticamente como olhos, boca ou abertura para vestir."
+      },
+      "weld": {
+        "merged": 0,
+        "components": 4
+      },
+      "flipped": 0,
+      "validation": "componentes separados: declarar costuras de montagem antes de importar"
+    },
+    {
+      "id": "v01-morcego",
+      "original": {
+        "components": [
+          {
+            "id": 1,
+            "faces": 69,
+            "vertices": 58
+          }
+        ],
+        "boundaryEdges": 45,
+        "boundaryGroups": [
+          {
+            "vertices": 45,
+            "closed": true
+          }
+        ],
+        "nonManifoldEdges": 0,
+        "orientationConflicts": 0,
+        "coincidentCoordinates": 0,
+        "scope": "Componentes por aresta; contornos não identificados automaticamente como olhos, boca ou abertura para vestir."
+      },
+      "weld": {
+        "merged": 0,
+        "components": 1
+      },
+      "flipped": 0,
+      "contact": {
+        "ok": true,
+        "blocked": 0,
+        "uncertain": 0,
+        "budgetExceeded": false,
+        "tested": 372,
+        "adjacent": 294,
+        "evaluations": 744,
+        "examples": [],
+        "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+      }
+    },
+    {
+      "id": "v01-borboleta",
+      "original": {
+        "components": [
+          {
+            "id": 1,
+            "faces": 166,
+            "vertices": 117
+          }
+        ],
+        "boundaryEdges": 70,
+        "boundaryGroups": [
+          {
+            "vertices": 46,
+            "closed": true
+          },
+          {
+            "vertices": 12,
+            "closed": true
+          },
+          {
+            "vertices": 12,
+            "closed": true
+          }
+        ],
+        "nonManifoldEdges": 0,
+        "orientationConflicts": 0,
+        "coincidentCoordinates": 0,
+        "scope": "Componentes por aresta; contornos não identificados automaticamente como olhos, boca ou abertura para vestir."
+      },
+      "weld": {
+        "merged": 0,
+        "components": 1
+      },
+      "flipped": 0,
+      "contact": {
+        "ok": true,
+        "blocked": 0,
+        "uncertain": 0,
+        "budgetExceeded": false,
+        "tested": 896,
+        "adjacent": 854,
+        "evaluations": 1792,
+        "examples": [],
+        "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+      }
+    },
+    {
+      "id": "v01-dragao",
+      "original": {
+        "components": [
+          {
+            "id": 1,
+            "faces": 118,
+            "vertices": 80
+          },
+          {
+            "id": 2,
+            "faces": 5,
+            "vertices": 6
+          },
+          {
+            "id": 3,
+            "faces": 44,
+            "vertices": 25
+          },
+          {
+            "id": 4,
+            "faces": 44,
+            "vertices": 25
+          }
+        ],
+        "boundaryEdges": 57,
+        "boundaryGroups": [
+          {
+            "vertices": 32,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 5,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          }
+        ],
+        "nonManifoldEdges": 0,
+        "orientationConflicts": 0,
+        "coincidentCoordinates": 0,
+        "scope": "Componentes por aresta; contornos não identificados automaticamente como olhos, boca ou abertura para vestir."
+      },
+      "weld": {
+        "merged": 0,
+        "components": 4
+      },
+      "flipped": 0,
+      "validation": "componentes separados: declarar costuras de montagem antes de importar"
+    },
+    {
+      "id": "v01-bufalo",
+      "original": {
+        "components": [
+          {
+            "id": 1,
+            "faces": 118,
+            "vertices": 80
+          },
+          {
+            "id": 2,
+            "faces": 55,
+            "vertices": 31
+          },
+          {
+            "id": 3,
+            "faces": 55,
+            "vertices": 31
+          }
+        ],
+        "boundaryEdges": 54,
+        "boundaryGroups": [
+          {
+            "vertices": 32,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 5,
+            "closed": true
+          },
+          {
+            "vertices": 5,
+            "closed": true
+          }
+        ],
+        "nonManifoldEdges": 0,
+        "orientationConflicts": 0,
+        "coincidentCoordinates": 0,
+        "scope": "Componentes por aresta; contornos não identificados automaticamente como olhos, boca ou abertura para vestir."
+      },
+      "weld": {
+        "merged": 0,
+        "components": 3
+      },
+      "flipped": 0,
+      "validation": "componentes separados: declarar costuras de montagem antes de importar"
+    },
+    {
+      "id": "v01-cervo",
+      "original": {
+        "components": [
+          {
+            "id": 1,
+            "faces": 118,
+            "vertices": 80
+          },
+          {
+            "id": 2,
+            "faces": 4,
+            "vertices": 5
+          },
+          {
+            "id": 3,
+            "faces": 3,
+            "vertices": 4
+          },
+          {
+            "id": 4,
+            "faces": 3,
+            "vertices": 4
+          },
+          {
+            "id": 5,
+            "faces": 44,
+            "vertices": 25
+          },
+          {
+            "id": 6,
+            "faces": 20,
+            "vertices": 13
+          },
+          {
+            "id": 7,
+            "faces": 44,
+            "vertices": 25
+          },
+          {
+            "id": 8,
+            "faces": 20,
+            "vertices": 13
+          }
+        ],
+        "boundaryEdges": 70,
+        "boundaryGroups": [
+          {
+            "vertices": 32,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          }
+        ],
+        "nonManifoldEdges": 0,
+        "orientationConflicts": 0,
+        "coincidentCoordinates": 0,
+        "scope": "Componentes por aresta; contornos não identificados automaticamente como olhos, boca ou abertura para vestir."
+      },
+      "weld": {
+        "merged": 0,
+        "components": 8
+      },
+      "flipped": 0,
+      "validation": "componentes separados: declarar costuras de montagem antes de importar"
+    },
+    {
+      "id": "v01-urso",
+      "original": {
+        "components": [
+          {
+            "id": 1,
+            "faces": 118,
+            "vertices": 80
+          },
+          {
+            "id": 2,
+            "faces": 18,
+            "vertices": 18
+          },
+          {
+            "id": 3,
+            "faces": 18,
+            "vertices": 18
+          }
+        ],
+        "boundaryEdges": 80,
+        "boundaryGroups": [
+          {
+            "vertices": 32,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 12,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 12,
+            "closed": true
+          }
+        ],
+        "nonManifoldEdges": 0,
+        "orientationConflicts": 0,
+        "coincidentCoordinates": 10,
+        "scope": "Componentes por aresta; contornos não identificados automaticamente como olhos, boca ou abertura para vestir."
+      },
+      "weld": {
+        "merged": 10,
+        "components": 3
+      },
+      "flipped": 0,
+      "validation": "componentes separados: declarar costuras de montagem antes de importar"
+    },
+    {
+      "id": "v01-panda",
+      "original": {
+        "components": [
+          {
+            "id": 1,
+            "faces": 118,
+            "vertices": 80
+          },
+          {
+            "id": 2,
+            "faces": 18,
+            "vertices": 18
+          },
+          {
+            "id": 3,
+            "faces": 18,
+            "vertices": 18
+          }
+        ],
+        "boundaryEdges": 80,
+        "boundaryGroups": [
+          {
+            "vertices": 32,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 12,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 12,
+            "closed": true
+          }
+        ],
+        "nonManifoldEdges": 0,
+        "orientationConflicts": 0,
+        "coincidentCoordinates": 10,
+        "scope": "Componentes por aresta; contornos não identificados automaticamente como olhos, boca ou abertura para vestir."
+      },
+      "weld": {
+        "merged": 10,
+        "components": 3
+      },
+      "flipped": 0,
+      "validation": "componentes separados: declarar costuras de montagem antes de importar"
+    },
+    {
+      "id": "v01-coruja",
+      "original": {
+        "components": [
+          {
+            "id": 1,
+            "faces": 110,
+            "vertices": 78
+          },
+          {
+            "id": 2,
+            "faces": 3,
+            "vertices": 4
+          },
+          {
+            "id": 3,
+            "faces": 3,
+            "vertices": 4
+          },
+          {
+            "id": 4,
+            "faces": 3,
+            "vertices": 4
+          }
+        ],
+        "boundaryEdges": 57,
+        "boundaryGroups": [
+          {
+            "vertices": 32,
+            "closed": true
+          },
+          {
+            "vertices": 8,
+            "closed": true
+          },
+          {
+            "vertices": 8,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          }
+        ],
+        "nonManifoldEdges": 0,
+        "orientationConflicts": 0,
+        "coincidentCoordinates": 0,
+        "scope": "Componentes por aresta; contornos não identificados automaticamente como olhos, boca ou abertura para vestir."
+      },
+      "weld": {
+        "merged": 0,
+        "components": 4
+      },
+      "flipped": 0,
+      "validation": "componentes separados: declarar costuras de montagem antes de importar"
+    },
+    {
+      "id": "v01-unicornio",
+      "original": {
+        "components": [
+          {
+            "id": 1,
+            "faces": 118,
+            "vertices": 80
+          },
+          {
+            "id": 2,
+            "faces": 3,
+            "vertices": 4
+          },
+          {
+            "id": 3,
+            "faces": 3,
+            "vertices": 4
+          },
+          {
+            "id": 4,
+            "faces": 45,
+            "vertices": 26
+          }
+        ],
+        "boundaryEdges": 55,
+        "boundaryGroups": [
+          {
+            "vertices": 32,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 5,
+            "closed": true
+          }
+        ],
+        "nonManifoldEdges": 0,
+        "orientationConflicts": 0,
+        "coincidentCoordinates": 0,
+        "scope": "Componentes por aresta; contornos não identificados automaticamente como olhos, boca ou abertura para vestir."
+      },
+      "weld": {
+        "merged": 0,
+        "components": 4
+      },
+      "flipped": 0,
+      "validation": "componentes separados: declarar costuras de montagem antes de importar"
+    },
+    {
+      "id": "v01-tigre",
+      "original": {
+        "components": [
+          {
+            "id": 1,
+            "faces": 118,
+            "vertices": 80
+          },
+          {
+            "id": 2,
+            "faces": 3,
+            "vertices": 4
+          },
+          {
+            "id": 3,
+            "faces": 3,
+            "vertices": 4
+          }
+        ],
+        "boundaryEdges": 50,
+        "boundaryGroups": [
+          {
+            "vertices": 32,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          }
+        ],
+        "nonManifoldEdges": 0,
+        "orientationConflicts": 0,
+        "coincidentCoordinates": 0,
+        "scope": "Componentes por aresta; contornos não identificados automaticamente como olhos, boca ou abertura para vestir."
+      },
+      "weld": {
+        "merged": 0,
+        "components": 3
+      },
+      "flipped": 0,
+      "validation": "componentes separados: declarar costuras de montagem antes de importar"
+    },
+    {
+      "id": "v01-cavaleiro",
+      "original": {
+        "components": [
+          {
+            "id": 1,
+            "faces": 176,
+            "vertices": 110
+          }
+        ],
+        "boundaryEdges": 46,
+        "boundaryGroups": [
+          {
+            "vertices": 38,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          }
+        ],
+        "nonManifoldEdges": 0,
+        "orientationConflicts": 0,
+        "coincidentCoordinates": 0,
+        "scope": "Componentes por aresta; contornos não identificados automaticamente como olhos, boca ou abertura para vestir."
+      },
+      "weld": {
+        "merged": 0,
+        "components": 1
+      },
+      "flipped": 0,
+      "contact": {
+        "ok": true,
+        "blocked": 0,
+        "uncertain": 0,
+        "budgetExceeded": false,
+        "tested": 1098,
+        "adjacent": 1040,
+        "evaluations": 2196,
+        "examples": [],
+        "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+      }
+    },
+    {
+      "id": "v01-colombina",
+      "original": {
+        "components": [
+          {
+            "id": 1,
+            "faces": 80,
+            "vertices": 69
+          }
+        ],
+        "boundaryEdges": 60,
+        "boundaryGroups": [
+          {
+            "vertices": 40,
+            "closed": true
+          },
+          {
+            "vertices": 10,
+            "closed": true
+          },
+          {
+            "vertices": 10,
+            "closed": true
+          }
+        ],
+        "nonManifoldEdges": 0,
+        "orientationConflicts": 0,
+        "coincidentCoordinates": 0,
+        "scope": "Componentes por aresta; contornos não identificados automaticamente como olhos, boca ou abertura para vestir."
+      },
+      "weld": {
+        "merged": 0,
+        "components": 1
+      },
+      "flipped": 0,
+      "contact": {
+        "ok": true,
+        "blocked": 0,
+        "uncertain": 0,
+        "budgetExceeded": false,
+        "tested": 334,
+        "adjacent": 312,
+        "evaluations": 668,
+        "examples": [],
+        "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+      }
+    },
+    {
+      "id": "v01-papai_noel",
+      "original": {
+        "components": [
+          {
+            "id": 1,
+            "faces": 82,
+            "vertices": 60
+          },
+          {
+            "id": 2,
+            "faces": 9,
+            "vertices": 10
+          },
+          {
+            "id": 3,
+            "faces": 114,
+            "vertices": 61
+          },
+          {
+            "id": 4,
+            "faces": 36,
+            "vertices": 30
+          },
+          {
+            "id": 5,
+            "faces": 3,
+            "vertices": 4
+          },
+          {
+            "id": 6,
+            "faces": 3,
+            "vertices": 4
+          },
+          {
+            "id": 7,
+            "faces": 3,
+            "vertices": 4
+          },
+          {
+            "id": 8,
+            "faces": 3,
+            "vertices": 4
+          },
+          {
+            "id": 9,
+            "faces": 3,
+            "vertices": 4
+          },
+          {
+            "id": 10,
+            "faces": 35,
+            "vertices": 21
+          },
+          {
+            "id": 11,
+            "faces": 35,
+            "vertices": 21
+          }
+        ],
+        "boundaryEdges": 104,
+        "boundaryGroups": [
+          {
+            "vertices": 28,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 9,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 12,
+            "closed": true
+          },
+          {
+            "vertices": 12,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 5,
+            "closed": true
+          },
+          {
+            "vertices": 5,
+            "closed": true
+          }
+        ],
+        "nonManifoldEdges": 0,
+        "orientationConflicts": 0,
+        "coincidentCoordinates": 7,
+        "scope": "Componentes por aresta; contornos não identificados automaticamente como olhos, boca ou abertura para vestir."
+      },
+      "weld": {
+        "merged": 7,
+        "components": 11
+      },
+      "flipped": 0,
+      "validation": "superfície inválida ou orientação inconsistente; componentes separados: declarar costuras de montagem antes de importar"
+    },
+    {
+      "id": "v01-rena_natal",
+      "original": {
+        "components": [
+          {
+            "id": 1,
+            "faces": 118,
+            "vertices": 80
+          },
+          {
+            "id": 2,
+            "faces": 6,
+            "vertices": 7
+          },
+          {
+            "id": 3,
+            "faces": 64,
+            "vertices": 48
+          },
+          {
+            "id": 4,
+            "faces": 3,
+            "vertices": 4
+          },
+          {
+            "id": 5,
+            "faces": 3,
+            "vertices": 4
+          },
+          {
+            "id": 6,
+            "faces": 44,
+            "vertices": 25
+          },
+          {
+            "id": 7,
+            "faces": 20,
+            "vertices": 13
+          },
+          {
+            "id": 8,
+            "faces": 20,
+            "vertices": 13
+          },
+          {
+            "id": 9,
+            "faces": 44,
+            "vertices": 25
+          },
+          {
+            "id": 10,
+            "faces": 20,
+            "vertices": 13
+          },
+          {
+            "id": 11,
+            "faces": 20,
+            "vertices": 13
+          }
+        ],
+        "boundaryEdges": 112,
+        "boundaryGroups": [
+          {
+            "vertices": 32,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 16,
+            "closed": true
+          },
+          {
+            "vertices": 16,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          }
+        ],
+        "nonManifoldEdges": 0,
+        "orientationConflicts": 0,
+        "coincidentCoordinates": 0,
+        "scope": "Componentes por aresta; contornos não identificados automaticamente como olhos, boca ou abertura para vestir."
+      },
+      "weld": {
+        "merged": 0,
+        "components": 11
+      },
+      "flipped": 0,
+      "validation": "componentes separados: declarar costuras de montagem antes de importar"
+    },
+    {
+      "id": "v01-boneco_neve",
+      "original": {
+        "components": [
+          {
+            "id": 1,
+            "faces": 118,
+            "vertices": 80
+          },
+          {
+            "id": 2,
+            "faces": 6,
+            "vertices": 7
+          },
+          {
+            "id": 3,
+            "faces": 48,
+            "vertices": 26
+          },
+          {
+            "id": 4,
+            "faces": 40,
+            "vertices": 22
+          },
+          {
+            "id": 5,
+            "faces": 40,
+            "vertices": 22
+          },
+          {
+            "id": 6,
+            "faces": 3,
+            "vertices": 4
+          },
+          {
+            "id": 7,
+            "faces": 3,
+            "vertices": 4
+          },
+          {
+            "id": 8,
+            "faces": 3,
+            "vertices": 4
+          },
+          {
+            "id": 9,
+            "faces": 3,
+            "vertices": 4
+          },
+          {
+            "id": 10,
+            "faces": 3,
+            "vertices": 4
+          },
+          {
+            "id": 11,
+            "faces": 90,
+            "vertices": 49
+          }
+        ],
+        "boundaryEdges": 71,
+        "boundaryGroups": [
+          {
+            "vertices": 32,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          }
+        ],
+        "nonManifoldEdges": 0,
+        "orientationConflicts": 0,
+        "coincidentCoordinates": 0,
+        "scope": "Componentes por aresta; contornos não identificados automaticamente como olhos, boca ou abertura para vestir."
+      },
+      "weld": {
+        "merged": 0,
+        "components": 11
+      },
+      "flipped": 0,
+      "validation": "componentes separados: declarar costuras de montagem antes de importar"
+    },
+    {
+      "id": "recuperado-enc003_gordo_v3",
+      "original": {
+        "components": [
+          {
+            "id": 1,
+            "faces": 108,
+            "vertices": 72
+          },
+          {
+            "id": 2,
+            "faces": 6,
+            "vertices": 7
+          },
+          {
+            "id": 3,
+            "faces": 6,
+            "vertices": 7
+          },
+          {
+            "id": 4,
+            "faces": 68,
+            "vertices": 46
+          }
+        ],
+        "boundaryEdges": 76,
+        "boundaryGroups": [
+          {
+            "vertices": 30,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 10,
+            "closed": true
+          },
+          {
+            "vertices": 8,
+            "closed": true
+          },
+          {
+            "vertices": 8,
+            "closed": true
+          }
+        ],
+        "nonManifoldEdges": 0,
+        "orientationConflicts": 0,
+        "coincidentCoordinates": 0,
+        "scope": "Componentes por aresta; contornos não identificados automaticamente como olhos, boca ou abertura para vestir."
+      },
+      "weld": {
+        "merged": 0,
+        "components": 4
+      },
+      "flipped": 0,
+      "validation": "componentes separados: declarar costuras de montagem antes de importar"
+    },
+    {
+      "id": "recuperado-enc003_magro_v3",
+      "original": {
+        "components": [
+          {
+            "id": 1,
+            "faces": 108,
+            "vertices": 72
+          },
+          {
+            "id": 2,
+            "faces": 6,
+            "vertices": 7
+          },
+          {
+            "id": 3,
+            "faces": 6,
+            "vertices": 7
+          },
+          {
+            "id": 4,
+            "faces": 60,
+            "vertices": 38
+          }
+        ],
+        "boundaryEdges": 68,
+        "boundaryGroups": [
+          {
+            "vertices": 30,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 10,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          }
+        ],
+        "nonManifoldEdges": 0,
+        "orientationConflicts": 0,
+        "coincidentCoordinates": 0,
+        "scope": "Componentes por aresta; contornos não identificados automaticamente como olhos, boca ou abertura para vestir."
+      },
+      "weld": {
+        "merged": 0,
+        "components": 4
+      },
+      "flipped": 0,
+      "validation": "componentes separados: declarar costuras de montagem antes de importar"
+    },
+    {
+      "id": "recuperado-enc003_longo_v3",
+      "original": {
+        "components": [
+          {
+            "id": 1,
+            "faces": 108,
+            "vertices": 72
+          },
+          {
+            "id": 2,
+            "faces": 6,
+            "vertices": 7
+          },
+          {
+            "id": 3,
+            "faces": 6,
+            "vertices": 7
+          },
+          {
+            "id": 4,
+            "faces": 58,
+            "vertices": 36
+          }
+        ],
+        "boundaryEdges": 66,
+        "boundaryGroups": [
+          {
+            "vertices": 30,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 10,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          }
+        ],
+        "nonManifoldEdges": 0,
+        "orientationConflicts": 0,
+        "coincidentCoordinates": 0,
+        "scope": "Componentes por aresta; contornos não identificados automaticamente como olhos, boca ou abertura para vestir."
+      },
+      "weld": {
+        "merged": 0,
+        "components": 4
+      },
+      "flipped": 0,
+      "validation": "componentes separados: declarar costuras de montagem antes de importar"
+    },
+    {
+      "id": "recuperado-enc003_pedra_v3",
+      "original": {
+        "components": [
+          {
+            "id": 1,
+            "faces": 108,
+            "vertices": 72
+          },
+          {
+            "id": 2,
+            "faces": 6,
+            "vertices": 7
+          },
+          {
+            "id": 3,
+            "faces": 6,
+            "vertices": 7
+          },
+          {
+            "id": 4,
+            "faces": 64,
+            "vertices": 42
+          }
+        ],
+        "boundaryEdges": 72,
+        "boundaryGroups": [
+          {
+            "vertices": 30,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 10,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          }
+        ],
+        "nonManifoldEdges": 0,
+        "orientationConflicts": 0,
+        "coincidentCoordinates": 0,
+        "scope": "Componentes por aresta; contornos não identificados automaticamente como olhos, boca ou abertura para vestir."
+      },
+      "weld": {
+        "merged": 0,
+        "components": 4
+      },
+      "flipped": 0,
+      "validation": "componentes separados: declarar costuras de montagem antes de importar"
+    },
+    {
+      "id": "recuperado-enc003_infantil_v1",
+      "original": {
+        "components": [
+          {
+            "id": 1,
+            "faces": 28,
+            "vertices": 26
+          },
+          {
+            "id": 2,
+            "faces": 19,
+            "vertices": 21
+          },
+          {
+            "id": 3,
+            "faces": 19,
+            "vertices": 21
+          },
+          {
+            "id": 4,
+            "faces": 30,
+            "vertices": 28
+          },
+          {
+            "id": 5,
+            "faces": 8,
+            "vertices": 10
+          },
+          {
+            "id": 6,
+            "faces": 8,
+            "vertices": 10
+          }
+        ],
+        "boundaryEdges": 116,
+        "boundaryGroups": [
+          {
+            "vertices": 18,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          },
+          {
+            "vertices": 4,
+            "closed": true
+          },
+          {
+            "vertices": 21,
+            "closed": true
+          },
+          {
+            "vertices": 21,
+            "closed": true
+          },
+          {
+            "vertices": 12,
+            "closed": true
+          },
+          {
+            "vertices": 8,
+            "closed": true
+          },
+          {
+            "vertices": 8,
+            "closed": true
+          },
+          {
+            "vertices": 10,
+            "closed": true
+          },
+          {
+            "vertices": 10,
+            "closed": true
+          }
+        ],
+        "nonManifoldEdges": 0,
+        "orientationConflicts": 0,
+        "coincidentCoordinates": 0,
+        "scope": "Componentes por aresta; contornos não identificados automaticamente como olhos, boca ou abertura para vestir."
+      },
+      "weld": {
+        "merged": 0,
+        "components": 6
+      },
+      "flipped": 0,
+      "validation": "superfície inválida ou orientação inconsistente; componentes separados: declarar costuras de montagem antes de importar"
+    },
+    {
+      "id": "recuperado-porco_lowpoly_anterior",
+      "original": {
+        "components": [
+          {
+            "id": 1,
+            "faces": 118,
+            "vertices": 80
+          },
+          {
+            "id": 2,
+            "faces": 24,
+            "vertices": 14
+          },
+          {
+            "id": 3,
+            "faces": 3,
+            "vertices": 4
+          },
+          {
+            "id": 4,
+            "faces": 3,
+            "vertices": 4
+          }
+        ],
+        "boundaryEdges": 50,
+        "boundaryGroups": [
+          {
+            "vertices": 32,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 6,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          },
+          {
+            "vertices": 3,
+            "closed": true
+          }
+        ],
+        "nonManifoldEdges": 0,
+        "orientationConflicts": 0,
+        "coincidentCoordinates": 0,
+        "scope": "Componentes por aresta; contornos não identificados automaticamente como olhos, boca ou abertura para vestir."
+      },
+      "weld": {
+        "merged": 0,
+        "components": 4
+      },
+      "flipped": 0,
+      "validation": "componentes separados: declarar costuras de montagem antes de importar"
+    }
+  ]
+}
