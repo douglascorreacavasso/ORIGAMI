@@ -1,0 +1,79 @@
+{
+  "date": "2026-12-15",
+  "scope": "isolated JavaScript functions; synthetic triangle, not browser/WebGL or full models",
+  "checks": [
+    {
+      "name": "valid triangle",
+      "passed": true
+    },
+    {
+      "name": "invalid index",
+      "passed": true
+    },
+    {
+      "name": "invalid coordinate",
+      "passed": true
+    },
+    {
+      "name": "invalid assignment",
+      "passed": true
+    },
+    {
+      "name": "invalid crease",
+      "passed": true
+    },
+    {
+      "name": "16-bit capacity",
+      "passed": true
+    },
+    {
+      "name": "zero extent",
+      "passed": true
+    },
+    {
+      "name": "finite frame",
+      "passed": true
+    },
+    {
+      "name": "corrupt frame",
+      "passed": true
+    },
+    {
+      "name": "zero viewport",
+      "passed": true
+    },
+    {
+      "name": "high DPR",
+      "passed": true
+    },
+    {
+      "name": "recording scale",
+      "passed": true
+    },
+    {
+      "name": "geometry normal",
+      "passed": true
+    },
+    {
+      "name": "geometry collapsed",
+      "passed": true
+    },
+    {
+      "name": "geometry stretched",
+      "passed": true
+    }
+  ],
+  "stress": {
+    "iterations": 10000,
+    "passed": 10000
+  },
+  "auxiliary_tools": {
+    "CIS": "README and INTERFACE inspected; not executed",
+    "MRC": "README inspected; not executed",
+    "HIP": "repository not located",
+    "OTA": "README inspected; not executed",
+    "OCROTA": "README inspected; not executed",
+    "VOTRA": "README inspected; not executed"
+  },
+  "neural_training": false
+}
