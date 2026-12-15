@@ -1,0 +1,6 @@
+{
+  "execution": "V8, módulos integrais e DOM simulado",
+  "checked": 52,
+  "failed": 0,
+  "scope": "dez operações e status de rejeição; sem navegador real"
+}
