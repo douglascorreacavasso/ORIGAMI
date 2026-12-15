@@ -1,0 +1,67 @@
+"""Real Chromium smoke, photo stress, and mesh audit. Run at repository root.
+The HTTP server binds only to loopback. Reports and screenshots are evidence,
+not visual approval. Requires playwright and its installed Chromium browser.
+"""
+import json, threading, functools
+from pathlib import Path
+from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
+from playwright.sync_api import sync_playwright
+
+OUT=Path("resultado_browser_v4")
+OUT.mkdir(exist_ok=True)
+server=ThreadingHTTPServer(("127.0.0.1",0),functools.partial(SimpleHTTPRequestHandler,directory=str(Path.cwd())))
+threading.Thread(target=server.serve_forever,daemon=True).start()
+url=f"http://127.0.0.1:{server.server_port}/mesa_mimetismo/"
+report={"rows":[],"ui_errors":[],"page_errors":[],"visual_approval":False}
+try:
+    with sync_playwright() as p:
+        browser=p.chromium.launch(headless=True)
+        page=browser.new_page(viewport={"width":1440,"height":900},accept_downloads=True)
+        page.on("pageerror",lambda e: report["page_errors"].append(str(e)))
+        page.goto(url,wait_until="load")
+        page.wait_for_function("window.ORIGAMI_TEST && !document.querySelector('#mainEditor').hasAttribute('inert')")
+        ids=page.evaluate("ORIGAMI_TEST.refs.map(r=>r.id)")
+        for id in ids:
+            try:
+                row=page.evaluate("""async id=>{
+                  const r=ORIGAMI_TEST.refs.find(r=>r.id===id);
+                  const im=new Image();im.src=r.photo;await im.decode();
+                  const c=document.createElement('canvas'),k=Math.min(1,240/Math.max(im.width,im.height));c.width=Math.max(3,Math.round(im.width*k));c.height=Math.max(3,Math.round(im.height*k));let ctx=c.getContext('2d',{willReadFrequently:true});ctx.drawImage(im,0,0,c.width,c.height);
+                  const original=ctx.getImageData(0,0,c.width,c.height),metrics=[];
+                  for(let [name,gain,offset] of [['original',1,0],['escura',.65,-5],['clara',1.15,25],['baixo_contraste',.55,50]]){
+                    let data=new Uint8ClampedArray(original.data);
+                    for(let i=0;i<data.length;i+=4)for(let j=0;j<3;j++)data[i+j]=data[i+j]*gain+offset;
+                    let gray=MesaFotoV1.prepare(data,c.width,c.height),color=MesaColorV4.prepare(data,c.width,c.height,MesaFotoV1),a=MesaAuditV2.edgeAgreement(r.paths,gray.points,c.width,c.height),b=MesaAuditV2.edgeAgreement(r.paths,color.points,c.width,c.height);
+                    if(color.points.length<gray.points.length)throw Error('Perda inesperada de candidatos V1');
+                    metrics.push({name,gray:gray.points.length,color:color.points.length,colorOnly:color.report.colorOnly,grayCoverage:a.coverage,colorCoverage:b.coverage});
+                  }
+                  ORIGAMI_TEST.loadRef(r);let generated=ORIGAMI_TEST.generate(),mesh=null,meshError=null;
+                  if(generated){try{let m=ORIGAMI_TEST.mesh();mesh={topology:MesaAuditV2.meshReport(m.vertices,m.triangles),contacts:MesaGeoV3.collisionReport(m.vertices,m.triangles)}}catch(e){meshError=String(e)}}
+                  return {id,view:r.view,metrics,generated,mesh,meshError,depth:"not_measured"};
+                }""",id)
+                report["rows"].append(row)
+            except Exception as e:
+                report["rows"].append({"id":id,"error":str(e)})
+        for id in [1,18,46]:
+            try:
+                page.evaluate("id=>ORIGAMI_TEST.loadRef(ORIGAMI_TEST.refs.find(r=>r.id===id))",id)
+                page.locator("#useColorV4").check()
+                page.locator("#detect").click()
+                page.wait_for_function("document.querySelector('#photoQualityV1').textContent.includes('candidatos adicionais')")
+                page.screenshot(path=str(OUT/f"ref_{id:02d}_rastreio.png"),full_page=True)
+                page.locator("#generate").click()
+                page.wait_for_function("ORIGAMI_TEST.history().step===2")
+                page.locator("#audit06").click()
+                page.screenshot(path=str(OUT/f"ref_{id:02d}_volume.png"),full_page=True)
+            except Exception as e:
+                report["ui_errors"].append({"id":id,"error":str(e)})
+        browser.close()
+finally:
+    server.shutdown()
+    report["processed"]=sum("error" not in r for r in report["rows"])
+    report["mesh_generated"]=sum(bool(r.get("generated")) for r in report["rows"])
+    report["mesh_errors"]=sum(bool(r.get("meshError")) for r in report["rows"])
+    report["photo_variants"]=sum(len(r.get("metrics",[])) for r in report["rows"])
+    (OUT/"report.json").write_text(json.dumps(report,ensure_ascii=False,indent=2,allow_nan=False),encoding="utf8")
+    print(json.dumps({k:v for k,v in report.items() if k!="rows"},ensure_ascii=False))
+if report["processed"]!=45 or report["mesh_generated"]!=45 or report["mesh_errors"] or report["page_errors"] or report["ui_errors"]: raise SystemExit(1)
