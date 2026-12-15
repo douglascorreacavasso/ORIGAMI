@@ -1,0 +1,3771 @@
+{
+  "version": "V10 candidate",
+  "base": "59b3932ab346e724195761b3d717037f2ee9ec8d",
+  "fixtures": [
+    {
+      "name": "plane normal error",
+      "pass": true
+    },
+    {
+      "name": "right angle hinge projection",
+      "pass": true
+    },
+    {
+      "name": "invalid thickness",
+      "pass": true
+    },
+    {
+      "name": "conflict explicit",
+      "pass": true
+    },
+    {
+      "name": "metric gate rejects",
+      "pass": true
+    },
+    {
+      "name": "metric gate rejects negative",
+      "pass": true
+    },
+    {
+      "name": "diagnostic face IDs independent of boundary examples",
+      "pass": true
+    }
+  ],
+  "stress": 600,
+  "summary": {
+    "normalPass": 66,
+    "adjustedPass": 138,
+    "adjustedFail": 42,
+    "metricPass": 20,
+    "bothPass": 20,
+    "recoveredGeometry": 78,
+    "recoveredBoth": 0,
+    "normalPassAdjustedFail": 6,
+    "errors": 0
+  },
+  "byProfile": {
+    "140/0.3": {
+      "normalPass": 17,
+      "adjustedPass": 40,
+      "bothPass": 5,
+      "recoveredBoth": 0
+    },
+    "220/1.2": {
+      "normalPass": 15,
+      "adjustedPass": 40,
+      "bothPass": 5,
+      "recoveredBoth": 0
+    },
+    "350/3": {
+      "normalPass": 14,
+      "adjustedPass": 38,
+      "bothPass": 5,
+      "recoveredBoth": 0
+    },
+    "220/8": {
+      "normalPass": 20,
+      "adjustedPass": 20,
+      "bothPass": 5,
+      "recoveredBoth": 0
+    }
+  },
+  "records": [
+    {
+      "id": 1,
+      "name": "Gato geométrico branco",
+      "profiles": [
+        {
+          "width": 140,
+          "thickness": 0.3,
+          "normal": "fail",
+          "adjusted": "pass",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 153,
+            "meanRelativeError": 0.04464764426554617,
+            "maxRelativeError": 0.774587617288252,
+            "minRatio": 0.22541238271174807,
+            "maxRatio": 1.3789013321474604,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 0,
+            "maxDisplacementMM": 0.9010719946581467
+          },
+          "metricGate": false,
+          "intersections": 0
+        },
+        {
+          "width": 220,
+          "thickness": 1.2,
+          "normal": "fail",
+          "adjusted": "pass",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 153,
+            "meanRelativeError": 0.045241086542835915,
+            "maxRelativeError": 0.7736767898051766,
+            "minRatio": 0.22632321019482335,
+            "maxRatio": 1.3803023871012203,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 0,
+            "maxDisplacementMM": 3.6080816874440833
+          },
+          "metricGate": false,
+          "intersections": 0
+        },
+        {
+          "width": 350,
+          "thickness": 3,
+          "normal": "fail",
+          "adjusted": "pass",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 153,
+            "meanRelativeError": 0.04572529897986629,
+            "maxRelativeError": 0.7724722845979602,
+            "minRatio": 0.22752771540203973,
+            "maxRatio": 1.3794775188160113,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 0,
+            "maxDisplacementMM": 9.004371881670703
+          },
+          "metricGate": false,
+          "intersections": 0
+        },
+        {
+          "width": 220,
+          "thickness": 8,
+          "normal": "fail",
+          "adjusted": "pass",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 153,
+            "meanRelativeError": 0.04524108654283583,
+            "maxRelativeError": 0.7736767898051765,
+            "minRatio": 0.22632321019482346,
+            "maxRatio": 1.3803023871012206,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 0,
+            "maxDisplacementMM": 24.053877916293896
+          },
+          "metricGate": false,
+          "intersections": 0
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Gato siamês",
+      "profiles": [
+        {
+          "width": 140,
+          "thickness": 0.3,
+          "normal": "pass",
+          "adjusted": "pass",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 138,
+            "meanRelativeError": 0.026339078010554524,
+            "maxRelativeError": 0.4267215575758154,
+            "minRatio": 0.5732784424241846,
+            "maxRatio": 1.1125565155190706,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 0,
+            "maxDisplacementMM": 0.5610380775971912
+          },
+          "metricGate": false,
+          "intersections": 0
+        },
+        {
+          "width": 220,
+          "thickness": 1.2,
+          "normal": "pass",
+          "adjusted": "pass",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 138,
+            "meanRelativeError": 0.026408246474529294,
+            "maxRelativeError": 0.43079339699458796,
+            "minRatio": 0.569206603005412,
+            "maxRatio": 1.111633386751074,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 0,
+            "maxDisplacementMM": 2.272698707090192
+          },
+          "metricGate": false,
+          "intersections": 0
+        },
+        {
+          "width": 350,
+          "thickness": 3,
+          "normal": "pass",
+          "adjusted": "pass",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 138,
+            "meanRelativeError": 0.02634237700002796,
+            "maxRelativeError": 0.42921081881079703,
+            "minRatio": 0.570789181189203,
+            "maxRatio": 1.1115375913003995,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 0,
+            "maxDisplacementMM": 5.656268657025012
+          },
+          "metricGate": false,
+          "intersections": 0
+        },
+        {
+          "width": 220,
+          "thickness": 8,
+          "normal": "pass",
+          "adjusted": "pass",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 138,
+            "meanRelativeError": 0.026408246474529374,
+            "maxRelativeError": 0.4307933969945875,
+            "minRatio": 0.5692066030054125,
+            "maxRatio": 1.111633386751074,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 0,
+            "maxDisplacementMM": 15.151324713934502
+          },
+          "metricGate": false,
+          "intersections": 0
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Raposa laranja",
+      "profiles": [
+        {
+          "width": 140,
+          "thickness": 0.3,
+          "normal": "pass",
+          "adjusted": "pass",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 150,
+            "meanRelativeError": 0.03886721475601046,
+            "maxRelativeError": 0.3976582677287134,
+            "minRatio": 0.6023417322712866,
+            "maxRatio": 1.2045315668587135,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 1,
+            "maxDisplacementMM": 1.2
+          },
+          "metricGate": false,
+          "intersections": 0
+        },
+        {
+          "width": 220,
+          "thickness": 1.2,
+          "normal": "pass",
+          "adjusted": "pass",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 150,
+            "meanRelativeError": 0.0397166335620828,
+            "maxRelativeError": 0.4037770450444227,
+            "minRatio": 0.5962229549555773,
+            "maxRatio": 1.2038072974273173,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 1,
+            "maxDisplacementMM": 4.8
+          },
+          "metricGate": false,
+          "intersections": 0
+        },
+        {
+          "width": 350,
+          "thickness": 3,
+          "normal": "pass",
+          "adjusted": "pass",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 150,
+            "meanRelativeError": 0.03975794943810169,
+            "maxRelativeError": 0.4012389421412642,
+            "minRatio": 0.5987610578587358,
+            "maxRatio": 1.2022404986201765,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 1,
+            "maxDisplacementMM": 11.999999999999998
+          },
+          "metricGate": false,
+          "intersections": 0
+        },
+        {
+          "width": 220,
+          "thickness": 8,
+          "normal": "fail",
+          "adjusted": "fail",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 150,
+            "meanRelativeError": 0.03971663356208255,
+            "maxRelativeError": 0.4037770450444226,
+            "minRatio": 0.5962229549555774,
+            "maxRatio": 1.203807297427317,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 1,
+            "maxDisplacementMM": 31.999999999999996
+          },
+          "metricGate": false,
+          "intersections": 3
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Cachorro orelha caída",
+      "profiles": [
+        {
+          "width": 140,
+          "thickness": 0.3,
+          "normal": "pass",
+          "adjusted": "pass",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 147,
+            "meanRelativeError": 0.03638616022144353,
+            "maxRelativeError": 0.23641989688335496,
+            "minRatio": 0.763580103116645,
+            "maxRatio": 1.17062844999648,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 0,
+            "maxDisplacementMM": 0.5018695011341754
+          },
+          "metricGate": true,
+          "intersections": 0
+        },
+        {
+          "width": 220,
+          "thickness": 1.2,
+          "normal": "pass",
+          "adjusted": "pass",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 147,
+            "meanRelativeError": 0.036513073785105446,
+            "maxRelativeError": 0.2360425081356068,
+            "minRatio": 0.7639574918643932,
+            "maxRatio": 1.1706174678713575,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 0,
+            "maxDisplacementMM": 2.0053304015019457
+          },
+          "metricGate": true,
+          "intersections": 0
+        },
+        {
+          "width": 350,
+          "thickness": 3,
+          "normal": "pass",
+          "adjusted": "pass",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 147,
+            "meanRelativeError": 0.036273750168732743,
+            "maxRelativeError": 0.23588333473600642,
+            "minRatio": 0.7641166652639936,
+            "maxRatio": 1.1689576766905154,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 0,
+            "maxDisplacementMM": 5.005270703166578
+          },
+          "metricGate": true,
+          "intersections": 0
+        },
+        {
+          "width": 220,
+          "thickness": 8,
+          "normal": "pass",
+          "adjusted": "pass",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 147,
+            "meanRelativeError": 0.03651307378510543,
+            "maxRelativeError": 0.23604250813560657,
+            "minRatio": 0.7639574918643934,
+            "maxRatio": 1.1706174678713577,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 0,
+            "maxDisplacementMM": 13.368869343346306
+          },
+          "metricGate": true,
+          "intersections": 0
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "Lobo cinza",
+      "profiles": [
+        {
+          "width": 140,
+          "thickness": 0.3,
+          "normal": "fail",
+          "adjusted": "fail",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 369,
+            "meanRelativeError": 0.07053234705243698,
+            "maxRelativeError": 0.7510371664719957,
+            "minRatio": 0.2489628335280043,
+            "maxRatio": 1.3673725855298833,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 1,
+            "maxDisplacementMM": 1.2
+          },
+          "metricGate": false,
+          "intersections": 3
+        },
+        {
+          "width": 220,
+          "thickness": 1.2,
+          "normal": "fail",
+          "adjusted": "fail",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 369,
+            "meanRelativeError": 0.07067224209604463,
+            "maxRelativeError": 0.7512025171428452,
+            "minRatio": 0.24879748285715478,
+            "maxRatio": 1.366382213979966,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 1,
+            "maxDisplacementMM": 4.8
+          },
+          "metricGate": false,
+          "intersections": 4
+        },
+        {
+          "width": 350,
+          "thickness": 3,
+          "normal": "fail",
+          "adjusted": "fail",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 369,
+            "meanRelativeError": 0.07065490386933339,
+            "maxRelativeError": 0.7519182200762725,
+            "minRatio": 0.2480817799237275,
+            "maxRatio": 1.3642077073663341,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 1,
+            "maxDisplacementMM": 12
+          },
+          "metricGate": false,
+          "intersections": 5
+        },
+        {
+          "width": 220,
+          "thickness": 8,
+          "normal": "fail",
+          "adjusted": "fail",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 369,
+            "meanRelativeError": 0.07067224209604475,
+            "maxRelativeError": 0.7512025171428458,
+            "minRatio": 0.24879748285715422,
+            "maxRatio": 1.366382213979966,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 1,
+            "maxDisplacementMM": 32.00000000000001
+          },
+          "metricGate": false,
+          "intersections": 24
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Tiranossauro",
+      "profiles": [
+        {
+          "width": 140,
+          "thickness": 0.3,
+          "normal": "fail",
+          "adjusted": "pass",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 132,
+            "meanRelativeError": 0.04059505042020401,
+            "maxRelativeError": 0.6771272759650524,
+            "minRatio": 0.32287272403494766,
+            "maxRatio": 1.4504668497206228,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 0,
+            "maxDisplacementMM": 1.0904531155218717
+          },
+          "metricGate": false,
+          "intersections": 0
+        },
+        {
+          "width": 220,
+          "thickness": 1.2,
+          "normal": "fail",
+          "adjusted": "pass",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 132,
+            "meanRelativeError": 0.04051574925070564,
+            "maxRelativeError": 0.6749860870658981,
+            "minRatio": 0.3250139129341019,
+            "maxRatio": 1.4523442235321449,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 0,
+            "maxDisplacementMM": 4.282359111920541
+          },
+          "metricGate": false,
+          "intersections": 0
+        },
+        {
+          "width": 350,
+          "thickness": 3,
+          "normal": "fail",
+          "adjusted": "pass",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 132,
+            "meanRelativeError": 0.04042330266028804,
+            "maxRelativeError": 0.6741250000068255,
+            "minRatio": 0.32587499999317454,
+            "maxRatio": 1.4522205041128762,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 0,
+            "maxDisplacementMM": 10.649361245773749
+          },
+          "metricGate": false,
+          "intersections": 0
+        },
+        {
+          "width": 220,
+          "thickness": 8,
+          "normal": "fail",
+          "adjusted": "pass",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 132,
+            "meanRelativeError": 0.040515749250705745,
+            "maxRelativeError": 0.6749860870658977,
+            "minRatio": 0.32501391293410226,
+            "maxRatio": 1.4523442235321449,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 0,
+            "maxDisplacementMM": 28.54906074614151
+          },
+          "metricGate": false,
+          "intersections": 0
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "name": "Tricerátopo",
+      "profiles": [
+        {
+          "width": 140,
+          "thickness": 0.3,
+          "normal": "fail",
+          "adjusted": "pass",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 186,
+            "meanRelativeError": 0.033630292662871035,
+            "maxRelativeError": 0.6510028407006188,
+            "minRatio": 0.34899715929938124,
+            "maxRatio": 1.2450137300374018,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 0,
+            "maxDisplacementMM": 0.696497051826436
+          },
+          "metricGate": false,
+          "intersections": 0
+        },
+        {
+          "width": 220,
+          "thickness": 1.2,
+          "normal": "fail",
+          "adjusted": "fail",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 186,
+            "meanRelativeError": 0.032723841085819314,
+            "maxRelativeError": 0.651229666828639,
+            "minRatio": 0.3487703331713609,
+            "maxRatio": 1.245424706420554,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 0,
+            "maxDisplacementMM": 2.780359872771448
+          },
+          "metricGate": false,
+          "intersections": 8
+        },
+        {
+          "width": 350,
+          "thickness": 3,
+          "normal": "fail",
+          "adjusted": "fail",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 186,
+            "meanRelativeError": 0.032769072656138085,
+            "maxRelativeError": 0.6500615829028455,
+            "minRatio": 0.34993841709715445,
+            "maxRatio": 1.2448732689842683,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 0,
+            "maxDisplacementMM": 6.953451336476377
+          },
+          "metricGate": false,
+          "intersections": 8
+        },
+        {
+          "width": 220,
+          "thickness": 8,
+          "normal": "fail",
+          "adjusted": "fail",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 186,
+            "meanRelativeError": 0.03272384108581935,
+            "maxRelativeError": 0.6512296668286386,
+            "minRatio": 0.34877033317136147,
+            "maxRatio": 1.2454247064205546,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 0,
+            "maxDisplacementMM": 18.535732485142976
+          },
+          "metricGate": false,
+          "intersections": 22
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "name": "Abóbora",
+      "profiles": [
+        {
+          "width": 140,
+          "thickness": 0.3,
+          "normal": "fail",
+          "adjusted": "fail",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 261,
+            "meanRelativeError": 0.07045982734695987,
+            "maxRelativeError": 1.0405184433694785,
+            "minRatio": -0.04051844336947847,
+            "maxRatio": 1.4100627351411157,
+            "nonPositiveSamples": 2,
+            "cappedVertices": 0,
+            "maxDisplacementMM": 0.6366558139194866
+          },
+          "metricGate": false,
+          "intersections": 4
+        },
+        {
+          "width": 220,
+          "thickness": 1.2,
+          "normal": "fail",
+          "adjusted": "fail",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 261,
+            "meanRelativeError": 0.07041484760880046,
+            "maxRelativeError": 1.0404245653981123,
+            "minRatio": -0.04042456539811238,
+            "maxRatio": 1.410548036451232,
+            "nonPositiveSamples": 2,
+            "cappedVertices": 0,
+            "maxDisplacementMM": 2.559581498438919
+          },
+          "metricGate": false,
+          "intersections": 4
+        },
+        {
+          "width": 350,
+          "thickness": 3,
+          "normal": "fail",
+          "adjusted": "fail",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 261,
+            "meanRelativeError": 0.07045847792358231,
+            "maxRelativeError": 1.040688690582266,
+            "minRatio": -0.04068869058226616,
+            "maxRatio": 1.4100394331076418,
+            "nonPositiveSamples": 2,
+            "cappedVertices": 0,
+            "maxDisplacementMM": 6.352846176498714
+          },
+          "metricGate": false,
+          "intersections": 9
+        },
+        {
+          "width": 220,
+          "thickness": 8,
+          "normal": "fail",
+          "adjusted": "fail",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 261,
+            "meanRelativeError": 0.07041484760880043,
+            "maxRelativeError": 1.0404245653981126,
+            "minRatio": -0.04042456539811251,
+            "maxRatio": 1.410548036451232,
+            "nonPositiveSamples": 2,
+            "cappedVertices": 0,
+            "maxDisplacementMM": 17.063876656259463
+          },
+          "metricGate": false,
+          "intersections": 7
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "name": "Diabo vermelho com chifres",
+      "profiles": [
+        {
+          "width": 140,
+          "thickness": 0.3,
+          "normal": "fail",
+          "adjusted": "pass",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 189,
+            "meanRelativeError": 0.030813199670622436,
+            "maxRelativeError": 0.35646725838673055,
+            "minRatio": 0.6435327416132695,
+            "maxRatio": 1.2766699154929328,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 0,
+            "maxDisplacementMM": 0.7411455660992219
+          },
+          "metricGate": false,
+          "intersections": 0
+        },
+        {
+          "width": 220,
+          "thickness": 1.2,
+          "normal": "fail",
+          "adjusted": "pass",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 189,
+            "meanRelativeError": 0.03084218132186612,
+            "maxRelativeError": 0.35916098013256104,
+            "minRatio": 0.640839019867439,
+            "maxRatio": 1.276838732463438,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 0,
+            "maxDisplacementMM": 2.9797131611200416
+          },
+          "metricGate": false,
+          "intersections": 0
+        },
+        {
+          "width": 350,
+          "thickness": 3,
+          "normal": "fail",
+          "adjusted": "pass",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 189,
+            "meanRelativeError": 0.030899792348993805,
+            "maxRelativeError": 0.3581564018682929,
+            "minRatio": 0.6418435981317071,
+            "maxRatio": 1.277496276521455,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 0,
+            "maxDisplacementMM": 7.524200016406966
+          },
+          "metricGate": false,
+          "intersections": 0
+        },
+        {
+          "width": 220,
+          "thickness": 8,
+          "normal": "fail",
+          "adjusted": "pass",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 189,
+            "meanRelativeError": 0.030842181321865978,
+            "maxRelativeError": 0.35916098013256104,
+            "minRatio": 0.640839019867439,
+            "maxRatio": 1.276838732463438,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 0,
+            "maxDisplacementMM": 19.864754407466908
+          },
+          "metricGate": false,
+          "intersections": 0
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "name": "Caveira com chifres",
+      "profiles": [
+        {
+          "width": 140,
+          "thickness": 0.3,
+          "normal": "fail",
+          "adjusted": "pass",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 270,
+            "meanRelativeError": 0.047447385148114245,
+            "maxRelativeError": 0.5109864710460272,
+            "minRatio": 0.48901352895397276,
+            "maxRatio": 1.3894409926948013,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 0,
+            "maxDisplacementMM": 0.7358870565091944
+          },
+          "metricGate": false,
+          "intersections": 0
+        },
+        {
+          "width": 220,
+          "thickness": 1.2,
+          "normal": "fail",
+          "adjusted": "pass",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 270,
+            "meanRelativeError": 0.04782024249649453,
+            "maxRelativeError": 0.5188073117899088,
+            "minRatio": 0.48119268821009126,
+            "maxRatio": 1.3871193505388302,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 0,
+            "maxDisplacementMM": 2.9545922898940185
+          },
+          "metricGate": false,
+          "intersections": 0
+        },
+        {
+          "width": 350,
+          "thickness": 3,
+          "normal": "fail",
+          "adjusted": "pass",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 270,
+            "meanRelativeError": 0.04764387828867367,
+            "maxRelativeError": 0.5170390469875887,
+            "minRatio": 0.4829609530124113,
+            "maxRatio": 1.3901110991729562,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 0,
+            "maxDisplacementMM": 7.372335969990226
+          },
+          "metricGate": false,
+          "intersections": 0
+        },
+        {
+          "width": 220,
+          "thickness": 8,
+          "normal": "fail",
+          "adjusted": "pass",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 270,
+            "meanRelativeError": 0.04782024249649448,
+            "maxRelativeError": 0.5188073117899086,
+            "minRatio": 0.48119268821009137,
+            "maxRatio": 1.3871193505388302,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 0,
+            "maxDisplacementMM": 19.697281932626794
+          },
+          "metricGate": false,
+          "intersections": 0
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "name": "Caveira com mandíbula",
+      "profiles": [
+        {
+          "width": 140,
+          "thickness": 0.3,
+          "normal": "pass",
+          "adjusted": "pass",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 213,
+            "meanRelativeError": 0.02423954843299478,
+            "maxRelativeError": 0.18566373149751625,
+            "minRatio": 0.8143362685024838,
+            "maxRatio": 1.1196974305959948,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 0,
+            "maxDisplacementMM": 0.4728371257029101
+          },
+          "metricGate": true,
+          "intersections": 0
+        },
+        {
+          "width": 220,
+          "thickness": 1.2,
+          "normal": "pass",
+          "adjusted": "pass",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 213,
+            "meanRelativeError": 0.02474444942131029,
+            "maxRelativeError": 0.1934581374784602,
+            "minRatio": 0.8065418625215398,
+            "maxRatio": 1.1193148294634296,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 0,
+            "maxDisplacementMM": 1.8845081855087145
+          },
+          "metricGate": true,
+          "intersections": 0
+        },
+        {
+          "width": 350,
+          "thickness": 3,
+          "normal": "pass",
+          "adjusted": "pass",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 213,
+            "meanRelativeError": 0.02462935674540289,
+            "maxRelativeError": 0.19187096689793437,
+            "minRatio": 0.8081290331020656,
+            "maxRatio": 1.1191139672172283,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 0,
+            "maxDisplacementMM": 4.737701422275195
+          },
+          "metricGate": true,
+          "intersections": 0
+        },
+        {
+          "width": 220,
+          "thickness": 8,
+          "normal": "pass",
+          "adjusted": "pass",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 213,
+            "meanRelativeError": 0.024744449421310207,
+            "maxRelativeError": 0.19345813747845986,
+            "minRatio": 0.8065418625215401,
+            "maxRatio": 1.1193148294634296,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 0,
+            "maxDisplacementMM": 12.563387903397706
+          },
+          "metricGate": true,
+          "intersections": 0
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "name": "Seraphim — máscara alada",
+      "profiles": [
+        {
+          "width": 140,
+          "thickness": 0.3,
+          "normal": "fail",
+          "adjusted": "pass",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 183,
+            "meanRelativeError": 0.05319043624118156,
+            "maxRelativeError": 0.4778404421429421,
+            "minRatio": 0.5221595578570579,
+            "maxRatio": 1.3172644159231064,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 0,
+            "maxDisplacementMM": 0.7035423657631119
+          },
+          "metricGate": false,
+          "intersections": 0
+        },
+        {
+          "width": 220,
+          "thickness": 1.2,
+          "normal": "fail",
+          "adjusted": "pass",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 183,
+            "meanRelativeError": 0.05331154924356944,
+            "maxRelativeError": 0.4770432549110818,
+            "minRatio": 0.5229567450889182,
+            "maxRatio": 1.314496350487492,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 0,
+            "maxDisplacementMM": 2.8366072338913053
+          },
+          "metricGate": false,
+          "intersections": 0
+        },
+        {
+          "width": 350,
+          "thickness": 3,
+          "normal": "fail",
+          "adjusted": "pass",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 183,
+            "meanRelativeError": 0.05286211667996948,
+            "maxRelativeError": 0.4770067142008446,
+            "minRatio": 0.5229932857991554,
+            "maxRatio": 1.3158690571786187,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 0,
+            "maxDisplacementMM": 7.03348532087005
+          },
+          "metricGate": false,
+          "intersections": 0
+        },
+        {
+          "width": 220,
+          "thickness": 8,
+          "normal": "fail",
+          "adjusted": "fail",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 183,
+            "meanRelativeError": 0.053311549243569435,
+            "maxRelativeError": 0.47704325491108235,
+            "minRatio": 0.5229567450889177,
+            "maxRatio": 1.3144963504874914,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 0,
+            "maxDisplacementMM": 18.910714892608727
+          },
+          "metricGate": false,
+          "intersections": 7
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "name": "Médico da peste com cartola",
+      "profiles": [
+        {
+          "width": 140,
+          "thickness": 0.3,
+          "normal": "fail",
+          "adjusted": "pass",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 198,
+            "meanRelativeError": 0.09230740259615368,
+            "maxRelativeError": 0.8633964442028202,
+            "minRatio": 0.13660355579717978,
+            "maxRatio": 1.4534857059023356,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 0,
+            "maxDisplacementMM": 1.072426264451658
+          },
+          "metricGate": false,
+          "intersections": 0
+        },
+        {
+          "width": 220,
+          "thickness": 1.2,
+          "normal": "fail",
+          "adjusted": "pass",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 198,
+            "meanRelativeError": 0.0922001140904332,
+            "maxRelativeError": 0.8648688597371792,
+            "minRatio": 0.13513114026282078,
+            "maxRatio": 1.4528177800377893,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 0,
+            "maxDisplacementMM": 4.311001359581407
+          },
+          "metricGate": false,
+          "intersections": 0
+        },
+        {
+          "width": 350,
+          "thickness": 3,
+          "normal": "fail",
+          "adjusted": "pass",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 198,
+            "meanRelativeError": 0.09228874126104616,
+            "maxRelativeError": 0.8651656789947533,
+            "minRatio": 0.13483432100524675,
+            "maxRatio": 1.453175578839817,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 0,
+            "maxDisplacementMM": 10.798676241812268
+          },
+          "metricGate": false,
+          "intersections": 0
+        },
+        {
+          "width": 220,
+          "thickness": 8,
+          "normal": "fail",
+          "adjusted": "fail",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 198,
+            "meanRelativeError": 0.0922001140904332,
+            "maxRelativeError": 0.8648688597371795,
+            "minRatio": 0.13513114026282047,
+            "maxRatio": 1.4528177800377897,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 0,
+            "maxDisplacementMM": 28.740009063876453
+          },
+          "metricGate": false,
+          "intersections": 10
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "name": "Zorro — máscara de olhos",
+      "profiles": [
+        {
+          "width": 140,
+          "thickness": 0.3,
+          "normal": "pass",
+          "adjusted": "pass",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 192,
+            "meanRelativeError": 0.04006112163722835,
+            "maxRelativeError": 0.5153296184235535,
+            "minRatio": 0.4846703815764465,
+            "maxRatio": 1.1475579317026878,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 1,
+            "maxDisplacementMM": 1.2000000000000002
+          },
+          "metricGate": false,
+          "intersections": 0
+        },
+        {
+          "width": 220,
+          "thickness": 1.2,
+          "normal": "pass",
+          "adjusted": "pass",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 192,
+            "meanRelativeError": 0.03950179739027929,
+            "maxRelativeError": 0.5105937609063301,
+            "minRatio": 0.48940623909366987,
+            "maxRatio": 1.1458222209156657,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 1,
+            "maxDisplacementMM": 4.8
+          },
+          "metricGate": false,
+          "intersections": 0
+        },
+        {
+          "width": 350,
+          "thickness": 3,
+          "normal": "pass",
+          "adjusted": "pass",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 192,
+            "meanRelativeError": 0.03976307591095892,
+            "maxRelativeError": 0.5130771214311698,
+            "minRatio": 0.48692287856883026,
+            "maxRatio": 1.1453736378411554,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 1,
+            "maxDisplacementMM": 12
+          },
+          "metricGate": false,
+          "intersections": 0
+        },
+        {
+          "width": 220,
+          "thickness": 8,
+          "normal": "pass",
+          "adjusted": "fail",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 192,
+            "meanRelativeError": 0.03950179739027932,
+            "maxRelativeError": 0.51059376090633,
+            "minRatio": 0.48940623909367,
+            "maxRatio": 1.1458222209156659,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 1,
+            "maxDisplacementMM": 31.999999999999996
+          },
+          "metricGate": false,
+          "intersections": 4
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "name": "Máscara geométrica escura",
+      "profiles": [
+        {
+          "width": 140,
+          "thickness": 0.3,
+          "normal": "pass",
+          "adjusted": "pass",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 117,
+            "meanRelativeError": 0.03856936102140747,
+            "maxRelativeError": 0.29854960066629943,
+            "minRatio": 0.7014503993337006,
+            "maxRatio": 1.2219108319139125,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 0,
+            "maxDisplacementMM": 0.527362483653004
+          },
+          "metricGate": false,
+          "intersections": 0
+        },
+        {
+          "width": 220,
+          "thickness": 1.2,
+          "normal": "pass",
+          "adjusted": "pass",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 117,
+            "meanRelativeError": 0.0386859271278269,
+            "maxRelativeError": 0.29799337434969464,
+            "minRatio": 0.7020066256503054,
+            "maxRatio": 1.2213892604997243,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 0,
+            "maxDisplacementMM": 2.1065667600338296
+          },
+          "metricGate": false,
+          "intersections": 0
+        },
+        {
+          "width": 350,
+          "thickness": 3,
+          "normal": "pass",
+          "adjusted": "pass",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 117,
+            "meanRelativeError": 0.0386607226024116,
+            "maxRelativeError": 0.29866119075256137,
+            "minRatio": 0.7013388092474386,
+            "maxRatio": 1.2220979254961188,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 0,
+            "maxDisplacementMM": 5.272338123777786
+          },
+          "metricGate": false,
+          "intersections": 0
+        },
+        {
+          "width": 220,
+          "thickness": 8,
+          "normal": "pass",
+          "adjusted": "pass",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 117,
+            "meanRelativeError": 0.038685927127826925,
+            "maxRelativeError": 0.29799337434969475,
+            "minRatio": 0.7020066256503052,
+            "maxRatio": 1.2213892604997234,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 0,
+            "maxDisplacementMM": 14.043778400225536
+          },
+          "metricGate": false,
+          "intersections": 0
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "name": "Arlequim veneziano",
+      "profiles": [
+        {
+          "width": 140,
+          "thickness": 0.3,
+          "normal": "pass",
+          "adjusted": "pass",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 159,
+            "meanRelativeError": 0.0165132956223557,
+            "maxRelativeError": 0.1370115011777302,
+            "minRatio": 0.8988950846805892,
+            "maxRatio": 1.1370115011777302,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 0,
+            "maxDisplacementMM": 0.43202869156779844
+          },
+          "metricGate": true,
+          "intersections": 0
+        },
+        {
+          "width": 220,
+          "thickness": 1.2,
+          "normal": "pass",
+          "adjusted": "pass",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 159,
+            "meanRelativeError": 0.01661161356691349,
+            "maxRelativeError": 0.14102068287573388,
+            "minRatio": 0.9000113826025832,
+            "maxRatio": 1.1410206828757339,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 0,
+            "maxDisplacementMM": 1.720376795876646
+          },
+          "metricGate": true,
+          "intersections": 0
+        },
+        {
+          "width": 350,
+          "thickness": 3,
+          "normal": "pass",
+          "adjusted": "pass",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 159,
+            "meanRelativeError": 0.016668837482329536,
+            "maxRelativeError": 0.14253792766281093,
+            "minRatio": 0.8997162926672956,
+            "maxRatio": 1.142537927662811,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 0,
+            "maxDisplacementMM": 4.305534979822652
+          },
+          "metricGate": true,
+          "intersections": 0
+        },
+        {
+          "width": 220,
+          "thickness": 8,
+          "normal": "pass",
+          "adjusted": "pass",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 159,
+            "meanRelativeError": 0.016611613566913694,
+            "maxRelativeError": 0.14102068287573388,
+            "minRatio": 0.9000113826025831,
+            "maxRatio": 1.1410206828757339,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 0,
+            "maxDisplacementMM": 11.469178639177622
+          },
+          "metricGate": true,
+          "intersections": 0
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "name": "Borboleta — máscara de olhos",
+      "profiles": [
+        {
+          "width": 140,
+          "thickness": 0.3,
+          "normal": "pass",
+          "adjusted": "pass",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 216,
+            "meanRelativeError": 0.04028317312985337,
+            "maxRelativeError": 0.6649964564026545,
+            "minRatio": 0.3350035435973456,
+            "maxRatio": 1.2268671885145652,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 0,
+            "maxDisplacementMM": 0.7447993989785379
+          },
+          "metricGate": false,
+          "intersections": 0
+        },
+        {
+          "width": 220,
+          "thickness": 1.2,
+          "normal": "fail",
+          "adjusted": "pass",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 216,
+            "meanRelativeError": 0.039113572065054864,
+            "maxRelativeError": 0.6558437303130518,
+            "minRatio": 0.34415626968694824,
+            "maxRatio": 1.225101231997153,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 0,
+            "maxDisplacementMM": 3.2705454599739125
+          },
+          "metricGate": false,
+          "intersections": 0
+        },
+        {
+          "width": 350,
+          "thickness": 3,
+          "normal": "fail",
+          "adjusted": "fail",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 216,
+            "meanRelativeError": 0.03960207794658995,
+            "maxRelativeError": 0.6550345244340541,
+            "minRatio": 0.344965475565946,
+            "maxRatio": 1.2235783930560984,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 0,
+            "maxDisplacementMM": 8.234946367722724
+          },
+          "metricGate": false,
+          "intersections": 4
+        },
+        {
+          "width": 220,
+          "thickness": 8,
+          "normal": "fail",
+          "adjusted": "fail",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 216,
+            "meanRelativeError": 0.0391135720650549,
+            "maxRelativeError": 0.6558437303130518,
+            "minRatio": 0.34415626968694824,
+            "maxRatio": 1.225101231997153,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 0,
+            "maxDisplacementMM": 21.803636399826512
+          },
+          "metricGate": false,
+          "intersections": 15
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "name": "Kitsune branca e vermelha",
+      "profiles": [
+        {
+          "width": 140,
+          "thickness": 0.3,
+          "normal": "fail",
+          "adjusted": "pass",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 255,
+            "meanRelativeError": 0.03886933598386508,
+            "maxRelativeError": 0.8548492387239585,
+            "minRatio": 0.1451507612760415,
+            "maxRatio": 1.3127938671716144,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 0,
+            "maxDisplacementMM": 0.98354995848307
+          },
+          "metricGate": false,
+          "intersections": 0
+        },
+        {
+          "width": 220,
+          "thickness": 1.2,
+          "normal": "fail",
+          "adjusted": "pass",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 255,
+            "meanRelativeError": 0.03891053388966063,
+            "maxRelativeError": 0.8554646310910768,
+            "minRatio": 0.14453536890892318,
+            "maxRatio": 1.3121434323856775,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 0,
+            "maxDisplacementMM": 3.9095882954591685
+          },
+          "metricGate": false,
+          "intersections": 0
+        },
+        {
+          "width": 350,
+          "thickness": 3,
+          "normal": "fail",
+          "adjusted": "pass",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 255,
+            "meanRelativeError": 0.03898768447470679,
+            "maxRelativeError": 0.8549265387969628,
+            "minRatio": 0.14507346120303719,
+            "maxRatio": 1.3126801930749097,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 0,
+            "maxDisplacementMM": 9.84434351027686
+          },
+          "metricGate": false,
+          "intersections": 0
+        },
+        {
+          "width": 220,
+          "thickness": 8,
+          "normal": "pass",
+          "adjusted": "fail",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 255,
+            "meanRelativeError": 0.03891053388966066,
+            "maxRelativeError": 0.8554646310910768,
+            "minRatio": 0.14453536890892313,
+            "maxRatio": 1.3121434323856775,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 0,
+            "maxDisplacementMM": 26.06392196972786
+          },
+          "metricGate": false,
+          "intersections": 6
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "name": "Oni vermelho com chifres",
+      "profiles": [
+        {
+          "width": 140,
+          "thickness": 0.3,
+          "normal": "fail",
+          "adjusted": "pass",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 240,
+            "meanRelativeError": 0.03363939312458745,
+            "maxRelativeError": 0.33685591448019503,
+            "minRatio": 0.7113291959843486,
+            "maxRatio": 1.336855914480195,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 0,
+            "maxDisplacementMM": 0.9000750192555405
+          },
+          "metricGate": false,
+          "intersections": 0
+        },
+        {
+          "width": 220,
+          "thickness": 1.2,
+          "normal": "fail",
+          "adjusted": "pass",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 240,
+            "meanRelativeError": 0.03288859467715558,
+            "maxRelativeError": 0.3369067599361706,
+            "minRatio": 0.7157608957252296,
+            "maxRatio": 1.3369067599361706,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 0,
+            "maxDisplacementMM": 3.672851883119241
+          },
+          "metricGate": false,
+          "intersections": 0
+        },
+        {
+          "width": 350,
+          "thickness": 3,
+          "normal": "fail",
+          "adjusted": "pass",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 240,
+            "meanRelativeError": 0.033520406015440485,
+            "maxRelativeError": 0.33723421093496575,
+            "minRatio": 0.7104327910030973,
+            "maxRatio": 1.3372342109349658,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 0,
+            "maxDisplacementMM": 9.15685271361079
+          },
+          "metricGate": false,
+          "intersections": 0
+        },
+        {
+          "width": 220,
+          "thickness": 8,
+          "normal": "pass",
+          "adjusted": "pass",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 240,
+            "meanRelativeError": 0.032888594677155616,
+            "maxRelativeError": 0.33690675993617036,
+            "minRatio": 0.7157608957252297,
+            "maxRatio": 1.3369067599361704,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 0,
+            "maxDisplacementMM": 24.485679220794985
+          },
+          "metricGate": false,
+          "intersections": 0
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "name": "Hannya branca",
+      "profiles": [
+        {
+          "width": 140,
+          "thickness": 0.3,
+          "normal": "fail",
+          "adjusted": "pass",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 309,
+            "meanRelativeError": 0.03635712751643439,
+            "maxRelativeError": 0.33083082537440744,
+            "minRatio": 0.6821934059164039,
+            "maxRatio": 1.3308308253744074,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 0,
+            "maxDisplacementMM": 0.8131401806083702
+          },
+          "metricGate": false,
+          "intersections": 0
+        },
+        {
+          "width": 220,
+          "thickness": 1.2,
+          "normal": "fail",
+          "adjusted": "pass",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 309,
+            "meanRelativeError": 0.0366302156136169,
+            "maxRelativeError": 0.3371476435029368,
+            "minRatio": 0.6825449351566547,
+            "maxRatio": 1.3371476435029368,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 0,
+            "maxDisplacementMM": 3.1977125887741336
+          },
+          "metricGate": false,
+          "intersections": 0
+        },
+        {
+          "width": 350,
+          "thickness": 3,
+          "normal": "fail",
+          "adjusted": "pass",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 309,
+            "meanRelativeError": 0.03646573213001651,
+            "maxRelativeError": 0.3357812667382776,
+            "minRatio": 0.6826296331904759,
+            "maxRatio": 1.3357812667382776,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 0,
+            "maxDisplacementMM": 8.010361611795563
+          },
+          "metricGate": false,
+          "intersections": 0
+        },
+        {
+          "width": 220,
+          "thickness": 8,
+          "normal": "pass",
+          "adjusted": "pass",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 309,
+            "meanRelativeError": 0.03663021561361675,
+            "maxRelativeError": 0.3371476435029366,
+            "minRatio": 0.682544935156655,
+            "maxRatio": 1.3371476435029366,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 0,
+            "maxDisplacementMM": 21.318083925160895
+          },
+          "metricGate": false,
+          "intersections": 0
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "name": "Daitengu",
+      "profiles": [
+        {
+          "width": 140,
+          "thickness": 0.3,
+          "normal": "fail",
+          "adjusted": "pass",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 297,
+            "meanRelativeError": 0.06514770898907331,
+            "maxRelativeError": 0.8861855954549849,
+            "minRatio": 0.11381440454501512,
+            "maxRatio": 1.37825963947474,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 0,
+            "maxDisplacementMM": 0.7107511591276958
+          },
+          "metricGate": false,
+          "intersections": 0
+        },
+        {
+          "width": 220,
+          "thickness": 1.2,
+          "normal": "fail",
+          "adjusted": "pass",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 297,
+            "meanRelativeError": 0.0651806678906795,
+            "maxRelativeError": 0.8897305013948931,
+            "minRatio": 0.11026949860510694,
+            "maxRatio": 1.37898765828547,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 0,
+            "maxDisplacementMM": 2.8420343302793922
+          },
+          "metricGate": false,
+          "intersections": 0
+        },
+        {
+          "width": 350,
+          "thickness": 3,
+          "normal": "fail",
+          "adjusted": "pass",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 297,
+            "meanRelativeError": 0.06542393381150195,
+            "maxRelativeError": 0.8917113489536819,
+            "minRatio": 0.10828865104631807,
+            "maxRatio": 1.3790369514147374,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 0,
+            "maxDisplacementMM": 7.139066643776375
+          },
+          "metricGate": false,
+          "intersections": 0
+        },
+        {
+          "width": 220,
+          "thickness": 8,
+          "normal": "fail",
+          "adjusted": "fail",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 297,
+            "meanRelativeError": 0.06518066789067972,
+            "maxRelativeError": 0.8897305013948928,
+            "minRatio": 0.11026949860510718,
+            "maxRatio": 1.3789876582854705,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 0,
+            "maxDisplacementMM": 18.946895535193452
+          },
+          "metricGate": false,
+          "intersections": 23
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "name": "Kitsune demoníaca",
+      "profiles": [
+        {
+          "width": 140,
+          "thickness": 0.3,
+          "normal": "fail",
+          "adjusted": "fail",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 219,
+            "meanRelativeError": 0.10951192624384051,
+            "maxRelativeError": 1.123720371583596,
+            "minRatio": -0.12372037158359594,
+            "maxRatio": 1.3802855908203482,
+            "nonPositiveSamples": 2,
+            "cappedVertices": 0,
+            "maxDisplacementMM": 0.6500516002323117
+          },
+          "metricGate": false,
+          "intersections": 4
+        },
+        {
+          "width": 220,
+          "thickness": 1.2,
+          "normal": "fail",
+          "adjusted": "pass",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 219,
+            "meanRelativeError": 0.10988712278543752,
+            "maxRelativeError": 1.1260522612859458,
+            "minRatio": -0.12605226128594588,
+            "maxRatio": 1.3774309325252339,
+            "nonPositiveSamples": 2,
+            "cappedVertices": 0,
+            "maxDisplacementMM": 2.6383727540141817
+          },
+          "metricGate": false,
+          "intersections": 0
+        },
+        {
+          "width": 350,
+          "thickness": 3,
+          "normal": "fail",
+          "adjusted": "pass",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 219,
+            "meanRelativeError": 0.11006880257550172,
+            "maxRelativeError": 1.1228099224408288,
+            "minRatio": -0.12280992244082879,
+            "maxRatio": 1.3801174056488505,
+            "nonPositiveSamples": 2,
+            "cappedVertices": 0,
+            "maxDisplacementMM": 6.674960416547137
+          },
+          "metricGate": false,
+          "intersections": 0
+        },
+        {
+          "width": 220,
+          "thickness": 8,
+          "normal": "fail",
+          "adjusted": "fail",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 219,
+            "meanRelativeError": 0.1098871227854375,
+            "maxRelativeError": 1.126052261285946,
+            "minRatio": -0.126052261285946,
+            "maxRatio": 1.3774309325252339,
+            "nonPositiveSamples": 2,
+            "cappedVertices": 0,
+            "maxDisplacementMM": 17.589151693451992
+          },
+          "metricGate": false,
+          "intersections": 9
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "name": "Caveira branca angular",
+      "profiles": [
+        {
+          "width": 140,
+          "thickness": 0.3,
+          "normal": "pass",
+          "adjusted": "pass",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 177,
+            "meanRelativeError": 0.02215032270397928,
+            "maxRelativeError": 0.24104067728427803,
+            "minRatio": 0.758959322715722,
+            "maxRatio": 1.161533733752481,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 0,
+            "maxDisplacementMM": 0.36319327767454845
+          },
+          "metricGate": true,
+          "intersections": 0
+        },
+        {
+          "width": 220,
+          "thickness": 1.2,
+          "normal": "pass",
+          "adjusted": "pass",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 177,
+            "meanRelativeError": 0.02218916541598114,
+            "maxRelativeError": 0.2415609704551238,
+            "minRatio": 0.7584390295448762,
+            "maxRatio": 1.1611148287188369,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 0,
+            "maxDisplacementMM": 1.4538534203341908
+          },
+          "metricGate": true,
+          "intersections": 0
+        },
+        {
+          "width": 350,
+          "thickness": 3,
+          "normal": "pass",
+          "adjusted": "pass",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 177,
+            "meanRelativeError": 0.022094800080547036,
+            "maxRelativeError": 0.24142063898751098,
+            "minRatio": 0.758579361012489,
+            "maxRatio": 1.1608066499546292,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 0,
+            "maxDisplacementMM": 3.63840331618166
+          },
+          "metricGate": true,
+          "intersections": 0
+        },
+        {
+          "width": 220,
+          "thickness": 8,
+          "normal": "pass",
+          "adjusted": "pass",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 177,
+            "meanRelativeError": 0.022189165415981166,
+            "maxRelativeError": 0.2415609704551238,
+            "minRatio": 0.7584390295448762,
+            "maxRatio": 1.1611148287188369,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 0,
+            "maxDisplacementMM": 9.692356135561292
+          },
+          "metricGate": true,
+          "intersections": 0
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "name": "Dragão verde",
+      "profiles": [
+        {
+          "width": 140,
+          "thickness": 0.3,
+          "normal": "fail",
+          "adjusted": "pass",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 219,
+            "meanRelativeError": 0.10361243449249606,
+            "maxRelativeError": 0.7006290898029129,
+            "minRatio": 0.29937091019708706,
+            "maxRatio": 1.4536683333330243,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 2,
+            "maxDisplacementMM": 1.2
+          },
+          "metricGate": false,
+          "intersections": 0
+        },
+        {
+          "width": 220,
+          "thickness": 1.2,
+          "normal": "fail",
+          "adjusted": "pass",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 219,
+            "meanRelativeError": 0.10329951720398757,
+            "maxRelativeError": 0.7060714508956869,
+            "minRatio": 0.29392854910431304,
+            "maxRatio": 1.451948682485919,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 2,
+            "maxDisplacementMM": 4.8
+          },
+          "metricGate": false,
+          "intersections": 0
+        },
+        {
+          "width": 350,
+          "thickness": 3,
+          "normal": "fail",
+          "adjusted": "pass",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 219,
+            "meanRelativeError": 0.10353214026011777,
+            "maxRelativeError": 0.7064417103946692,
+            "minRatio": 0.29355828960533087,
+            "maxRatio": 1.4506534138840441,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 2,
+            "maxDisplacementMM": 12
+          },
+          "metricGate": false,
+          "intersections": 0
+        },
+        {
+          "width": 220,
+          "thickness": 8,
+          "normal": "fail",
+          "adjusted": "fail",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 219,
+            "meanRelativeError": 0.10329951720398728,
+            "maxRelativeError": 0.7060714508956871,
+            "minRatio": 0.29392854910431293,
+            "maxRatio": 1.4519486824859187,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 2,
+            "maxDisplacementMM": 32
+          },
+          "metricGate": false,
+          "intersections": 18
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "name": "Unicórnio branco",
+      "profiles": [
+        {
+          "width": 140,
+          "thickness": 0.3,
+          "normal": "fail",
+          "adjusted": "pass",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 111,
+            "meanRelativeError": 0.08439125233367951,
+            "maxRelativeError": 0.679119690851754,
+            "minRatio": 0.32088030914824595,
+            "maxRatio": 1.4382918004609966,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 0,
+            "maxDisplacementMM": 0.6085704676891632
+          },
+          "metricGate": false,
+          "intersections": 0
+        },
+        {
+          "width": 220,
+          "thickness": 1.2,
+          "normal": "fail",
+          "adjusted": "pass",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 111,
+            "meanRelativeError": 0.08437307459188081,
+            "maxRelativeError": 0.6857821218512103,
+            "minRatio": 0.3142178781487896,
+            "maxRatio": 1.4391181859527151,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 0,
+            "maxDisplacementMM": 2.4364401835358236
+          },
+          "metricGate": false,
+          "intersections": 0
+        },
+        {
+          "width": 350,
+          "thickness": 3,
+          "normal": "fail",
+          "adjusted": "pass",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 111,
+            "meanRelativeError": 0.08433182532227283,
+            "maxRelativeError": 0.6830496322472084,
+            "minRatio": 0.3169503677527916,
+            "maxRatio": 1.4398158825579488,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 0,
+            "maxDisplacementMM": 6.089983267558225
+          },
+          "metricGate": false,
+          "intersections": 0
+        },
+        {
+          "width": 220,
+          "thickness": 8,
+          "normal": "fail",
+          "adjusted": "fail",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 111,
+            "meanRelativeError": 0.08437307459188081,
+            "maxRelativeError": 0.6857821218512106,
+            "minRatio": 0.31421787814878943,
+            "maxRatio": 1.4391181859527153,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 0,
+            "maxDisplacementMM": 16.24293455690549
+          },
+          "metricGate": false,
+          "intersections": 5
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "name": "Coelho branco",
+      "profiles": [
+        {
+          "width": 140,
+          "thickness": 0.3,
+          "normal": "pass",
+          "adjusted": "pass",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 153,
+            "meanRelativeError": 0.04712976258516419,
+            "maxRelativeError": 0.48293812656332524,
+            "minRatio": 0.5170618734366748,
+            "maxRatio": 1.2991292882494818,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 1,
+            "maxDisplacementMM": 1.2000000000000002
+          },
+          "metricGate": false,
+          "intersections": 0
+        },
+        {
+          "width": 220,
+          "thickness": 1.2,
+          "normal": "pass",
+          "adjusted": "pass",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 153,
+            "meanRelativeError": 0.04743167184450742,
+            "maxRelativeError": 0.4942783513825947,
+            "minRatio": 0.5057216486174053,
+            "maxRatio": 1.3010078807366408,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 1,
+            "maxDisplacementMM": 4.8
+          },
+          "metricGate": false,
+          "intersections": 0
+        },
+        {
+          "width": 350,
+          "thickness": 3,
+          "normal": "pass",
+          "adjusted": "pass",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 153,
+            "meanRelativeError": 0.047407339972606405,
+            "maxRelativeError": 0.49180391986999805,
+            "minRatio": 0.508196080130002,
+            "maxRatio": 1.3008695425986854,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 1,
+            "maxDisplacementMM": 12.000000000000002
+          },
+          "metricGate": false,
+          "intersections": 0
+        },
+        {
+          "width": 220,
+          "thickness": 8,
+          "normal": "pass",
+          "adjusted": "pass",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 153,
+            "meanRelativeError": 0.047431671844507466,
+            "maxRelativeError": 0.49427835138259446,
+            "minRatio": 0.5057216486174055,
+            "maxRatio": 1.3010078807366408,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 1,
+            "maxDisplacementMM": 32
+          },
+          "metricGate": false,
+          "intersections": 0
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "name": "Leão com juba",
+      "profiles": [
+        {
+          "width": 140,
+          "thickness": 0.3,
+          "normal": "fail",
+          "adjusted": "pass",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 264,
+            "meanRelativeError": 0.06188135495573188,
+            "maxRelativeError": 0.6612551833426407,
+            "minRatio": 0.33874481665735934,
+            "maxRatio": 1.2665405820168352,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 1,
+            "maxDisplacementMM": 1.2
+          },
+          "metricGate": false,
+          "intersections": 0
+        },
+        {
+          "width": 220,
+          "thickness": 1.2,
+          "normal": "fail",
+          "adjusted": "pass",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 264,
+            "meanRelativeError": 0.06164226677003483,
+            "maxRelativeError": 0.6641309406015261,
+            "minRatio": 0.3358690593984739,
+            "maxRatio": 1.2661181048825263,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 1,
+            "maxDisplacementMM": 4.8
+          },
+          "metricGate": false,
+          "intersections": 0
+        },
+        {
+          "width": 350,
+          "thickness": 3,
+          "normal": "fail",
+          "adjusted": "pass",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 264,
+            "meanRelativeError": 0.06179953229493011,
+            "maxRelativeError": 0.6725707173820112,
+            "minRatio": 0.32742928261798876,
+            "maxRatio": 1.2657314888752418,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 1,
+            "maxDisplacementMM": 12.000000000000002
+          },
+          "metricGate": false,
+          "intersections": 0
+        },
+        {
+          "width": 220,
+          "thickness": 8,
+          "normal": "fail",
+          "adjusted": "fail",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 264,
+            "meanRelativeError": 0.06164226677003487,
+            "maxRelativeError": 0.6641309406015263,
+            "minRatio": 0.3358690593984737,
+            "maxRatio": 1.2661181048825267,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 1,
+            "maxDisplacementMM": 32
+          },
+          "metricGate": false,
+          "intersections": 6
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "name": "Tigre laranja",
+      "profiles": [
+        {
+          "width": 140,
+          "thickness": 0.3,
+          "normal": "fail",
+          "adjusted": "pass",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 219,
+            "meanRelativeError": 0.07966322828556666,
+            "maxRelativeError": 0.7368953268010409,
+            "minRatio": 0.26310467319895914,
+            "maxRatio": 1.3856172420222135,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 2,
+            "maxDisplacementMM": 1.2000000000000002
+          },
+          "metricGate": false,
+          "intersections": 0
+        },
+        {
+          "width": 220,
+          "thickness": 1.2,
+          "normal": "fail",
+          "adjusted": "pass",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 219,
+            "meanRelativeError": 0.08009430858675098,
+            "maxRelativeError": 0.7356569397627915,
+            "minRatio": 0.2643430602372086,
+            "maxRatio": 1.3785055286126395,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 2,
+            "maxDisplacementMM": 4.8
+          },
+          "metricGate": false,
+          "intersections": 0
+        },
+        {
+          "width": 350,
+          "thickness": 3,
+          "normal": "fail",
+          "adjusted": "pass",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 219,
+            "meanRelativeError": 0.08005161305468418,
+            "maxRelativeError": 0.7367380783799751,
+            "minRatio": 0.2632619216200249,
+            "maxRatio": 1.379226001436777,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 2,
+            "maxDisplacementMM": 12
+          },
+          "metricGate": false,
+          "intersections": 0
+        },
+        {
+          "width": 220,
+          "thickness": 8,
+          "normal": "fail",
+          "adjusted": "fail",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 219,
+            "meanRelativeError": 0.08009430858675178,
+            "maxRelativeError": 0.7356569397627917,
+            "minRatio": 0.26434306023720827,
+            "maxRatio": 1.3785055286126395,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 2,
+            "maxDisplacementMM": 32
+          },
+          "metricGate": false,
+          "intersections": 8
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "name": "Coruja",
+      "profiles": [
+        {
+          "width": 140,
+          "thickness": 0.3,
+          "normal": "fail",
+          "adjusted": "pass",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 201,
+            "meanRelativeError": 0.06784749719605154,
+            "maxRelativeError": 0.7790261826804884,
+            "minRatio": 0.22097381731951163,
+            "maxRatio": 1.365463741588465,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 0,
+            "maxDisplacementMM": 0.6486380968299619
+          },
+          "metricGate": false,
+          "intersections": 0
+        },
+        {
+          "width": 220,
+          "thickness": 1.2,
+          "normal": "fail",
+          "adjusted": "pass",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 201,
+            "meanRelativeError": 0.06910643990836969,
+            "maxRelativeError": 0.7820927187584792,
+            "minRatio": 0.21790728124152078,
+            "maxRatio": 1.3659247053012746,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 0,
+            "maxDisplacementMM": 2.602448506004811
+          },
+          "metricGate": false,
+          "intersections": 0
+        },
+        {
+          "width": 350,
+          "thickness": 3,
+          "normal": "fail",
+          "adjusted": "pass",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 201,
+            "meanRelativeError": 0.06843716656475989,
+            "maxRelativeError": 0.7851675178163386,
+            "minRatio": 0.21483248218366136,
+            "maxRatio": 1.3662185200613617,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 0,
+            "maxDisplacementMM": 6.534283792817139
+          },
+          "metricGate": false,
+          "intersections": 0
+        },
+        {
+          "width": 220,
+          "thickness": 8,
+          "normal": "fail",
+          "adjusted": "fail",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 201,
+            "meanRelativeError": 0.0691064399083696,
+            "maxRelativeError": 0.7820927187584792,
+            "minRatio": 0.21790728124152087,
+            "maxRatio": 1.3659247053012744,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 0,
+            "maxDisplacementMM": 17.34965670669872
+          },
+          "metricGate": false,
+          "intersections": 19
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "name": "Águia branca",
+      "profiles": [
+        {
+          "width": 140,
+          "thickness": 0.3,
+          "normal": "pass",
+          "adjusted": "pass",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 192,
+            "meanRelativeError": 0.026405356839333816,
+            "maxRelativeError": 0.29238200434987194,
+            "minRatio": 0.7076179956501281,
+            "maxRatio": 1.1630277599762822,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 0,
+            "maxDisplacementMM": 0.4837584704098369
+          },
+          "metricGate": false,
+          "intersections": 0
+        },
+        {
+          "width": 220,
+          "thickness": 1.2,
+          "normal": "pass",
+          "adjusted": "pass",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 192,
+            "meanRelativeError": 0.026264187496510414,
+            "maxRelativeError": 0.2918645740573145,
+            "minRatio": 0.7081354259426855,
+            "maxRatio": 1.1627622101331894,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 0,
+            "maxDisplacementMM": 1.934643530452236
+          },
+          "metricGate": false,
+          "intersections": 0
+        },
+        {
+          "width": 350,
+          "thickness": 3,
+          "normal": "pass",
+          "adjusted": "pass",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 192,
+            "meanRelativeError": 0.026255564786110963,
+            "maxRelativeError": 0.29203154057074254,
+            "minRatio": 0.7079684594292575,
+            "maxRatio": 1.1626415304370041,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 0,
+            "maxDisplacementMM": 4.836535721288118
+          },
+          "metricGate": false,
+          "intersections": 0
+        },
+        {
+          "width": 220,
+          "thickness": 8,
+          "normal": "pass",
+          "adjusted": "pass",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 192,
+            "meanRelativeError": 0.026264187496510855,
+            "maxRelativeError": 0.29186457405731425,
+            "minRatio": 0.7081354259426857,
+            "maxRatio": 1.1627622101331894,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 0,
+            "maxDisplacementMM": 12.897623536348243
+          },
+          "metricGate": false,
+          "intersections": 0
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "name": "Morcego escuro",
+      "profiles": [
+        {
+          "width": 140,
+          "thickness": 0.3,
+          "normal": "pass",
+          "adjusted": "pass",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 102,
+            "meanRelativeError": 0.02512444295222783,
+            "maxRelativeError": 0.1483983827133708,
+            "minRatio": 0.8715208837947745,
+            "maxRatio": 1.1483983827133708,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 0,
+            "maxDisplacementMM": 0.5105949758235935
+          },
+          "metricGate": true,
+          "intersections": 0
+        },
+        {
+          "width": 220,
+          "thickness": 1.2,
+          "normal": "pass",
+          "adjusted": "pass",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 102,
+            "meanRelativeError": 0.02520341569958267,
+            "maxRelativeError": 0.1501499707623477,
+            "minRatio": 0.8707874380893998,
+            "maxRatio": 1.1501499707623477,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 0,
+            "maxDisplacementMM": 2.038396753604942
+          },
+          "metricGate": true,
+          "intersections": 0
+        },
+        {
+          "width": 350,
+          "thickness": 3,
+          "normal": "pass",
+          "adjusted": "pass",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 102,
+            "meanRelativeError": 0.02523613887985456,
+            "maxRelativeError": 0.15100401638077,
+            "minRatio": 0.8694677756245858,
+            "maxRatio": 1.15100401638077,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 0,
+            "maxDisplacementMM": 5.08080123762191
+          },
+          "metricGate": true,
+          "intersections": 0
+        },
+        {
+          "width": 220,
+          "thickness": 8,
+          "normal": "pass",
+          "adjusted": "pass",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 102,
+            "meanRelativeError": 0.025203415699582635,
+            "maxRelativeError": 0.15014997076234793,
+            "minRatio": 0.8707874380894002,
+            "maxRatio": 1.150149970762348,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 0,
+            "maxDisplacementMM": 13.5893116906996
+          },
+          "metricGate": true,
+          "intersections": 0
+        }
+      ]
+    },
+    {
+      "id": 33,
+      "name": "Carneiro com chifres curvos",
+      "profiles": [
+        {
+          "width": 140,
+          "thickness": 0.3,
+          "normal": "fail",
+          "adjusted": "pass",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 219,
+            "meanRelativeError": 0.05331445383216624,
+            "maxRelativeError": 0.9299798183100416,
+            "minRatio": 0.07002018168995836,
+            "maxRatio": 1.3565757980505286,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 0,
+            "maxDisplacementMM": 0.8257404725904159
+          },
+          "metricGate": false,
+          "intersections": 0
+        },
+        {
+          "width": 220,
+          "thickness": 1.2,
+          "normal": "fail",
+          "adjusted": "pass",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 219,
+            "meanRelativeError": 0.05367676958580176,
+            "maxRelativeError": 0.9275485013658837,
+            "minRatio": 0.07245149863411632,
+            "maxRatio": 1.3522477540908517,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 0,
+            "maxDisplacementMM": 3.287331859640783
+          },
+          "metricGate": false,
+          "intersections": 0
+        },
+        {
+          "width": 350,
+          "thickness": 3,
+          "normal": "fail",
+          "adjusted": "pass",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 219,
+            "meanRelativeError": 0.05360728324711029,
+            "maxRelativeError": 0.918740918470514,
+            "minRatio": 0.08125908152948602,
+            "maxRatio": 1.3425437441435595,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 0,
+            "maxDisplacementMM": 8.141257877157464
+          },
+          "metricGate": false,
+          "intersections": 0
+        },
+        {
+          "width": 220,
+          "thickness": 8,
+          "normal": "fail",
+          "adjusted": "pass",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 219,
+            "meanRelativeError": 0.053676769585801455,
+            "maxRelativeError": 0.9275485013658838,
+            "minRatio": 0.07245149863411615,
+            "maxRatio": 1.352247754090852,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 0,
+            "maxDisplacementMM": 21.915545730938558
+          },
+          "metricGate": false,
+          "intersections": 0
+        }
+      ]
+    },
+    {
+      "id": 34,
+      "name": "Cervo com galhada",
+      "profiles": [
+        {
+          "width": 140,
+          "thickness": 0.3,
+          "normal": "pass",
+          "adjusted": "pass",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 222,
+            "meanRelativeError": 0.055078232426297925,
+            "maxRelativeError": 0.5700685532451477,
+            "minRatio": 0.4299314467548523,
+            "maxRatio": 1.3189773050783138,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 0,
+            "maxDisplacementMM": 0.9267104625193687
+          },
+          "metricGate": false,
+          "intersections": 0
+        },
+        {
+          "width": 220,
+          "thickness": 1.2,
+          "normal": "pass",
+          "adjusted": "pass",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 222,
+            "meanRelativeError": 0.05511231200132246,
+            "maxRelativeError": 0.5715881034275341,
+            "minRatio": 0.4284118965724659,
+            "maxRatio": 1.318585230081614,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 0,
+            "maxDisplacementMM": 3.7207100589375495
+          },
+          "metricGate": false,
+          "intersections": 0
+        },
+        {
+          "width": 350,
+          "thickness": 3,
+          "normal": "fail",
+          "adjusted": "pass",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 222,
+            "meanRelativeError": 0.055169256592822895,
+            "maxRelativeError": 0.5700842748392019,
+            "minRatio": 0.4299157251607982,
+            "maxRatio": 1.3188291985976894,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 0,
+            "maxDisplacementMM": 9.251668092695091
+          },
+          "metricGate": false,
+          "intersections": 0
+        },
+        {
+          "width": 220,
+          "thickness": 8,
+          "normal": "pass",
+          "adjusted": "pass",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 222,
+            "meanRelativeError": 0.05511231200132222,
+            "maxRelativeError": 0.5715881034275344,
+            "minRatio": 0.4284118965724656,
+            "maxRatio": 1.3185852300816143,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 0,
+            "maxDisplacementMM": 24.804733726250323
+          },
+          "metricGate": false,
+          "intersections": 0
+        }
+      ]
+    },
+    {
+      "id": 35,
+      "name": "Panda",
+      "profiles": [
+        {
+          "width": 140,
+          "thickness": 0.3,
+          "normal": "fail",
+          "adjusted": "pass",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 237,
+            "meanRelativeError": 0.06288545871870384,
+            "maxRelativeError": 0.7884637709950998,
+            "minRatio": 0.21153622900490024,
+            "maxRatio": 1.3853403040231322,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 0,
+            "maxDisplacementMM": 0.7619546906499285
+          },
+          "metricGate": false,
+          "intersections": 0
+        },
+        {
+          "width": 220,
+          "thickness": 1.2,
+          "normal": "fail",
+          "adjusted": "pass",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 237,
+            "meanRelativeError": 0.062395629145398035,
+            "maxRelativeError": 0.7893747650193281,
+            "minRatio": 0.2106252349806719,
+            "maxRatio": 1.383226589815266,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 0,
+            "maxDisplacementMM": 3.063122881793706
+          },
+          "metricGate": false,
+          "intersections": 0
+        },
+        {
+          "width": 350,
+          "thickness": 3,
+          "normal": "fail",
+          "adjusted": "pass",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 237,
+            "meanRelativeError": 0.06248947693549644,
+            "maxRelativeError": 0.7875132872589069,
+            "minRatio": 0.21248671274109307,
+            "maxRatio": 1.3842789426434565,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 0,
+            "maxDisplacementMM": 7.658325114235536
+          },
+          "metricGate": false,
+          "intersections": 0
+        },
+        {
+          "width": 220,
+          "thickness": 8,
+          "normal": "fail",
+          "adjusted": "fail",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 237,
+            "meanRelativeError": 0.06239562914539795,
+            "maxRelativeError": 0.7893747650193278,
+            "minRatio": 0.21062523498067223,
+            "maxRatio": 1.3832265898152667,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 0,
+            "maxDisplacementMM": 20.420819211958037
+          },
+          "metricGate": false,
+          "intersections": 19
+        }
+      ]
+    },
+    {
+      "id": 36,
+      "name": "Crocodilo",
+      "profiles": [
+        {
+          "width": 140,
+          "thickness": 0.3,
+          "normal": "fail",
+          "adjusted": "fail",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 252,
+            "meanRelativeError": 0.12668644746579774,
+            "maxRelativeError": 1.139618150079707,
+            "minRatio": -0.13961815007970693,
+            "maxRatio": 1.4311025882704256,
+            "nonPositiveSamples": 1,
+            "cappedVertices": 1,
+            "maxDisplacementMM": 1.2
+          },
+          "metricGate": false,
+          "intersections": 6
+        },
+        {
+          "width": 220,
+          "thickness": 1.2,
+          "normal": "fail",
+          "adjusted": "fail",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 252,
+            "meanRelativeError": 0.12670557286368583,
+            "maxRelativeError": 1.1372057715359634,
+            "minRatio": -0.13720577153596328,
+            "maxRatio": 1.4324567197115317,
+            "nonPositiveSamples": 1,
+            "cappedVertices": 1,
+            "maxDisplacementMM": 4.800000000000001
+          },
+          "metricGate": false,
+          "intersections": 9
+        },
+        {
+          "width": 350,
+          "thickness": 3,
+          "normal": "fail",
+          "adjusted": "fail",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 252,
+            "meanRelativeError": 0.12562659209203794,
+            "maxRelativeError": 1.1389300498869441,
+            "minRatio": -0.13893004988694407,
+            "maxRatio": 1.4306980859500695,
+            "nonPositiveSamples": 1,
+            "cappedVertices": 1,
+            "maxDisplacementMM": 12.000000000000002
+          },
+          "metricGate": false,
+          "intersections": 19
+        },
+        {
+          "width": 220,
+          "thickness": 8,
+          "normal": "fail",
+          "adjusted": "fail",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 252,
+            "meanRelativeError": 0.12670557286368603,
+            "maxRelativeError": 1.1372057715359625,
+            "minRatio": -0.13720577153596253,
+            "maxRatio": 1.4324567197115319,
+            "nonPositiveSamples": 1,
+            "cappedVertices": 1,
+            "maxDisplacementMM": 31.999999999999996
+          },
+          "metricGate": false,
+          "intersections": 81
+        }
+      ]
+    },
+    {
+      "id": 37,
+      "name": "Tubarão azul",
+      "profiles": [
+        {
+          "width": 140,
+          "thickness": 0.3,
+          "normal": "pass",
+          "adjusted": "pass",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 153,
+            "meanRelativeError": 0.03581259947192315,
+            "maxRelativeError": 0.30262670219149257,
+            "minRatio": 0.7762968746161504,
+            "maxRatio": 1.3026267021914926,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 0,
+            "maxDisplacementMM": 0.554130899567637
+          },
+          "metricGate": false,
+          "intersections": 0
+        },
+        {
+          "width": 220,
+          "thickness": 1.2,
+          "normal": "pass",
+          "adjusted": "pass",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 153,
+            "meanRelativeError": 0.03578938916480188,
+            "maxRelativeError": 0.302307108619297,
+            "minRatio": 0.7766908054087072,
+            "maxRatio": 1.302307108619297,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 0,
+            "maxDisplacementMM": 2.2221190496475836
+          },
+          "metricGate": false,
+          "intersections": 0
+        },
+        {
+          "width": 350,
+          "thickness": 3,
+          "normal": "pass",
+          "adjusted": "pass",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 153,
+            "meanRelativeError": 0.03569700216378971,
+            "maxRelativeError": 0.3029169640571754,
+            "minRatio": 0.7765484154914072,
+            "maxRatio": 1.3029169640571754,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 0,
+            "maxDisplacementMM": 5.554442783987551
+          },
+          "metricGate": false,
+          "intersections": 0
+        },
+        {
+          "width": 220,
+          "thickness": 8,
+          "normal": "pass",
+          "adjusted": "fail",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 153,
+            "meanRelativeError": 0.03578938916480183,
+            "maxRelativeError": 0.302307108619297,
+            "minRatio": 0.7766908054087074,
+            "maxRatio": 1.302307108619297,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 0,
+            "maxDisplacementMM": 14.814126997650554
+          },
+          "metricGate": false,
+          "intersections": 3
+        }
+      ]
+    },
+    {
+      "id": 38,
+      "name": "Robô metálico",
+      "profiles": [
+        {
+          "width": 140,
+          "thickness": 0.3,
+          "normal": "fail",
+          "adjusted": "pass",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 258,
+            "meanRelativeError": 0.04721645503835606,
+            "maxRelativeError": 0.5037120567738762,
+            "minRatio": 0.4962879432261238,
+            "maxRatio": 1.297346869337764,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 1,
+            "maxDisplacementMM": 1.2
+          },
+          "metricGate": false,
+          "intersections": 0
+        },
+        {
+          "width": 220,
+          "thickness": 1.2,
+          "normal": "fail",
+          "adjusted": "pass",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 258,
+            "meanRelativeError": 0.04667707193212894,
+            "maxRelativeError": 0.4829737393449437,
+            "minRatio": 0.5170262606550563,
+            "maxRatio": 1.292638645398185,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 1,
+            "maxDisplacementMM": 4.8
+          },
+          "metricGate": false,
+          "intersections": 0
+        },
+        {
+          "width": 350,
+          "thickness": 3,
+          "normal": "fail",
+          "adjusted": "pass",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 258,
+            "meanRelativeError": 0.04682652554389776,
+            "maxRelativeError": 0.49075306225746307,
+            "minRatio": 0.5092469377425369,
+            "maxRatio": 1.2941784395459817,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 1,
+            "maxDisplacementMM": 12
+          },
+          "metricGate": false,
+          "intersections": 0
+        },
+        {
+          "width": 220,
+          "thickness": 8,
+          "normal": "fail",
+          "adjusted": "fail",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 258,
+            "meanRelativeError": 0.04667707193213167,
+            "maxRelativeError": 0.4829737393449438,
+            "minRatio": 0.5170262606550562,
+            "maxRatio": 1.292638645398185,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 1,
+            "maxDisplacementMM": 32
+          },
+          "metricGate": false,
+          "intersections": 3
+        }
+      ]
+    },
+    {
+      "id": 39,
+      "name": "Alienígena verde",
+      "profiles": [
+        {
+          "width": 140,
+          "thickness": 0.3,
+          "normal": "pass",
+          "adjusted": "pass",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 159,
+            "meanRelativeError": 0.053100405581540576,
+            "maxRelativeError": 0.6217498923916718,
+            "minRatio": 0.37825010760832817,
+            "maxRatio": 1.2013053114305106,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 0,
+            "maxDisplacementMM": 0.6155623715958363
+          },
+          "metricGate": false,
+          "intersections": 0
+        },
+        {
+          "width": 220,
+          "thickness": 1.2,
+          "normal": "pass",
+          "adjusted": "pass",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 159,
+            "meanRelativeError": 0.05331409133628498,
+            "maxRelativeError": 0.6222864203307854,
+            "minRatio": 0.3777135796692146,
+            "maxRatio": 1.202482320824759,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 0,
+            "maxDisplacementMM": 2.4688260462149296
+          },
+          "metricGate": false,
+          "intersections": 0
+        },
+        {
+          "width": 350,
+          "thickness": 3,
+          "normal": "pass",
+          "adjusted": "pass",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 159,
+            "meanRelativeError": 0.0531678166872108,
+            "maxRelativeError": 0.6191722700490465,
+            "minRatio": 0.38082772995095343,
+            "maxRatio": 1.2026663750561963,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 0,
+            "maxDisplacementMM": 6.186335875544215
+          },
+          "metricGate": false,
+          "intersections": 0
+        },
+        {
+          "width": 220,
+          "thickness": 8,
+          "normal": "pass",
+          "adjusted": "pass",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 159,
+            "meanRelativeError": 0.05331409133628504,
+            "maxRelativeError": 0.622286420330786,
+            "minRatio": 0.37771357966921404,
+            "maxRatio": 1.202482320824759,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 0,
+            "maxDisplacementMM": 16.45884030809952
+          },
+          "metricGate": false,
+          "intersections": 0
+        }
+      ]
+    },
+    {
+      "id": 40,
+      "name": "Palhaço azul e branco",
+      "profiles": [
+        {
+          "width": 140,
+          "thickness": 0.3,
+          "normal": "fail",
+          "adjusted": "pass",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 285,
+            "meanRelativeError": 0.046568120250186286,
+            "maxRelativeError": 0.5366479530854151,
+            "minRatio": 0.4633520469145849,
+            "maxRatio": 1.2903003697225606,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 0,
+            "maxDisplacementMM": 0.6662490924885947
+          },
+          "metricGate": false,
+          "intersections": 0
+        },
+        {
+          "width": 220,
+          "thickness": 1.2,
+          "normal": "fail",
+          "adjusted": "pass",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 285,
+            "meanRelativeError": 0.04716008059189618,
+            "maxRelativeError": 0.5577618986409129,
+            "minRatio": 0.44223810135908714,
+            "maxRatio": 1.2993745537134969,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 0,
+            "maxDisplacementMM": 2.6813968917655986
+          },
+          "metricGate": false,
+          "intersections": 0
+        },
+        {
+          "width": 350,
+          "thickness": 3,
+          "normal": "fail",
+          "adjusted": "pass",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 285,
+            "meanRelativeError": 0.04687158673607463,
+            "maxRelativeError": 0.5480775199073775,
+            "minRatio": 0.4519224800926225,
+            "maxRatio": 1.294740448249883,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 0,
+            "maxDisplacementMM": 6.687607743800992
+          },
+          "metricGate": false,
+          "intersections": 0
+        },
+        {
+          "width": 220,
+          "thickness": 8,
+          "normal": "pass",
+          "adjusted": "fail",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 285,
+            "meanRelativeError": 0.04716008059189617,
+            "maxRelativeError": 0.5577618986409133,
+            "minRatio": 0.4422381013590867,
+            "maxRatio": 1.2993745537134966,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 0,
+            "maxDisplacementMM": 17.875979278437327
+          },
+          "metricGate": false,
+          "intersections": 8
+        }
+      ]
+    },
+    {
+      "id": 41,
+      "name": "Vampiro branco",
+      "profiles": [
+        {
+          "width": 140,
+          "thickness": 0.3,
+          "normal": "fail",
+          "adjusted": "fail",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 243,
+            "meanRelativeError": 0.03639020154777779,
+            "maxRelativeError": 0.5446900100984177,
+            "minRatio": 0.45530998990158233,
+            "maxRatio": 1.366597879231695,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 0,
+            "maxDisplacementMM": 0.5729988865904952
+          },
+          "metricGate": false,
+          "intersections": 1
+        },
+        {
+          "width": 220,
+          "thickness": 1.2,
+          "normal": "fail",
+          "adjusted": "pass",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 243,
+            "meanRelativeError": 0.036393638446408756,
+            "maxRelativeError": 0.5380753858334812,
+            "minRatio": 0.4619246141665188,
+            "maxRatio": 1.3669241507597212,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 0,
+            "maxDisplacementMM": 2.2993450090889627
+          },
+          "metricGate": false,
+          "intersections": 0
+        },
+        {
+          "width": 350,
+          "thickness": 3,
+          "normal": "fail",
+          "adjusted": "pass",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 243,
+            "meanRelativeError": 0.03645409639921437,
+            "maxRelativeError": 0.5344632493900843,
+            "minRatio": 0.46553675060991573,
+            "maxRatio": 1.3692000726603089,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 0,
+            "maxDisplacementMM": 5.73688342727892
+          },
+          "metricGate": false,
+          "intersections": 0
+        },
+        {
+          "width": 220,
+          "thickness": 8,
+          "normal": "pass",
+          "adjusted": "fail",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 243,
+            "meanRelativeError": 0.0363936384464087,
+            "maxRelativeError": 0.5380753858334809,
+            "minRatio": 0.4619246141665191,
+            "maxRatio": 1.3669241507597214,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 0,
+            "maxDisplacementMM": 15.328966727259708
+          },
+          "metricGate": false,
+          "intersections": 9
+        }
+      ]
+    },
+    {
+      "id": 42,
+      "name": "Zumbi verde",
+      "profiles": [
+        {
+          "width": 140,
+          "thickness": 0.3,
+          "normal": "pass",
+          "adjusted": "pass",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 192,
+            "meanRelativeError": 0.025033963407575657,
+            "maxRelativeError": 0.33006955722443854,
+            "minRatio": 0.6699304427755615,
+            "maxRatio": 1.2192190264881053,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 1,
+            "maxDisplacementMM": 1.2
+          },
+          "metricGate": false,
+          "intersections": 0
+        },
+        {
+          "width": 220,
+          "thickness": 1.2,
+          "normal": "pass",
+          "adjusted": "pass",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 192,
+            "meanRelativeError": 0.02494704580718997,
+            "maxRelativeError": 0.3308859255072152,
+            "minRatio": 0.6691140744927848,
+            "maxRatio": 1.2196840917661143,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 1,
+            "maxDisplacementMM": 4.800000000000001
+          },
+          "metricGate": false,
+          "intersections": 0
+        },
+        {
+          "width": 350,
+          "thickness": 3,
+          "normal": "pass",
+          "adjusted": "pass",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 192,
+            "meanRelativeError": 0.025034303364855542,
+            "maxRelativeError": 0.3306789432723205,
+            "minRatio": 0.6693210567276795,
+            "maxRatio": 1.2217439108834611,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 1,
+            "maxDisplacementMM": 12
+          },
+          "metricGate": false,
+          "intersections": 0
+        },
+        {
+          "width": 220,
+          "thickness": 8,
+          "normal": "pass",
+          "adjusted": "pass",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 192,
+            "meanRelativeError": 0.024947045807190232,
+            "maxRelativeError": 0.3308859255072123,
+            "minRatio": 0.6691140744927877,
+            "maxRatio": 1.2196840917661147,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 1,
+            "maxDisplacementMM": 31.999999999999996
+          },
+          "metricGate": false,
+          "intersections": 0
+        }
+      ]
+    },
+    {
+      "id": 43,
+      "name": "Kitsune ilustrada (frente do desenho)",
+      "profiles": [
+        {
+          "width": 140,
+          "thickness": 0.3,
+          "normal": "pass",
+          "adjusted": "pass",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 186,
+            "meanRelativeError": 0.046558621768625415,
+            "maxRelativeError": 0.6217448074756933,
+            "minRatio": 0.3782551925243067,
+            "maxRatio": 1.268109996711989,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 0,
+            "maxDisplacementMM": 0.7188564894192715
+          },
+          "metricGate": false,
+          "intersections": 0
+        },
+        {
+          "width": 220,
+          "thickness": 1.2,
+          "normal": "fail",
+          "adjusted": "pass",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 186,
+            "meanRelativeError": 0.04644188504266157,
+            "maxRelativeError": 0.6192233270625497,
+            "minRatio": 0.3807766729374503,
+            "maxRatio": 1.2676234565778368,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 0,
+            "maxDisplacementMM": 2.887942670939918
+          },
+          "metricGate": false,
+          "intersections": 0
+        },
+        {
+          "width": 350,
+          "thickness": 3,
+          "normal": "fail",
+          "adjusted": "fail",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 186,
+            "meanRelativeError": 0.046483779109942544,
+            "maxRelativeError": 0.6191481164702866,
+            "minRatio": 0.3808518835297134,
+            "maxRatio": 1.267456787658153,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 0,
+            "maxDisplacementMM": 7.210374432851588
+          },
+          "metricGate": false,
+          "intersections": 5
+        },
+        {
+          "width": 220,
+          "thickness": 8,
+          "normal": "fail",
+          "adjusted": "fail",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 186,
+            "meanRelativeError": 0.04644188504266167,
+            "maxRelativeError": 0.6192233270625496,
+            "minRatio": 0.38077667293745043,
+            "maxRatio": 1.2676234565778366,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 0,
+            "maxDisplacementMM": 19.25295113959951
+          },
+          "metricGate": false,
+          "intersections": 5
+        }
+      ]
+    },
+    {
+      "id": 44,
+      "name": "Médico da peste bege — duas vistas",
+      "profiles": [
+        {
+          "width": 140,
+          "thickness": 0.3,
+          "normal": "fail",
+          "adjusted": "pass",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 261,
+            "meanRelativeError": 0.0780034894691554,
+            "maxRelativeError": 0.8831924485359292,
+            "minRatio": 0.11680755146407089,
+            "maxRatio": 1.5104946803291175,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 4,
+            "maxDisplacementMM": 1.2000000000000002
+          },
+          "metricGate": false,
+          "intersections": 0
+        },
+        {
+          "width": 220,
+          "thickness": 1.2,
+          "normal": "fail",
+          "adjusted": "fail",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 261,
+            "meanRelativeError": 0.07820362008710782,
+            "maxRelativeError": 0.8822161332563941,
+            "minRatio": 0.11778386674360586,
+            "maxRatio": 1.5165299214301566,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 5,
+            "maxDisplacementMM": 4.8
+          },
+          "metricGate": false,
+          "intersections": 11
+        },
+        {
+          "width": 350,
+          "thickness": 3,
+          "normal": "fail",
+          "adjusted": "fail",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 261,
+            "meanRelativeError": 0.07819724743646429,
+            "maxRelativeError": 0.8825242566851669,
+            "minRatio": 0.11747574331483313,
+            "maxRatio": 1.5146107123540793,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 4,
+            "maxDisplacementMM": 12
+          },
+          "metricGate": false,
+          "intersections": 15
+        },
+        {
+          "width": 220,
+          "thickness": 8,
+          "normal": "fail",
+          "adjusted": "fail",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 261,
+            "meanRelativeError": 0.07820362008710771,
+            "maxRelativeError": 0.8822161332563941,
+            "minRatio": 0.11778386674360583,
+            "maxRatio": 1.5165299214301573,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 5,
+            "maxDisplacementMM": 32
+          },
+          "metricGate": false,
+          "intersections": 19
+        }
+      ]
+    },
+    {
+      "id": 45,
+      "name": "Médico da peste branco",
+      "profiles": [
+        {
+          "width": 140,
+          "thickness": 0.3,
+          "normal": "fail",
+          "adjusted": "pass",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 123,
+            "meanRelativeError": 0.08644259266882556,
+            "maxRelativeError": 0.618917610409013,
+            "minRatio": 0.38108238959098695,
+            "maxRatio": 1.5077118701116035,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 0,
+            "maxDisplacementMM": 1.057132170412562
+          },
+          "metricGate": false,
+          "intersections": 0
+        },
+        {
+          "width": 220,
+          "thickness": 1.2,
+          "normal": "fail",
+          "adjusted": "pass",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 123,
+            "meanRelativeError": 0.08663774137325708,
+            "maxRelativeError": 0.6215686423589206,
+            "minRatio": 0.3784313576410794,
+            "maxRatio": 1.5071000010586808,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 0,
+            "maxDisplacementMM": 4.218752855579403
+          },
+          "metricGate": false,
+          "intersections": 0
+        },
+        {
+          "width": 350,
+          "thickness": 3,
+          "normal": "fail",
+          "adjusted": "pass",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 123,
+            "meanRelativeError": 0.08648692683824938,
+            "maxRelativeError": 0.6201598971794045,
+            "minRatio": 0.37984010282059555,
+            "maxRatio": 1.5055391835048078,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 0,
+            "maxDisplacementMM": 10.570232816675848
+          },
+          "metricGate": false,
+          "intersections": 0
+        },
+        {
+          "width": 220,
+          "thickness": 8,
+          "normal": "pass",
+          "adjusted": "fail",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 123,
+            "meanRelativeError": 0.08663774137325705,
+            "maxRelativeError": 0.6215686423589197,
+            "minRatio": 0.37843135764108027,
+            "maxRatio": 1.5071000010586812,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 0,
+            "maxDisplacementMM": 28.125019037196008
+          },
+          "metricGate": false,
+          "intersections": 9
+        }
+      ]
+    },
+    {
+      "id": 46,
+      "name": "Raposa low poly — focinho pontudo",
+      "profiles": [
+        {
+          "width": 140,
+          "thickness": 0.3,
+          "normal": "fail",
+          "adjusted": "pass",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 90,
+            "meanRelativeError": 0.08909554898162454,
+            "maxRelativeError": 0.6183759444415773,
+            "minRatio": 0.38162405555842266,
+            "maxRatio": 1.3042619676708491,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 2,
+            "maxDisplacementMM": 1.2
+          },
+          "metricGate": false,
+          "intersections": 0
+        },
+        {
+          "width": 220,
+          "thickness": 1.2,
+          "normal": "fail",
+          "adjusted": "pass",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 90,
+            "meanRelativeError": 0.08909387933143761,
+            "maxRelativeError": 0.6192163009872832,
+            "minRatio": 0.3807836990127168,
+            "maxRatio": 1.304082202624574,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 2,
+            "maxDisplacementMM": 4.8
+          },
+          "metricGate": false,
+          "intersections": 0
+        },
+        {
+          "width": 350,
+          "thickness": 3,
+          "normal": "fail",
+          "adjusted": "pass",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 90,
+            "meanRelativeError": 0.0892885520285468,
+            "maxRelativeError": 0.6199398344975975,
+            "minRatio": 0.38006016550240257,
+            "maxRatio": 1.3041551983067459,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 2,
+            "maxDisplacementMM": 12
+          },
+          "metricGate": false,
+          "intersections": 0
+        },
+        {
+          "width": 220,
+          "thickness": 8,
+          "normal": "fail",
+          "adjusted": "pass",
+          "metrics": {
+            "method": "adjusted-normal",
+            "samples": 90,
+            "meanRelativeError": 0.0890938793314378,
+            "maxRelativeError": 0.6192163009872833,
+            "minRatio": 0.3807836990127167,
+            "maxRatio": 1.3040822026245737,
+            "nonPositiveSamples": 0,
+            "cappedVertices": 2,
+            "maxDisplacementMM": 32.00000000000001
+          },
+          "metricGate": false,
+          "intersections": 0
+        }
+      ]
+    }
+  ],
+  "method": "least squares projection to incident unit face normals, regularization 1e-5, displacement cap 4t, experimental maximum projection error 25%",
+  "scope": "static front-shell catalog, no holes/extra connectors/rear extensions; not true perpendicular thickness or physical proof",
+  "limits": [
+    "No DOM execution",
+    "No continuous collision, actual fabrication or auxiliary engines",
+    "Threshold 25% is engineering trial, not material standard"
+  ]
+}
