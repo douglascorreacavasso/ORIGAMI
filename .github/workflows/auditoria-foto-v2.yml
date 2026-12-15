@@ -50,10 +50,31 @@ jobs:
           node mesa_mimetismo/foto_v1.test.cjs
           node mesa_mimetismo/audit_v2.test.cjs
           node mesa_mimetismo/geo_v3.test.cjs
+          node mesa_mimetismo/color_v4.test.cjs
           python mesa_mimetismo/auditar_auxiliares.py --cis ../cis --ota ../ota --votra ../votra --mrc ../mrc --out resultado_foto_v2
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: auditoria-fotografica-v2
           path: origami/resultado_foto_v2/
+          if-no-files-found: warn
+  browser-v4:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install playwright==1.51.0
+      - run: python -m playwright install --with-deps chromium
+      - name: Chromium real, acervo e malhas
+        run: python mesa_mimetismo/auditar_browser_v4.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: auditoria-browser-v4
+          path: resultado_browser_v4/
           if-no-files-found: warn
