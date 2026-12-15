@@ -1,0 +1,1881 @@
+{
+  "cases": [
+    {
+      "name": "base",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "subdivisão",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "forma triangle",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "forma quad",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "forma trapezoid",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "forma pentagon",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "forma hexagon",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "face duplicada",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "degeneração",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "orientação inconsistente",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "coordenada inválida",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "largura inválida",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "atravessamento em superfície conectada",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 0",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 1",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 2",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 3",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 4",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 5",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 6",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 7",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 8",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 9",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 10",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 11",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 12",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 13",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 14",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 15",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 16",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 17",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 18",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 19",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 20",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 21",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 22",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 23",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 24",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 25",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 26",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 27",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 28",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 29",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 30",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 31",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 32",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 33",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 34",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 35",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 36",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 37",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 38",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 39",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 40",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 41",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 42",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 43",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 44",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 45",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 46",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 47",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 48",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 49",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 50",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 51",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 52",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 53",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 54",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 55",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 56",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 57",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 58",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 59",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 60",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 61",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 62",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 63",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 64",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 65",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 66",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 67",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 68",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 69",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 70",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 71",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 72",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 73",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 74",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 75",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 76",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 77",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 78",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 79",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 80",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 81",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 82",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 83",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 84",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 85",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 86",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 87",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 88",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 89",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 90",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 91",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 92",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 93",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 94",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 95",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 96",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 97",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 98",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 99",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 100",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 101",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 102",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 103",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 104",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 105",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 106",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 107",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 108",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 109",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 110",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 111",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 112",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 113",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 114",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 115",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 116",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 117",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 118",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 119",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 120",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 121",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 122",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 123",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 124",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 125",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 126",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 127",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 128",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 129",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 130",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 131",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 132",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 133",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 134",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 135",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 136",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 137",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 138",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 139",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 140",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 141",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 142",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 143",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 144",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 145",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 146",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 147",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 148",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 149",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 150",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 151",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 152",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 153",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 154",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 155",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 156",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 157",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 158",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 159",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 160",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 161",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 162",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 163",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 164",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 165",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 166",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 167",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 168",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 169",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 170",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 171",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 172",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 173",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 174",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 175",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 176",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 177",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 178",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 179",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 180",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 181",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 182",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 183",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 184",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 185",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 186",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 187",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 188",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 189",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 190",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 191",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 192",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 193",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 194",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 195",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 196",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 197",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 198",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 199",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 200",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 201",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 202",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 203",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 204",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 205",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 206",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 207",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 208",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 209",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 210",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 211",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 212",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 213",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 214",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 215",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 216",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 217",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 218",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 219",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 220",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 221",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 222",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 223",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 224",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 225",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 226",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 227",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 228",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 229",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 230",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 231",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 232",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 233",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 234",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 235",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 236",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 237",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 238",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "perturbação 239",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "molde simples aprovado",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "molde fora da margem bloqueado",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    }
+  ],
+  "history": [
+    {
+      "id": "v01-gato",
+      "ok": false,
+      "issues": [
+        "componentes separados: declarar costuras de montagem antes de importar"
+      ],
+      "contact": null
+    },
+    {
+      "id": "v01-raposa",
+      "ok": false,
+      "issues": [
+        "componentes separados: declarar costuras de montagem antes de importar"
+      ],
+      "contact": null
+    },
+    {
+      "id": "v01-lobo",
+      "ok": false,
+      "issues": [
+        "componentes separados: declarar costuras de montagem antes de importar"
+      ],
+      "contact": null
+    },
+    {
+      "id": "v01-anubis",
+      "ok": false,
+      "issues": [
+        "componentes separados: declarar costuras de montagem antes de importar"
+      ],
+      "contact": null
+    },
+    {
+      "id": "v01-vasto_lorde",
+      "ok": false,
+      "issues": [
+        "componentes separados: declarar costuras de montagem antes de importar"
+      ],
+      "contact": null
+    },
+    {
+      "id": "v01-oni",
+      "ok": false,
+      "issues": [
+        "componentes separados: declarar costuras de montagem antes de importar"
+      ],
+      "contact": null
+    },
+    {
+      "id": "v01-leao",
+      "ok": false,
+      "issues": [
+        "componentes separados: declarar costuras de montagem antes de importar"
+      ],
+      "contact": null
+    },
+    {
+      "id": "v01-medico_peste",
+      "ok": false,
+      "issues": [
+        "componentes separados: declarar costuras de montagem antes de importar"
+      ],
+      "contact": null
+    },
+    {
+      "id": "v01-abobora",
+      "ok": false,
+      "issues": [
+        "componentes separados: declarar costuras de montagem antes de importar"
+      ],
+      "contact": null
+    },
+    {
+      "id": "v01-batman",
+      "ok": false,
+      "issues": [
+        "componentes separados: declarar costuras de montagem antes de importar"
+      ],
+      "contact": null
+    },
+    {
+      "id": "v01-homem_ferro",
+      "ok": true,
+      "issues": [],
+      "contact": {
+        "ok": true,
+        "blocked": 0,
+        "uncertain": 0,
+        "budgetExceeded": false,
+        "tested": 1097,
+        "adjacent": 1040,
+        "evaluations": 2194,
+        "examples": [],
+        "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+      }
+    },
+    {
+      "id": "v01-capacete_mercenario",
+      "ok": true,
+      "issues": [],
+      "contact": {
+        "ok": true,
+        "blocked": 0,
+        "uncertain": 0,
+        "budgetExceeded": false,
+        "tested": 1120,
+        "adjacent": 1067,
+        "evaluations": 2240,
+        "examples": [],
+        "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+      }
+    },
+    {
+      "id": "v01-caveira",
+      "ok": false,
+      "issues": [
+        "superfície inválida ou orientação inconsistente"
+      ],
+      "contact": null
+    },
+    {
+      "id": "v01-coelho",
+      "ok": false,
+      "issues": [
+        "componentes separados: declarar costuras de montagem antes de importar"
+      ],
+      "contact": null
+    },
+    {
+      "id": "v01-porco",
+      "ok": false,
+      "issues": [
+        "componentes separados: declarar costuras de montagem antes de importar"
+      ],
+      "contact": null
+    },
+    {
+      "id": "v01-morcego",
+      "ok": true,
+      "issues": [],
+      "contact": {
+        "ok": true,
+        "blocked": 0,
+        "uncertain": 0,
+        "budgetExceeded": false,
+        "tested": 371,
+        "adjacent": 294,
+        "evaluations": 742,
+        "examples": [],
+        "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+      }
+    },
+    {
+      "id": "v01-borboleta",
+      "ok": true,
+      "issues": [],
+      "contact": {
+        "ok": true,
+        "blocked": 0,
+        "uncertain": 0,
+        "budgetExceeded": false,
+        "tested": 896,
+        "adjacent": 854,
+        "evaluations": 1792,
+        "examples": [],
+        "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+      }
+    },
+    {
+      "id": "v01-dragao",
+      "ok": false,
+      "issues": [
+        "componentes separados: declarar costuras de montagem antes de importar"
+      ],
+      "contact": null
+    },
+    {
+      "id": "v01-bufalo",
+      "ok": false,
+      "issues": [
+        "componentes separados: declarar costuras de montagem antes de importar"
+      ],
+      "contact": null
+    },
+    {
+      "id": "v01-cervo",
+      "ok": false,
+      "issues": [
+        "componentes separados: declarar costuras de montagem antes de importar"
+      ],
+      "contact": null
+    },
+    {
+      "id": "v01-urso",
+      "ok": false,
+      "issues": [
+        "componentes separados: declarar costuras de montagem antes de importar"
+      ],
+      "contact": null
+    },
+    {
+      "id": "v01-panda",
+      "ok": false,
+      "issues": [
+        "componentes separados: declarar costuras de montagem antes de importar"
+      ],
+      "contact": null
+    },
+    {
+      "id": "v01-coruja",
+      "ok": false,
+      "issues": [
+        "componentes separados: declarar costuras de montagem antes de importar"
+      ],
+      "contact": null
+    },
+    {
+      "id": "v01-unicornio",
+      "ok": false,
+      "issues": [
+        "componentes separados: declarar costuras de montagem antes de importar"
+      ],
+      "contact": null
+    },
+    {
+      "id": "v01-tigre",
+      "ok": false,
+      "issues": [
+        "componentes separados: declarar costuras de montagem antes de importar"
+      ],
+      "contact": null
+    },
+    {
+      "id": "v01-cavaleiro",
+      "ok": true,
+      "issues": [],
+      "contact": {
+        "ok": true,
+        "blocked": 0,
+        "uncertain": 0,
+        "budgetExceeded": false,
+        "tested": 1098,
+        "adjacent": 1040,
+        "evaluations": 2196,
+        "examples": [],
+        "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+      }
+    },
+    {
+      "id": "v01-colombina",
+      "ok": true,
+      "issues": [],
+      "contact": {
+        "ok": true,
+        "blocked": 0,
+        "uncertain": 0,
+        "budgetExceeded": false,
+        "tested": 334,
+        "adjacent": 312,
+        "evaluations": 668,
+        "examples": [],
+        "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+      }
+    },
+    {
+      "id": "v01-papai_noel",
+      "ok": false,
+      "issues": [
+        "componentes separados: declarar costuras de montagem antes de importar"
+      ],
+      "contact": null
+    },
+    {
+      "id": "v01-rena_natal",
+      "ok": false,
+      "issues": [
+        "componentes separados: declarar costuras de montagem antes de importar"
+      ],
+      "contact": null
+    },
+    {
+      "id": "v01-boneco_neve",
+      "ok": false,
+      "issues": [
+        "componentes separados: declarar costuras de montagem antes de importar"
+      ],
+      "contact": null
+    },
+    {
+      "id": "recuperado-enc003_gordo_v3",
+      "ok": false,
+      "issues": [
+        "componentes separados: declarar costuras de montagem antes de importar"
+      ],
+      "contact": null
+    },
+    {
+      "id": "recuperado-enc003_magro_v3",
+      "ok": false,
+      "issues": [
+        "componentes separados: declarar costuras de montagem antes de importar"
+      ],
+      "contact": null
+    },
+    {
+      "id": "recuperado-enc003_longo_v3",
+      "ok": false,
+      "issues": [
+        "componentes separados: declarar costuras de montagem antes de importar"
+      ],
+      "contact": null
+    },
+    {
+      "id": "recuperado-enc003_pedra_v3",
+      "ok": false,
+      "issues": [
+        "componentes separados: declarar costuras de montagem antes de importar"
+      ],
+      "contact": null
+    },
+    {
+      "id": "recuperado-enc003_infantil_v1",
+      "ok": false,
+      "issues": [
+        "superfície inválida ou orientação inconsistente; componentes separados: declarar costuras de montagem antes de importar"
+      ],
+      "contact": null
+    },
+    {
+      "id": "recuperado-porco_lowpoly_anterior",
+      "ok": false,
+      "issues": [
+        "componentes separados: declarar costuras de montagem antes de importar"
+      ],
+      "contact": null
+    }
+  ],
+  "summary": {
+    "total": 255,
+    "passed": 255,
+    "history": 36,
+    "historyClear": 6,
+    "historyBlocked": 30
+  },
+  "execution": "V8 JavaScript, source from branch; synthetic tests and preserved historical meshes",
+  "auxiliary": "No external neural inference or training performed."
+}
