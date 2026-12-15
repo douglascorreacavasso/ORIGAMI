@@ -22,7 +22,7 @@
   "limites": [
     "Ângulos amostrados; 0° internamente limitado a 0,6°",
     "Colisões coplanares, espessura, contatos de cola e fatias de mesma peça não completamente cobertos",
-    "Motor 90°, outros motores 180°, browser, pacote local e auxiliares não executados",
+    "Motor 90°, interface de navegador, pacote local e auxiliares não executados; outros motores 180° somente amostragem básica de geometria.",
     "index.html ainda não sincronizado: erro h2 no upload"
   ],
   "treinamento": {
@@ -39,5 +39,38 @@
       "pai ausente",
       "ciclo"
     ]
+  },
+  "auditoria_motores_embutidos": {
+    "modelos": [
+      "tenda",
+      "montanhaDupla",
+      "ponte",
+      "tenda_torta",
+      "lago_flutuante",
+      "aba_sol",
+      "cubo"
+    ],
+    "quadros": 49,
+    "angulos": [
+      0,
+      30,
+      60,
+      90,
+      120,
+      150,
+      180
+    ],
+    "poligonos": 336,
+    "vertices_nao_finitos": 0,
+    "quadros_vazios": 0,
+    "escopo": "execução em V8 do código popup_motores.js extraído do index, com motor V1 injetado; não é teste de navegador nem auditoria de colisões destes sete modelos"
+  },
+  "auxiliares": {
+    "CIS": "README consultado; não executado",
+    "MRC": "README consultado; não executado",
+    "HIP": "repositório exato não localizado",
+    "OTA": "README consultado; não executado",
+    "VOTRA": "README consultado; não executado",
+    "aprendizado": "nenhum peso atualizado; dados de avaliação preservados neste relatório"
   }
 }
