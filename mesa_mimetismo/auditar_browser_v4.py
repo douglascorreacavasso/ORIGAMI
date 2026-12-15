@@ -35,7 +35,7 @@ try:
                     if(color.points.length<gray.points.length)throw Error('Perda inesperada de candidatos V1');
                     metrics.push({name,gray:gray.points.length,color:color.points.length,colorOnly:color.report.colorOnly,grayCoverage:a.coverage,colorCoverage:b.coverage});
                   }
-                  ORIGAMI_TEST.loadRef(r);let generated=ORIGAMI_TEST.generate(),mesh=null,meshError=null;
+                  ORIGAMI_TEST.loadRef(r);document.querySelector('#generate').click();let generated=ORIGAMI_TEST.history().step===2,mesh=null,meshError=null;
                   if(generated){try{let m=ORIGAMI_TEST.mesh();mesh={topology:MesaAuditV2.meshReport(m.vertices,m.triangles),contacts:MesaGeoV3.collisionReport(m.vertices,m.triangles)}}catch(e){meshError=String(e)}}
                   return {id,view:r.view,metrics,generated,mesh,meshError,depth:"not_measured"};
                 }""",id)
@@ -46,6 +46,7 @@ try:
             try:
                 page.evaluate("id=>ORIGAMI_TEST.loadRef(ORIGAMI_TEST.refs.find(r=>r.id===id))",id)
                 page.locator("#useColorV4").check()
+                page.evaluate("document.querySelector('#photoQualityV1').textContent='Aguardando diagnóstico'")
                 page.locator("#detect").click()
                 page.wait_for_function("document.querySelector('#photoQualityV1').textContent.includes('candidatos adicionais')")
                 page.screenshot(path=str(OUT/f"ref_{id:02d}_rastreio.png"),full_page=True)
@@ -55,6 +56,17 @@ try:
                 page.screenshot(path=str(OUT/f"ref_{id:02d}_volume.png"),full_page=True)
             except Exception as e:
                 report["ui_errors"].append({"id":id,"error":str(e)})
+        try:
+            page.goto(url+"auditoria_foto_v2.html",wait_until="load")
+            page.wait_for_function("!document.querySelector('#one').disabled")
+            page.locator("#ref").select_option("1")
+            page.locator("#one").click()
+            page.wait_for_function("document.querySelector('#status').textContent.startsWith('Concluído')")
+            assert "colorAgreement" in page.locator("#details").inner_text()
+            assert page.locator("#chromatic").evaluate("c=>c.width>1")
+            page.screenshot(path=str(OUT/"comparacao_cromatica.png"),full_page=True)
+        except Exception as e:
+            report["ui_errors"].append({"stage":"comparacao_cromatica","error":str(e)})
         browser.close()
 finally:
     server.shutdown()
