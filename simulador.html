@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
     <script src="js/pacote_assets.js"></script>
+    <script src="js/simulador3d_guard_v1.js"></script>
 <script>/* js/api_estatica.js */
 // Versão site (GitHub Pages) do Origami Studio (Claude, 09/11).
 // No computador, os cálculos de física do papel (simulação, impacto, guia do pop-up) rodam no servidor em Python (servidor_v04.py).
@@ -21691,14 +21692,25 @@ function initThreeView(globals) {
     var renderer = new THREE.WebGLRenderer({antialias: true});
     // var svgRenderer = new THREE.SVGRenderer();
     var controls;
+    var contextLost = false;
 
     init();
 
     function init() {
 
         var container = $("#threeContainer");
-        renderer.setPixelRatio( window.devicePixelRatio );
-        renderer.setSize(window.innerWidth, window.innerHeight);
+        var dimensions = Origami3DGuard.renderDimensions(window.innerWidth, window.innerHeight, window.devicePixelRatio);
+        camera.aspect = dimensions.aspect;
+        camera.updateProjectionMatrix();
+        renderer.setPixelRatio(dimensions.pixelRatio);
+        renderer.setSize(dimensions.width, dimensions.height);
+        renderer.domElement.addEventListener('webglcontextlost', function(event){
+            event.preventDefault();
+            contextLost = true;
+            globals.simulationRunning = false;
+            console.error('Contexto WebGL perdido; recarregue o simulador.');
+            globals.warn('Contexto gráfico perdido. Salve os dados possíveis e recarregue o simulador.');
+        });
         container.append(renderer.domElement);
 
         scene.background = new THREE.Color(0xffffff);//new THREE.Color(0xe6e6e6);
@@ -21807,6 +21819,7 @@ function initThreeView(globals) {
     }
 
     function _loop(){
+        if (contextLost) return;
         if (globals.rotateModel !== null){
             if (globals.rotateModel == "x") modelWrapper.rotateX(globals.rotationSpeed);
             if (globals.rotateModel == "y") modelWrapper.rotateY(globals.rotationSpeed);
@@ -21838,16 +21851,16 @@ function initThreeView(globals) {
             return;
         }
 
-        camera.aspect = window.innerWidth / window.innerHeight;
+        var dimensions = Origami3DGuard.renderDimensions(window.innerWidth, window.innerHeight, window.devicePixelRatio, globals.shouldScaleCanvas ? globals.capturerScale : 1);
+        camera.aspect = dimensions.aspect;
         // camera.left = -window.innerWidth / 2;
         // camera.right = window.innerWidth / 2;
         // camera.top = window.innerHeight / 2;
         // camera.bottom = -window.innerHeight / 2;
         camera.updateProjectionMatrix();
 
-        var scale = 1;
-        if (globals.shouldScaleCanvas) scale = globals.capturerScale;
-        renderer.setSize(scale*window.innerWidth, scale*window.innerHeight);
+        renderer.setPixelRatio(dimensions.pixelRatio);
+        renderer.setSize(dimensions.width, dimensions.height);
         controls.handleResize();
     }
 
@@ -22640,6 +22653,9 @@ function initModel(globals){
     var nextCreaseParams, nextFold;//todo only nextFold, nextCreases?
 
     var inited = false;
+    var lastFinitePositions = null;
+    var referencePositions = null;
+    var frameFault = false;
 
     function setMeshMaterial() {
         var polygonOffset = 0.5;
@@ -22722,16 +22738,34 @@ function initModel(globals){
     }
 
     function resume(){
+        if (frameFault) { globals.warn('Reinicie a dobra antes de retomar a simulação.'); return; }
         globals.threeView.startSimulation();
     }
 
     function reset(){
         getSolver().reset();
+        frameFault = !Origami3DGuard.finitePositions(positions);
+        if (frameFault) { globals.threeView.pauseSimulation(); globals.warn('Reinício inválido; carregue o modelo novamente.'); return; }
         setGeoUpdates();
     }
 
     function step(numSteps){
-        getSolver().solve(numSteps);
+        if (frameFault || !positions || !positions.length) return;
+        if (!Origami3DGuard.finitePositions(positions)) { frameFault=true; globals.threeView.pauseSimulation(); globals.warn('Geometria inválida; reinicie a dobra.'); return; }
+        if (!lastFinitePositions || lastFinitePositions.length !== positions.length) lastFinitePositions = new Float32Array(positions.length);
+        lastFinitePositions.set(positions);
+        try {
+            getSolver().solve(numSteps);
+            if (!Origami3DGuard.finitePositions(positions)) throw new Error('coordenadas não finitas');
+        } catch(error) {
+            positions.set(lastFinitePositions);
+            frameFault = true;
+            globals.threeView.pauseSimulation();
+            setGeoUpdates();
+            console.error('Simulador 3D:', error);
+            globals.warn('Simulação interrompida; último quadro finito restaurado. Reinicie a dobra.');
+            return;
+        }
         setGeoUpdates();
     }
 
@@ -22756,6 +22790,8 @@ function initModel(globals){
 
     function buildModel(fold, creaseParams){
 
+        var invalid = Origami3DGuard.validateFold(fold, creaseParams);
+        if (invalid) { globals.warn(invalid); return; }
         if (fold.vertices_coords.length == 0) {
             globals.warn("No geometry found.");
             return;
@@ -22851,6 +22887,8 @@ function initModel(globals){
         }
 
         positions = new Float32Array(vertices.length*3);
+        lastFinitePositions = null;
+        frameFault = false;
         colors = new Float32Array(vertices.length*3);
         indices = new Uint16Array(faces.length*3);
 
@@ -22921,6 +22959,7 @@ function initModel(globals){
             vertices[i].multiplyScalar(scale);
         }
 
+        referencePositions = new Float32Array(positions);
         //update vertices and edges
         for (var i=0;i<vertices.length;i++){
             nodes[i].setOriginalPosition(positions[3*i], positions[3*i+1], positions[3*i+2]);
@@ -22959,6 +22998,11 @@ function initModel(globals){
         return creases;
     }
 
+    function auditCurrentGeometry(){
+        if (!fold || !Origami3DGuard.finitePositions(positions)) return {status:'invalid',reason:'Sem malha válida'};
+        return {geometry:Origami3DGuard.auditGeometry(positions,faces,fold.edges_vertices,referencePositions),crossings:Origami3DGuard.auditCrossings(positions,faces)};
+    }
+
     function getDimensions(){
         geometry.computeBoundingBox();
         return geometry.boundingBox.max.clone().sub(geometry.boundingBox.min);
@@ -22975,6 +23019,7 @@ function initModel(globals){
         getFaces: getFaces,
         getCreases: getCreases,
         getGeometry: getGeometry,//for save stl
+        auditCurrentGeometry: auditCurrentGeometry,
         getPositionsArray: getPositionsArray,
         getColorsArray: getColorsArray,
         getMesh: getMesh,
@@ -33121,6 +33166,10 @@ $(function() {
     globals.videoAnimator = initVideoAnimator(globals);
 
     globals.curvedFolding = initCurvedFolding(globals);//for curved folding
+    $('#audit3DGuard').on('click',function(){
+        var report = globals.model.auditCurrentGeometry();
+        $('#audit3DGuardResult').text(JSON.stringify(report,null,2)).show();
+    });
 
     // Load demo model: waterbomb unless model specified in URL via ?model=FILE
     // where FILE is the data-url attribute of an <a class="demo">.
@@ -33495,6 +33544,8 @@ $(function() {
         <a href="#" id="start" class="paddingBottom btn btn-lg btn-success">Start Simulation</a>
         <a href="#" id="pause" class="paddingBottom btn btn-lg btn-warning">Pausar simulação</a>
         <a href="#" id="reset" class="paddingBottom btn btn-lg btn-default">Reiniciar</a>
+        <button type="button" id="audit3DGuard" class="btn btn-default">Auditar malha 3D</button>
+        <pre id="audit3DGuardResult" aria-live="polite" style="display:none;max-height:180px;overflow:auto;text-align:left;white-space:pre-wrap"></pre>
     </div>
     <div class="fullWidth">
         <a href="#" class="seeMore closed" data-id="simulationSettings"><span class="fui-triangle-down"></span><b>Simulation Settings:</b></a><a class="about" href="#" id="aboutStiffness"><span class="fui-question-circle"></span></a><br/>
