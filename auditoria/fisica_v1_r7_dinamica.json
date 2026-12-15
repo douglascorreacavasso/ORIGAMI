@@ -1,52 +1,120 @@
 {
-  "execution": "V8, módulos V08 V09 e contato recuperados do GitHub",
-  "checked": 3207,
-  "failed": 0,
-  "groups": {
-    "parallel_contact": {
-      "passed": 800,
-      "failed": 0
-    },
-    "normal_weights": {
-      "passed": 800,
-      "failed": 0
-    },
-    "far": {
-      "passed": 800,
-      "failed": 0
-    },
-    "penetration": {
-      "passed": 800,
-      "failed": 0
-    },
-    "coupled_contact": {
-      "passed": 1,
-      "failed": 0
-    },
-    "preserved_input": {
-      "passed": 1,
-      "failed": 0
-    },
-    "tunneling_rollback": {
-      "passed": 1,
-      "failed": 0
-    },
-    "gravity": {
-      "passed": 1,
-      "failed": 0
-    },
-    "stretch_rollback": {
-      "passed": 1,
-      "failed": 0
-    },
-    "edge_edge": {
-      "passed": 1,
-      "failed": 0
-    },
-    "budget": {
-      "passed": 1,
-      "failed": 0
+  "execution": "V8, módulos integrais recuperados",
+  "before": {
+    "checked": 3209,
+    "failed": 2,
+    "groups": {
+      "parallel_contact": {
+        "passed": 800,
+        "failed": 0
+      },
+      "normal_weights": {
+        "passed": 800,
+        "failed": 0
+      },
+      "far": {
+        "passed": 800,
+        "failed": 0
+      },
+      "penetration": {
+        "passed": 800,
+        "failed": 0
+      },
+      "coupled_contact": {
+        "passed": 1,
+        "failed": 0
+      },
+      "preserved_input": {
+        "passed": 1,
+        "failed": 0
+      },
+      "no_premature_impulse": {
+        "passed": 0,
+        "failed": 1
+      },
+      "metric_tolerance_guard": {
+        "passed": 0,
+        "failed": 1
+      },
+      "tunneling_rollback": {
+        "passed": 1,
+        "failed": 0
+      },
+      "gravity": {
+        "passed": 1,
+        "failed": 0
+      },
+      "stretch_rollback": {
+        "passed": 1,
+        "failed": 0
+      },
+      "edge_edge": {
+        "passed": 1,
+        "failed": 0
+      },
+      "budget": {
+        "passed": 1,
+        "failed": 0
+      }
     }
   },
-  "scope": "800 pares sintéticos e sete verificações de integração; sem solver de casca"
+  "after": {
+    "checked": 3209,
+    "failed": 0,
+    "groups": {
+      "parallel_contact": {
+        "passed": 800,
+        "failed": 0
+      },
+      "normal_weights": {
+        "passed": 800,
+        "failed": 0
+      },
+      "far": {
+        "passed": 800,
+        "failed": 0
+      },
+      "penetration": {
+        "passed": 800,
+        "failed": 0
+      },
+      "coupled_contact": {
+        "passed": 1,
+        "failed": 0
+      },
+      "preserved_input": {
+        "passed": 1,
+        "failed": 0
+      },
+      "no_premature_impulse": {
+        "passed": 1,
+        "failed": 0
+      },
+      "metric_tolerance_guard": {
+        "passed": 1,
+        "failed": 0
+      },
+      "tunneling_rollback": {
+        "passed": 1,
+        "failed": 0
+      },
+      "gravity": {
+        "passed": 1,
+        "failed": 0
+      },
+      "stretch_rollback": {
+        "passed": 1,
+        "failed": 0
+      },
+      "edge_edge": {
+        "passed": 1,
+        "failed": 0
+      },
+      "budget": {
+        "passed": 1,
+        "failed": 0
+      }
+    }
+  },
+  "scope": "800 pares sintéticos, nove verificações adicionais de integração; antes é candidato inicial R7, não main; sem solver de casca"
 }
