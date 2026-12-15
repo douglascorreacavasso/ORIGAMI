@@ -674,7 +674,10 @@
         "status": "queued",
         "conclusion": null
       }
-    ]
+    ],
+    "finalCoreCommit": "f4dc1cf1399fed2710564b9536ec8e0504e96515",
+    "finalRun": 49637112938,
+    "finalSafety": "Rejeita qualquer novo vértice crítico; 420 verificações repetidas sem falhas na revisão final."
   },
   "limits": [
     "V10 não aumentou os seis candidatos na espessura solicitada.",
