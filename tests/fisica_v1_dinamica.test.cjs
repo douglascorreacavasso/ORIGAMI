@@ -11,6 +11,9 @@ function run(D){
  let sheets=[make(0,1),make(.002,-1)],snap=JSON.stringify(sheets),r=D.advance({sheets,dt_s:.001,proximity:opts});
  ck('coupled_contact',r.accepted&&r.detected.contacts.length===3&&r.sheets.every(s=>s.velocities.every(v=>near(v[2],0)))&&r.audit.ok&&r.metrics.every(m=>m.ok));
  ck('preserved_input',JSON.stringify(sheets)===snap);
+ sheets=[make(0,.1),make(.002,-.1)];r=D.advance({sheets,dt_s:.001,proximity:opts});
+ ck('no_premature_impulse',r.accepted&&r.detected.contacts.length===3&&r.sheets[0].velocities.every(v=>near(v[2],.1)));
+ let rejected=false;try{D.advance({sheets,dt_s:.001,proximity:opts,metricTolerance:.01})}catch{rejected=true}ck('metric_tolerance_guard',rejected);
  sheets=[make(0,1),make(.02,-1)];r=D.advance({sheets,dt_s:.02,proximity:opts});ck('tunneling_rollback',!r.accepted&&r.reason==='swept_contact'&&r.sheets===sheets);
  sheets=[make(0,1)];r=D.advance({sheets,dt_s:.01,gravity_m_s2:[0,0,-9.81],proximity:opts});ck('gravity',r.accepted&&r.sheets[0].positions.every(v=>near(v[2],.01*(1-.0981))));
  sheets=[make(0,0)];sheets[0].velocities[1]=[1,0,0];r=D.advance({sheets,dt_s:.01,proximity:opts});ck('stretch_rollback',!r.accepted&&r.reason==='metric_violation'&&r.sheets===sheets);
