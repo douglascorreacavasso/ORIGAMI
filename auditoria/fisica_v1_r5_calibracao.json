@@ -1,0 +1,28 @@
+{
+  "execution": "V8, fonte integral e função run",
+  "checked": 4003,
+  "failed": 0,
+  "groups": {
+    "bilinear": {
+      "passed": 2000,
+      "failed": 0
+    },
+    "loading_curve": {
+      "passed": 2000,
+      "failed": 0
+    },
+    "outside_environment": {
+      "passed": 1,
+      "failed": 0
+    },
+    "outside_pressure": {
+      "passed": 1,
+      "failed": 0
+    },
+    "incomplete_grid": {
+      "passed": 1,
+      "failed": 0
+    }
+  },
+  "scope": "dados artificiais, não medições reais"
+}
