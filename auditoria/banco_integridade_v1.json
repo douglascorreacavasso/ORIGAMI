@@ -1,0 +1,9 @@
+{
+  "assertions_passed": 18,
+  "synthetic_roundtrips": 10000,
+  "scope": "pure JavaScript; simulated storage and transport",
+  "auxiliares_executados": [],
+  "browser_real": false,
+  "servidor_real": false,
+  "observacao": "Testes sintéticos, sem dados privados; não comprovam renderização ou persistência no disco."
+}
