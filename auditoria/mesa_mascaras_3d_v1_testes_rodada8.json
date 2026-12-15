@@ -1,0 +1,18 @@
+{
+  "newTests": [
+    {
+      "suite": "mesa_mascaras_3d_fechamento",
+      "passed": 11,
+      "stress": 100
+    },
+    {
+      "suite": "mesa_mascaras_3d_fechamento_ui",
+      "passed": 8,
+      "stress": 0,
+      "scope": "DOM/Canvas simulados, handlers e motores reais; não navegador ou validação visual"
+    }
+  ],
+  "accumulatedUniqueTests": 111,
+  "accumulatedSyntheticTrials": 4200,
+  "scope": "Novas suítes executadas; suítes anteriores não reexecutadas nesta rodada. Sem homologação física, óptica ou neural."
+}
