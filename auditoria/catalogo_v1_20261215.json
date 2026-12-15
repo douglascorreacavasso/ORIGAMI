@@ -99,5 +99,26 @@
     "OTA": "fonte consultada; não executado",
     "VOTRA": "fonte consultada; não executado"
   },
-  "training": "Não executado; observações não equivalem a treinamento neural."
+  "training": "Não executado; observações não equivalem a treinamento neural.",
+  "catalogoGeral": {
+    "searches": 1200,
+    "checks": 7,
+    "syntaxBlocks": [
+      "js/mascaras.js",
+      "js/catalogo_v1.js",
+      "js/simples.js"
+    ],
+    "idempotentPatch": true,
+    "indexPublication": "Falha de transporte h2 ao enviar index.html (~8,66 milhões de caracteres); SHA conferido permaneceu igual ao original. Candidato reproduzível em scripts/aplicar_catalogo_v1.cjs; não aplicado no index remoto.",
+    "browser": "não executado",
+    "desktopInstaller": "não reconstruído"
+  },
+  "totalSearches": 6000,
+  "preservation": "Sem alterações aos JSONs de acervo e geometrias históricas. Face degenerada no porco infantil histórico detectada, não removida nem corrigida sem validação visual.",
+  "reproduction": [
+    "node tests/catalogo_v1.test.cjs",
+    "node tests/catalogo_geral_v1.test.cjs",
+    "node scripts/aplicar_catalogo_v1.cjs",
+    "node scripts/aplicar_catalogo_v1.cjs --apply"
+  ]
 }
