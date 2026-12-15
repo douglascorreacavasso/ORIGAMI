@@ -1,0 +1,36 @@
+{
+  "schema": "origami.experiencia.v1",
+  "date": "2026-12-15",
+  "module": "Dobrar Você Mesmo",
+  "source_base": "b7415aa2b8e51d8f3007c6f8da63272e85bc1877",
+  "source_fix_commit": "22a60731d4789ff91182e34112e3ee3985b8a5c2",
+  "test": {
+    "engine": "js/dobra_motor.js",
+    "environment": "V8 isolado, DOM mínimo",
+    "assertions_passed": 1009,
+    "stress_cases": 1000,
+    "valid_accepted": 500,
+    "invalid_rejected": 500,
+    "full_browser": false
+  },
+  "findings": [
+    {
+      "issue": "linha inválida convertia modelo para livre antes da validação",
+      "mitigation": "validação e cálculo em proposta antes de gravar"
+    },
+    {
+      "issue": "dobra em passo antigo usava último estado",
+      "mitigation": "usa estado selecionado; bloqueia alteração do histórico livre intermediário"
+    },
+    {
+      "issue": "coordenadas inválidas e animação parcial",
+      "mitigation": "recusa explicitamente"
+    }
+  ],
+  "limitations": [
+    "Não mede colisões 3D ou área física real; compara área material UV.",
+    "CIS, MRC, HIP, OTA/OCROTA e VOTRA não executados; nenhum treino de pesos realizado.",
+    "index.html permanece sem alteração remota; envio retornou erro de protocolo. Rodar script --sync-index e validar navegador."
+  ],
+  "training_status": "evidencia_candidata_nao_treinada"
+}
