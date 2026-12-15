@@ -1,0 +1,2711 @@
+{
+  "schema": "origami-draw-v1-audit/1",
+  "total": 373,
+  "passed": 373,
+  "failed": 0,
+  "groups": {
+    "forma→superfície→malha": 160,
+    "exportação JSON sintética": 160,
+    "espelhamento V06": 40,
+    "inválidos": 10,
+    "auditoria": 1,
+    "estresse": 2
+  },
+  "cases": [
+    {
+      "group": "forma→superfície→malha",
+      "name": "rect-0",
+      "pass": true,
+      "detail": {
+        "kind": "rect",
+        "nodes": 4,
+        "triangles": 2
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "rect-0",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "triangle-1",
+      "pass": true,
+      "detail": {
+        "kind": "triangle",
+        "nodes": 3,
+        "triangles": 1
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "triangle-1",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "ellipse-2",
+      "pass": true,
+      "detail": {
+        "kind": "ellipse",
+        "nodes": 32,
+        "triangles": 30
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "ellipse-2",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "polygon-3",
+      "pass": true,
+      "detail": {
+        "kind": "polygon",
+        "nodes": 6,
+        "triangles": 4
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "polygon-3",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "rect-4",
+      "pass": true,
+      "detail": {
+        "kind": "rect",
+        "nodes": 4,
+        "triangles": 2
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "rect-4",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "triangle-5",
+      "pass": true,
+      "detail": {
+        "kind": "triangle",
+        "nodes": 3,
+        "triangles": 1
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "triangle-5",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "ellipse-6",
+      "pass": true,
+      "detail": {
+        "kind": "ellipse",
+        "nodes": 32,
+        "triangles": 30
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "ellipse-6",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "polygon-7",
+      "pass": true,
+      "detail": {
+        "kind": "polygon",
+        "nodes": 10,
+        "triangles": 8
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "polygon-7",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "rect-8",
+      "pass": true,
+      "detail": {
+        "kind": "rect",
+        "nodes": 4,
+        "triangles": 2
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "rect-8",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "triangle-9",
+      "pass": true,
+      "detail": {
+        "kind": "triangle",
+        "nodes": 3,
+        "triangles": 1
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "triangle-9",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "ellipse-10",
+      "pass": true,
+      "detail": {
+        "kind": "ellipse",
+        "nodes": 32,
+        "triangles": 30
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "ellipse-10",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "polygon-11",
+      "pass": true,
+      "detail": {
+        "kind": "polygon",
+        "nodes": 14,
+        "triangles": 12
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "polygon-11",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "rect-12",
+      "pass": true,
+      "detail": {
+        "kind": "rect",
+        "nodes": 4,
+        "triangles": 2
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "rect-12",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "triangle-13",
+      "pass": true,
+      "detail": {
+        "kind": "triangle",
+        "nodes": 3,
+        "triangles": 1
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "triangle-13",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "ellipse-14",
+      "pass": true,
+      "detail": {
+        "kind": "ellipse",
+        "nodes": 32,
+        "triangles": 30
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "ellipse-14",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "polygon-15",
+      "pass": true,
+      "detail": {
+        "kind": "polygon",
+        "nodes": 18,
+        "triangles": 16
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "polygon-15",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "rect-16",
+      "pass": true,
+      "detail": {
+        "kind": "rect",
+        "nodes": 4,
+        "triangles": 2
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "rect-16",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "triangle-17",
+      "pass": true,
+      "detail": {
+        "kind": "triangle",
+        "nodes": 3,
+        "triangles": 1
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "triangle-17",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "ellipse-18",
+      "pass": true,
+      "detail": {
+        "kind": "ellipse",
+        "nodes": 32,
+        "triangles": 30
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "ellipse-18",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "polygon-19",
+      "pass": true,
+      "detail": {
+        "kind": "polygon",
+        "nodes": 22,
+        "triangles": 20
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "polygon-19",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "rect-20",
+      "pass": true,
+      "detail": {
+        "kind": "rect",
+        "nodes": 4,
+        "triangles": 2
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "rect-20",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "triangle-21",
+      "pass": true,
+      "detail": {
+        "kind": "triangle",
+        "nodes": 3,
+        "triangles": 1
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "triangle-21",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "ellipse-22",
+      "pass": true,
+      "detail": {
+        "kind": "ellipse",
+        "nodes": 32,
+        "triangles": 30
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "ellipse-22",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "polygon-23",
+      "pass": true,
+      "detail": {
+        "kind": "polygon",
+        "nodes": 26,
+        "triangles": 24
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "polygon-23",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "rect-24",
+      "pass": true,
+      "detail": {
+        "kind": "rect",
+        "nodes": 4,
+        "triangles": 2
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "rect-24",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "triangle-25",
+      "pass": true,
+      "detail": {
+        "kind": "triangle",
+        "nodes": 3,
+        "triangles": 1
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "triangle-25",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "ellipse-26",
+      "pass": true,
+      "detail": {
+        "kind": "ellipse",
+        "nodes": 32,
+        "triangles": 30
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "ellipse-26",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "polygon-27",
+      "pass": true,
+      "detail": {
+        "kind": "polygon",
+        "nodes": 30,
+        "triangles": 28
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "polygon-27",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "rect-28",
+      "pass": true,
+      "detail": {
+        "kind": "rect",
+        "nodes": 4,
+        "triangles": 2
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "rect-28",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "triangle-29",
+      "pass": true,
+      "detail": {
+        "kind": "triangle",
+        "nodes": 3,
+        "triangles": 1
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "triangle-29",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "ellipse-30",
+      "pass": true,
+      "detail": {
+        "kind": "ellipse",
+        "nodes": 32,
+        "triangles": 30
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "ellipse-30",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "polygon-31",
+      "pass": true,
+      "detail": {
+        "kind": "polygon",
+        "nodes": 34,
+        "triangles": 32
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "polygon-31",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "rect-32",
+      "pass": true,
+      "detail": {
+        "kind": "rect",
+        "nodes": 4,
+        "triangles": 2
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "rect-32",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "triangle-33",
+      "pass": true,
+      "detail": {
+        "kind": "triangle",
+        "nodes": 3,
+        "triangles": 1
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "triangle-33",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "ellipse-34",
+      "pass": true,
+      "detail": {
+        "kind": "ellipse",
+        "nodes": 32,
+        "triangles": 30
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "ellipse-34",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "polygon-35",
+      "pass": true,
+      "detail": {
+        "kind": "polygon",
+        "nodes": 38,
+        "triangles": 36
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "polygon-35",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "rect-36",
+      "pass": true,
+      "detail": {
+        "kind": "rect",
+        "nodes": 4,
+        "triangles": 2
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "rect-36",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "triangle-37",
+      "pass": true,
+      "detail": {
+        "kind": "triangle",
+        "nodes": 3,
+        "triangles": 1
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "triangle-37",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "ellipse-38",
+      "pass": true,
+      "detail": {
+        "kind": "ellipse",
+        "nodes": 32,
+        "triangles": 30
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "ellipse-38",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "polygon-39",
+      "pass": true,
+      "detail": {
+        "kind": "polygon",
+        "nodes": 42,
+        "triangles": 40
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "polygon-39",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "rect-40",
+      "pass": true,
+      "detail": {
+        "kind": "rect",
+        "nodes": 4,
+        "triangles": 2
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "rect-40",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "triangle-41",
+      "pass": true,
+      "detail": {
+        "kind": "triangle",
+        "nodes": 3,
+        "triangles": 1
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "triangle-41",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "ellipse-42",
+      "pass": true,
+      "detail": {
+        "kind": "ellipse",
+        "nodes": 32,
+        "triangles": 30
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "ellipse-42",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "polygon-43",
+      "pass": true,
+      "detail": {
+        "kind": "polygon",
+        "nodes": 46,
+        "triangles": 44
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "polygon-43",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "rect-44",
+      "pass": true,
+      "detail": {
+        "kind": "rect",
+        "nodes": 4,
+        "triangles": 2
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "rect-44",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "triangle-45",
+      "pass": true,
+      "detail": {
+        "kind": "triangle",
+        "nodes": 3,
+        "triangles": 1
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "triangle-45",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "ellipse-46",
+      "pass": true,
+      "detail": {
+        "kind": "ellipse",
+        "nodes": 32,
+        "triangles": 30
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "ellipse-46",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "polygon-47",
+      "pass": true,
+      "detail": {
+        "kind": "polygon",
+        "nodes": 50,
+        "triangles": 48
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "polygon-47",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "rect-48",
+      "pass": true,
+      "detail": {
+        "kind": "rect",
+        "nodes": 4,
+        "triangles": 2
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "rect-48",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "triangle-49",
+      "pass": true,
+      "detail": {
+        "kind": "triangle",
+        "nodes": 3,
+        "triangles": 1
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "triangle-49",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "ellipse-50",
+      "pass": true,
+      "detail": {
+        "kind": "ellipse",
+        "nodes": 32,
+        "triangles": 30
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "ellipse-50",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "polygon-51",
+      "pass": true,
+      "detail": {
+        "kind": "polygon",
+        "nodes": 54,
+        "triangles": 52
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "polygon-51",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "rect-52",
+      "pass": true,
+      "detail": {
+        "kind": "rect",
+        "nodes": 4,
+        "triangles": 2
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "rect-52",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "triangle-53",
+      "pass": true,
+      "detail": {
+        "kind": "triangle",
+        "nodes": 3,
+        "triangles": 1
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "triangle-53",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "ellipse-54",
+      "pass": true,
+      "detail": {
+        "kind": "ellipse",
+        "nodes": 32,
+        "triangles": 30
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "ellipse-54",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "polygon-55",
+      "pass": true,
+      "detail": {
+        "kind": "polygon",
+        "nodes": 58,
+        "triangles": 56
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "polygon-55",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "rect-56",
+      "pass": true,
+      "detail": {
+        "kind": "rect",
+        "nodes": 4,
+        "triangles": 2
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "rect-56",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "triangle-57",
+      "pass": true,
+      "detail": {
+        "kind": "triangle",
+        "nodes": 3,
+        "triangles": 1
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "triangle-57",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "ellipse-58",
+      "pass": true,
+      "detail": {
+        "kind": "ellipse",
+        "nodes": 32,
+        "triangles": 30
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "ellipse-58",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "polygon-59",
+      "pass": true,
+      "detail": {
+        "kind": "polygon",
+        "nodes": 62,
+        "triangles": 60
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "polygon-59",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "rect-60",
+      "pass": true,
+      "detail": {
+        "kind": "rect",
+        "nodes": 4,
+        "triangles": 2
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "rect-60",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "triangle-61",
+      "pass": true,
+      "detail": {
+        "kind": "triangle",
+        "nodes": 3,
+        "triangles": 1
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "triangle-61",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "ellipse-62",
+      "pass": true,
+      "detail": {
+        "kind": "ellipse",
+        "nodes": 32,
+        "triangles": 30
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "ellipse-62",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "polygon-63",
+      "pass": true,
+      "detail": {
+        "kind": "polygon",
+        "nodes": 4,
+        "triangles": 2
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "polygon-63",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "rect-64",
+      "pass": true,
+      "detail": {
+        "kind": "rect",
+        "nodes": 4,
+        "triangles": 2
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "rect-64",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "triangle-65",
+      "pass": true,
+      "detail": {
+        "kind": "triangle",
+        "nodes": 3,
+        "triangles": 1
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "triangle-65",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "ellipse-66",
+      "pass": true,
+      "detail": {
+        "kind": "ellipse",
+        "nodes": 32,
+        "triangles": 30
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "ellipse-66",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "polygon-67",
+      "pass": true,
+      "detail": {
+        "kind": "polygon",
+        "nodes": 8,
+        "triangles": 6
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "polygon-67",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "rect-68",
+      "pass": true,
+      "detail": {
+        "kind": "rect",
+        "nodes": 4,
+        "triangles": 2
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "rect-68",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "triangle-69",
+      "pass": true,
+      "detail": {
+        "kind": "triangle",
+        "nodes": 3,
+        "triangles": 1
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "triangle-69",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "ellipse-70",
+      "pass": true,
+      "detail": {
+        "kind": "ellipse",
+        "nodes": 32,
+        "triangles": 30
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "ellipse-70",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "polygon-71",
+      "pass": true,
+      "detail": {
+        "kind": "polygon",
+        "nodes": 12,
+        "triangles": 10
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "polygon-71",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "rect-72",
+      "pass": true,
+      "detail": {
+        "kind": "rect",
+        "nodes": 4,
+        "triangles": 2
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "rect-72",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "triangle-73",
+      "pass": true,
+      "detail": {
+        "kind": "triangle",
+        "nodes": 3,
+        "triangles": 1
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "triangle-73",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "ellipse-74",
+      "pass": true,
+      "detail": {
+        "kind": "ellipse",
+        "nodes": 32,
+        "triangles": 30
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "ellipse-74",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "polygon-75",
+      "pass": true,
+      "detail": {
+        "kind": "polygon",
+        "nodes": 16,
+        "triangles": 14
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "polygon-75",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "rect-76",
+      "pass": true,
+      "detail": {
+        "kind": "rect",
+        "nodes": 4,
+        "triangles": 2
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "rect-76",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "triangle-77",
+      "pass": true,
+      "detail": {
+        "kind": "triangle",
+        "nodes": 3,
+        "triangles": 1
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "triangle-77",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "ellipse-78",
+      "pass": true,
+      "detail": {
+        "kind": "ellipse",
+        "nodes": 32,
+        "triangles": 30
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "ellipse-78",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "polygon-79",
+      "pass": true,
+      "detail": {
+        "kind": "polygon",
+        "nodes": 20,
+        "triangles": 18
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "polygon-79",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "rect-80",
+      "pass": true,
+      "detail": {
+        "kind": "rect",
+        "nodes": 4,
+        "triangles": 2
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "rect-80",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "triangle-81",
+      "pass": true,
+      "detail": {
+        "kind": "triangle",
+        "nodes": 3,
+        "triangles": 1
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "triangle-81",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "ellipse-82",
+      "pass": true,
+      "detail": {
+        "kind": "ellipse",
+        "nodes": 32,
+        "triangles": 30
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "ellipse-82",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "polygon-83",
+      "pass": true,
+      "detail": {
+        "kind": "polygon",
+        "nodes": 24,
+        "triangles": 22
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "polygon-83",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "rect-84",
+      "pass": true,
+      "detail": {
+        "kind": "rect",
+        "nodes": 4,
+        "triangles": 2
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "rect-84",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "triangle-85",
+      "pass": true,
+      "detail": {
+        "kind": "triangle",
+        "nodes": 3,
+        "triangles": 1
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "triangle-85",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "ellipse-86",
+      "pass": true,
+      "detail": {
+        "kind": "ellipse",
+        "nodes": 32,
+        "triangles": 30
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "ellipse-86",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "polygon-87",
+      "pass": true,
+      "detail": {
+        "kind": "polygon",
+        "nodes": 28,
+        "triangles": 26
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "polygon-87",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "rect-88",
+      "pass": true,
+      "detail": {
+        "kind": "rect",
+        "nodes": 4,
+        "triangles": 2
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "rect-88",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "triangle-89",
+      "pass": true,
+      "detail": {
+        "kind": "triangle",
+        "nodes": 3,
+        "triangles": 1
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "triangle-89",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "ellipse-90",
+      "pass": true,
+      "detail": {
+        "kind": "ellipse",
+        "nodes": 32,
+        "triangles": 30
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "ellipse-90",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "polygon-91",
+      "pass": true,
+      "detail": {
+        "kind": "polygon",
+        "nodes": 32,
+        "triangles": 30
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "polygon-91",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "rect-92",
+      "pass": true,
+      "detail": {
+        "kind": "rect",
+        "nodes": 4,
+        "triangles": 2
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "rect-92",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "triangle-93",
+      "pass": true,
+      "detail": {
+        "kind": "triangle",
+        "nodes": 3,
+        "triangles": 1
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "triangle-93",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "ellipse-94",
+      "pass": true,
+      "detail": {
+        "kind": "ellipse",
+        "nodes": 32,
+        "triangles": 30
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "ellipse-94",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "polygon-95",
+      "pass": true,
+      "detail": {
+        "kind": "polygon",
+        "nodes": 36,
+        "triangles": 34
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "polygon-95",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "rect-96",
+      "pass": true,
+      "detail": {
+        "kind": "rect",
+        "nodes": 4,
+        "triangles": 2
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "rect-96",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "triangle-97",
+      "pass": true,
+      "detail": {
+        "kind": "triangle",
+        "nodes": 3,
+        "triangles": 1
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "triangle-97",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "ellipse-98",
+      "pass": true,
+      "detail": {
+        "kind": "ellipse",
+        "nodes": 32,
+        "triangles": 30
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "ellipse-98",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "polygon-99",
+      "pass": true,
+      "detail": {
+        "kind": "polygon",
+        "nodes": 40,
+        "triangles": 38
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "polygon-99",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "rect-100",
+      "pass": true,
+      "detail": {
+        "kind": "rect",
+        "nodes": 4,
+        "triangles": 2
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "rect-100",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "triangle-101",
+      "pass": true,
+      "detail": {
+        "kind": "triangle",
+        "nodes": 3,
+        "triangles": 1
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "triangle-101",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "ellipse-102",
+      "pass": true,
+      "detail": {
+        "kind": "ellipse",
+        "nodes": 32,
+        "triangles": 30
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "ellipse-102",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "polygon-103",
+      "pass": true,
+      "detail": {
+        "kind": "polygon",
+        "nodes": 44,
+        "triangles": 42
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "polygon-103",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "rect-104",
+      "pass": true,
+      "detail": {
+        "kind": "rect",
+        "nodes": 4,
+        "triangles": 2
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "rect-104",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "triangle-105",
+      "pass": true,
+      "detail": {
+        "kind": "triangle",
+        "nodes": 3,
+        "triangles": 1
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "triangle-105",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "ellipse-106",
+      "pass": true,
+      "detail": {
+        "kind": "ellipse",
+        "nodes": 32,
+        "triangles": 30
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "ellipse-106",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "polygon-107",
+      "pass": true,
+      "detail": {
+        "kind": "polygon",
+        "nodes": 48,
+        "triangles": 46
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "polygon-107",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "rect-108",
+      "pass": true,
+      "detail": {
+        "kind": "rect",
+        "nodes": 4,
+        "triangles": 2
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "rect-108",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "triangle-109",
+      "pass": true,
+      "detail": {
+        "kind": "triangle",
+        "nodes": 3,
+        "triangles": 1
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "triangle-109",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "ellipse-110",
+      "pass": true,
+      "detail": {
+        "kind": "ellipse",
+        "nodes": 32,
+        "triangles": 30
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "ellipse-110",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "polygon-111",
+      "pass": true,
+      "detail": {
+        "kind": "polygon",
+        "nodes": 52,
+        "triangles": 50
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "polygon-111",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "rect-112",
+      "pass": true,
+      "detail": {
+        "kind": "rect",
+        "nodes": 4,
+        "triangles": 2
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "rect-112",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "triangle-113",
+      "pass": true,
+      "detail": {
+        "kind": "triangle",
+        "nodes": 3,
+        "triangles": 1
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "triangle-113",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "ellipse-114",
+      "pass": true,
+      "detail": {
+        "kind": "ellipse",
+        "nodes": 32,
+        "triangles": 30
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "ellipse-114",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "polygon-115",
+      "pass": true,
+      "detail": {
+        "kind": "polygon",
+        "nodes": 56,
+        "triangles": 54
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "polygon-115",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "rect-116",
+      "pass": true,
+      "detail": {
+        "kind": "rect",
+        "nodes": 4,
+        "triangles": 2
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "rect-116",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "triangle-117",
+      "pass": true,
+      "detail": {
+        "kind": "triangle",
+        "nodes": 3,
+        "triangles": 1
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "triangle-117",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "ellipse-118",
+      "pass": true,
+      "detail": {
+        "kind": "ellipse",
+        "nodes": 32,
+        "triangles": 30
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "ellipse-118",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "polygon-119",
+      "pass": true,
+      "detail": {
+        "kind": "polygon",
+        "nodes": 60,
+        "triangles": 58
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "polygon-119",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "rect-120",
+      "pass": true,
+      "detail": {
+        "kind": "rect",
+        "nodes": 4,
+        "triangles": 2
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "rect-120",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "triangle-121",
+      "pass": true,
+      "detail": {
+        "kind": "triangle",
+        "nodes": 3,
+        "triangles": 1
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "triangle-121",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "ellipse-122",
+      "pass": true,
+      "detail": {
+        "kind": "ellipse",
+        "nodes": 32,
+        "triangles": 30
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "ellipse-122",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "polygon-123",
+      "pass": true,
+      "detail": {
+        "kind": "polygon",
+        "nodes": 64,
+        "triangles": 62
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "polygon-123",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "rect-124",
+      "pass": true,
+      "detail": {
+        "kind": "rect",
+        "nodes": 4,
+        "triangles": 2
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "rect-124",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "triangle-125",
+      "pass": true,
+      "detail": {
+        "kind": "triangle",
+        "nodes": 3,
+        "triangles": 1
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "triangle-125",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "ellipse-126",
+      "pass": true,
+      "detail": {
+        "kind": "ellipse",
+        "nodes": 32,
+        "triangles": 30
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "ellipse-126",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "polygon-127",
+      "pass": true,
+      "detail": {
+        "kind": "polygon",
+        "nodes": 6,
+        "triangles": 4
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "polygon-127",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "rect-128",
+      "pass": true,
+      "detail": {
+        "kind": "rect",
+        "nodes": 4,
+        "triangles": 2
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "rect-128",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "triangle-129",
+      "pass": true,
+      "detail": {
+        "kind": "triangle",
+        "nodes": 3,
+        "triangles": 1
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "triangle-129",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "ellipse-130",
+      "pass": true,
+      "detail": {
+        "kind": "ellipse",
+        "nodes": 32,
+        "triangles": 30
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "ellipse-130",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "polygon-131",
+      "pass": true,
+      "detail": {
+        "kind": "polygon",
+        "nodes": 10,
+        "triangles": 8
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "polygon-131",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "rect-132",
+      "pass": true,
+      "detail": {
+        "kind": "rect",
+        "nodes": 4,
+        "triangles": 2
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "rect-132",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "triangle-133",
+      "pass": true,
+      "detail": {
+        "kind": "triangle",
+        "nodes": 3,
+        "triangles": 1
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "triangle-133",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "ellipse-134",
+      "pass": true,
+      "detail": {
+        "kind": "ellipse",
+        "nodes": 32,
+        "triangles": 30
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "ellipse-134",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "polygon-135",
+      "pass": true,
+      "detail": {
+        "kind": "polygon",
+        "nodes": 14,
+        "triangles": 12
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "polygon-135",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "rect-136",
+      "pass": true,
+      "detail": {
+        "kind": "rect",
+        "nodes": 4,
+        "triangles": 2
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "rect-136",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "triangle-137",
+      "pass": true,
+      "detail": {
+        "kind": "triangle",
+        "nodes": 3,
+        "triangles": 1
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "triangle-137",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "ellipse-138",
+      "pass": true,
+      "detail": {
+        "kind": "ellipse",
+        "nodes": 32,
+        "triangles": 30
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "ellipse-138",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "polygon-139",
+      "pass": true,
+      "detail": {
+        "kind": "polygon",
+        "nodes": 18,
+        "triangles": 16
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "polygon-139",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "rect-140",
+      "pass": true,
+      "detail": {
+        "kind": "rect",
+        "nodes": 4,
+        "triangles": 2
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "rect-140",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "triangle-141",
+      "pass": true,
+      "detail": {
+        "kind": "triangle",
+        "nodes": 3,
+        "triangles": 1
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "triangle-141",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "ellipse-142",
+      "pass": true,
+      "detail": {
+        "kind": "ellipse",
+        "nodes": 32,
+        "triangles": 30
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "ellipse-142",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "polygon-143",
+      "pass": true,
+      "detail": {
+        "kind": "polygon",
+        "nodes": 22,
+        "triangles": 20
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "polygon-143",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "rect-144",
+      "pass": true,
+      "detail": {
+        "kind": "rect",
+        "nodes": 4,
+        "triangles": 2
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "rect-144",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "triangle-145",
+      "pass": true,
+      "detail": {
+        "kind": "triangle",
+        "nodes": 3,
+        "triangles": 1
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "triangle-145",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "ellipse-146",
+      "pass": true,
+      "detail": {
+        "kind": "ellipse",
+        "nodes": 32,
+        "triangles": 30
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "ellipse-146",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "polygon-147",
+      "pass": true,
+      "detail": {
+        "kind": "polygon",
+        "nodes": 26,
+        "triangles": 24
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "polygon-147",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "rect-148",
+      "pass": true,
+      "detail": {
+        "kind": "rect",
+        "nodes": 4,
+        "triangles": 2
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "rect-148",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "triangle-149",
+      "pass": true,
+      "detail": {
+        "kind": "triangle",
+        "nodes": 3,
+        "triangles": 1
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "triangle-149",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "ellipse-150",
+      "pass": true,
+      "detail": {
+        "kind": "ellipse",
+        "nodes": 32,
+        "triangles": 30
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "ellipse-150",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "polygon-151",
+      "pass": true,
+      "detail": {
+        "kind": "polygon",
+        "nodes": 30,
+        "triangles": 28
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "polygon-151",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "rect-152",
+      "pass": true,
+      "detail": {
+        "kind": "rect",
+        "nodes": 4,
+        "triangles": 2
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "rect-152",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "triangle-153",
+      "pass": true,
+      "detail": {
+        "kind": "triangle",
+        "nodes": 3,
+        "triangles": 1
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "triangle-153",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "ellipse-154",
+      "pass": true,
+      "detail": {
+        "kind": "ellipse",
+        "nodes": 32,
+        "triangles": 30
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "ellipse-154",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "polygon-155",
+      "pass": true,
+      "detail": {
+        "kind": "polygon",
+        "nodes": 34,
+        "triangles": 32
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "polygon-155",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "rect-156",
+      "pass": true,
+      "detail": {
+        "kind": "rect",
+        "nodes": 4,
+        "triangles": 2
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "rect-156",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "triangle-157",
+      "pass": true,
+      "detail": {
+        "kind": "triangle",
+        "nodes": 3,
+        "triangles": 1
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "triangle-157",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "ellipse-158",
+      "pass": true,
+      "detail": {
+        "kind": "ellipse",
+        "nodes": 32,
+        "triangles": 30
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "ellipse-158",
+      "pass": true
+    },
+    {
+      "group": "forma→superfície→malha",
+      "name": "polygon-159",
+      "pass": true,
+      "detail": {
+        "kind": "polygon",
+        "nodes": 38,
+        "triangles": 36
+      }
+    },
+    {
+      "group": "exportação JSON sintética",
+      "name": "polygon-159",
+      "pass": true
+    },
+    {
+      "group": "espelhamento V06",
+      "name": "eixo-0",
+      "pass": true
+    },
+    {
+      "group": "espelhamento V06",
+      "name": "eixo-1",
+      "pass": true
+    },
+    {
+      "group": "espelhamento V06",
+      "name": "eixo-2",
+      "pass": true
+    },
+    {
+      "group": "espelhamento V06",
+      "name": "eixo-3",
+      "pass": true
+    },
+    {
+      "group": "espelhamento V06",
+      "name": "eixo-4",
+      "pass": true
+    },
+    {
+      "group": "espelhamento V06",
+      "name": "eixo-5",
+      "pass": true
+    },
+    {
+      "group": "espelhamento V06",
+      "name": "eixo-6",
+      "pass": true
+    },
+    {
+      "group": "espelhamento V06",
+      "name": "eixo-7",
+      "pass": true
+    },
+    {
+      "group": "espelhamento V06",
+      "name": "eixo-8",
+      "pass": true
+    },
+    {
+      "group": "espelhamento V06",
+      "name": "eixo-9",
+      "pass": true
+    },
+    {
+      "group": "espelhamento V06",
+      "name": "eixo-10",
+      "pass": true
+    },
+    {
+      "group": "espelhamento V06",
+      "name": "eixo-11",
+      "pass": true
+    },
+    {
+      "group": "espelhamento V06",
+      "name": "eixo-12",
+      "pass": true
+    },
+    {
+      "group": "espelhamento V06",
+      "name": "eixo-13",
+      "pass": true
+    },
+    {
+      "group": "espelhamento V06",
+      "name": "eixo-14",
+      "pass": true
+    },
+    {
+      "group": "espelhamento V06",
+      "name": "eixo-15",
+      "pass": true
+    },
+    {
+      "group": "espelhamento V06",
+      "name": "eixo-16",
+      "pass": true
+    },
+    {
+      "group": "espelhamento V06",
+      "name": "eixo-17",
+      "pass": true
+    },
+    {
+      "group": "espelhamento V06",
+      "name": "eixo-18",
+      "pass": true
+    },
+    {
+      "group": "espelhamento V06",
+      "name": "eixo-19",
+      "pass": true
+    },
+    {
+      "group": "espelhamento V06",
+      "name": "eixo-20",
+      "pass": true
+    },
+    {
+      "group": "espelhamento V06",
+      "name": "eixo-21",
+      "pass": true
+    },
+    {
+      "group": "espelhamento V06",
+      "name": "eixo-22",
+      "pass": true
+    },
+    {
+      "group": "espelhamento V06",
+      "name": "eixo-23",
+      "pass": true
+    },
+    {
+      "group": "espelhamento V06",
+      "name": "eixo-24",
+      "pass": true
+    },
+    {
+      "group": "espelhamento V06",
+      "name": "eixo-25",
+      "pass": true
+    },
+    {
+      "group": "espelhamento V06",
+      "name": "eixo-26",
+      "pass": true
+    },
+    {
+      "group": "espelhamento V06",
+      "name": "eixo-27",
+      "pass": true
+    },
+    {
+      "group": "espelhamento V06",
+      "name": "eixo-28",
+      "pass": true
+    },
+    {
+      "group": "espelhamento V06",
+      "name": "eixo-29",
+      "pass": true
+    },
+    {
+      "group": "espelhamento V06",
+      "name": "eixo-30",
+      "pass": true
+    },
+    {
+      "group": "espelhamento V06",
+      "name": "eixo-31",
+      "pass": true
+    },
+    {
+      "group": "espelhamento V06",
+      "name": "eixo-32",
+      "pass": true
+    },
+    {
+      "group": "espelhamento V06",
+      "name": "eixo-33",
+      "pass": true
+    },
+    {
+      "group": "espelhamento V06",
+      "name": "eixo-34",
+      "pass": true
+    },
+    {
+      "group": "espelhamento V06",
+      "name": "eixo-35",
+      "pass": true
+    },
+    {
+      "group": "espelhamento V06",
+      "name": "eixo-36",
+      "pass": true
+    },
+    {
+      "group": "espelhamento V06",
+      "name": "eixo-37",
+      "pass": true
+    },
+    {
+      "group": "espelhamento V06",
+      "name": "eixo-38",
+      "pass": true
+    },
+    {
+      "group": "espelhamento V06",
+      "name": "eixo-39",
+      "pass": true
+    },
+    {
+      "group": "inválidos",
+      "name": "NaN",
+      "pass": true
+    },
+    {
+      "group": "inválidos",
+      "name": "zero",
+      "pass": true
+    },
+    {
+      "group": "inválidos",
+      "name": "excesso",
+      "pass": true
+    },
+    {
+      "group": "inválidos",
+      "name": "lados",
+      "pass": true
+    },
+    {
+      "group": "inválidos",
+      "name": "tipo",
+      "pass": true
+    },
+    {
+      "group": "inválidos",
+      "name": "eixo",
+      "pass": true
+    },
+    {
+      "group": "inválidos",
+      "name": "aberto",
+      "pass": true
+    },
+    {
+      "group": "inválidos",
+      "name": "índice inválido",
+      "pass": true
+    },
+    {
+      "group": "inválidos",
+      "name": "face repetida",
+      "pass": true
+    },
+    {
+      "group": "inválidos",
+      "name": "nó nulo",
+      "pass": true
+    },
+    {
+      "group": "auditoria",
+      "name": "duplicado e isolado",
+      "pass": true,
+      "detail": {
+        "nodes": 3,
+        "edges": 2,
+        "duplicates": 1,
+        "zero": 0,
+        "isolated": 1,
+        "endpoints": 0
+      }
+    },
+    {
+      "group": "estresse",
+      "name": "2.200 linhas e rejeição transacional",
+      "pass": true,
+      "detail": {
+        "nodes": 2200,
+        "edges": 2200
+      }
+    },
+    {
+      "group": "estresse",
+      "name": "malha grade 12×12",
+      "pass": true,
+      "detail": {
+        "nodes": 169,
+        "edges": 312,
+        "faces": 144,
+        "triangles": 288
+      }
+    }
+  ],
+  "scope": "JS puro; não inclui DOM, IndexedDB, renderização real, PDF/OBJ/STL, colisões globais ou programas auxiliares",
+  "sourceBlobBefore": "4efbb6cb79c5521eb1116fd1a8d440317cb2556b",
+  "sourceBlobAfter": "effa82228d3028623a298349d2ef00c19f241b69",
+  "auxiliaryExecution": {
+    "CIS": false,
+    "MRC": false,
+    "HIP": false,
+    "OTA": false,
+    "CROTA": false,
+    "VOTRA": false
+  },
+  "training": "Casos sintéticos de teste; nenhum treinamento neural executado."
+}
