@@ -1,0 +1,126 @@
+{
+  "modelos": 23,
+  "modulos": 2091,
+  "conexoes": 3924,
+  "pequenos": 13,
+  "medios": 3,
+  "grandes": 7,
+  "rows": [
+    {
+      "modelo": "tetra",
+      "modulos": 6,
+      "conexoes": 12
+    },
+    {
+      "modelo": "octa",
+      "modulos": 12,
+      "conexoes": 24
+    },
+    {
+      "modelo": "icosa",
+      "modulos": 30,
+      "conexoes": 60
+    },
+    {
+      "modelo": "bipir3",
+      "modulos": 9,
+      "conexoes": 18
+    },
+    {
+      "modelo": "bipir5",
+      "modulos": 15,
+      "conexoes": 30
+    },
+    {
+      "modelo": "kiscubo",
+      "modulos": 36,
+      "conexoes": 72
+    },
+    {
+      "modelo": "sonobe90",
+      "modulos": 90,
+      "conexoes": 180
+    },
+    {
+      "modelo": "geo120",
+      "modulos": 120,
+      "conexoes": 240
+    },
+    {
+      "modelo": "geo270",
+      "modulos": 270,
+      "conexoes": 540
+    },
+    {
+      "modelo": "bipir6",
+      "modulos": 18,
+      "conexoes": 36
+    },
+    {
+      "modelo": "geo480",
+      "modulos": 480,
+      "conexoes": 960
+    },
+    {
+      "modelo": "pc_cruz",
+      "modulos": 180,
+      "conexoes": 360
+    },
+    {
+      "modelo": "pc_L",
+      "modulos": 132,
+      "conexoes": 264
+    },
+    {
+      "modelo": "pc_zigue",
+      "modulos": 156,
+      "conexoes": 312
+    },
+    {
+      "modelo": "pc_quadro",
+      "modulos": 192,
+      "conexoes": 384
+    },
+    {
+      "modelo": "pc_escada",
+      "modulos": 216,
+      "conexoes": 432
+    },
+    {
+      "modelo": "tabua_tetra",
+      "modulos": 6,
+      "conexoes": null
+    },
+    {
+      "modelo": "tabua_octa",
+      "modulos": 12,
+      "conexoes": null
+    },
+    {
+      "modelo": "tabua_icosa",
+      "modulos": 30,
+      "conexoes": null
+    },
+    {
+      "modelo": "tabua_bipir5",
+      "modulos": 15,
+      "conexoes": null
+    },
+    {
+      "modelo": "tabua_cubocta",
+      "modulos": 24,
+      "conexoes": null
+    },
+    {
+      "modelo": "tabua_dodeca",
+      "modulos": 30,
+      "conexoes": null
+    },
+    {
+      "modelo": "tabua_cubo",
+      "modulos": 12,
+      "conexoes": null
+    }
+  ],
+  "escopo": "topologia e limites; sem validação física ou visual"
+}
