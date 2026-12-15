@@ -1,0 +1,32 @@
+{
+  "execution": "V8, candidato e função run",
+  "checked": 9600,
+  "failed": 0,
+  "groups": {
+    "moisture_exact": {
+      "passed": 1600,
+      "failed": 0
+    },
+    "anisotropy": {
+      "passed": 1600,
+      "failed": 0
+    },
+    "creep_exact": {
+      "passed": 1600,
+      "failed": 0
+    },
+    "time_partition": {
+      "passed": 1600,
+      "failed": 0
+    },
+    "recovery": {
+      "passed": 1600,
+      "failed": 0
+    },
+    "rollback": {
+      "passed": 1600,
+      "failed": 0
+    }
+  },
+  "scope": "1600 conjuntos hipotéticos; não calibração de papel real"
+}
