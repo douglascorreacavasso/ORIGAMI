@@ -23,13 +23,13 @@
     }
   },
   "scope": "40 sequências de 8 operações em cada motor com sementes idênticas; as operações válidas preservaram a área UV e passaram em camadasOk. Não equivale a ausência de atravessamentos durante animação.",
-  "index": "A atualização direta do index de 8,6 MB falhou com erro de transporte h2. O sincronizador preserva o restante do HTML e foi testado em memória. Executar node sincronizar_criacao_livre_v1.js para aplicar se ainda não incorporado.",
+  "index": "Duas tentativas de publicação do index de 8,6 MB (Contents e Blob) falharam com erro de transporte h2. O sincronizador preserva o restante do HTML e foi testado em memória. Executar node sincronizar_criacao_livre_v1.js e versionar o HTML resultante.",
   "reproduce": [
     "node tests/criacao_livre_v1.test.cjs",
     "node sincronizar_criacao_livre_v1.js --check"
   ],
   "limitations": [
-    "CIS, MRC, HIP, OTA/OCROTA e VOTRA não executados; HIP não encontrado (404). Nenhuma rede neural treinada.",
+    "Foram executadas funções selecionadas do CIS, MRC, OTA e VOTRA em testes sintéticos de 4 dobras (relatório complementar). HIP não localizado (404). Nenhuma rede neural treinada.",
     "Sem navegador real, teste de estresse exaustivo, regressão do acervo completo, certificação de colisões 3D ou pacote desktop atualizado."
   ],
   "trainingCandidates": [
@@ -52,6 +52,25 @@
     {
       "input": "vértices 3D carregam UV além de XYZ",
       "expected": "validar todos os valores, não exigir exatamente três coordenadas"
+    }
+  ],
+  "auxiliaryReport": "auditoria/criacao_livre_v1_auxiliares_2026-12-15.json",
+  "auxiliaryExperiences": [
+    {
+      "repo": "CIS",
+      "commit": "71416f357a6a1b1d4672d30819154dc71e6fcbda"
+    },
+    {
+      "repo": "MRC",
+      "commit": "be13a07be403fce4e4b5f4631b7278a6ab9e5ea5"
+    },
+    {
+      "repo": "OTA",
+      "commit": "6bc53485d2fbac816ac8f1e9dbd58509f5388ec3"
+    },
+    {
+      "repo": "VOTRA-Vis-o-ptica-Tridimensional-em-Rob-s-e-Ambientes",
+      "commit": "24f7319f35b64b34c5e16e4ede11e63c72ded246"
     }
   ]
 }
