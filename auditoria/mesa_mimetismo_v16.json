@@ -1,0 +1,5340 @@
+{
+  "version": "V16 candidate",
+  "base": "9dc6db8a8b3b1a197703e61120a9ca4207eb4ec1",
+  "unit": {
+    "fixtures": [
+      {
+        "name": "perfect mirror",
+        "pass": true
+      },
+      {
+        "name": "lateral abstention",
+        "pass": true
+      },
+      {
+        "name": "oblique abstention",
+        "pass": true
+      },
+      {
+        "name": "unknown abstention",
+        "pass": true
+      },
+      {
+        "name": "asymmetry preserved",
+        "pass": true
+      },
+      {
+        "name": "invalid edge",
+        "pass": true
+      },
+      {
+        "name": "invalid annotation",
+        "pass": true
+      },
+      {
+        "name": "user annotation not semantic verified",
+        "pass": true
+      },
+      {
+        "name": "no mutation",
+        "pass": true
+      }
+    ],
+    "stress": 500
+  },
+  "stats": {
+    "references": 45,
+    "front": 22,
+    "abstained": 23,
+    "regions": 94,
+    "eyesPairs": 14,
+    "earHypotheses": 44,
+    "muzzleHypotheses": 22,
+    "meanFrontCoverage": 0.8679912382365216,
+    "errors": 0
+  },
+  "records": [
+    {
+      "id": 1,
+      "name": "Gato geométrico branco",
+      "view": "O",
+      "result": {
+        "symmetry": {
+          "status": "abstain",
+          "reason": "vista não confirmada como frontal",
+          "pairs": [],
+          "unpaired": [],
+          "center": [],
+          "coverage": null
+        },
+        "regions": [],
+        "semanticVerified": false
+      }
+    },
+    {
+      "id": 3,
+      "name": "Gato siamês",
+      "view": "O",
+      "result": {
+        "symmetry": {
+          "status": "abstain",
+          "reason": "vista não confirmada como frontal",
+          "pairs": [],
+          "unpaired": [],
+          "center": [],
+          "coverage": null
+        },
+        "regions": [],
+        "semanticVerified": false
+      }
+    },
+    {
+      "id": 4,
+      "name": "Raposa laranja",
+      "view": "O",
+      "result": {
+        "symmetry": {
+          "status": "abstain",
+          "reason": "vista não confirmada como frontal",
+          "pairs": [],
+          "unpaired": [],
+          "center": [],
+          "coverage": null
+        },
+        "regions": [],
+        "semanticVerified": false
+      }
+    },
+    {
+      "id": 5,
+      "name": "Cachorro orelha caída",
+      "view": "O",
+      "result": {
+        "symmetry": {
+          "status": "abstain",
+          "reason": "vista não confirmada como frontal",
+          "pairs": [],
+          "unpaired": [],
+          "center": [],
+          "coverage": null
+        },
+        "regions": [],
+        "semanticVerified": false
+      }
+    },
+    {
+      "id": 6,
+      "name": "Lobo cinza",
+      "view": "F",
+      "result": {
+        "symmetry": {
+          "status": "review",
+          "pairs": [
+            {
+              "left": 0,
+              "right": 4,
+              "error": 0,
+              "degreeDifference": 1,
+              "depthDifferenceMM": 0
+            },
+            {
+              "left": 1,
+              "right": 3,
+              "error": 0.014397257436688462,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0.1999999999999993
+            },
+            {
+              "left": 16,
+              "right": 15,
+              "error": 0.02721484859689152,
+              "degreeDifference": 1,
+              "depthDifferenceMM": 3.4000000000000004
+            },
+            {
+              "left": 17,
+              "right": 76,
+              "error": 0.012326941674946575,
+              "degreeDifference": 2,
+              "depthDifferenceMM": 15.8
+            },
+            {
+              "left": 18,
+              "right": 13,
+              "error": 0.014397257436688666,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0.3999999999999986
+            },
+            {
+              "left": 19,
+              "right": 12,
+              "error": 0.008602041628859707,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0.6999999999999993
+            },
+            {
+              "left": 20,
+              "right": 11,
+              "error": 0.013334183998978899,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 1
+            },
+            {
+              "left": 21,
+              "right": 10,
+              "error": 2.220446049250313e-16,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0
+            },
+            {
+              "left": 22,
+              "right": 9,
+              "error": 0,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0
+            },
+            {
+              "left": 23,
+              "right": 8,
+              "error": 0.027214533831599292,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 3.099999999999998
+            },
+            {
+              "left": 24,
+              "right": 7,
+              "error": 2.220446049250313e-16,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0
+            },
+            {
+              "left": 25,
+              "right": 6,
+              "error": 0,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0
+            },
+            {
+              "left": 26,
+              "right": 5,
+              "error": 2.220446049250313e-16,
+              "degreeDifference": 1,
+              "depthDifferenceMM": 0
+            },
+            {
+              "left": 28,
+              "right": 34,
+              "error": 0.006666125333982809,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0.5
+            },
+            {
+              "left": 31,
+              "right": 33,
+              "error": 2.220446049250313e-16,
+              "degreeDifference": 1,
+              "depthDifferenceMM": 0
+            },
+            {
+              "left": 35,
+              "right": 39,
+              "error": 0.006666125333982809,
+              "degreeDifference": 1,
+              "depthDifferenceMM": 0.7000000000000028
+            },
+            {
+              "left": 36,
+              "right": 40,
+              "error": 0,
+              "degreeDifference": 1,
+              "depthDifferenceMM": 0
+            },
+            {
+              "left": 37,
+              "right": 41,
+              "error": 0.013332250667966061,
+              "degreeDifference": 1,
+              "depthDifferenceMM": 0.5999999999999943
+            },
+            {
+              "left": 42,
+              "right": 47,
+              "error": 0.006666125333982809,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0.8000000000000043
+            },
+            {
+              "left": 43,
+              "right": 46,
+              "error": 0.000001933331013170836,
+              "degreeDifference": 1,
+              "depthDifferenceMM": 0
+            },
+            {
+              "left": 44,
+              "right": 49,
+              "error": 0.006666125333982809,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 1.1000000000000085
+            },
+            {
+              "left": 45,
+              "right": 48,
+              "error": 0.006666125333983031,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 1.2000000000000028
+            },
+            {
+              "left": 51,
+              "right": 55,
+              "error": 0.006666125333983031,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0.7999999999999972
+            },
+            {
+              "left": 52,
+              "right": 56,
+              "error": 0.013334183998979343,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 2.700000000000003
+            },
+            {
+              "left": 53,
+              "right": 57,
+              "error": 0.013332250667966061,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 3.0999999999999943
+            },
+            {
+              "left": 58,
+              "right": 71,
+              "error": 0.01275247913685548,
+              "degreeDifference": 1,
+              "depthDifferenceMM": 3.5
+            },
+            {
+              "left": 60,
+              "right": 61,
+              "error": 0.006666125333983031,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 1.2000000000000028
+            },
+            {
+              "left": 64,
+              "right": 62,
+              "error": 0.014399047772107588,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 3
+            },
+            {
+              "left": 66,
+              "right": 70,
+              "error": 0.02666643466694496,
+              "degreeDifference": 1,
+              "depthDifferenceMM": 2.1999999999999957
+            },
+            {
+              "left": 75,
+              "right": 59,
+              "error": 0.01024048433288574,
+              "degreeDifference": 1,
+              "depthDifferenceMM": 3.3999999999999986
+            }
+          ],
+          "center": [
+            2,
+            30,
+            32,
+            38,
+            50,
+            54,
+            63,
+            65,
+            68,
+            69,
+            77
+          ],
+          "unpaired": [
+            27,
+            29,
+            67,
+            14,
+            72,
+            73,
+            74
+          ],
+          "coverage": 0.8955223880597015,
+          "meanError": 0.00894030021724176,
+          "axis": 0.5,
+          "tolerance": 0.055,
+          "normalization": {
+            "width": 325.86246,
+            "height": 399.72429000000005
+          },
+          "interpretation": "geometric symmetry only; unmatched may be intentional"
+        },
+        "regions": [
+          {
+            "label": "olho-esq",
+            "nodes": [
+              45,
+              42,
+              43,
+              44
+            ],
+            "face": 16,
+            "basis": "paired small panels in middle-upper band",
+            "status": "hypothesis"
+          },
+          {
+            "label": "olho-dir",
+            "nodes": [
+              46,
+              47,
+              48,
+              49
+            ],
+            "face": 18,
+            "basis": "paired small panels in middle-upper band",
+            "status": "hypothesis"
+          },
+          {
+            "label": "orelha-esq",
+            "nodes": [
+              0
+            ],
+            "basis": "upper lateral extremum; may be horn, wing or ornament",
+            "status": "hypothesis"
+          },
+          {
+            "label": "orelha-dir",
+            "nodes": [
+              4
+            ],
+            "basis": "upper lateral extremum; may be horn, wing or ornament",
+            "status": "hypothesis"
+          },
+          {
+            "label": "focinho",
+            "nodes": [
+              54
+            ],
+            "basis": "central lower protrusion in current estimated or edited depth",
+            "status": "hypothesis"
+          }
+        ],
+        "semanticVerified": false
+      }
+    },
+    {
+      "id": 7,
+      "name": "Tiranossauro",
+      "view": "L",
+      "result": {
+        "symmetry": {
+          "status": "abstain",
+          "reason": "vista não confirmada como frontal",
+          "pairs": [],
+          "unpaired": [],
+          "center": [],
+          "coverage": null
+        },
+        "regions": [],
+        "semanticVerified": false
+      }
+    },
+    {
+      "id": 8,
+      "name": "Tricerátopo",
+      "view": "O",
+      "result": {
+        "symmetry": {
+          "status": "abstain",
+          "reason": "vista não confirmada como frontal",
+          "pairs": [],
+          "unpaired": [],
+          "center": [],
+          "coverage": null
+        },
+        "regions": [],
+        "semanticVerified": false
+      }
+    },
+    {
+      "id": 9,
+      "name": "Abóbora",
+      "view": "F",
+      "result": {
+        "symmetry": {
+          "status": "review",
+          "pairs": [
+            {
+              "left": 0,
+              "right": 1,
+              "error": 0.02008849797981824,
+              "degreeDifference": 1,
+              "depthDifferenceMM": 8.4
+            },
+            {
+              "left": 9,
+              "right": 8,
+              "error": 0.017239839028353243,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0
+            },
+            {
+              "left": 10,
+              "right": 7,
+              "error": 0.02234634784748912,
+              "degreeDifference": 1,
+              "depthDifferenceMM": 2.6999999999999993
+            },
+            {
+              "left": 12,
+              "right": 5,
+              "error": 0.020616892338325088,
+              "degreeDifference": 1,
+              "depthDifferenceMM": 0
+            },
+            {
+              "left": 15,
+              "right": 2,
+              "error": 0.04310375275020961,
+              "degreeDifference": 1,
+              "depthDifferenceMM": 0.3999999999999986
+            },
+            {
+              "left": 16,
+              "right": 20,
+              "error": 0.01724191661801666,
+              "degreeDifference": 1,
+              "depthDifferenceMM": 1.5
+            },
+            {
+              "left": 17,
+              "right": 21,
+              "error": 0.013439818521055356,
+              "degreeDifference": 4,
+              "depthDifferenceMM": 1.8999999999999986
+            },
+            {
+              "left": 25,
+              "right": 26,
+              "error": 0.03210707861879629,
+              "degreeDifference": 3,
+              "depthDifferenceMM": 0.7999999999999972
+            },
+            {
+              "left": 29,
+              "right": 49,
+              "error": 0.030438779721188466,
+              "degreeDifference": 2,
+              "depthDifferenceMM": 4.900000000000006
+            },
+            {
+              "left": 38,
+              "right": 51,
+              "error": 0.019127860431762077,
+              "degreeDifference": 3,
+              "depthDifferenceMM": 3.5
+            },
+            {
+              "left": 39,
+              "right": 40,
+              "error": 0.020086714817163422,
+              "degreeDifference": 1,
+              "depthDifferenceMM": 4.5
+            },
+            {
+              "left": 43,
+              "right": 50,
+              "error": 0.025008622247616834,
+              "degreeDifference": 3,
+              "depthDifferenceMM": 3.3999999999999986
+            }
+          ],
+          "center": [
+            18,
+            19,
+            23,
+            44,
+            45
+          ],
+          "unpaired": [
+            11,
+            13,
+            14,
+            22,
+            24,
+            30,
+            31,
+            32,
+            42,
+            46,
+            47,
+            3,
+            4,
+            6,
+            27,
+            28,
+            33,
+            34,
+            35,
+            36,
+            37,
+            41,
+            48,
+            52
+          ],
+          "coverage": 0.5,
+          "meanError": 0.023403843409982864,
+          "axis": 0.5,
+          "tolerance": 0.055,
+          "normalization": {
+            "width": 252.06493331249993,
+            "height": 210.72429
+          },
+          "interpretation": "geometric symmetry only; unmatched may be intentional"
+        },
+        "regions": [
+          {
+            "label": "orelha-esq",
+            "nodes": [
+              14
+            ],
+            "basis": "upper lateral extremum; may be horn, wing or ornament",
+            "status": "hypothesis"
+          },
+          {
+            "label": "orelha-dir",
+            "nodes": [
+              3
+            ],
+            "basis": "upper lateral extremum; may be horn, wing or ornament",
+            "status": "hypothesis"
+          },
+          {
+            "label": "focinho",
+            "nodes": [
+              24
+            ],
+            "basis": "central lower protrusion in current estimated or edited depth",
+            "status": "hypothesis"
+          }
+        ],
+        "semanticVerified": false
+      }
+    },
+    {
+      "id": 10,
+      "name": "Diabo vermelho com chifres",
+      "view": "F",
+      "result": {
+        "symmetry": {
+          "status": "review",
+          "pairs": [
+            {
+              "left": 0,
+              "right": 9,
+              "error": 0.036458479899765237,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 2.5
+            },
+            {
+              "left": 2,
+              "right": 7,
+              "error": 0.028596032431556864,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 1.9000000000000004
+            },
+            {
+              "left": 3,
+              "right": 6,
+              "error": 0.01822659688188887,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0.5
+            },
+            {
+              "left": 18,
+              "right": 16,
+              "error": 0.025549422236316937,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 2.3
+            },
+            {
+              "left": 19,
+              "right": 15,
+              "error": 0.028592997384969968,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0.1999999999999993
+            },
+            {
+              "left": 20,
+              "right": 14,
+              "error": 0.01709261889359026,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0.8000000000000007
+            },
+            {
+              "left": 21,
+              "right": 13,
+              "error": 0.032780360974101794,
+              "degreeDifference": 1,
+              "depthDifferenceMM": 0.1999999999999993
+            },
+            {
+              "left": 22,
+              "right": 12,
+              "error": 0.031906306095437785,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 2.1999999999999993
+            },
+            {
+              "left": 23,
+              "right": 11,
+              "error": 0.006328602788402998,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0
+            },
+            {
+              "left": 24,
+              "right": 10,
+              "error": 0.021268814580390382,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 1.4000000000000004
+            },
+            {
+              "left": 25,
+              "right": 26,
+              "error": 0.018229558619399875,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0.6999999999999993
+            },
+            {
+              "left": 30,
+              "right": 32,
+              "error": 0.010637491515047599,
+              "degreeDifference": 1,
+              "depthDifferenceMM": 0.4000000000000057
+            },
+            {
+              "left": 36,
+              "right": 38,
+              "error": 0.008546309446795464,
+              "degreeDifference": 1,
+              "depthDifferenceMM": 0.6999999999999957
+            },
+            {
+              "left": 39,
+              "right": 40,
+              "error": 0.03477097425077688,
+              "degreeDifference": 1,
+              "depthDifferenceMM": 1.0999999999999943
+            },
+            {
+              "left": 41,
+              "right": 43,
+              "error": 0.015272336369197316,
+              "degreeDifference": 1,
+              "depthDifferenceMM": 1.4000000000000021
+            }
+          ],
+          "center": [
+            17,
+            27,
+            37,
+            42,
+            44
+          ],
+          "unpaired": [
+            1,
+            4,
+            28,
+            29,
+            31,
+            5,
+            8,
+            33,
+            34,
+            35
+          ],
+          "coverage": 0.75,
+          "meanError": 0.022283793491175884,
+          "axis": 0.5,
+          "tolerance": 0.055,
+          "normalization": {
+            "width": 254.17286999999988,
+            "height": 343.2416400000001
+          },
+          "interpretation": "geometric symmetry only; unmatched may be intentional"
+        },
+        "regions": [
+          {
+            "label": "olho-esq",
+            "nodes": [
+              31,
+              28,
+              29,
+              30
+            ],
+            "face": 11,
+            "basis": "paired small panels in middle-upper band",
+            "status": "hypothesis"
+          },
+          {
+            "label": "olho-dir",
+            "nodes": [
+              35,
+              32,
+              33,
+              34
+            ],
+            "face": 12,
+            "basis": "paired small panels in middle-upper band",
+            "status": "hypothesis"
+          },
+          {
+            "label": "orelha-esq",
+            "nodes": [
+              0
+            ],
+            "basis": "upper lateral extremum; may be horn, wing or ornament",
+            "status": "hypothesis"
+          },
+          {
+            "label": "orelha-dir",
+            "nodes": [
+              9
+            ],
+            "basis": "upper lateral extremum; may be horn, wing or ornament",
+            "status": "hypothesis"
+          },
+          {
+            "label": "focinho",
+            "nodes": [
+              27
+            ],
+            "basis": "central lower protrusion in current estimated or edited depth",
+            "status": "hypothesis"
+          }
+        ],
+        "semanticVerified": false
+      }
+    },
+    {
+      "id": 11,
+      "name": "Caveira com chifres",
+      "view": "F",
+      "result": {
+        "symmetry": {
+          "status": "review",
+          "pairs": [
+            {
+              "left": 0,
+              "right": 22,
+              "error": 0,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0
+            },
+            {
+              "left": 1,
+              "right": 21,
+              "error": 0.012604028317635074,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0.3999999999999986
+            },
+            {
+              "left": 2,
+              "right": 20,
+              "error": 0.012605246804518022,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0.6999999999999993
+            },
+            {
+              "left": 3,
+              "right": 19,
+              "error": 0.02197730990673269,
+              "degreeDifference": 1,
+              "depthDifferenceMM": 0.8999999999999986
+            },
+            {
+              "left": 4,
+              "right": 18,
+              "error": 0.0036627081420874054,
+              "degreeDifference": 1,
+              "depthDifferenceMM": 0.1999999999999993
+            },
+            {
+              "left": 5,
+              "right": 17,
+              "error": 0.004200124285661966,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0
+            },
+            {
+              "left": 6,
+              "right": 16,
+              "error": 0.0000012184868831699447,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0
+            },
+            {
+              "left": 7,
+              "right": 15,
+              "error": 0.005573751926827967,
+              "degreeDifference": 1,
+              "depthDifferenceMM": 0.10000000000000142
+            },
+            {
+              "left": 8,
+              "right": 14,
+              "error": 0.04150057120557092,
+              "degreeDifference": 1,
+              "depthDifferenceMM": 0.3999999999999986
+            },
+            {
+              "left": 9,
+              "right": 13,
+              "error": 0.034020809237624725,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 1
+            },
+            {
+              "left": 10,
+              "right": 12,
+              "error": 0.0036627081420874054,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0.09999999999999787
+            },
+            {
+              "left": 29,
+              "right": 28,
+              "error": 0.02223411350757284,
+              "degreeDifference": 1,
+              "depthDifferenceMM": 5.9
+            },
+            {
+              "left": 30,
+              "right": 27,
+              "error": 0.01833520367990781,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0.3000000000000007
+            },
+            {
+              "left": 31,
+              "right": 26,
+              "error": 0.00840390403197322,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0.09999999999999787
+            },
+            {
+              "left": 32,
+              "right": 25,
+              "error": 0.00916781408668651,
+              "degreeDifference": 1,
+              "depthDifferenceMM": 0.09999999999999787
+            },
+            {
+              "left": 33,
+              "right": 24,
+              "error": 0.005574670446640798,
+              "degreeDifference": 1,
+              "depthDifferenceMM": 0.09999999999999787
+            },
+            {
+              "left": 34,
+              "right": 23,
+              "error": 0.014651894078582655,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0
+            },
+            {
+              "left": 35,
+              "right": 36,
+              "error": 0,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0
+            },
+            {
+              "left": 38,
+              "right": 40,
+              "error": 0.00840268554509005,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 1.2999999999999972
+            },
+            {
+              "left": 41,
+              "right": 49,
+              "error": 0.015242687418711395,
+              "degreeDifference": 3,
+              "depthDifferenceMM": 0.7999999999999972
+            },
+            {
+              "left": 42,
+              "right": 48,
+              "error": 0.013127771958436374,
+              "degreeDifference": 1,
+              "depthDifferenceMM": 1.7999999999999972
+            },
+            {
+              "left": 43,
+              "right": 47,
+              "error": 0.0000012184868833919893,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0
+            },
+            {
+              "left": 44,
+              "right": 52,
+              "error": 0.009166272624085915,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 1.1000000000000014
+            },
+            {
+              "left": 45,
+              "right": 51,
+              "error": 0.009166697143414835,
+              "degreeDifference": 1,
+              "depthDifferenceMM": 0.10000000000000142
+            },
+            {
+              "left": 46,
+              "right": 50,
+              "error": 0.010989186156061648,
+              "degreeDifference": 3,
+              "depthDifferenceMM": 0.5
+            },
+            {
+              "left": 54,
+              "right": 55,
+              "error": 0.004201342772544692,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0.09999999999999432
+            },
+            {
+              "left": 56,
+              "right": 58,
+              "error": 0.01680658957706349,
+              "degreeDifference": 1,
+              "depthDifferenceMM": 0.5
+            },
+            {
+              "left": 59,
+              "right": 60,
+              "error": 2.220446049250313e-16,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0
+            }
+          ],
+          "center": [
+            11,
+            37,
+            39,
+            53,
+            57,
+            61,
+            62,
+            63
+          ],
+          "unpaired": [],
+          "coverage": 1,
+          "meanError": 0.010902875998903046,
+          "axis": 0.5,
+          "tolerance": 0.055,
+          "normalization": {
+            "width": 517.0346999999999,
+            "height": 593.0694
+          },
+          "interpretation": "geometric symmetry only; unmatched may be intentional"
+        },
+        "regions": [
+          {
+            "label": "olho-esq",
+            "nodes": [
+              46,
+              41,
+              42,
+              43,
+              44,
+              45
+            ],
+            "face": 15,
+            "basis": "paired small panels in middle-upper band",
+            "status": "hypothesis"
+          },
+          {
+            "label": "olho-dir",
+            "nodes": [
+              51,
+              52,
+              47,
+              48,
+              49,
+              50
+            ],
+            "face": 16,
+            "basis": "paired small panels in middle-upper band",
+            "status": "hypothesis"
+          },
+          {
+            "label": "orelha-esq",
+            "nodes": [
+              5
+            ],
+            "basis": "upper lateral extremum; may be horn, wing or ornament",
+            "status": "hypothesis"
+          },
+          {
+            "label": "orelha-dir",
+            "nodes": [
+              17
+            ],
+            "basis": "upper lateral extremum; may be horn, wing or ornament",
+            "status": "hypothesis"
+          },
+          {
+            "label": "focinho",
+            "nodes": [
+              39
+            ],
+            "basis": "central lower protrusion in current estimated or edited depth",
+            "status": "hypothesis"
+          }
+        ],
+        "semanticVerified": false
+      }
+    },
+    {
+      "id": 12,
+      "name": "Caveira com mandíbula",
+      "view": "O",
+      "result": {
+        "symmetry": {
+          "status": "abstain",
+          "reason": "vista não confirmada como frontal",
+          "pairs": [],
+          "unpaired": [],
+          "center": [],
+          "coverage": null
+        },
+        "regions": [],
+        "semanticVerified": false
+      }
+    },
+    {
+      "id": 13,
+      "name": "Seraphim — máscara alada",
+      "view": "F",
+      "result": {
+        "symmetry": {
+          "status": "review",
+          "pairs": [
+            {
+              "left": 0,
+              "right": 7,
+              "error": 0.012231743794227012,
+              "degreeDifference": 1,
+              "depthDifferenceMM": 0.3
+            },
+            {
+              "left": 3,
+              "right": 5,
+              "error": 0.01727315656683771,
+              "degreeDifference": 1,
+              "depthDifferenceMM": 0.3000000000000007
+            },
+            {
+              "left": 19,
+              "right": 17,
+              "error": 0.020247767393264515,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0.39999999999999947
+            },
+            {
+              "left": 20,
+              "right": 16,
+              "error": 0.03905377828786993,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 1.2
+            },
+            {
+              "left": 24,
+              "right": 14,
+              "error": 0.046223212060629036,
+              "degreeDifference": 1,
+              "depthDifferenceMM": 0.10000000000000053
+            },
+            {
+              "left": 25,
+              "right": 11,
+              "error": 0.054905428728283405,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 2.8
+            },
+            {
+              "left": 26,
+              "right": 10,
+              "error": 0.029092432915229484,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 3.5
+            },
+            {
+              "left": 28,
+              "right": 8,
+              "error": 0.014545803978157546,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0.7000000000000002
+            },
+            {
+              "left": 32,
+              "right": 42,
+              "error": 0.0462584870609884,
+              "degreeDifference": 1,
+              "depthDifferenceMM": 0.1999999999999993
+            },
+            {
+              "left": 33,
+              "right": 41,
+              "error": 0.028853433906420117,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0.40000000000000213
+            },
+            {
+              "left": 34,
+              "right": 40,
+              "error": 0.0252462934629317,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 1.1999999999999993
+            },
+            {
+              "left": 36,
+              "right": 45,
+              "error": 0.02514904833342446,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0.09999999999999787
+            },
+            {
+              "left": 37,
+              "right": 44,
+              "error": 0.042548902827460884,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0.7000000000000011
+            },
+            {
+              "left": 38,
+              "right": 43,
+              "error": 0.040495239538803664,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 1.1999999999999993
+            }
+          ],
+          "center": [
+            4,
+            18,
+            30,
+            39
+          ],
+          "unpaired": [
+            1,
+            2,
+            21,
+            22,
+            23,
+            27,
+            29,
+            35,
+            6,
+            9,
+            12,
+            13,
+            15,
+            31
+          ],
+          "coverage": 0.6666666666666666,
+          "meanError": 0.031580337775323424,
+          "axis": 0.5,
+          "tolerance": 0.055,
+          "normalization": {
+            "width": 744.2151530625,
+            "height": 525.0004200000001
+          },
+          "interpretation": "geometric symmetry only; unmatched may be intentional"
+        },
+        "regions": [
+          {
+            "label": "orelha-esq",
+            "nodes": [
+              0
+            ],
+            "basis": "upper lateral extremum; may be horn, wing or ornament",
+            "status": "hypothesis"
+          },
+          {
+            "label": "orelha-dir",
+            "nodes": [
+              7
+            ],
+            "basis": "upper lateral extremum; may be horn, wing or ornament",
+            "status": "hypothesis"
+          },
+          {
+            "label": "focinho",
+            "nodes": [
+              30
+            ],
+            "basis": "central lower protrusion in current estimated or edited depth",
+            "status": "hypothesis"
+          }
+        ],
+        "semanticVerified": false
+      }
+    },
+    {
+      "id": 14,
+      "name": "Médico da peste com cartola",
+      "view": "O",
+      "result": {
+        "symmetry": {
+          "status": "abstain",
+          "reason": "vista não confirmada como frontal",
+          "pairs": [],
+          "unpaired": [],
+          "center": [],
+          "coverage": null
+        },
+        "regions": [],
+        "semanticVerified": false
+      }
+    },
+    {
+      "id": 15,
+      "name": "Zorro — máscara de olhos",
+      "view": "F",
+      "result": {
+        "symmetry": {
+          "status": "review",
+          "pairs": [
+            {
+              "left": 0,
+              "right": 5,
+              "error": 0.003922393695056314,
+              "degreeDifference": 1,
+              "depthDifferenceMM": 0
+            },
+            {
+              "left": 2,
+              "right": 4,
+              "error": 0.007843650134764846,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0.10000000000000053
+            },
+            {
+              "left": 14,
+              "right": 11,
+              "error": 0.05098088273760104,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0
+            },
+            {
+              "left": 16,
+              "right": 9,
+              "error": 0.01226954222675401,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0.9
+            },
+            {
+              "left": 17,
+              "right": 8,
+              "error": 0.038541821981315776,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0.10000000000000009
+            },
+            {
+              "left": 18,
+              "right": 7,
+              "error": 0.00392125643970842,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0.2999999999999998
+            },
+            {
+              "left": 19,
+              "right": 6,
+              "error": 0.018869111781088903,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0
+            },
+            {
+              "left": 20,
+              "right": 32,
+              "error": 0.010218263563650723,
+              "degreeDifference": 1,
+              "depthDifferenceMM": 0
+            },
+            {
+              "left": 21,
+              "right": 31,
+              "error": 0.009433187968855339,
+              "degreeDifference": 1,
+              "depthDifferenceMM": 0.1999999999999993
+            },
+            {
+              "left": 22,
+              "right": 30,
+              "error": 0.029026647357504685,
+              "degreeDifference": 1,
+              "depthDifferenceMM": 0.6999999999999993
+            },
+            {
+              "left": 23,
+              "right": 29,
+              "error": 0.010218263563650638,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0.29999999999999716
+            },
+            {
+              "left": 24,
+              "right": 38,
+              "error": 0.018869111781088632,
+              "degreeDifference": 1,
+              "depthDifferenceMM": 0.3000000000000007
+            },
+            {
+              "left": 25,
+              "right": 37,
+              "error": 0.02721012750179233,
+              "degreeDifference": 1,
+              "depthDifferenceMM": 0.9000000000000021
+            },
+            {
+              "left": 26,
+              "right": 36,
+              "error": 0.02352981314894642,
+              "degreeDifference": 1,
+              "depthDifferenceMM": 0.6000000000000014
+            },
+            {
+              "left": 27,
+              "right": 35,
+              "error": 0.02453843452939918,
+              "degreeDifference": 1,
+              "depthDifferenceMM": 0.29999999999999716
+            },
+            {
+              "left": 28,
+              "right": 34,
+              "error": 0.037941516705686726,
+              "degreeDifference": 1,
+              "depthDifferenceMM": 0.09999999999999787
+            },
+            {
+              "left": 39,
+              "right": 40,
+              "error": 0.02043147447657229,
+              "degreeDifference": 1,
+              "depthDifferenceMM": 1.1000000000000014
+            }
+          ],
+          "center": [
+            3,
+            12,
+            41
+          ],
+          "unpaired": [
+            1,
+            13,
+            15,
+            10,
+            33,
+            42
+          ],
+          "coverage": 0.85,
+          "meanError": 0.020456794093731547,
+          "axis": 0.5,
+          "tolerance": 0.055,
+          "normalization": {
+            "width": 553.9653,
+            "height": 230.27634
+          },
+          "interpretation": "geometric symmetry only; unmatched may be intentional"
+        },
+        "regions": [
+          {
+            "label": "orelha-esq",
+            "nodes": [
+              0
+            ],
+            "basis": "upper lateral extremum; may be horn, wing or ornament",
+            "status": "hypothesis"
+          },
+          {
+            "label": "orelha-dir",
+            "nodes": [
+              5
+            ],
+            "basis": "upper lateral extremum; may be horn, wing or ornament",
+            "status": "hypothesis"
+          },
+          {
+            "label": "focinho",
+            "nodes": [
+              24
+            ],
+            "basis": "central lower protrusion in current estimated or edited depth",
+            "status": "hypothesis"
+          }
+        ],
+        "semanticVerified": false
+      }
+    },
+    {
+      "id": 16,
+      "name": "Máscara geométrica escura",
+      "view": "O",
+      "result": {
+        "symmetry": {
+          "status": "abstain",
+          "reason": "vista não confirmada como frontal",
+          "pairs": [],
+          "unpaired": [],
+          "center": [],
+          "coverage": null
+        },
+        "regions": [],
+        "semanticVerified": false
+      }
+    },
+    {
+      "id": 17,
+      "name": "Arlequim veneziano",
+      "view": "F",
+      "result": {
+        "symmetry": {
+          "status": "review",
+          "pairs": [
+            {
+              "left": 0,
+              "right": 13,
+              "error": 0.006666125333982864,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0
+            },
+            {
+              "left": 1,
+              "right": 12,
+              "error": 0.020000309387691113,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0.10000000000000053
+            },
+            {
+              "left": 2,
+              "right": 11,
+              "error": 0.026666434707992757,
+              "degreeDifference": 1,
+              "depthDifferenceMM": 0.5999999999999996
+            },
+            {
+              "left": 3,
+              "right": 10,
+              "error": 0.00839427709851861,
+              "degreeDifference": 1,
+              "depthDifferenceMM": 0.5000000000000009
+            },
+            {
+              "left": 4,
+              "right": 9,
+              "error": 0,
+              "degreeDifference": 2,
+              "depthDifferenceMM": 0
+            },
+            {
+              "left": 6,
+              "right": 7,
+              "error": 0.008395812491842432,
+              "degreeDifference": 1,
+              "depthDifferenceMM": 2.5
+            },
+            {
+              "left": 20,
+              "right": 18,
+              "error": 0.008394913514517694,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 2.4
+            },
+            {
+              "left": 21,
+              "right": 17,
+              "error": 0.036680081720769565,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 1.5999999999999996
+            },
+            {
+              "left": 22,
+              "right": 16,
+              "error": 0.020000309387691,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0.10000000000000142
+            },
+            {
+              "left": 23,
+              "right": 15,
+              "error": 0.019998376056683122,
+              "degreeDifference": 2,
+              "depthDifferenceMM": 0.20000000000000107
+            },
+            {
+              "left": 24,
+              "right": 14,
+              "error": 0.0166936268172459,
+              "degreeDifference": 1,
+              "depthDifferenceMM": 1.1000000000000014
+            },
+            {
+              "left": 27,
+              "right": 8,
+              "error": 0.04911237058927189,
+              "degreeDifference": 2,
+              "depthDifferenceMM": 16.2
+            },
+            {
+              "left": 30,
+              "right": 35,
+              "error": 0.000001479591987596507,
+              "degreeDifference": 1,
+              "depthDifferenceMM": 0
+            },
+            {
+              "left": 31,
+              "right": 34,
+              "error": 0.005100153581648392,
+              "degreeDifference": 2,
+              "depthDifferenceMM": 0.3999999999999986
+            },
+            {
+              "left": 32,
+              "right": 37,
+              "error": 0.008393377956744729,
+              "degreeDifference": 1,
+              "depthDifferenceMM": 0.3999999999999986
+            },
+            {
+              "left": 33,
+              "right": 36,
+              "error": 0.010201786755284381,
+              "degreeDifference": 1,
+              "depthDifferenceMM": 0.20000000000000284
+            }
+          ],
+          "center": [
+            19,
+            26,
+            28,
+            38,
+            39
+          ],
+          "unpaired": [
+            5,
+            25,
+            29
+          ],
+          "coverage": 0.9142857142857143,
+          "meanError": 0.015293714686992003,
+          "axis": 0.5,
+          "tolerance": 0.055,
+          "normalization": {
+            "width": 425.79305999999997,
+            "height": 325.86246
+          },
+          "interpretation": "geometric symmetry only; unmatched may be intentional"
+        },
+        "regions": [
+          {
+            "label": "orelha-esq",
+            "nodes": [
+              3
+            ],
+            "basis": "upper lateral extremum; may be horn, wing or ornament",
+            "status": "hypothesis"
+          },
+          {
+            "label": "orelha-dir",
+            "nodes": [
+              10
+            ],
+            "basis": "upper lateral extremum; may be horn, wing or ornament",
+            "status": "hypothesis"
+          },
+          {
+            "label": "focinho",
+            "nodes": [
+              28
+            ],
+            "basis": "central lower protrusion in current estimated or edited depth",
+            "status": "hypothesis"
+          }
+        ],
+        "semanticVerified": false
+      }
+    },
+    {
+      "id": 18,
+      "name": "Borboleta — máscara de olhos",
+      "view": "F",
+      "result": {
+        "symmetry": {
+          "status": "review",
+          "pairs": [
+            {
+              "left": 0,
+              "right": 10,
+              "error": 0.028168812735497484,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0
+            },
+            {
+              "left": 2,
+              "right": 9,
+              "error": 0.052326321371913335,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 1.5
+            },
+            {
+              "left": 25,
+              "right": 23,
+              "error": 0.02241142517626941,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0.40000000000000036
+            },
+            {
+              "left": 26,
+              "right": 22,
+              "error": 0.010638987098087638,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0.09999999999999964
+            },
+            {
+              "left": 27,
+              "right": 21,
+              "error": 0.01595770937070007,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0
+            },
+            {
+              "left": 28,
+              "right": 20,
+              "error": 0.0127581122206909,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0.3999999999999999
+            },
+            {
+              "left": 29,
+              "right": 19,
+              "error": 0.021784345784165413,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0.5
+            },
+            {
+              "left": 31,
+              "right": 16,
+              "error": 0.035610179797704415,
+              "degreeDifference": 1,
+              "depthDifferenceMM": 0.20000000000000107
+            },
+            {
+              "left": 33,
+              "right": 15,
+              "error": 0.047521312911039254,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0.5999999999999996
+            },
+            {
+              "left": 34,
+              "right": 14,
+              "error": 0.028666545266925823,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0.20000000000000018
+            },
+            {
+              "left": 35,
+              "right": 13,
+              "error": 0.01764927665057927,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0.39999999999999947
+            },
+            {
+              "left": 36,
+              "right": 12,
+              "error": 0.05295294865146241,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 1.1000000000000005
+            },
+            {
+              "left": 37,
+              "right": 11,
+              "error": 0.015054253433801915,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0
+            },
+            {
+              "left": 38,
+              "right": 40,
+              "error": 0.01744312728104519,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0.40000000000000036
+            },
+            {
+              "left": 39,
+              "right": 52,
+              "error": 0.014085427494868907,
+              "degreeDifference": 2,
+              "depthDifferenceMM": 0.1999999999999993
+            },
+            {
+              "left": 42,
+              "right": 44,
+              "error": 0.0053187222726123196,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 3
+            },
+            {
+              "left": 46,
+              "right": 53,
+              "error": 0.01765020640981943,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0.29999999999999716
+            },
+            {
+              "left": 47,
+              "right": 45,
+              "error": 0.015054253433801798,
+              "degreeDifference": 1,
+              "depthDifferenceMM": 0.3000000000000007
+            },
+            {
+              "left": 48,
+              "right": 51,
+              "error": 0.01744089144733192,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0
+            },
+            {
+              "left": 49,
+              "right": 55,
+              "error": 0.021276431643312166,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0.6999999999999993
+            },
+            {
+              "left": 50,
+              "right": 54,
+              "error": 0.02751159113484173,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0.6000000000000014
+            }
+          ],
+          "center": [
+            6,
+            24
+          ],
+          "unpaired": [
+            1,
+            3,
+            4,
+            5,
+            30,
+            32,
+            43,
+            7,
+            8,
+            17,
+            18,
+            41,
+            56,
+            57
+          ],
+          "coverage": 0.75,
+          "meanError": 0.023680041980308136,
+          "axis": 0.5,
+          "tolerance": 0.055,
+          "normalization": {
+            "width": 408.41388,
+            "height": 308.48265
+          },
+          "interpretation": "geometric symmetry only; unmatched may be intentional"
+        },
+        "regions": [
+          {
+            "label": "olho-esq",
+            "nodes": [
+              39,
+              48,
+              49,
+              50,
+              46,
+              47
+            ],
+            "face": 10,
+            "basis": "paired small panels in middle-upper band",
+            "status": "hypothesis"
+          },
+          {
+            "label": "olho-dir",
+            "nodes": [
+              41,
+              56,
+              45,
+              53,
+              54,
+              55,
+              51,
+              57
+            ],
+            "face": 12,
+            "basis": "paired small panels in middle-upper band",
+            "status": "hypothesis"
+          },
+          {
+            "label": "orelha-esq",
+            "nodes": [
+              2
+            ],
+            "basis": "upper lateral extremum; may be horn, wing or ornament",
+            "status": "hypothesis"
+          },
+          {
+            "label": "orelha-dir",
+            "nodes": [
+              9
+            ],
+            "basis": "upper lateral extremum; may be horn, wing or ornament",
+            "status": "hypothesis"
+          },
+          {
+            "label": "focinho",
+            "nodes": [
+              24
+            ],
+            "basis": "central lower protrusion in current estimated or edited depth",
+            "status": "hypothesis"
+          }
+        ],
+        "semanticVerified": false
+      }
+    },
+    {
+      "id": 19,
+      "name": "Kitsune branca e vermelha",
+      "view": "F",
+      "result": {
+        "symmetry": {
+          "status": "review",
+          "pairs": [
+            {
+              "left": 0,
+              "right": 7,
+              "error": 0.047008478157683165,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0
+            },
+            {
+              "left": 1,
+              "right": 6,
+              "error": 0.04595982945969564,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 5
+            },
+            {
+              "left": 2,
+              "right": 5,
+              "error": 0.004273160408429009,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0.1999999999999993
+            },
+            {
+              "left": 3,
+              "right": 4,
+              "error": 0.01887005814589715,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0.3000000000000007
+            },
+            {
+              "left": 14,
+              "right": 13,
+              "error": 0.0379776375113823,
+              "degreeDifference": 1,
+              "depthDifferenceMM": 2.1
+            },
+            {
+              "left": 16,
+              "right": 10,
+              "error": 0.039047974212939596,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0.09999999999999964
+            },
+            {
+              "left": 17,
+              "right": 9,
+              "error": 0.02122255658436909,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0.5
+            },
+            {
+              "left": 18,
+              "right": 8,
+              "error": 0.05049520847734377,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 2.900000000000002
+            },
+            {
+              "left": 19,
+              "right": 20,
+              "error": 0.03041357417129026,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 2.1000000000000014
+            },
+            {
+              "left": 21,
+              "right": 25,
+              "error": 0.05031407539268562,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 2.799999999999997
+            },
+            {
+              "left": 22,
+              "right": 24,
+              "error": 0.018866410348073126,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 2.5999999999999943
+            },
+            {
+              "left": 27,
+              "right": 31,
+              "error": 0.05049520847734377,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 2.6000000000000014
+            },
+            {
+              "left": 28,
+              "right": 30,
+              "error": 0.018866410348073126,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 1.8000000000000043
+            },
+            {
+              "left": 32,
+              "right": 39,
+              "error": 0.019346063169251367,
+              "degreeDifference": 1,
+              "depthDifferenceMM": 1.2999999999999972
+            },
+            {
+              "left": 33,
+              "right": 38,
+              "error": 0.03773464459505815,
+              "degreeDifference": 1,
+              "depthDifferenceMM": 6.700000000000003
+            },
+            {
+              "left": 34,
+              "right": 37,
+              "error": 0.03144584114570059,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 8.600000000000009
+            },
+            {
+              "left": 35,
+              "right": 41,
+              "error": 0.02071236853502435,
+              "degreeDifference": 1,
+              "depthDifferenceMM": 2.6999999999999957
+            },
+            {
+              "left": 36,
+              "right": 40,
+              "error": 0.01520713537150886,
+              "degreeDifference": 1,
+              "depthDifferenceMM": 1
+            },
+            {
+              "left": 42,
+              "right": 43,
+              "error": 0.03144584114570037,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 2.3000000000000043
+            },
+            {
+              "left": 44,
+              "right": 45,
+              "error": 0.03144584114570037,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 8
+            },
+            {
+              "left": 47,
+              "right": 49,
+              "error": 0.03797596466698537,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 1.8000000000000007
+            },
+            {
+              "left": 52,
+              "right": 50,
+              "error": 0.020711857126296522,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 3.299999999999997
+            }
+          ],
+          "center": [
+            23,
+            26,
+            29,
+            46,
+            48,
+            51
+          ],
+          "unpaired": [
+            15,
+            11,
+            12
+          ],
+          "coverage": 0.9361702127659575,
+          "meanError": 0.030901642663474168,
+          "axis": 0.5,
+          "tolerance": 0.055,
+          "normalization": {
+            "width": 345.41387999999995,
+            "height": 508.34511000000003
+          },
+          "interpretation": "geometric symmetry only; unmatched may be intentional"
+        },
+        "regions": [
+          {
+            "label": "olho-esq",
+            "nodes": [
+              35,
+              36,
+              32,
+              33,
+              34
+            ],
+            "face": 12,
+            "basis": "paired small panels in middle-upper band",
+            "status": "hypothesis"
+          },
+          {
+            "label": "olho-dir",
+            "nodes": [
+              41,
+              37,
+              38,
+              39,
+              40
+            ],
+            "face": 13,
+            "basis": "paired small panels in middle-upper band",
+            "status": "hypothesis"
+          },
+          {
+            "label": "orelha-esq",
+            "nodes": [
+              1
+            ],
+            "basis": "upper lateral extremum; may be horn, wing or ornament",
+            "status": "hypothesis"
+          },
+          {
+            "label": "orelha-dir",
+            "nodes": [
+              6
+            ],
+            "basis": "upper lateral extremum; may be horn, wing or ornament",
+            "status": "hypothesis"
+          },
+          {
+            "label": "focinho",
+            "nodes": [
+              29
+            ],
+            "basis": "central lower protrusion in current estimated or edited depth",
+            "status": "hypothesis"
+          }
+        ],
+        "semanticVerified": false
+      }
+    },
+    {
+      "id": 20,
+      "name": "Oni vermelho com chifres",
+      "view": "F",
+      "result": {
+        "symmetry": {
+          "status": "review",
+          "pairs": [
+            {
+              "left": 0,
+              "right": 6,
+              "error": 0.004219073688177666,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0
+            },
+            {
+              "left": 1,
+              "right": 5,
+              "error": 0.0000011556885881613965,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0
+            },
+            {
+              "left": 2,
+              "right": 4,
+              "error": 0.03250638747280675,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 1.1999999999999993
+            },
+            {
+              "left": 15,
+              "right": 11,
+              "error": 0.036907053207814615,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 1.6999999999999993
+            },
+            {
+              "left": 16,
+              "right": 10,
+              "error": 0.04191682509231054,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 3.1999999999999993
+            },
+            {
+              "left": 17,
+              "right": 9,
+              "error": 0.03981909310430673,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0.8000000000000007
+            },
+            {
+              "left": 18,
+              "right": 8,
+              "error": 0.010347686073403821,
+              "degreeDifference": 1,
+              "depthDifferenceMM": 0.3000000000000007
+            },
+            {
+              "left": 19,
+              "right": 7,
+              "error": 0.021931015740030996,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 1.1000000000000014
+            },
+            {
+              "left": 20,
+              "right": 22,
+              "error": 0.01984817350141249,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 1.8999999999999986
+            },
+            {
+              "left": 21,
+              "right": 23,
+              "error": 0.03250638747280672,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 2.3000000000000043
+            },
+            {
+              "left": 24,
+              "right": 26,
+              "error": 0.03023622971292395,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 2.5999999999999943
+            },
+            {
+              "left": 27,
+              "right": 30,
+              "error": 0.03592920251708964,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 3.3999999999999986
+            },
+            {
+              "left": 28,
+              "right": 33,
+              "error": 0.0359280468285017,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 4.700000000000003
+            },
+            {
+              "left": 34,
+              "right": 36,
+              "error": 0.03592920251708964,
+              "degreeDifference": 1,
+              "depthDifferenceMM": 3.8000000000000043
+            },
+            {
+              "left": 37,
+              "right": 38,
+              "error": 0.03592804682850148,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 3
+            },
+            {
+              "left": 39,
+              "right": 49,
+              "error": 0.0239528016780598,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 1.6000000000000014
+            },
+            {
+              "left": 40,
+              "right": 48,
+              "error": 0.023951645989471748,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 1
+            },
+            {
+              "left": 41,
+              "right": 47,
+              "error": 0.017965179102839013,
+              "degreeDifference": 1,
+              "depthDifferenceMM": 1.2999999999999972
+            },
+            {
+              "left": 42,
+              "right": 46,
+              "error": 0.01796402341425063,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0.9000000000000057
+            },
+            {
+              "left": 43,
+              "right": 45,
+              "error": 0.02432153965140247,
+              "degreeDifference": 1,
+              "depthDifferenceMM": 1.8999999999999986
+            }
+          ],
+          "center": [
+            3,
+            13,
+            25,
+            35,
+            44,
+            50
+          ],
+          "unpaired": [
+            14,
+            29,
+            12,
+            31,
+            32
+          ],
+          "coverage": 0.8888888888888888,
+          "meanError": 0.02610543846408943,
+          "axis": 0.5,
+          "tolerance": 0.055,
+          "normalization": {
+            "width": 362.85185671874996,
+            "height": 514.8618299999999
+          },
+          "interpretation": "geometric symmetry only; unmatched may be intentional"
+        },
+        "regions": [
+          {
+            "label": "olho-esq",
+            "nodes": [
+              29,
+              17,
+              24,
+              27,
+              28
+            ],
+            "face": 10,
+            "basis": "paired small panels in middle-upper band",
+            "status": "hypothesis"
+          },
+          {
+            "label": "olho-dir",
+            "nodes": [
+              26,
+              31,
+              32,
+              33,
+              30
+            ],
+            "face": 12,
+            "basis": "paired small panels in middle-upper band",
+            "status": "hypothesis"
+          },
+          {
+            "label": "orelha-esq",
+            "nodes": [
+              0
+            ],
+            "basis": "upper lateral extremum; may be horn, wing or ornament",
+            "status": "hypothesis"
+          },
+          {
+            "label": "orelha-dir",
+            "nodes": [
+              6
+            ],
+            "basis": "upper lateral extremum; may be horn, wing or ornament",
+            "status": "hypothesis"
+          },
+          {
+            "label": "focinho",
+            "nodes": [
+              30
+            ],
+            "basis": "central lower protrusion in current estimated or edited depth",
+            "status": "hypothesis"
+          }
+        ],
+        "semanticVerified": false
+      }
+    },
+    {
+      "id": 21,
+      "name": "Hannya branca",
+      "view": "F",
+      "result": {
+        "symmetry": {
+          "status": "review",
+          "pairs": [
+            {
+              "left": 0,
+              "right": 4,
+              "error": 0.007142280102494181,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0
+            },
+            {
+              "left": 2,
+              "right": 3,
+              "error": 0.00714228010249407,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0.09999999999999787
+            },
+            {
+              "left": 13,
+              "right": 12,
+              "error": 2.220446049250313e-16,
+              "degreeDifference": 2,
+              "depthDifferenceMM": 0
+            },
+            {
+              "left": 15,
+              "right": 9,
+              "error": 0.05165925249918307,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 10.7
+            },
+            {
+              "left": 16,
+              "right": 8,
+              "error": 0.03597689960421835,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 3.1999999999999993
+            },
+            {
+              "left": 17,
+              "right": 7,
+              "error": 0.021861736557271944,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 2.3000000000000007
+            },
+            {
+              "left": 18,
+              "right": 6,
+              "error": 0.021428911734426404,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 1.5
+            },
+            {
+              "left": 19,
+              "right": 5,
+              "error": 0.05221929760096868,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 3.8000000000000003
+            },
+            {
+              "left": 20,
+              "right": 21,
+              "error": 0.03571554336635896,
+              "degreeDifference": 1,
+              "depthDifferenceMM": 3.5
+            },
+            {
+              "left": 22,
+              "right": 24,
+              "error": 0.028571191836920917,
+              "degreeDifference": 1,
+              "depthDifferenceMM": 1.2999999999999972
+            },
+            {
+              "left": 25,
+              "right": 32,
+              "error": 0.007142280102494292,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0.6000000000000014
+            },
+            {
+              "left": 26,
+              "right": 31,
+              "error": 0.00714228010249407,
+              "degreeDifference": 1,
+              "depthDifferenceMM": 0.4000000000000057
+            },
+            {
+              "left": 27,
+              "right": 30,
+              "error": 2.220446049250313e-16,
+              "degreeDifference": 1,
+              "depthDifferenceMM": 0
+            },
+            {
+              "left": 28,
+              "right": 34,
+              "error": 0.014286631631932334,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 1.9000000000000057
+            },
+            {
+              "left": 29,
+              "right": 33,
+              "error": 0.007144351529438042,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0.5
+            },
+            {
+              "left": 35,
+              "right": 37,
+              "error": 0.014286631631932778,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 2.5
+            },
+            {
+              "left": 38,
+              "right": 40,
+              "error": 0.014286631631932334,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 1.7000000000000028
+            },
+            {
+              "left": 39,
+              "right": 49,
+              "error": 0.008657313019112434,
+              "degreeDifference": 4,
+              "depthDifferenceMM": 0.40000000000000213
+            },
+            {
+              "left": 42,
+              "right": 43,
+              "error": 0.014286631631932334,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 2
+            },
+            {
+              "left": 46,
+              "right": 48,
+              "error": 0.021428911734426848,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 1.3999999999999986
+            },
+            {
+              "left": 55,
+              "right": 52,
+              "error": 0.03536181729277898,
+              "degreeDifference": 1,
+              "depthDifferenceMM": 5
+            },
+            {
+              "left": 58,
+              "right": 50,
+              "error": 0.008354034714699655,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0
+            },
+            {
+              "left": 59,
+              "right": 61,
+              "error": 0.028571191836920917,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 1.1000000000000014
+            }
+          ],
+          "center": [
+            23,
+            36,
+            44,
+            47,
+            54,
+            60,
+            62
+          ],
+          "unpaired": [
+            1,
+            14,
+            45,
+            56,
+            57,
+            10,
+            11,
+            41,
+            51,
+            53
+          ],
+          "coverage": 0.8214285714285714,
+          "meanError": 0.019246352185410088,
+          "axis": 0.5,
+          "tolerance": 0.055,
+          "normalization": {
+            "width": 304.13816999999995,
+            "height": 501.82775999999996
+          },
+          "interpretation": "geometric symmetry only; unmatched may be intentional"
+        },
+        "regions": [
+          {
+            "label": "olho-esq",
+            "nodes": [
+              29,
+              25,
+              26,
+              27,
+              28
+            ],
+            "face": 10,
+            "basis": "paired small panels in middle-upper band",
+            "status": "hypothesis"
+          },
+          {
+            "label": "olho-dir",
+            "nodes": [
+              33,
+              34,
+              30,
+              31,
+              32
+            ],
+            "face": 12,
+            "basis": "paired small panels in middle-upper band",
+            "status": "hypothesis"
+          },
+          {
+            "label": "orelha-esq",
+            "nodes": [
+              0
+            ],
+            "basis": "upper lateral extremum; may be horn, wing or ornament",
+            "status": "hypothesis"
+          },
+          {
+            "label": "orelha-dir",
+            "nodes": [
+              4
+            ],
+            "basis": "upper lateral extremum; may be horn, wing or ornament",
+            "status": "hypothesis"
+          },
+          {
+            "label": "focinho",
+            "nodes": [
+              36
+            ],
+            "basis": "central lower protrusion in current estimated or edited depth",
+            "status": "hypothesis"
+          }
+        ],
+        "semanticVerified": false
+      }
+    },
+    {
+      "id": 22,
+      "name": "Daitengu",
+      "view": "O",
+      "result": {
+        "symmetry": {
+          "status": "abstain",
+          "reason": "vista não confirmada como frontal",
+          "pairs": [],
+          "unpaired": [],
+          "center": [],
+          "coverage": null
+        },
+        "regions": [],
+        "semanticVerified": false
+      }
+    },
+    {
+      "id": 23,
+      "name": "Kitsune demoníaca",
+      "view": "F",
+      "result": {
+        "symmetry": {
+          "status": "review",
+          "pairs": [
+            {
+              "left": 0,
+              "right": 22,
+              "error": 2.220446049250313e-16,
+              "degreeDifference": 3,
+              "depthDifferenceMM": 12.399999999999999
+            },
+            {
+              "left": 1,
+              "right": 4,
+              "error": 0.04736920749650491,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 2.2
+            },
+            {
+              "left": 2,
+              "right": 3,
+              "error": 0.012987241287952417,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0.8999999999999986
+            },
+            {
+              "left": 14,
+              "right": 12,
+              "error": 0.028302179734688515,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0.8000000000000007
+            },
+            {
+              "left": 15,
+              "right": 11,
+              "error": 0.02863128868839754,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 1.1000000000000014
+            },
+            {
+              "left": 16,
+              "right": 10,
+              "error": 0.019358982356751785,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 1
+            },
+            {
+              "left": 17,
+              "right": 9,
+              "error": 0,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0
+            },
+            {
+              "left": 18,
+              "right": 8,
+              "error": 0.0000010707543784960194,
+              "degreeDifference": 1,
+              "depthDifferenceMM": 0
+            },
+            {
+              "left": 19,
+              "right": 7,
+              "error": 0.010379081481533811,
+              "degreeDifference": 1,
+              "depthDifferenceMM": 1.200000000000001
+            },
+            {
+              "left": 20,
+              "right": 34,
+              "error": 0.016588973337485605,
+              "degreeDifference": 3,
+              "depthDifferenceMM": 15.5
+            },
+            {
+              "left": 24,
+              "right": 26,
+              "error": 0.014798332968864956,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 1.6000000000000014
+            },
+            {
+              "left": 28,
+              "right": 33,
+              "error": 0.028302179734688737,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 2.200000000000003
+            },
+            {
+              "left": 29,
+              "right": 32,
+              "error": 0.004716673037655328,
+              "degreeDifference": 1,
+              "depthDifferenceMM": 0.7000000000000028
+            },
+            {
+              "left": 30,
+              "right": 31,
+              "error": 0.009433346075310434,
+              "degreeDifference": 1,
+              "depthDifferenceMM": 1.4000000000000057
+            },
+            {
+              "left": 35,
+              "right": 37,
+              "error": 0.023585506697033187,
+              "degreeDifference": 1,
+              "depthDifferenceMM": 6.1000000000000085
+            },
+            {
+              "left": 38,
+              "right": 39,
+              "error": 0.037736596564377445,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 8.200000000000003
+            },
+            {
+              "left": 42,
+              "right": 40,
+              "error": 0.00943441682968893,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 1
+            },
+            {
+              "left": 43,
+              "right": 44,
+              "error": 0.00943441682968893,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 1.2000000000000028
+            }
+          ],
+          "center": [
+            13,
+            23,
+            25,
+            36,
+            41
+          ],
+          "unpaired": [
+            21,
+            27,
+            45,
+            46,
+            5,
+            6,
+            47
+          ],
+          "coverage": 0.8372093023255814,
+          "meanError": 0.016725527437500068,
+          "axis": 0.5,
+          "tolerance": 0.055,
+          "normalization": {
+            "width": 459.6642421875,
+            "height": 501.82713
+          },
+          "interpretation": "geometric symmetry only; unmatched may be intentional"
+        },
+        "regions": [
+          {
+            "label": "olho-esq",
+            "nodes": [
+              28,
+              45,
+              46,
+              30,
+              29
+            ],
+            "face": 10,
+            "basis": "paired small panels in middle-upper band",
+            "status": "hypothesis"
+          },
+          {
+            "label": "olho-dir",
+            "nodes": [
+              31,
+              34,
+              33,
+              47
+            ],
+            "face": 11,
+            "basis": "paired small panels in middle-upper band",
+            "status": "hypothesis"
+          },
+          {
+            "label": "orelha-esq",
+            "nodes": [
+              1
+            ],
+            "basis": "upper lateral extremum; may be horn, wing or ornament",
+            "status": "hypothesis"
+          },
+          {
+            "label": "orelha-dir",
+            "nodes": [
+              4
+            ],
+            "basis": "upper lateral extremum; may be horn, wing or ornament",
+            "status": "hypothesis"
+          },
+          {
+            "label": "focinho",
+            "nodes": [
+              36
+            ],
+            "basis": "central lower protrusion in current estimated or edited depth",
+            "status": "hypothesis"
+          }
+        ],
+        "semanticVerified": false
+      }
+    },
+    {
+      "id": 24,
+      "name": "Caveira branca angular",
+      "view": "F",
+      "result": {
+        "symmetry": {
+          "status": "review",
+          "pairs": [
+            {
+              "left": 0,
+              "right": 2,
+              "error": 0.018552218530898876,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 1.0999999999999996
+            },
+            {
+              "left": 9,
+              "right": 8,
+              "error": 0.009276528962991195,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 3.2
+            },
+            {
+              "left": 10,
+              "right": 7,
+              "error": 0.017344196252018034,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 1
+            },
+            {
+              "left": 11,
+              "right": 6,
+              "error": 0.00927383933441352,
+              "degreeDifference": 2,
+              "depthDifferenceMM": 0.3999999999999986
+            },
+            {
+              "left": 12,
+              "right": 5,
+              "error": 0.00927383933441352,
+              "degreeDifference": 1,
+              "depthDifferenceMM": 0.8000000000000007
+            },
+            {
+              "left": 13,
+              "right": 4,
+              "error": 0.031199928016455075,
+              "degreeDifference": 1,
+              "depthDifferenceMM": 6.699999999999999
+            },
+            {
+              "left": 14,
+              "right": 3,
+              "error": 0.010361853473534965,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0
+            },
+            {
+              "left": 15,
+              "right": 16,
+              "error": 0.007691689941018209,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0.29999999999999716
+            },
+            {
+              "left": 18,
+              "right": 20,
+              "error": 0.015385610650581416,
+              "degreeDifference": 1,
+              "depthDifferenceMM": 0.8000000000000043
+            },
+            {
+              "left": 21,
+              "right": 28,
+              "error": 0.023075069823055405,
+              "degreeDifference": 1,
+              "depthDifferenceMM": 3.8000000000000007
+            },
+            {
+              "left": 22,
+              "right": 27,
+              "error": 0.03077122130116261,
+              "degreeDifference": 1,
+              "depthDifferenceMM": 1.8999999999999986
+            },
+            {
+              "left": 23,
+              "right": 26,
+              "error": 0.015385610650581416,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 1.8999999999999986
+            },
+            {
+              "left": 24,
+              "right": 30,
+              "error": 0.007693920709562985,
+              "degreeDifference": 2,
+              "depthDifferenceMM": 0.3999999999999986
+            },
+            {
+              "left": 25,
+              "right": 29,
+              "error": 0.023651718847618818,
+              "degreeDifference": 1,
+              "depthDifferenceMM": 2.0999999999999943
+            },
+            {
+              "left": 31,
+              "right": 33,
+              "error": 0.015385610650581416,
+              "degreeDifference": 1,
+              "depthDifferenceMM": 1.3000000000000043
+            },
+            {
+              "left": 34,
+              "right": 35,
+              "error": 0.007693920709562985,
+              "degreeDifference": 1,
+              "depthDifferenceMM": 0.29999999999999716
+            }
+          ],
+          "center": [
+            1,
+            17,
+            19,
+            32,
+            36,
+            37
+          ],
+          "unpaired": [],
+          "coverage": 1,
+          "meanError": 0.015751048574278153,
+          "axis": 0.5,
+          "tolerance": 0.055,
+          "normalization": {
+            "width": 282.41387999999995,
+            "height": 419.27634000000006
+          },
+          "interpretation": "geometric symmetry only; unmatched may be intentional"
+        },
+        "regions": [
+          {
+            "label": "orelha-esq",
+            "nodes": [
+              0
+            ],
+            "basis": "upper lateral extremum; may be horn, wing or ornament",
+            "status": "hypothesis"
+          },
+          {
+            "label": "orelha-dir",
+            "nodes": [
+              2
+            ],
+            "basis": "upper lateral extremum; may be horn, wing or ornament",
+            "status": "hypothesis"
+          },
+          {
+            "label": "focinho",
+            "nodes": [
+              19
+            ],
+            "basis": "central lower protrusion in current estimated or edited depth",
+            "status": "hypothesis"
+          }
+        ],
+        "semanticVerified": false
+      }
+    },
+    {
+      "id": 25,
+      "name": "Dragão verde",
+      "view": "O",
+      "result": {
+        "symmetry": {
+          "status": "abstain",
+          "reason": "vista não confirmada como frontal",
+          "pairs": [],
+          "unpaired": [],
+          "center": [],
+          "coverage": null
+        },
+        "regions": [],
+        "semanticVerified": false
+      }
+    },
+    {
+      "id": 26,
+      "name": "Unicórnio branco",
+      "view": "L",
+      "result": {
+        "symmetry": {
+          "status": "abstain",
+          "reason": "vista não confirmada como frontal",
+          "pairs": [],
+          "unpaired": [],
+          "center": [],
+          "coverage": null
+        },
+        "regions": [],
+        "semanticVerified": false
+      }
+    },
+    {
+      "id": 27,
+      "name": "Coelho branco",
+      "view": "O",
+      "result": {
+        "symmetry": {
+          "status": "abstain",
+          "reason": "vista não confirmada como frontal",
+          "pairs": [],
+          "unpaired": [],
+          "center": [],
+          "coverage": null
+        },
+        "regions": [],
+        "semanticVerified": false
+      }
+    },
+    {
+      "id": 28,
+      "name": "Leão com juba",
+      "view": "F",
+      "result": {
+        "symmetry": {
+          "status": "review",
+          "pairs": [
+            {
+              "left": 0,
+              "right": 6,
+              "error": 0.025484414642022918,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 4
+            },
+            {
+              "left": 1,
+              "right": 5,
+              "error": 0.014700612062987537,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 1.1999999999999993
+            },
+            {
+              "left": 2,
+              "right": 4,
+              "error": 0.01785683124081822,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 4.199999999999999
+            },
+            {
+              "left": 14,
+              "right": 12,
+              "error": 0.035172405414079996,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0.6999999999999993
+            },
+            {
+              "left": 15,
+              "right": 11,
+              "error": 0.0451630934061694,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 1.3000000000000007
+            },
+            {
+              "left": 18,
+              "right": 8,
+              "error": 0.0075270478889376815,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0.40000000000000036
+            },
+            {
+              "left": 19,
+              "right": 7,
+              "error": 0.008928928970041494,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0
+            },
+            {
+              "left": 20,
+              "right": 21,
+              "error": 0.014700612062987457,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 1.4000000000000021
+            },
+            {
+              "left": 22,
+              "right": 24,
+              "error": 0.020256227272733116,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0.9000000000000021
+            },
+            {
+              "left": 25,
+              "right": 27,
+              "error": 0.024242221855084622,
+              "degreeDifference": 1,
+              "depthDifferenceMM": 1.3999999999999986
+            },
+            {
+              "left": 28,
+              "right": 35,
+              "error": 0.012917974987617232,
+              "degreeDifference": 1,
+              "depthDifferenceMM": 1
+            },
+            {
+              "left": 29,
+              "right": 34,
+              "error": 1.1102230246251565e-16,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0
+            },
+            {
+              "left": 30,
+              "right": 33,
+              "error": 0.006060116070204513,
+              "degreeDifference": 1,
+              "depthDifferenceMM": 0.30000000000000426
+            },
+            {
+              "left": 31,
+              "right": 37,
+              "error": 0.007527047888937771,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0.5999999999999943
+            },
+            {
+              "left": 32,
+              "right": 36,
+              "error": 0.04352939491740506,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 3.3000000000000043
+            },
+            {
+              "left": 38,
+              "right": 40,
+              "error": 0.006060116070204735,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0.6000000000000085
+            },
+            {
+              "left": 43,
+              "right": 41,
+              "error": 0.006061873644471083,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0.5
+            },
+            {
+              "left": 44,
+              "right": 46,
+              "error": 0.006061873644471083,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0.6999999999999957
+            },
+            {
+              "left": 45,
+              "right": 47,
+              "error": 0.006060116070204735,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0.8999999999999986
+            },
+            {
+              "left": 51,
+              "right": 49,
+              "error": 0.006060116070204735,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0.8999999999999986
+            },
+            {
+              "left": 52,
+              "right": 54,
+              "error": 0.006061873644471305,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0.6000000000000014
+            }
+          ],
+          "center": [
+            3,
+            13,
+            23,
+            26,
+            39,
+            42,
+            48,
+            50,
+            53
+          ],
+          "unpaired": [
+            16,
+            17,
+            9,
+            10
+          ],
+          "coverage": 0.9130434782608695,
+          "meanError": 0.015258709420193087,
+          "axis": 0.5,
+          "tolerance": 0.055,
+          "normalization": {
+            "width": 443.79347999999993,
+            "height": 603.197729032258
+          },
+          "interpretation": "geometric symmetry only; unmatched may be intentional"
+        },
+        "regions": [
+          {
+            "label": "olho-esq",
+            "nodes": [
+              28,
+              29,
+              30,
+              31,
+              32
+            ],
+            "face": 13,
+            "basis": "paired small panels in middle-upper band",
+            "status": "hypothesis"
+          },
+          {
+            "label": "olho-dir",
+            "nodes": [
+              33,
+              34,
+              35,
+              36,
+              37
+            ],
+            "face": 15,
+            "basis": "paired small panels in middle-upper band",
+            "status": "hypothesis"
+          },
+          {
+            "label": "orelha-esq",
+            "nodes": [
+              2
+            ],
+            "basis": "upper lateral extremum; may be horn, wing or ornament",
+            "status": "hypothesis"
+          },
+          {
+            "label": "orelha-dir",
+            "nodes": [
+              4
+            ],
+            "basis": "upper lateral extremum; may be horn, wing or ornament",
+            "status": "hypothesis"
+          },
+          {
+            "label": "focinho",
+            "nodes": [
+              42
+            ],
+            "basis": "central lower protrusion in current estimated or edited depth",
+            "status": "hypothesis"
+          }
+        ],
+        "semanticVerified": false
+      }
+    },
+    {
+      "id": 29,
+      "name": "Tigre laranja",
+      "view": "O",
+      "result": {
+        "symmetry": {
+          "status": "abstain",
+          "reason": "vista não confirmada como frontal",
+          "pairs": [],
+          "unpaired": [],
+          "center": [],
+          "coverage": null
+        },
+        "regions": [],
+        "semanticVerified": false
+      }
+    },
+    {
+      "id": 30,
+      "name": "Coruja",
+      "view": "O",
+      "result": {
+        "symmetry": {
+          "status": "abstain",
+          "reason": "vista não confirmada como frontal",
+          "pairs": [],
+          "unpaired": [],
+          "center": [],
+          "coverage": null
+        },
+        "regions": [],
+        "semanticVerified": false
+      }
+    },
+    {
+      "id": 31,
+      "name": "Águia branca",
+      "view": "F",
+      "result": {
+        "symmetry": {
+          "status": "review",
+          "pairs": [
+            {
+              "left": 0,
+              "right": 4,
+              "error": 0.012268956302518341,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0.20000000000000107
+            },
+            {
+              "left": 1,
+              "right": 3,
+              "error": 0.006134478151259115,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0
+            },
+            {
+              "left": 17,
+              "right": 15,
+              "error": 0.024539691746031433,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 3.8000000000000007
+            },
+            {
+              "left": 18,
+              "right": 14,
+              "error": 0.011606199817019353,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 1
+            },
+            {
+              "left": 19,
+              "right": 13,
+              "error": 0.007868016520083957,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0.3000000000000007
+            },
+            {
+              "left": 20,
+              "right": 12,
+              "error": 0.0049268511010622795,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0.20000000000000107
+            },
+            {
+              "left": 21,
+              "right": 11,
+              "error": 0.007868660527152719,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0.1999999999999993
+            },
+            {
+              "left": 22,
+              "right": 10,
+              "error": 0,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0
+            },
+            {
+              "left": 23,
+              "right": 9,
+              "error": 0.013222889627336707,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0.6999999999999993
+            },
+            {
+              "left": 24,
+              "right": 8,
+              "error": 0.006134478151259226,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 4.4
+            },
+            {
+              "left": 25,
+              "right": 7,
+              "error": 0.012268956302518341,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0.6999999999999993
+            },
+            {
+              "left": 26,
+              "right": 6,
+              "error": 0.0192073387240221,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0.8000000000000007
+            },
+            {
+              "left": 27,
+              "right": 5,
+              "error": 0.012268956302517897,
+              "degreeDifference": 1,
+              "depthDifferenceMM": 0.3999999999999986
+            },
+            {
+              "left": 28,
+              "right": 29,
+              "error": 1.1102230246251565e-16,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0
+            },
+            {
+              "left": 30,
+              "right": 35,
+              "error": 0.006134478151259115,
+              "degreeDifference": 1,
+              "depthDifferenceMM": 0.19999999999999574
+            },
+            {
+              "left": 31,
+              "right": 34,
+              "error": 0.012270735443513314,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0.3999999999999986
+            },
+            {
+              "left": 33,
+              "right": 37,
+              "error": 0.018405213594772096,
+              "degreeDifference": 1,
+              "depthDifferenceMM": 0.7999999999999972
+            },
+            {
+              "left": 43,
+              "right": 41,
+              "error": 0.012270735443513425,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 2.3000000000000043
+            },
+            {
+              "left": 44,
+              "right": 40,
+              "error": 0.012270735443513425,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0.7000000000000028
+            },
+            {
+              "left": 45,
+              "right": 46,
+              "error": 0.012270735443513203,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0.6999999999999957
+            }
+          ],
+          "center": [
+            2,
+            16,
+            39,
+            42
+          ],
+          "unpaired": [
+            32,
+            36,
+            38
+          ],
+          "coverage": 0.9302325581395349,
+          "meanError": 0.010596905339643308,
+          "axis": 0.5,
+          "tolerance": 0.055,
+          "normalization": {
+            "width": 426.03073734375005,
+            "height": 530.66349
+          },
+          "interpretation": "geometric symmetry only; unmatched may be intentional"
+        },
+        "regions": [
+          {
+            "label": "olho-esq",
+            "nodes": [
+              44,
+              26,
+              27,
+              33,
+              32,
+              31
+            ],
+            "face": 12,
+            "basis": "paired small panels in middle-upper band",
+            "status": "hypothesis"
+          },
+          {
+            "label": "olho-dir",
+            "nodes": [
+              38,
+              37,
+              36,
+              5,
+              6,
+              40,
+              34
+            ],
+            "face": 4,
+            "basis": "paired small panels in middle-upper band",
+            "status": "hypothesis"
+          },
+          {
+            "label": "orelha-esq",
+            "nodes": [
+              0
+            ],
+            "basis": "upper lateral extremum; may be horn, wing or ornament",
+            "status": "hypothesis"
+          },
+          {
+            "label": "orelha-dir",
+            "nodes": [
+              4
+            ],
+            "basis": "upper lateral extremum; may be horn, wing or ornament",
+            "status": "hypothesis"
+          },
+          {
+            "label": "focinho",
+            "nodes": [
+              42
+            ],
+            "basis": "central lower protrusion in current estimated or edited depth",
+            "status": "hypothesis"
+          }
+        ],
+        "semanticVerified": false
+      }
+    },
+    {
+      "id": 32,
+      "name": "Morcego escuro",
+      "view": "O",
+      "result": {
+        "symmetry": {
+          "status": "abstain",
+          "reason": "vista não confirmada como frontal",
+          "pairs": [],
+          "unpaired": [],
+          "center": [],
+          "coverage": null
+        },
+        "regions": [],
+        "semanticVerified": false
+      }
+    },
+    {
+      "id": 33,
+      "name": "Carneiro com chifres curvos",
+      "view": "F",
+      "result": {
+        "symmetry": {
+          "status": "review",
+          "pairs": [
+            {
+              "left": 0,
+              "right": 11,
+              "error": 0.007519120639960242,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0
+            },
+            {
+              "left": 1,
+              "right": 10,
+              "error": 0.009101182201952013,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0.40000000000000213
+            },
+            {
+              "left": 2,
+              "right": 9,
+              "error": 0.03048815158999538,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 2.200000000000001
+            },
+            {
+              "left": 3,
+              "right": 8,
+              "error": 0.04302639409119857,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 7.8
+            },
+            {
+              "left": 4,
+              "right": 7,
+              "error": 0.007519120639960351,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 1.3999999999999995
+            },
+            {
+              "left": 5,
+              "right": 6,
+              "error": 0,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0
+            },
+            {
+              "left": 21,
+              "right": 19,
+              "error": 0.027302962101426638,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0.10000000000000142
+            },
+            {
+              "left": 22,
+              "right": 18,
+              "error": 0.03759388139521269,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 1.3999999999999986
+            },
+            {
+              "left": 23,
+              "right": 17,
+              "error": 0.009099759750943497,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0.3999999999999986
+            },
+            {
+              "left": 24,
+              "right": 16,
+              "error": 1.1102230246251565e-16,
+              "degreeDifference": 1,
+              "depthDifferenceMM": 0
+            },
+            {
+              "left": 25,
+              "right": 15,
+              "error": 0.009101182201952092,
+              "degreeDifference": 1,
+              "depthDifferenceMM": 0
+            },
+            {
+              "left": 26,
+              "right": 14,
+              "error": 0.024779264433874786,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0.5
+            },
+            {
+              "left": 27,
+              "right": 13,
+              "error": 0.010255601839940787,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0.8000000000000007
+            },
+            {
+              "left": 28,
+              "right": 12,
+              "error": 0.015038241353456834,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0
+            },
+            {
+              "left": 29,
+              "right": 34,
+              "error": 3.3306690738754696e-16,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0
+            },
+            {
+              "left": 30,
+              "right": 33,
+              "error": 0.012717902751111232,
+              "degreeDifference": 1,
+              "depthDifferenceMM": 0.10000000000000142
+            },
+            {
+              "left": 31,
+              "right": 32,
+              "error": 0.005127800919970227,
+              "degreeDifference": 1,
+              "depthDifferenceMM": 0.09999999999999432
+            },
+            {
+              "left": 36,
+              "right": 38,
+              "error": 0.005129288101211493,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0.09999999999999432
+            },
+            {
+              "left": 39,
+              "right": 45,
+              "error": 0.010257089021181942,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0.6000000000000014
+            },
+            {
+              "left": 40,
+              "right": 44,
+              "error": 0.015384889941152169,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0.6000000000000014
+            },
+            {
+              "left": 41,
+              "right": 43,
+              "error": 0.015384889941152169,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0.7000000000000028
+            },
+            {
+              "left": 42,
+              "right": 46,
+              "error": 0.005127800919970227,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0.5
+            },
+            {
+              "left": 48,
+              "right": 49,
+              "error": 0.005127800919970227,
+              "degreeDifference": 1,
+              "depthDifferenceMM": 0.9000000000000057
+            }
+          ],
+          "center": [
+            20,
+            35,
+            37,
+            47,
+            51
+          ],
+          "unpaired": [
+            50
+          ],
+          "coverage": 0.9787234042553191,
+          "meanError": 0.01326444890241713,
+          "axis": 0.5,
+          "tolerance": 0.055,
+          "normalization": {
+            "width": 524.4821400000001,
+            "height": 357.0546443349754
+          },
+          "interpretation": "geometric symmetry only; unmatched may be intentional"
+        },
+        "regions": [
+          {
+            "label": "olho-esq",
+            "nodes": [
+              42,
+              39,
+              40,
+              41
+            ],
+            "face": 19,
+            "basis": "paired small panels in middle-upper band",
+            "status": "hypothesis"
+          },
+          {
+            "label": "olho-dir",
+            "nodes": [
+              46,
+              43,
+              44,
+              45
+            ],
+            "face": 20,
+            "basis": "paired small panels in middle-upper band",
+            "status": "hypothesis"
+          },
+          {
+            "label": "orelha-esq",
+            "nodes": [
+              4
+            ],
+            "basis": "upper lateral extremum; may be horn, wing or ornament",
+            "status": "hypothesis"
+          },
+          {
+            "label": "orelha-dir",
+            "nodes": [
+              8
+            ],
+            "basis": "upper lateral extremum; may be horn, wing or ornament",
+            "status": "hypothesis"
+          },
+          {
+            "label": "focinho",
+            "nodes": [
+              47
+            ],
+            "basis": "central lower protrusion in current estimated or edited depth",
+            "status": "hypothesis"
+          }
+        ],
+        "semanticVerified": false
+      }
+    },
+    {
+      "id": 34,
+      "name": "Cervo com galhada",
+      "view": "F",
+      "result": {
+        "symmetry": {
+          "status": "review",
+          "pairs": [
+            {
+              "left": 1,
+              "right": 12,
+              "error": 0.010525830630992775,
+              "degreeDifference": 1,
+              "depthDifferenceMM": 0.40000000000000036
+            },
+            {
+              "left": 5,
+              "right": 9,
+              "error": 0.04913039974491476,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0.3999999999999986
+            },
+            {
+              "left": 6,
+              "right": 8,
+              "error": 0.038955767348063726,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 1.5999999999999979
+            },
+            {
+              "left": 23,
+              "right": 22,
+              "error": 0.018989479248497032,
+              "degreeDifference": 1,
+              "depthDifferenceMM": 0.7000000000000002
+            },
+            {
+              "left": 24,
+              "right": 21,
+              "error": 0.017011623605812178,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 1.8000000000000007
+            },
+            {
+              "left": 25,
+              "right": 20,
+              "error": 0.02531808203689989,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0.8999999999999986
+            },
+            {
+              "left": 26,
+              "right": 19,
+              "error": 0.03164668482530286,
+              "degreeDifference": 1,
+              "depthDifferenceMM": 1.3000000000000007
+            },
+            {
+              "left": 27,
+              "right": 18,
+              "error": 0.010526983102422838,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0
+            },
+            {
+              "left": 28,
+              "right": 17,
+              "error": 0.0052629152354825015,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0.09999999999999964
+            },
+            {
+              "left": 29,
+              "right": 16,
+              "error": 0.012657205576805719,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0.6000000000000014
+            },
+            {
+              "left": 30,
+              "right": 15,
+              "error": 0.032450704153807665,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0.9000000000000004
+            },
+            {
+              "left": 31,
+              "right": 33,
+              "error": 0.046187848959948506,
+              "degreeDifference": 1,
+              "depthDifferenceMM": 9.7
+            },
+            {
+              "left": 34,
+              "right": 35,
+              "error": 0.025316246595255776,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 1.7000000000000028
+            },
+            {
+              "left": 36,
+              "right": 38,
+              "error": 0.018987643806853027,
+              "degreeDifference": 1,
+              "depthDifferenceMM": 2.8999999999999986
+            },
+            {
+              "left": 39,
+              "right": 46,
+              "error": 0.025316246595255776,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 2.3000000000000043
+            },
+            {
+              "left": 40,
+              "right": 45,
+              "error": 0.018987643806853027,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 4.100000000000001
+            },
+            {
+              "left": 41,
+              "right": 44,
+              "error": 0.012659041018449946,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 3.299999999999997
+            },
+            {
+              "left": 42,
+              "right": 48,
+              "error": 0.006330438230047086,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 1.7000000000000028
+            },
+            {
+              "left": 43,
+              "right": 47,
+              "error": 0.02585930306104687,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 3.1999999999999957
+            },
+            {
+              "left": 49,
+              "right": 51,
+              "error": 0.012659041018449946,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 2.8999999999999986
+            },
+            {
+              "left": 52,
+              "right": 53,
+              "error": 0.006330438230047086,
+              "degreeDifference": 1,
+              "depthDifferenceMM": 0.7000000000000028
+            }
+          ],
+          "center": [
+            7,
+            37,
+            50
+          ],
+          "unpaired": [
+            0,
+            2,
+            3,
+            4,
+            32,
+            10,
+            11,
+            13,
+            14
+          ],
+          "coverage": 0.8235294117647058,
+          "meanError": 0.021481407944343285,
+          "axis": 0.5,
+          "tolerance": 0.055,
+          "normalization": {
+            "width": 424.96584000000007,
+            "height": 510.7263396226415
+          },
+          "interpretation": "geometric symmetry only; unmatched may be intentional"
+        },
+        "regions": [
+          {
+            "label": "orelha-esq",
+            "nodes": [
+              0
+            ],
+            "basis": "upper lateral extremum; may be horn, wing or ornament",
+            "status": "hypothesis"
+          },
+          {
+            "label": "orelha-dir",
+            "nodes": [
+              13
+            ],
+            "basis": "upper lateral extremum; may be horn, wing or ornament",
+            "status": "hypothesis"
+          },
+          {
+            "label": "focinho",
+            "nodes": [
+              37
+            ],
+            "basis": "central lower protrusion in current estimated or edited depth",
+            "status": "hypothesis"
+          }
+        ],
+        "semanticVerified": false
+      }
+    },
+    {
+      "id": 35,
+      "name": "Panda",
+      "view": "F",
+      "result": {
+        "symmetry": {
+          "status": "review",
+          "pairs": [
+            {
+              "left": 0,
+              "right": 6,
+              "error": 0.010663544407413874,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 1.5
+            },
+            {
+              "left": 1,
+              "right": 5,
+              "error": 0.00917491007572266,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 3.6
+            },
+            {
+              "left": 2,
+              "right": 4,
+              "error": 0.011798378329806111,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0.5999999999999979
+            },
+            {
+              "left": 17,
+              "right": 15,
+              "error": 0.005434354323684443,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0.09999999999999964
+            },
+            {
+              "left": 18,
+              "right": 14,
+              "error": 0.01693637234955472,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0.1999999999999993
+            },
+            {
+              "left": 19,
+              "right": 13,
+              "error": 0.04560394406146881,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 1.4000000000000021
+            },
+            {
+              "left": 20,
+              "right": 12,
+              "error": 0.023595821785749056,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 3.1000000000000014
+            },
+            {
+              "left": 21,
+              "right": 11,
+              "error": 0.011796926236454782,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 7.6
+            },
+            {
+              "left": 22,
+              "right": 10,
+              "error": 0.016937529212975543,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 2.4000000000000004
+            },
+            {
+              "left": 23,
+              "right": 9,
+              "error": 0.007112176392636571,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0.6000000000000014
+            },
+            {
+              "left": 24,
+              "right": 8,
+              "error": 0.013761699772788932,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0.1999999999999993
+            },
+            {
+              "left": 25,
+              "right": 26,
+              "error": 0.005435930412525436,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0.3000000000000007
+            },
+            {
+              "left": 27,
+              "right": 28,
+              "error": 0.005434354323684665,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0.20000000000000284
+            },
+            {
+              "left": 29,
+              "right": 35,
+              "error": 0,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0
+            },
+            {
+              "left": 30,
+              "right": 36,
+              "error": 0.0071113182942623655,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0.9000000000000057
+            },
+            {
+              "left": 31,
+              "right": 37,
+              "error": 0.005434354323684665,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0.4000000000000057
+            },
+            {
+              "left": 32,
+              "right": 38,
+              "error": 0,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0
+            },
+            {
+              "left": 33,
+              "right": 39,
+              "error": 0.0000015760888409932505,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0
+            },
+            {
+              "left": 34,
+              "right": 40,
+              "error": 0,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0
+            },
+            {
+              "left": 42,
+              "right": 43,
+              "error": 0,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0
+            },
+            {
+              "left": 44,
+              "right": 45,
+              "error": 0.00711217639263654,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0.3999999999999986
+            },
+            {
+              "left": 48,
+              "right": 46,
+              "error": 0.005434354323684554,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0.20000000000000284
+            },
+            {
+              "left": 51,
+              "right": 52,
+              "error": 0.009485196646586258,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0.6000000000000014
+            }
+          ],
+          "center": [
+            3,
+            16,
+            41,
+            47,
+            49,
+            50
+          ],
+          "unpaired": [
+            7
+          ],
+          "coverage": 0.9787234042553191,
+          "meanError": 0.009489779032789606,
+          "axis": 0.5,
+          "tolerance": 0.055,
+          "normalization": {
+            "width": 399.72366,
+            "height": 473.58612
+          },
+          "interpretation": "geometric symmetry only; unmatched may be intentional"
+        },
+        "regions": [
+          {
+            "label": "orelha-esq",
+            "nodes": [
+              0
+            ],
+            "basis": "upper lateral extremum; may be horn, wing or ornament",
+            "status": "hypothesis"
+          },
+          {
+            "label": "orelha-dir",
+            "nodes": [
+              5
+            ],
+            "basis": "upper lateral extremum; may be horn, wing or ornament",
+            "status": "hypothesis"
+          },
+          {
+            "label": "focinho",
+            "nodes": [
+              33
+            ],
+            "basis": "central lower protrusion in current estimated or edited depth",
+            "status": "hypothesis"
+          }
+        ],
+        "semanticVerified": false
+      }
+    },
+    {
+      "id": 36,
+      "name": "Crocodilo",
+      "view": "L",
+      "result": {
+        "symmetry": {
+          "status": "abstain",
+          "reason": "vista não confirmada como frontal",
+          "pairs": [],
+          "unpaired": [],
+          "center": [],
+          "coverage": null
+        },
+        "regions": [],
+        "semanticVerified": false
+      }
+    },
+    {
+      "id": 37,
+      "name": "Tubarão azul",
+      "view": "L",
+      "result": {
+        "symmetry": {
+          "status": "abstain",
+          "reason": "vista não confirmada como frontal",
+          "pairs": [],
+          "unpaired": [],
+          "center": [],
+          "coverage": null
+        },
+        "regions": [],
+        "semanticVerified": false
+      }
+    },
+    {
+      "id": 38,
+      "name": "Robô metálico",
+      "view": "F",
+      "result": {
+        "symmetry": {
+          "status": "review",
+          "pairs": [
+            {
+              "left": 0,
+              "right": 3,
+              "error": 0.005464039729656837,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0.3000000000000007
+            },
+            {
+              "left": 1,
+              "right": 2,
+              "error": 0,
+              "degreeDifference": 1,
+              "depthDifferenceMM": 0
+            },
+            {
+              "left": 10,
+              "right": 9,
+              "error": 0.010929663418636723,
+              "degreeDifference": 1,
+              "depthDifferenceMM": 4.4
+            },
+            {
+              "left": 11,
+              "right": 8,
+              "error": 0.018241254957903776,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0.9000000000000004
+            },
+            {
+              "left": 12,
+              "right": 7,
+              "error": 0.016906074049656317,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 1
+            },
+            {
+              "left": 13,
+              "right": 6,
+              "error": 0.029064101801171874,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 3.0999999999999996
+            },
+            {
+              "left": 14,
+              "right": 5,
+              "error": 0.010929663172407289,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0
+            },
+            {
+              "left": 15,
+              "right": 4,
+              "error": 0.0193756845569361,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 3.0999999999999996
+            },
+            {
+              "left": 16,
+              "right": 17,
+              "error": 0.0169065862902463,
+              "degreeDifference": 2,
+              "depthDifferenceMM": 0.8999999999999986
+            },
+            {
+              "left": 18,
+              "right": 22,
+              "error": 0.00799936895929343,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0.8999999999999986
+            },
+            {
+              "left": 19,
+              "right": 21,
+              "error": 0.016001057921184447,
+              "degreeDifference": 1,
+              "depthDifferenceMM": 0.5
+            },
+            {
+              "left": 23,
+              "right": 30,
+              "error": 2.220446049250313e-16,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0
+            },
+            {
+              "left": 24,
+              "right": 29,
+              "error": 0,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0
+            },
+            {
+              "left": 25,
+              "right": 28,
+              "error": 0.008001688961891684,
+              "degreeDifference": 1,
+              "depthDifferenceMM": 0.29999999999999716
+            },
+            {
+              "left": 26,
+              "right": 32,
+              "error": 0.00799936895929343,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0.5
+            },
+            {
+              "left": 27,
+              "right": 31,
+              "error": 0.005464039237126295,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0.10000000000000142
+            },
+            {
+              "left": 33,
+              "right": 35,
+              "error": 0.007999368959292985,
+              "degreeDifference": 1,
+              "depthDifferenceMM": 0.5
+            },
+            {
+              "left": 36,
+              "right": 38,
+              "error": 0.00799936895929343,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0.8999999999999986
+            },
+            {
+              "left": 37,
+              "right": 39,
+              "error": 4.440892098500626e-16,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0
+            },
+            {
+              "left": 40,
+              "right": 41,
+              "error": 0.01600105792118489,
+              "degreeDifference": 1,
+              "depthDifferenceMM": 0.7999999999999972
+            },
+            {
+              "left": 42,
+              "right": 43,
+              "error": 0.0240004268804781,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 1.0999999999999943
+            },
+            {
+              "left": 48,
+              "right": 47,
+              "error": 0.019377600255433843,
+              "degreeDifference": 4,
+              "depthDifferenceMM": 1.1000000000000014
+            },
+            {
+              "left": 49,
+              "right": 46,
+              "error": 0.013544277050074598,
+              "degreeDifference": 2,
+              "depthDifferenceMM": 1.3999999999999986
+            },
+            {
+              "left": 50,
+              "right": 45,
+              "error": 0.008001688961891684,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0.30000000000000426
+            }
+          ],
+          "center": [
+            20,
+            34,
+            44,
+            51
+          ],
+          "unpaired": [],
+          "coverage": 1,
+          "meanError": 0.011258599208460611,
+          "axis": 0.5,
+          "tolerance": 0.055,
+          "normalization": {
+            "width": 271.55142000000006,
+            "height": 397.55205
+          },
+          "interpretation": "geometric symmetry only; unmatched may be intentional"
+        },
+        "regions": [
+          {
+            "label": "orelha-esq",
+            "nodes": [
+              0
+            ],
+            "basis": "upper lateral extremum; may be horn, wing or ornament",
+            "status": "hypothesis"
+          },
+          {
+            "label": "orelha-dir",
+            "nodes": [
+              3
+            ],
+            "basis": "upper lateral extremum; may be horn, wing or ornament",
+            "status": "hypothesis"
+          },
+          {
+            "label": "focinho",
+            "nodes": [
+              34
+            ],
+            "basis": "central lower protrusion in current estimated or edited depth",
+            "status": "hypothesis"
+          }
+        ],
+        "semanticVerified": false
+      }
+    },
+    {
+      "id": 39,
+      "name": "Alienígena verde",
+      "view": "O",
+      "result": {
+        "symmetry": {
+          "status": "abstain",
+          "reason": "vista não confirmada como frontal",
+          "pairs": [],
+          "unpaired": [],
+          "center": [],
+          "coverage": null
+        },
+        "regions": [],
+        "semanticVerified": false
+      }
+    },
+    {
+      "id": 40,
+      "name": "Palhaço azul e branco",
+      "view": "F",
+      "result": {
+        "symmetry": {
+          "status": "review",
+          "pairs": [
+            {
+              "left": 0,
+              "right": 13,
+              "error": 0.008889455999319507,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0
+            },
+            {
+              "left": 1,
+              "right": 12,
+              "error": 0.04518699467033499,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 1.3000000000000007
+            },
+            {
+              "left": 2,
+              "right": 11,
+              "error": 0.02413875941080869,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 4.4
+            },
+            {
+              "left": 3,
+              "right": 10,
+              "error": 0.006033814879546876,
+              "degreeDifference": 1,
+              "depthDifferenceMM": 0.40000000000000036
+            },
+            {
+              "left": 4,
+              "right": 9,
+              "error": 0.028915052729050254,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0.7999999999999998
+            },
+            {
+              "left": 5,
+              "right": 8,
+              "error": 0.046834795704338524,
+              "degreeDifference": 1,
+              "depthDifferenceMM": 1.2999999999999972
+            },
+            {
+              "left": 21,
+              "right": 20,
+              "error": 0.00929459571751515,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 2.9
+            },
+            {
+              "left": 22,
+              "right": 19,
+              "error": 0.02788748584474834,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 1.9000000000000021
+            },
+            {
+              "left": 23,
+              "right": 18,
+              "error": 0.02788359392459567,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 1
+            },
+            {
+              "left": 24,
+              "right": 17,
+              "error": 0.035790001849289085,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0.6999999999999993
+            },
+            {
+              "left": 25,
+              "right": 16,
+              "error": 0.024890146385330332,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 1.1000000000000014
+            },
+            {
+              "left": 27,
+              "right": 14,
+              "error": 0.037795249815012304,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 3.599999999999998
+            },
+            {
+              "left": 28,
+              "right": 29,
+              "error": 0.012245096043218329,
+              "degreeDifference": 1,
+              "depthDifferenceMM": 0.8999999999999986
+            },
+            {
+              "left": 30,
+              "right": 31,
+              "error": 0.004082487796332357,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0.20000000000000284
+            },
+            {
+              "left": 33,
+              "right": 35,
+              "error": 0.004082487796332579,
+              "degreeDifference": 1,
+              "depthDifferenceMM": 0.10000000000000142
+            },
+            {
+              "left": 36,
+              "right": 43,
+              "error": 0.01224509604321844,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0.6000000000000014
+            },
+            {
+              "left": 37,
+              "right": 42,
+              "error": 0.004081304123442875,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0.19999999999999574
+            },
+            {
+              "left": 38,
+              "right": 41,
+              "error": 0.004081304123442764,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0.6000000000000014
+            },
+            {
+              "left": 39,
+              "right": 45,
+              "error": 0,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0
+            },
+            {
+              "left": 40,
+              "right": 44,
+              "error": 0.006033814879546766,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0.19999999999999574
+            },
+            {
+              "left": 46,
+              "right": 50,
+              "error": 0.004082487796332357,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0.8999999999999986
+            },
+            {
+              "left": 47,
+              "right": 49,
+              "error": 0,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0
+            },
+            {
+              "left": 51,
+              "right": 55,
+              "error": 0,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0
+            },
+            {
+              "left": 52,
+              "right": 54,
+              "error": 0.004082487796332579,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0.5999999999999943
+            },
+            {
+              "left": 56,
+              "right": 58,
+              "error": 0.008163791919775343,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0.30000000000000426
+            },
+            {
+              "left": 59,
+              "right": 60,
+              "error": 0.004081304123442875,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0
+            }
+          ],
+          "center": [
+            6,
+            32,
+            34,
+            48,
+            53,
+            57,
+            61,
+            62,
+            63
+          ],
+          "unpaired": [
+            26,
+            7,
+            15
+          ],
+          "coverage": 0.9454545454545454,
+          "meanError": 0.015030831129665651,
+          "axis": 0.5,
+          "tolerance": 0.055,
+          "normalization": {
+            "width": 532.24164,
+            "height": 488.79368999999997
+          },
+          "interpretation": "geometric symmetry only; unmatched may be intentional"
+        },
+        "regions": [
+          {
+            "label": "olho-esq",
+            "nodes": [
+              39,
+              38,
+              46,
+              47
+            ],
+            "face": 16,
+            "basis": "paired small panels in middle-upper band",
+            "status": "hypothesis"
+          },
+          {
+            "label": "olho-dir",
+            "nodes": [
+              50,
+              41,
+              45,
+              49
+            ],
+            "face": 18,
+            "basis": "paired small panels in middle-upper band",
+            "status": "hypothesis"
+          },
+          {
+            "label": "orelha-esq",
+            "nodes": [
+              2
+            ],
+            "basis": "upper lateral extremum; may be horn, wing or ornament",
+            "status": "hypothesis"
+          },
+          {
+            "label": "orelha-dir",
+            "nodes": [
+              11
+            ],
+            "basis": "upper lateral extremum; may be horn, wing or ornament",
+            "status": "hypothesis"
+          },
+          {
+            "label": "focinho",
+            "nodes": [
+              48
+            ],
+            "basis": "central lower protrusion in current estimated or edited depth",
+            "status": "hypothesis"
+          }
+        ],
+        "semanticVerified": false
+      }
+    },
+    {
+      "id": 41,
+      "name": "Vampiro branco",
+      "view": "F",
+      "result": {
+        "symmetry": {
+          "status": "review",
+          "pairs": [
+            {
+              "left": 0,
+              "right": 9,
+              "error": 0.027778566359120016,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0
+            },
+            {
+              "left": 1,
+              "right": 8,
+              "error": 0.025725116218751433,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 1
+            },
+            {
+              "left": 15,
+              "right": 14,
+              "error": 0.007999350400779592,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0
+            },
+            {
+              "left": 16,
+              "right": 13,
+              "error": 0.03031373861811214,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 1.1000000000000014
+            },
+            {
+              "left": 17,
+              "right": 12,
+              "error": 0.033312286251795865,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0.5
+            },
+            {
+              "left": 19,
+              "right": 10,
+              "error": 0.030313140657927864,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 3
+            },
+            {
+              "left": 20,
+              "right": 21,
+              "error": 0.008001670397995264,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0.7000000000000028
+            },
+            {
+              "left": 22,
+              "right": 23,
+              "error": 0.008001670397995708,
+              "degreeDifference": 1,
+              "depthDifferenceMM": 0.20000000000000284
+            },
+            {
+              "left": 24,
+              "right": 31,
+              "error": 0.02400037119955467,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 1.3000000000000043
+            },
+            {
+              "left": 25,
+              "right": 30,
+              "error": 0.02400037119955467,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0.8999999999999986
+            },
+            {
+              "left": 26,
+              "right": 29,
+              "error": 0.01600102079877508,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 1.1999999999999957
+            },
+            {
+              "left": 27,
+              "right": 33,
+              "error": 0.01600102079877508,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 1.2999999999999972
+            },
+            {
+              "left": 28,
+              "right": 32,
+              "error": 0.016001020798774857,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0.8000000000000043
+            },
+            {
+              "left": 35,
+              "right": 36,
+              "error": 0.007999350400779814,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 1.2000000000000028
+            },
+            {
+              "left": 38,
+              "right": 39,
+              "error": 1.1102230246251565e-16,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0
+            },
+            {
+              "left": 40,
+              "right": 43,
+              "error": 0.0160010207987753,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 1.1999999999999957
+            },
+            {
+              "left": 41,
+              "right": 42,
+              "error": 0.008001670397995486,
+              "degreeDifference": 2,
+              "depthDifferenceMM": 1.1000000000000014
+            },
+            {
+              "left": 47,
+              "right": 46,
+              "error": 0.008001670397995486,
+              "degreeDifference": 1,
+              "depthDifferenceMM": 0.29999999999999716
+            },
+            {
+              "left": 48,
+              "right": 45,
+              "error": 0.008001670397995486,
+              "degreeDifference": 2,
+              "depthDifferenceMM": 0.6999999999999957
+            },
+            {
+              "left": 49,
+              "right": 44,
+              "error": 0.01600102079877508,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0.7999999999999972
+            }
+          ],
+          "center": [
+            4,
+            34,
+            37,
+            50,
+            51
+          ],
+          "unpaired": [
+            2,
+            3,
+            18,
+            5,
+            6,
+            7,
+            11
+          ],
+          "coverage": 0.851063829787234,
+          "meanError": 0.016572787364511447,
+          "axis": 0.5,
+          "tolerance": 0.055,
+          "normalization": {
+            "width": 336.20730000000003,
+            "height": 290.30716981132076
+          },
+          "interpretation": "geometric symmetry only; unmatched may be intentional"
+        },
+        "regions": [
+          {
+            "label": "olho-esq",
+            "nodes": [
+              27,
+              28,
+              24,
+              25,
+              26
+            ],
+            "face": 12,
+            "basis": "paired small panels in middle-upper band",
+            "status": "hypothesis"
+          },
+          {
+            "label": "olho-dir",
+            "nodes": [
+              33,
+              29,
+              30,
+              31,
+              32
+            ],
+            "face": 13,
+            "basis": "paired small panels in middle-upper band",
+            "status": "hypothesis"
+          },
+          {
+            "label": "orelha-esq",
+            "nodes": [
+              3
+            ],
+            "basis": "upper lateral extremum; may be horn, wing or ornament",
+            "status": "hypothesis"
+          },
+          {
+            "label": "orelha-dir",
+            "nodes": [
+              6
+            ],
+            "basis": "upper lateral extremum; may be horn, wing or ornament",
+            "status": "hypothesis"
+          },
+          {
+            "label": "focinho",
+            "nodes": [
+              34
+            ],
+            "basis": "central lower protrusion in current estimated or edited depth",
+            "status": "hypothesis"
+          }
+        ],
+        "semanticVerified": false
+      }
+    },
+    {
+      "id": 42,
+      "name": "Zumbi verde",
+      "view": "O",
+      "result": {
+        "symmetry": {
+          "status": "abstain",
+          "reason": "vista não confirmada como frontal",
+          "pairs": [],
+          "unpaired": [],
+          "center": [],
+          "coverage": null
+        },
+        "regions": [],
+        "semanticVerified": false
+      }
+    },
+    {
+      "id": 43,
+      "name": "Kitsune ilustrada (frente do desenho)",
+      "view": "F",
+      "result": {
+        "symmetry": {
+          "status": "review",
+          "pairs": [
+            {
+              "left": 0,
+              "right": 8,
+              "error": 0.018869163404164557,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 5.7
+            },
+            {
+              "left": 1,
+              "right": 7,
+              "error": 0.005587242828528333,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 1.4
+            },
+            {
+              "left": 2,
+              "right": 6,
+              "error": 0.005587242828528322,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0.3000000000000007
+            },
+            {
+              "left": 3,
+              "right": 5,
+              "error": 0.014624535235756079,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0.09999999999999787
+            },
+            {
+              "left": 15,
+              "right": 11,
+              "error": 0.04129224071962779,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 1.6999999999999993
+            },
+            {
+              "left": 16,
+              "right": 10,
+              "error": 0,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0
+            },
+            {
+              "left": 17,
+              "right": 9,
+              "error": 0.021931449267679797,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 2.0999999999999996
+            },
+            {
+              "left": 18,
+              "right": 19,
+              "error": 0.0000027358508634112155,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0
+            },
+            {
+              "left": 20,
+              "right": 26,
+              "error": 0.018869163404164557,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 2.200000000000003
+            },
+            {
+              "left": 21,
+              "right": 25,
+              "error": 0.018871899255027746,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 1
+            },
+            {
+              "left": 22,
+              "right": 24,
+              "error": 0.0377355909574657,
+              "degreeDifference": 1,
+              "depthDifferenceMM": 5
+            },
+            {
+              "left": 23,
+              "right": 27,
+              "error": 0.028302377180815075,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 1.5
+            },
+            {
+              "left": 29,
+              "right": 31,
+              "error": 0.009435949627513818,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0.5
+            },
+            {
+              "left": 30,
+              "right": 32,
+              "error": 0.0377355909574657,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 6.699999999999996
+            },
+            {
+              "left": 33,
+              "right": 35,
+              "error": 0.009435949627513929,
+              "degreeDifference": 0,
+              "depthDifferenceMM": 0.40000000000000213
+            },
+            {
+              "left": 36,
+              "right": 37,
+              "error": 0.03773832680832889,
+              "degreeDifference": 1,
+              "depthDifferenceMM": 3.6000000000000014
+            }
+          ],
+          "center": [
+            4,
+            28,
+            38,
+            40
+          ],
+          "unpaired": [
+            13,
+            14,
+            34,
+            39,
+            12
+          ],
+          "coverage": 0.8648648648648649,
+          "meanError": 0.01912621612209023,
+          "axis": 0.5,
+          "tolerance": 0.055,
+          "normalization": {
+            "width": 285.10326,
+            "height": 480.9402196473552
+          },
+          "interpretation": "geometric symmetry only; unmatched may be intentional"
+        },
+        "regions": [
+          {
+            "label": "olho-esq",
+            "nodes": [
+              23,
+              20,
+              21,
+              22
+            ],
+            "face": 7,
+            "basis": "paired small panels in middle-upper band",
+            "status": "hypothesis"
+          },
+          {
+            "label": "olho-dir",
+            "nodes": [
+              27,
+              24,
+              25,
+              26
+            ],
+            "face": 8,
+            "basis": "paired small panels in middle-upper band",
+            "status": "hypothesis"
+          },
+          {
+            "label": "orelha-esq",
+            "nodes": [
+              1
+            ],
+            "basis": "upper lateral extremum; may be horn, wing or ornament",
+            "status": "hypothesis"
+          },
+          {
+            "label": "orelha-dir",
+            "nodes": [
+              7
+            ],
+            "basis": "upper lateral extremum; may be horn, wing or ornament",
+            "status": "hypothesis"
+          },
+          {
+            "label": "focinho",
+            "nodes": [
+              32
+            ],
+            "basis": "central lower protrusion in current estimated or edited depth",
+            "status": "hypothesis"
+          }
+        ],
+        "semanticVerified": false
+      }
+    },
+    {
+      "id": 44,
+      "name": "Médico da peste bege — duas vistas",
+      "view": "O",
+      "result": {
+        "symmetry": {
+          "status": "abstain",
+          "reason": "vista não confirmada como frontal",
+          "pairs": [],
+          "unpaired": [],
+          "center": [],
+          "coverage": null
+        },
+        "regions": [],
+        "semanticVerified": false
+      }
+    },
+    {
+      "id": 45,
+      "name": "Médico da peste branco",
+      "view": "L",
+      "result": {
+        "symmetry": {
+          "status": "abstain",
+          "reason": "vista não confirmada como frontal",
+          "pairs": [],
+          "unpaired": [],
+          "center": [],
+          "coverage": null
+        },
+        "regions": [],
+        "semanticVerified": false
+      }
+    },
+    {
+      "id": 46,
+      "name": "Raposa low poly — focinho pontudo",
+      "view": "O",
+      "result": {
+        "symmetry": {
+          "status": "abstain",
+          "reason": "vista não confirmada como frontal",
+          "pairs": [],
+          "unpaired": [],
+          "center": [],
+          "coverage": null
+        },
+        "regions": [],
+        "semanticVerified": false
+      }
+    }
+  ],
+  "scope": "45 catalog traces, prior view metadata, generated front faces and parametric depth; no image inference or independent semantic labels",
+  "limitations": [
+    "No DOM execution",
+    "No semantic accuracy measured",
+    "Front label in catalog not independently verified",
+    "Geometric asymmetry is not defect evidence",
+    "No auxiliary execution or neural training"
+  ]
+}
