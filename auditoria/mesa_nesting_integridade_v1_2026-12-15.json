@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-15",
+  "scope": "Auditoria plana de moldes V17; módulos reais carregados em V8, sem navegador",
+  "source_before": "e7fa53a7d76ca1662276e87ead70c63710821c3d",
+  "source_after": "b5fe4d18832f3cf6bb7fdba32b7e92ca2c57eab4",
+  "before": {
+    "attacks": 26,
+    "accepted": [
+      "NaN x",
+      "missing x",
+      "NaN W",
+      "Infinity H",
+      "negative margin",
+      "NaN vertex",
+      "null vertex",
+      "degenerate",
+      "no polys",
+      "empty page",
+      "invalid tab",
+      "gap Infinity",
+      "gap -1",
+      "gap 0.15",
+      "gap null"
+    ],
+    "valid": 1000,
+    "real": {
+      "pages": 2,
+      "pieces": 12
+    }
+  },
+  "after": {
+    "attacks": 26,
+    "accepted": [],
+    "valid": 1000,
+    "real": {
+      "pages": 2,
+      "pieces": 12
+    }
+  },
+  "limitations": [
+    "Não é teste de impressão ou homologação visual",
+    "Nenhum motor auxiliar executado nem treino neural efetuado",
+    "Não testa toda a biblioteca, nem colisões 3D"
+  ],
+  "status": "correcao_numerica_testada"
+}
