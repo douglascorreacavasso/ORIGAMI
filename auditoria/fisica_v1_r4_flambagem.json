@@ -1,0 +1,36 @@
+{
+  "execution": "V8: fonte integral e função run",
+  "checked": 7504,
+  "failed": 0,
+  "groups": {
+    "euler_reference": {
+      "passed": 1500,
+      "failed": 0
+    },
+    "end_conditions": {
+      "passed": 1500,
+      "failed": 0
+    },
+    "thickness_scaling": {
+      "passed": 1500,
+      "failed": 0
+    },
+    "plate_mode_bruteforce": {
+      "passed": 1500,
+      "failed": 0
+    },
+    "screen": {
+      "passed": 1500,
+      "failed": 0
+    },
+    "square_isotropic": {
+      "passed": 1,
+      "failed": 0
+    },
+    "invalid": {
+      "passed": 3,
+      "failed": 0
+    }
+  },
+  "scope": "1500 combinações sintéticas e referência modal discreta; não ensaio real"
+}
