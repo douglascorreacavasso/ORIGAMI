@@ -1,0 +1,45 @@
+{
+  "date": "2026-12-15",
+  "execution": "V8, fonte integral e função run",
+  "checked": 12507,
+  "failed": 0,
+  "groups": {
+    "MD": {
+      "passed": 1,
+      "failed": 0
+    },
+    "CD": {
+      "passed": 1,
+      "failed": 0
+    },
+    "isotropic_rotation": {
+      "passed": 2500,
+      "failed": 0
+    },
+    "periodicity": {
+      "passed": 2500,
+      "failed": 0
+    },
+    "positive_energy": {
+      "passed": 2500,
+      "failed": 0
+    },
+    "cubic_bending": {
+      "passed": 2500,
+      "failed": 0
+    },
+    "directional_compliance": {
+      "passed": 2500,
+      "failed": 0
+    },
+    "invalid_material": {
+      "passed": 4,
+      "failed": 0
+    },
+    "sparse_vector": {
+      "passed": 1,
+      "failed": 0
+    }
+  },
+  "scope": "2500 combinações sintéticas; sem calibração física"
+}
