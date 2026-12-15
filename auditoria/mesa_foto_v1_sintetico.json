@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-15",
+  "scope": "núcleo JavaScript isolado",
+  "synthetic": {
+    "lineScenes": 300,
+    "homographies": 300,
+    "checks": 1504,
+    "failures": []
+  },
+  "seed": 41226,
+  "realPhotosTested": 0,
+  "externalEnginesExecuted": [],
+  "limitations": [
+    "Não é treino neural",
+    "Não homologa a interface, malha, profundidade, nem a correção em fotografias reais",
+    "Homografia somente para planos; não recupera partes ocultas"
+  ]
+}

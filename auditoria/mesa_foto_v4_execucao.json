@@ -1,0 +1,59 @@
+{
+  "version": "V4",
+  "date": "2026-12-15",
+  "run": 49557825387,
+  "job": 152589063558,
+  "source": "https://github.com/douglascorreacavasso/ORIGAMI/actions/runs/49557825387",
+  "tests": [
+    {
+      "checks": 1504,
+      "failures": 0
+    },
+    {
+      "checks": 1738,
+      "failures": 0,
+      "references": 45
+    },
+    {
+      "checks": 2895,
+      "failures": 0,
+      "references": 45
+    },
+    {
+      "checks": 1440,
+      "failures": 0
+    }
+  ],
+  "totalChecks": 7577,
+  "realPhotoAudit": {
+    "source_html_sha256": "9b6d4bfcf7794dbfedec3dce11edaeed8d11698a9f8b44ae30357c8bbbbedb4e",
+    "auxiliary_git_blobs": {
+      "cis": "475107df251b3f4d946dc021a8a860df1c12117c",
+      "ota": "d11ef5f48809f786858db5e317e92ba3dec92a1b",
+      "votra": "d8625d2bb536900ae42185fde9197264cf8a1bf3",
+      "mrc": "0b10325acfb8c539d47c2f639ea50f006fae5da0"
+    },
+    "count": 45,
+    "processed": 45,
+    "segmentation_failures": 0,
+    "training": false,
+    "mrc_integrated": true,
+    "hip_executed": false
+  },
+  "artifact": {
+    "id": 16887047982,
+    "bytes": 18148454,
+    "digest": "sha256:993462a982405d1608fc297b4d6d199a120194fa061b75ca28fbb8601eb5de3e",
+    "expires": "2027-03-15T14:02:12Z"
+  },
+  "browser": {
+    "firstRun": "blocked by incompatible Ubuntu 26.04 / Playwright 1.51",
+    "fix": "pin Ubuntu 24.04",
+    "retest": 49558067105,
+    "status": "in progress at time of record"
+  },
+  "limitations": [
+    "O lote Python utiliza CIS/MRC/OTA/VOTRA; não testa a detecção cromática no navegador.",
+    "Sem homologação visual, profundidade física, HIP ou treinamento neural."
+  ]
+}

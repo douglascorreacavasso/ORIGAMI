@@ -1,0 +1,821 @@
+{
+  "date": "2026-12-15",
+  "sourceBlob": "9e4a5e6d87b61cd0b10830b3c4305dbfc506c65e",
+  "seed": 151226,
+  "checks": 2895,
+  "failures": [],
+  "realTraceRows": [
+    {
+      "id": 1,
+      "view": "O",
+      "segments": 49,
+      "zero": 0,
+      "duplicates": 2,
+      "outside": 0,
+      "properCrossings": 0,
+      "examples": [],
+      "scope": "Cruzamentos internos de segmentos, não defeitos confirmados; podem ser junções válidas."
+    },
+    {
+      "id": 3,
+      "view": "O",
+      "segments": 43,
+      "zero": 0,
+      "duplicates": 2,
+      "outside": 0,
+      "properCrossings": 0,
+      "examples": [],
+      "scope": "Cruzamentos internos de segmentos, não defeitos confirmados; podem ser junções válidas."
+    },
+    {
+      "id": 4,
+      "view": "O",
+      "segments": 39,
+      "zero": 0,
+      "duplicates": 0,
+      "outside": 0,
+      "properCrossings": 2,
+      "examples": [
+        [
+          22,
+          31
+        ],
+        [
+          23,
+          31
+        ]
+      ],
+      "scope": "Cruzamentos internos de segmentos, não defeitos confirmados; podem ser junções válidas."
+    },
+    {
+      "id": 5,
+      "view": "O",
+      "segments": 44,
+      "zero": 0,
+      "duplicates": 2,
+      "outside": 0,
+      "properCrossings": 1,
+      "examples": [
+        [
+          8,
+          41
+        ]
+      ],
+      "scope": "Cruzamentos internos de segmentos, não defeitos confirmados; podem ser junções válidas."
+    },
+    {
+      "id": 6,
+      "view": "F",
+      "segments": 86,
+      "zero": 0,
+      "duplicates": 1,
+      "outside": 0,
+      "properCrossings": 5,
+      "examples": [
+        [
+          16,
+          77
+        ],
+        [
+          67,
+          77
+        ],
+        [
+          76,
+          80
+        ],
+        [
+          14,
+          84
+        ],
+        [
+          69,
+          84
+        ]
+      ],
+      "scope": "Cruzamentos internos de segmentos, não defeitos confirmados; podem ser junções válidas."
+    },
+    {
+      "id": 7,
+      "view": "L",
+      "segments": 48,
+      "zero": 0,
+      "duplicates": 4,
+      "outside": 0,
+      "properCrossings": 0,
+      "examples": [],
+      "scope": "Cruzamentos internos de segmentos, não defeitos confirmados; podem ser junções válidas."
+    },
+    {
+      "id": 8,
+      "view": "O",
+      "segments": 51,
+      "zero": 0,
+      "duplicates": 2,
+      "outside": 0,
+      "properCrossings": 5,
+      "examples": [
+        [
+          25,
+          29
+        ],
+        [
+          25,
+          34
+        ],
+        [
+          26,
+          34
+        ],
+        [
+          30,
+          34
+        ],
+        [
+          31,
+          35
+        ]
+      ],
+      "scope": "Cruzamentos internos de segmentos, não defeitos confirmados; podem ser junções válidas."
+    },
+    {
+      "id": 9,
+      "view": "F",
+      "segments": 48,
+      "zero": 0,
+      "duplicates": 1,
+      "outside": 0,
+      "properCrossings": 13,
+      "examples": [
+        [
+          22,
+          27
+        ],
+        [
+          22,
+          28
+        ],
+        [
+          4,
+          31
+        ],
+        [
+          25,
+          31
+        ],
+        [
+          4,
+          32
+        ],
+        [
+          25,
+          33
+        ],
+        [
+          19,
+          35
+        ],
+        [
+          23,
+          37
+        ],
+        [
+          26,
+          41
+        ],
+        [
+          20,
+          43
+        ],
+        [
+          23,
+          45
+        ],
+        [
+          26,
+          46
+        ],
+        [
+          41,
+          47
+        ]
+      ],
+      "scope": "Cruzamentos internos de segmentos, não defeitos confirmados; podem ser junções válidas."
+    },
+    {
+      "id": 10,
+      "view": "F",
+      "segments": 55,
+      "zero": 0,
+      "duplicates": 4,
+      "outside": 0,
+      "properCrossings": 0,
+      "examples": [],
+      "scope": "Cruzamentos internos de segmentos, não defeitos confirmados; podem ser junções válidas."
+    },
+    {
+      "id": 11,
+      "view": "F",
+      "segments": 74,
+      "zero": 0,
+      "duplicates": 1,
+      "outside": 0,
+      "properCrossings": 1,
+      "examples": [
+        [
+          28,
+          72
+        ]
+      ],
+      "scope": "Cruzamentos internos de segmentos, não defeitos confirmados; podem ser junções válidas."
+    },
+    {
+      "id": 12,
+      "view": "O",
+      "segments": 52,
+      "zero": 0,
+      "duplicates": 0,
+      "outside": 0,
+      "properCrossings": 4,
+      "examples": [
+        [
+          19,
+          22
+        ],
+        [
+          20,
+          23
+        ],
+        [
+          39,
+          42
+        ],
+        [
+          39,
+          46
+        ]
+      ],
+      "scope": "Cruzamentos internos de segmentos, não defeitos confirmados; podem ser junções válidas."
+    },
+    {
+      "id": 13,
+      "view": "F",
+      "segments": 55,
+      "zero": 0,
+      "duplicates": 1,
+      "outside": 0,
+      "properCrossings": 0,
+      "examples": [],
+      "scope": "Cruzamentos internos de segmentos, não defeitos confirmados; podem ser junções válidas."
+    },
+    {
+      "id": 14,
+      "view": "O",
+      "segments": 53,
+      "zero": 0,
+      "duplicates": 1,
+      "outside": 0,
+      "properCrossings": 0,
+      "examples": [],
+      "scope": "Cruzamentos internos de segmentos, não defeitos confirmados; podem ser junções válidas."
+    },
+    {
+      "id": 15,
+      "view": "F",
+      "segments": 42,
+      "zero": 0,
+      "duplicates": 0,
+      "outside": 0,
+      "properCrossings": 0,
+      "examples": [],
+      "scope": "Cruzamentos internos de segmentos, não defeitos confirmados; podem ser junções válidas."
+    },
+    {
+      "id": 16,
+      "view": "O",
+      "segments": 37,
+      "zero": 0,
+      "duplicates": 2,
+      "outside": 0,
+      "properCrossings": 0,
+      "examples": [],
+      "scope": "Cruzamentos internos de segmentos, não defeitos confirmados; podem ser junções válidas."
+    },
+    {
+      "id": 17,
+      "view": "F",
+      "segments": 57,
+      "zero": 0,
+      "duplicates": 1,
+      "outside": 0,
+      "properCrossings": 0,
+      "examples": [],
+      "scope": "Cruzamentos internos de segmentos, não defeitos confirmados; podem ser junções válidas."
+    },
+    {
+      "id": 18,
+      "view": "F",
+      "segments": 66,
+      "zero": 0,
+      "duplicates": 0,
+      "outside": 0,
+      "properCrossings": 4,
+      "examples": [
+        [
+          39,
+          49
+        ],
+        [
+          40,
+          50
+        ],
+        [
+          43,
+          54
+        ],
+        [
+          42,
+          55
+        ]
+      ],
+      "scope": "Cruzamentos internos de segmentos, não defeitos confirmados; podem ser junções válidas."
+    },
+    {
+      "id": 19,
+      "view": "F",
+      "segments": 61,
+      "zero": 0,
+      "duplicates": 0,
+      "outside": 0,
+      "properCrossings": 0,
+      "examples": [],
+      "scope": "Cruzamentos internos de segmentos, não defeitos confirmados; podem ser junções válidas."
+    },
+    {
+      "id": 20,
+      "view": "F",
+      "segments": 60,
+      "zero": 0,
+      "duplicates": 0,
+      "outside": 0,
+      "properCrossings": 0,
+      "examples": [],
+      "scope": "Cruzamentos internos de segmentos, não defeitos confirmados; podem ser junções válidas."
+    },
+    {
+      "id": 21,
+      "view": "F",
+      "segments": 70,
+      "zero": 0,
+      "duplicates": 0,
+      "outside": 0,
+      "properCrossings": 0,
+      "examples": [],
+      "scope": "Cruzamentos internos de segmentos, não defeitos confirmados; podem ser junções válidas."
+    },
+    {
+      "id": 22,
+      "view": "O",
+      "segments": 64,
+      "zero": 0,
+      "duplicates": 0,
+      "outside": 0,
+      "properCrossings": 4,
+      "examples": [
+        [
+          18,
+          24
+        ],
+        [
+          18,
+          27
+        ],
+        [
+          21,
+          29
+        ],
+        [
+          22,
+          29
+        ]
+      ],
+      "scope": "Cruzamentos internos de segmentos, não defeitos confirmados; podem ser junções válidas."
+    },
+    {
+      "id": 23,
+      "view": "F",
+      "segments": 56,
+      "zero": 0,
+      "duplicates": 2,
+      "outside": 0,
+      "properCrossings": 4,
+      "examples": [
+        [
+          27,
+          31
+        ],
+        [
+          27,
+          34
+        ],
+        [
+          35,
+          42
+        ],
+        [
+          36,
+          42
+        ]
+      ],
+      "scope": "Cruzamentos internos de segmentos, não defeitos confirmados; podem ser junções válidas."
+    },
+    {
+      "id": 24,
+      "view": "F",
+      "segments": 50,
+      "zero": 0,
+      "duplicates": 0,
+      "outside": 0,
+      "properCrossings": 0,
+      "examples": [],
+      "scope": "Cruzamentos internos de segmentos, não defeitos confirmados; podem ser junções válidas."
+    },
+    {
+      "id": 25,
+      "view": "O",
+      "segments": 56,
+      "zero": 0,
+      "duplicates": 1,
+      "outside": 0,
+      "properCrossings": 4,
+      "examples": [
+        [
+          29,
+          33
+        ],
+        [
+          29,
+          35
+        ],
+        [
+          33,
+          38
+        ],
+        [
+          35,
+          38
+        ]
+      ],
+      "scope": "Cruzamentos internos de segmentos, não defeitos confirmados; podem ser junções válidas."
+    },
+    {
+      "id": 26,
+      "view": "L",
+      "segments": 43,
+      "zero": 0,
+      "duplicates": 1,
+      "outside": 0,
+      "properCrossings": 0,
+      "examples": [],
+      "scope": "Cruzamentos internos de segmentos, não defeitos confirmados; podem ser junções válidas."
+    },
+    {
+      "id": 27,
+      "view": "O",
+      "segments": 46,
+      "zero": 0,
+      "duplicates": 0,
+      "outside": 0,
+      "properCrossings": 0,
+      "examples": [],
+      "scope": "Cruzamentos internos de segmentos, não defeitos confirmados; podem ser junções válidas."
+    },
+    {
+      "id": 28,
+      "view": "F",
+      "segments": 77,
+      "zero": 0,
+      "duplicates": 2,
+      "outside": 0,
+      "properCrossings": 0,
+      "examples": [],
+      "scope": "Cruzamentos internos de segmentos, não defeitos confirmados; podem ser junções válidas."
+    },
+    {
+      "id": 29,
+      "view": "O",
+      "segments": 60,
+      "zero": 0,
+      "duplicates": 1,
+      "outside": 0,
+      "properCrossings": 0,
+      "examples": [],
+      "scope": "Cruzamentos internos de segmentos, não defeitos confirmados; podem ser junções válidas."
+    },
+    {
+      "id": 30,
+      "view": "O",
+      "segments": 50,
+      "zero": 0,
+      "duplicates": 2,
+      "outside": 0,
+      "properCrossings": 4,
+      "examples": [
+        [
+          30,
+          39
+        ],
+        [
+          35,
+          39
+        ],
+        [
+          26,
+          45
+        ],
+        [
+          27,
+          45
+        ]
+      ],
+      "scope": "Cruzamentos internos de segmentos, não defeitos confirmados; podem ser junções válidas."
+    },
+    {
+      "id": 31,
+      "view": "F",
+      "segments": 64,
+      "zero": 0,
+      "duplicates": 2,
+      "outside": 0,
+      "properCrossings": 0,
+      "examples": [],
+      "scope": "Cruzamentos internos de segmentos, não defeitos confirmados; podem ser junções válidas."
+    },
+    {
+      "id": 32,
+      "view": "O",
+      "segments": 40,
+      "zero": 0,
+      "duplicates": 2,
+      "outside": 0,
+      "properCrossings": 0,
+      "examples": [],
+      "scope": "Cruzamentos internos de segmentos, não defeitos confirmados; podem ser junções válidas."
+    },
+    {
+      "id": 33,
+      "view": "F",
+      "segments": 69,
+      "zero": 0,
+      "duplicates": 0,
+      "outside": 0,
+      "properCrossings": 0,
+      "examples": [],
+      "scope": "Cruzamentos internos de segmentos, não defeitos confirmados; podem ser junções válidas."
+    },
+    {
+      "id": 34,
+      "view": "F",
+      "segments": 72,
+      "zero": 0,
+      "duplicates": 6,
+      "outside": 0,
+      "properCrossings": 0,
+      "examples": [],
+      "scope": "Cruzamentos internos de segmentos, não defeitos confirmados; podem ser junções válidas."
+    },
+    {
+      "id": 35,
+      "view": "F",
+      "segments": 63,
+      "zero": 0,
+      "duplicates": 0,
+      "outside": 0,
+      "properCrossings": 3,
+      "examples": [
+        [
+          51,
+          56
+        ],
+        [
+          54,
+          57
+        ],
+        [
+          53,
+          60
+        ]
+      ],
+      "scope": "Cruzamentos internos de segmentos, não defeitos confirmados; podem ser junções válidas."
+    },
+    {
+      "id": 36,
+      "view": "L",
+      "segments": 80,
+      "zero": 0,
+      "duplicates": 2,
+      "outside": 0,
+      "properCrossings": 4,
+      "examples": [
+        [
+          2,
+          63
+        ],
+        [
+          2,
+          64
+        ],
+        [
+          60,
+          65
+        ],
+        [
+          60,
+          66
+        ]
+      ],
+      "scope": "Cruzamentos internos de segmentos, não defeitos confirmados; podem ser junções válidas."
+    },
+    {
+      "id": 37,
+      "view": "L",
+      "segments": 49,
+      "zero": 0,
+      "duplicates": 0,
+      "outside": 0,
+      "properCrossings": 1,
+      "examples": [
+        [
+          18,
+          43
+        ]
+      ],
+      "scope": "Cruzamentos internos de segmentos, não defeitos confirmados; podem ser junções válidas."
+    },
+    {
+      "id": 38,
+      "view": "F",
+      "segments": 64,
+      "zero": 0,
+      "duplicates": 0,
+      "outside": 0,
+      "properCrossings": 2,
+      "examples": [
+        [
+          40,
+          52
+        ],
+        [
+          41,
+          53
+        ]
+      ],
+      "scope": "Cruzamentos internos de segmentos, não defeitos confirmados; podem ser junções válidas."
+    },
+    {
+      "id": 39,
+      "view": "O",
+      "segments": 51,
+      "zero": 0,
+      "duplicates": 0,
+      "outside": 0,
+      "properCrossings": 2,
+      "examples": [
+        [
+          23,
+          26
+        ],
+        [
+          24,
+          27
+        ]
+      ],
+      "scope": "Cruzamentos internos de segmentos, não defeitos confirmados; podem ser junções válidas."
+    },
+    {
+      "id": 40,
+      "view": "F",
+      "segments": 76,
+      "zero": 0,
+      "duplicates": 2,
+      "outside": 0,
+      "properCrossings": 2,
+      "examples": [
+        [
+          20,
+          75
+        ],
+        [
+          73,
+          75
+        ]
+      ],
+      "scope": "Cruzamentos internos de segmentos, não defeitos confirmados; podem ser junções válidas."
+    },
+    {
+      "id": 41,
+      "view": "F",
+      "segments": 60,
+      "zero": 0,
+      "duplicates": 0,
+      "outside": 0,
+      "properCrossings": 0,
+      "examples": [],
+      "scope": "Cruzamentos internos de segmentos, não defeitos confirmados; podem ser junções válidas."
+    },
+    {
+      "id": 42,
+      "view": "O",
+      "segments": 59,
+      "zero": 0,
+      "duplicates": 0,
+      "outside": 0,
+      "properCrossings": 0,
+      "examples": [],
+      "scope": "Cruzamentos internos de segmentos, não defeitos confirmados; podem ser junções válidas."
+    },
+    {
+      "id": 43,
+      "view": "F",
+      "segments": 45,
+      "zero": 0,
+      "duplicates": 2,
+      "outside": 0,
+      "properCrossings": 1,
+      "examples": [
+        [
+          39,
+          44
+        ]
+      ],
+      "scope": "Cruzamentos internos de segmentos, não defeitos confirmados; podem ser junções válidas."
+    },
+    {
+      "id": 44,
+      "view": "O",
+      "segments": 68,
+      "zero": 0,
+      "duplicates": 5,
+      "outside": 0,
+      "properCrossings": 5,
+      "examples": [
+        [
+          4,
+          24
+        ],
+        [
+          5,
+          26
+        ],
+        [
+          21,
+          32
+        ],
+        [
+          48,
+          60
+        ],
+        [
+          49,
+          61
+        ]
+      ],
+      "scope": "Cruzamentos internos de segmentos, não defeitos confirmados; podem ser junções válidas."
+    },
+    {
+      "id": 45,
+      "view": "L",
+      "segments": 41,
+      "zero": 0,
+      "duplicates": 1,
+      "outside": 0,
+      "properCrossings": 0,
+      "examples": [],
+      "scope": "Cruzamentos internos de segmentos, não defeitos confirmados; podem ser junções válidas."
+    },
+    {
+      "id": 46,
+      "view": "O",
+      "segments": 44,
+      "zero": 0,
+      "duplicates": 9,
+      "outside": 0,
+      "properCrossings": 1,
+      "examples": [
+        [
+          15,
+          17
+        ]
+      ],
+      "scope": "Cruzamentos internos de segmentos, não defeitos confirmados; podem ser junções válidas."
+    }
+  ],
+  "syntheticScenarios": 350,
+  "realPhotoPixelTests": 0,
+  "limitations": [
+    "Sem homologação da interface ou malhas históricas reais",
+    "Contatos de triângulos sem vértices compartilhados; não mede espessura",
+    "Reconstrução multivista requer correspondências e calibração informadas",
+    "Nenhum treino neural"
+  ]
+}

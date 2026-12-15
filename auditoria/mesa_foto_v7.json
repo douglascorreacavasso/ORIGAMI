@@ -1,0 +1,66 @@
+{
+  "version": "V7",
+  "date": "2026-12-15",
+  "previous": {
+    "run": 49599557020,
+    "linux": {
+      "ui_errors": [],
+      "page_errors": [],
+      "visual_approval": false,
+      "processed": 45,
+      "mesh_generated": 45,
+      "mesh_errors": 0,
+      "adjacent_pairs": 17015,
+      "adjacent_overlap_pairs": 0,
+      "adjacent_uncertain_pairs": 0,
+      "adjacent_duplicate_pairs": 0,
+      "adjacent_meshes_with_overlaps": 0,
+      "clearance_risk_pairs": 17,
+      "clearance_meshes_with_risk": 2,
+      "clearance_truncated": 0,
+      "photo_variants": 180
+    },
+    "windows": {
+      "ui_errors": [],
+      "page_errors": [],
+      "visual_approval": false,
+      "processed": 45,
+      "mesh_generated": 45,
+      "mesh_errors": 0,
+      "adjacent_pairs": 17015,
+      "adjacent_overlap_pairs": 0,
+      "adjacent_uncertain_pairs": 0,
+      "adjacent_duplicate_pairs": 0,
+      "adjacent_meshes_with_overlaps": 0,
+      "clearance_risk_pairs": 17,
+      "clearance_meshes_with_risk": 2,
+      "clearance_truncated": 0,
+      "photo_variants": 180
+    },
+    "testsV6": {
+      "checks": 3603,
+      "failures": 0,
+      "clearanceChecks": 3003,
+      "batchChecks": 600
+    }
+  },
+  "v7": {
+    "coreChecks": 1053,
+    "failures": 0,
+    "scenarios": 150,
+    "source": "Núcleos JS recuperados do GitHub e executados em isolamento",
+    "workflowCommit": "ae2918114373f40923c30260b15677a6c89416a6",
+    "runs": [
+      {
+        "id": 49600318722,
+        "status": "queued",
+        "conclusion": null
+      }
+    ]
+  },
+  "limitations": [
+    "Correção proposta apenas no eixo Z, sem validação de fidelidade lateral; não altera automaticamente a geometria.",
+    "Auditoria STL geométrica não certifica fabricação.",
+    "Treino real, HIP e instalador nativo ainda pendentes."
+  ]
+}

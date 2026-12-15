@@ -1,0 +1,52 @@
+{
+  "date": "2026-12-15",
+  "runId": 49485949530,
+  "jobId": 152340583333,
+  "url": "https://github.com/douglascorreacavasso/ORIGAMI/actions/runs/49485949530",
+  "testedCommit": "8d069d8f7c83d7a13c8f297d0bb237cc9916b027",
+  "result": "success",
+  "source": "GitHub Actions logs",
+  "tests": [
+    {
+      "checks": 1504,
+      "failures": 0
+    },
+    {
+      "checks": 1738,
+      "failures": 0,
+      "references": 45
+    },
+    {
+      "checks": 2895,
+      "failures": 0,
+      "references": 45
+    }
+  ],
+  "realPhotoAudit": {
+    "source_html_sha256": "db17b785cb7e7a36c725bcc0e11f8d11537ef68560025c7a904c0c499b38fd7e",
+    "auxiliary_git_blobs": {
+      "cis": "475107df251b3f4d946dc021a8a860df1c12117c",
+      "ota": "d11ef5f48809f786858db5e317e92ba3dec92a1b",
+      "votra": "d8625d2bb536900ae42185fde9197264cf8a1bf3",
+      "mrc": "0b10325acfb8c539d47c2f639ea50f006fae5da0"
+    },
+    "count": 45,
+    "processed": 45,
+    "segmentation_failures": 0,
+    "training": false,
+    "mrc_integrated": true,
+    "hip_executed": false
+  },
+  "artifact": {
+    "id": 16853108050,
+    "name": "auditoria-fotografica-v2",
+    "sha256": "569b6c03a382d65913d76af3859a9158a7f2be907131f6d969abcead66cd6060",
+    "bytes": 18148450,
+    "expires": "2027-03-15T07:12:47Z"
+  },
+  "limitations": [
+    "45 fotos processadas e sem erro de segmentação registrado; não comprova segmentação correta.",
+    "Os painéis e resultados por referência estão no artefato; não foram inspecionados nesta rodada.",
+    "Sem treino neural, profundidade métrica ou HIP."
+  ]
+}

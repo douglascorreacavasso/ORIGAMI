@@ -1,0 +1,75 @@
+{
+  "version": "V6",
+  "date": "2026-12-15",
+  "confirmedV5": {
+    "run": 49598346241,
+    "browser": {
+      "ui_errors": [],
+      "page_errors": [],
+      "visual_approval": false,
+      "processed": 45,
+      "mesh_generated": 45,
+      "mesh_errors": 0,
+      "adjacent_pairs": 17015,
+      "adjacent_overlap_pairs": 0,
+      "adjacent_uncertain_pairs": 0,
+      "adjacent_duplicate_pairs": 0,
+      "adjacent_meshes_with_overlaps": 0,
+      "photo_variants": 180
+    },
+    "training": {
+      "synthetic_training": true,
+      "examples": 240,
+      "holdout": {
+        "tp": 40,
+        "tn": 40,
+        "fp": 0,
+        "fn": 0,
+        "balanced_accuracy": 1,
+        "majority_baseline_balanced_accuracy": 0.5
+      },
+      "real_training": false
+    },
+    "artifacts": [
+      {
+        "id": 16906563917,
+        "name": "auditoria-browser-v5",
+        "bytes": 2884085,
+        "digest": "sha256:c2e65b2b807b8a79be65bd3538c09e82504643e4822536c7a228b85beac823ef",
+        "expires": "2027-03-15T17:07:56Z"
+      },
+      {
+        "id": 16906344251,
+        "name": "auditoria-fotografica-v2",
+        "bytes": 18148448,
+        "digest": "sha256:0d2b49a74ee2534f1edec59934aa9d749702c9a799f8188635e8ac5da0de5721",
+        "expires": "2027-03-15T17:07:56Z"
+      }
+    ]
+  },
+  "v6Core": {
+    "clearanceChecks": 3003,
+    "failures": 0,
+    "syntheticScenarios": 300
+  },
+  "v6Batch": {
+    "checksConfigured": 600,
+    "executed": false
+  },
+  "v6CI": {
+    "commit": "f90346af429864f56737544eb3fa43c100fa413b",
+    "runs": [
+      {
+        "id": 49599557020,
+        "status": "in_progress",
+        "conclusion": null
+      }
+    ]
+  },
+  "limitations": [
+    "Sem aprovação visual, espessura real medida ou colisão dinâmica. Folga é triagem de faces não adjacentes.",
+    "A validação V5 neural é sintética, não de fotos rotuladas.",
+    "Reconstrução V6 depende de correspondências e faces fornecidas; não inventa geometria oculta.",
+    "HIP não localizado; nenhuma alteração dos pesos auxiliares."
+  ]
+}

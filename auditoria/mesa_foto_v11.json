@@ -1,0 +1,687 @@
+{
+  "version": "V11",
+  "date": "2026-12-15",
+  "v10Confirmed": {
+    "run": 49631025156,
+    "platforms": [
+      "ubuntu-24.04",
+      "windows-2025"
+    ],
+    "result": {
+      "ui_errors": [],
+      "page_errors": [],
+      "visual_approval": false,
+      "processed": 45,
+      "mesh_generated": 45,
+      "mesh_errors": 0,
+      "adjacent_pairs": 17015,
+      "adjacent_overlap_pairs": 0,
+      "adjacent_uncertain_pairs": 0,
+      "adjacent_duplicate_pairs": 0,
+      "adjacent_meshes_with_overlaps": 0,
+      "clearance_risk_pairs": 17,
+      "clearance_meshes_with_risk": 2,
+      "clearance_truncated": 0,
+      "repair_cases": [
+        {
+          "id": 4,
+          "status": "improved",
+          "before": 1,
+          "after": 0,
+          "trials": 39
+        },
+        {
+          "id": 30,
+          "status": "improved",
+          "before": 16,
+          "after": 0,
+          "trials": 48
+        }
+      ],
+      "solid_audits_ok": 15,
+      "solid_audits_blocked_ids": [
+        1,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        13,
+        14,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        25,
+        26,
+        28,
+        29,
+        30,
+        33,
+        35,
+        36,
+        38,
+        40,
+        41,
+        43,
+        44,
+        45,
+        46
+      ],
+      "solid_v8_requested_ids": [
+        12,
+        17,
+        32
+      ],
+      "solid_v8_reduced_ids": [],
+      "solid_v8_blocked_ids": [
+        1,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        13,
+        14,
+        15,
+        16,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "solid_v9_requested_ids": [
+        5,
+        12,
+        17,
+        24,
+        31,
+        32
+      ],
+      "solid_v9_reduced_ids": [],
+      "solid_v9_blocked_ids": [
+        1,
+        3,
+        4,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        13,
+        14,
+        15,
+        16,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "solid_v9_blocked_reasons": {
+        "1": [
+          "projection",
+          "projection_and_geometry"
+        ],
+        "3": [
+          "projection"
+        ],
+        "4": [
+          "projection"
+        ],
+        "6": [
+          "projection_and_geometry",
+          "projection"
+        ],
+        "7": [
+          "projection",
+          "projection_and_geometry"
+        ],
+        "8": [
+          "projection_and_geometry",
+          "projection"
+        ],
+        "9": [
+          "projection_and_geometry"
+        ],
+        "10": [
+          "projection",
+          "projection_and_geometry"
+        ],
+        "11": [
+          "projection",
+          "projection_and_geometry"
+        ],
+        "13": [
+          "projection",
+          "projection_and_geometry"
+        ],
+        "14": [
+          "projection",
+          "projection_and_geometry"
+        ],
+        "15": [
+          "projection"
+        ],
+        "16": [
+          "projection"
+        ],
+        "18": [
+          "projection",
+          "projection_and_geometry"
+        ],
+        "19": [
+          "projection",
+          "projection_and_geometry"
+        ],
+        "20": [
+          "projection",
+          "projection_and_geometry"
+        ],
+        "21": [
+          "projection",
+          "projection_and_geometry"
+        ],
+        "22": [
+          "projection",
+          "projection_and_geometry"
+        ],
+        "23": [
+          "projection",
+          "projection_and_geometry"
+        ],
+        "25": [
+          "projection",
+          "projection_and_geometry"
+        ],
+        "26": [
+          "projection",
+          "projection_and_geometry"
+        ],
+        "27": [
+          "projection"
+        ],
+        "28": [
+          "projection",
+          "projection_and_geometry"
+        ],
+        "29": [
+          "projection",
+          "projection_and_geometry"
+        ],
+        "30": [
+          "projection",
+          "projection_and_geometry"
+        ],
+        "33": [
+          "projection",
+          "projection_and_geometry"
+        ],
+        "34": [
+          "projection"
+        ],
+        "35": [
+          "projection",
+          "projection_and_geometry"
+        ],
+        "36": [
+          "projection_and_geometry"
+        ],
+        "37": [
+          "projection"
+        ],
+        "38": [
+          "projection",
+          "projection_and_geometry"
+        ],
+        "39": [
+          "projection"
+        ],
+        "40": [
+          "projection",
+          "projection_and_geometry"
+        ],
+        "41": [
+          "projection",
+          "projection_and_geometry"
+        ],
+        "42": [
+          "projection"
+        ],
+        "43": [
+          "projection",
+          "projection_and_geometry"
+        ],
+        "44": [
+          "projection_and_geometry",
+          "projection"
+        ],
+        "45": [
+          "projection",
+          "projection_and_geometry"
+        ],
+        "46": [
+          "projection",
+          "projection_and_geometry"
+        ]
+      },
+      "solid_v10_requested_ids": [
+        5,
+        12,
+        17,
+        24,
+        31,
+        32
+      ],
+      "solid_v10_reduced_ids": [],
+      "solid_v10_blocked_ids": [
+        1,
+        3,
+        4,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        13,
+        14,
+        15,
+        16,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "solid_v10_local_diagnostics": {
+        "1": {
+          "vertices": 36,
+          "blocked": 2,
+          "reasons": [
+            "no_feasible_candidate"
+          ]
+        },
+        "3": {
+          "vertices": 32,
+          "blocked": 1,
+          "reasons": [
+            "no_feasible_candidate"
+          ]
+        },
+        "4": {
+          "vertices": 34,
+          "blocked": 1,
+          "reasons": [
+            "no_feasible_candidate"
+          ]
+        },
+        "6": {
+          "vertices": 77,
+          "blocked": 9,
+          "reasons": [
+            "no_feasible_candidate"
+          ]
+        },
+        "7": {
+          "vertices": 37,
+          "blocked": 1,
+          "reasons": [
+            "no_feasible_candidate"
+          ]
+        },
+        "8": {
+          "vertices": 44,
+          "blocked": 1,
+          "reasons": [
+            "no_feasible_candidate"
+          ]
+        },
+        "9": {
+          "vertices": 53,
+          "blocked": 6,
+          "reasons": [
+            "no_feasible_candidate",
+            "pair_cap_conflict"
+          ]
+        },
+        "10": {
+          "vertices": 45,
+          "blocked": 3,
+          "reasons": [
+            "no_feasible_candidate"
+          ]
+        },
+        "11": {
+          "vertices": 64,
+          "blocked": 5,
+          "reasons": [
+            "no_feasible_candidate"
+          ]
+        },
+        "13": {
+          "vertices": 46,
+          "blocked": 4,
+          "reasons": [
+            "no_feasible_candidate"
+          ]
+        },
+        "14": {
+          "vertices": 45,
+          "blocked": 8,
+          "reasons": [
+            "no_feasible_candidate"
+          ]
+        },
+        "15": {
+          "vertices": 43,
+          "blocked": 1,
+          "reasons": [
+            "no_feasible_candidate"
+          ]
+        },
+        "16": {
+          "vertices": 28,
+          "blocked": 1,
+          "reasons": [
+            "no_feasible_candidate"
+          ]
+        },
+        "18": {
+          "vertices": 56,
+          "blocked": 2,
+          "reasons": [
+            "no_feasible_candidate"
+          ]
+        },
+        "19": {
+          "vertices": 53,
+          "blocked": 2,
+          "reasons": [
+            "no_feasible_candidate"
+          ]
+        },
+        "20": {
+          "vertices": 51,
+          "blocked": 1,
+          "reasons": [
+            "no_feasible_candidate"
+          ]
+        },
+        "21": {
+          "vertices": 63,
+          "blocked": 2,
+          "reasons": [
+            "no_feasible_candidate"
+          ]
+        },
+        "22": {
+          "vertices": 62,
+          "blocked": 6,
+          "reasons": [
+            "no_feasible_candidate"
+          ]
+        },
+        "23": {
+          "vertices": 48,
+          "blocked": 6,
+          "reasons": [
+            "no_feasible_candidate",
+            "pair_cap_conflict"
+          ]
+        },
+        "25": {
+          "vertices": 47,
+          "blocked": 11,
+          "reasons": [
+            "no_feasible_candidate",
+            "pair_cap_conflict"
+          ]
+        },
+        "26": {
+          "vertices": 30,
+          "blocked": 3,
+          "reasons": [
+            "no_feasible_candidate"
+          ]
+        },
+        "27": {
+          "vertices": 36,
+          "blocked": 2,
+          "reasons": [
+            "no_feasible_candidate"
+          ]
+        },
+        "28": {
+          "vertices": 55,
+          "blocked": 6,
+          "reasons": [
+            "cap_conflict_candidate",
+            "no_feasible_candidate"
+          ]
+        },
+        "29": {
+          "vertices": 48,
+          "blocked": 7,
+          "reasons": [
+            "cap_conflict_candidate",
+            "no_feasible_candidate"
+          ]
+        },
+        "30": {
+          "vertices": 41,
+          "blocked": 5,
+          "reasons": [
+            "no_feasible_candidate"
+          ]
+        },
+        "33": {
+          "vertices": 52,
+          "blocked": 3,
+          "reasons": [
+            "no_feasible_candidate"
+          ]
+        },
+        "34": {
+          "vertices": 54,
+          "blocked": 7,
+          "reasons": [
+            "no_feasible_candidate"
+          ]
+        },
+        "35": {
+          "vertices": 53,
+          "blocked": 4,
+          "reasons": [
+            "no_feasible_candidate",
+            "pair_cap_conflict"
+          ]
+        },
+        "36": {
+          "vertices": 73,
+          "blocked": 11,
+          "reasons": [
+            "no_feasible_candidate",
+            "pair_cap_conflict"
+          ]
+        },
+        "37": {
+          "vertices": 39,
+          "blocked": 1,
+          "reasons": [
+            "no_feasible_candidate"
+          ]
+        },
+        "38": {
+          "vertices": 52,
+          "blocked": 6,
+          "reasons": [
+            "no_feasible_candidate"
+          ]
+        },
+        "39": {
+          "vertices": 35,
+          "blocked": 3,
+          "reasons": [
+            "no_feasible_candidate"
+          ]
+        },
+        "40": {
+          "vertices": 63,
+          "blocked": 6,
+          "reasons": [
+            "no_feasible_candidate"
+          ]
+        },
+        "41": {
+          "vertices": 52,
+          "blocked": 2,
+          "reasons": [
+            "no_feasible_candidate"
+          ]
+        },
+        "42": {
+          "vertices": 42,
+          "blocked": 1,
+          "reasons": [
+            "no_feasible_candidate"
+          ]
+        },
+        "43": {
+          "vertices": 41,
+          "blocked": 1,
+          "reasons": [
+            "no_feasible_candidate"
+          ]
+        },
+        "44": {
+          "vertices": 60,
+          "blocked": 6,
+          "reasons": [
+            "no_feasible_candidate",
+            "pair_cap_conflict"
+          ]
+        },
+        "45": {
+          "vertices": 31,
+          "blocked": 5,
+          "reasons": [
+            "no_feasible_candidate",
+            "pair_cap_conflict"
+          ]
+        },
+        "46": {
+          "vertices": 24,
+          "blocked": 3,
+          "reasons": [
+            "cap_conflict_candidate",
+            "no_feasible_candidate"
+          ]
+        }
+      },
+      "photo_variants": 180
+    },
+    "totalCriticalVertices": 155,
+    "modelsByReason": {
+      "no_feasible_candidate": 39,
+      "pair_cap_conflict": 7,
+      "cap_conflict_candidate": 3
+    }
+  },
+  "v11": {
+    "checks": 420,
+    "failures": 0,
+    "totalCoreChecks": 20662,
+    "scenarios": 60,
+    "workflowCommit": "7a15080c02acf5edf411d3bc0efd62e27e8a35a3",
+    "runs": [
+      {
+        "id": 49637007750,
+        "status": "queued",
+        "conclusion": null
+      }
+    ],
+    "finalCoreCommit": "f4dc1cf1399fed2710564b9536ec8e0504e96515",
+    "finalRun": 49637112938,
+    "finalSafety": "Rejeita qualquer novo vértice crítico; 420 verificações repetidas sem falhas na revisão final."
+  },
+  "limits": [
+    "V10 não aumentou os seis candidatos na espessura solicitada.",
+    "V11 altera somente profundidade mediante proposta explícita, limitada por nó; não é fidelidade lateral confirmada.",
+    "Nenhum modelo de catálogo modificado; treino real, HIP e instalador nativo pendentes."
+  ]
+}

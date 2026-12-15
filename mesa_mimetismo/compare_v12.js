@@ -1,0 +1,15 @@
+"use strict";
+const MesaCompareV12=(function makeCompareV12(){
+ function render(canvas,photo,A,B,changes=[],label=""){
+  const W=1260,H=960;canvas.width=W;canvas.height=H;let c=canvas.getContext("2d");c.fillStyle="#17141f";c.fillRect(0,0,W,H);c.font="bold 23px system-ui";c.fillStyle="#f4edf8";c.fillText("ORIGAMI | Comparação de proposta "+label,24,35);c.font="15px system-ui";c.fillStyle="#c9bdd4";c.fillText("Projeções ortográficas na mesma escala por par; fotografia não calibrada. Sem aprovação visual.",24,60);
+  const box=(x,y,w,h)=>{c.fillStyle="#211c2c";c.fillRect(x,y,w,h);c.strokeStyle="#52445f";c.strokeRect(x+.5,y+.5,w-1,h-1)},txt=(s,x,y,color="#f4edf8")=>{c.fillStyle=color;c.font="bold 17px system-ui";c.fillText(s,x,y)};
+  box(20,78,380,862);txt("Referência original",34,106);
+  if(photo&&photo.width&&photo.height){let k=Math.min(352/photo.width,510/photo.height);c.drawImage(photo,34+(352-photo.width*k)/2,122+(510-photo.height*k)/2,photo.width*k,photo.height*k)}else txt("Sem fotografia",34,150);
+  let max=changes.reduce((s,p)=>Math.max(s,Math.abs(p.delta)),0);txt("Nós modificados: "+changes.length,34,665);txt("Deslocamento máximo: "+max.toFixed(3)+" mm",34,695);c.font="14px system-ui";c.fillStyle="#c9bdd4";c.fillText("Dourado: nós com alteração de profundidade.",34,725);c.fillText("As vistas laterais precisam de revisão humana.",34,750);
+  const modified=new Set(changes.map(p=>p.node)),poses=[["Frente",0,0],["Lateral",Math.PI/2,0],["Oblíqua",.65,.22]];
+  for(let [j,[name,a,b]] of poses.entries()){let y=78+j*290,h=282,w=412;let proj=([x,y,z])=>{let X=Math.cos(a)*x+Math.sin(a)*z,Z=-Math.sin(a)*x+Math.cos(a)*z;return [X,Math.cos(b)*y-Math.sin(b)*Z,Math.sin(b)*y+Math.cos(b)*Z]};let P=A.vertices.map(proj),Q=B.vertices.map(proj),usedA=[...new Set(A.triangles.flat())],usedB=[...new Set(B.triangles.flat())],all=usedA.map(i=>P[i]).concat(usedB.map(i=>Q[i]));if(!all.length)continue;let loX=Math.min(...all.map(p=>p[0])),hiX=Math.max(...all.map(p=>p[0])),loY=Math.min(...all.map(p=>p[1])),hiY=Math.max(...all.map(p=>p[1])),k=Math.min((w-30)/Math.max(1,hiX-loX),(h-50)/Math.max(1,hiY-loY));for(let [col,M,R,used] of [[0,A,P,usedA],[1,B,Q,usedB]]){let x=410+col*422;box(x,y,w,h);txt(name+" · "+(col?"proposta":"antes"),x+14,y+25);let p=([u,v])=>[x+w/2+(u-(loX+hiX)/2)*k,y+39+(h-50)/2-(v-(loY+hiY)/2)*k];let fs=M.triangles.slice().sort((f,g)=>f.reduce((s,i)=>s+R[i][2],0)-g.reduce((s,i)=>s+R[i][2],0));c.save();c.beginPath();c.rect(x+3,y+34,w-6,h-38);c.clip();for(let f of fs){let points=f.map(i=>p(R[i]));c.beginPath();c.moveTo(...points[0]);for(let v of points.slice(1))c.lineTo(...v);c.closePath();c.fillStyle="#438e8a";c.fill();c.strokeStyle="#a7e5df";c.lineWidth=.75;c.stroke()}for(let i of used){if(!modified.has(i))continue;let v=p(R[i]);c.fillStyle="#ffcf76";c.beginPath();c.arc(...v,2.7,0,Math.PI*2);c.fill()}c.restore()}}
+  return {width:W,height:H,changedNodes:changes.length,maxDelta:max};
+ }
+ return {render}
+})();
+if(typeof module!=="undefined")module.exports=MesaCompareV12;

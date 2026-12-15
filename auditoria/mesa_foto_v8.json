@@ -1,0 +1,179 @@
+{
+  "version": "V8",
+  "date": "2026-12-15",
+  "v7Confirmed": {
+    "run": 49600318722,
+    "linux": {
+      "ui_errors": [],
+      "page_errors": [],
+      "visual_approval": false,
+      "processed": 45,
+      "mesh_generated": 45,
+      "mesh_errors": 0,
+      "adjacent_pairs": 17015,
+      "adjacent_overlap_pairs": 0,
+      "adjacent_uncertain_pairs": 0,
+      "adjacent_duplicate_pairs": 0,
+      "adjacent_meshes_with_overlaps": 0,
+      "clearance_risk_pairs": 17,
+      "clearance_meshes_with_risk": 2,
+      "clearance_truncated": 0,
+      "repair_cases": [
+        {
+          "id": 4,
+          "status": "improved",
+          "before": 1,
+          "after": 0,
+          "trials": 39
+        },
+        {
+          "id": 30,
+          "status": "improved",
+          "before": 16,
+          "after": 0,
+          "trials": 48
+        }
+      ],
+      "solid_audits_ok": 15,
+      "solid_audits_blocked_ids": [
+        1,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        13,
+        14,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        25,
+        26,
+        28,
+        29,
+        30,
+        33,
+        35,
+        36,
+        38,
+        40,
+        41,
+        43,
+        44,
+        45,
+        46
+      ],
+      "photo_variants": 180
+    },
+    "windows": {
+      "ui_errors": [],
+      "page_errors": [],
+      "visual_approval": false,
+      "processed": 45,
+      "mesh_generated": 45,
+      "mesh_errors": 0,
+      "adjacent_pairs": 17015,
+      "adjacent_overlap_pairs": 0,
+      "adjacent_uncertain_pairs": 0,
+      "adjacent_duplicate_pairs": 0,
+      "adjacent_meshes_with_overlaps": 0,
+      "clearance_risk_pairs": 17,
+      "clearance_meshes_with_risk": 2,
+      "clearance_truncated": 0,
+      "repair_cases": [
+        {
+          "id": 4,
+          "status": "improved",
+          "before": 1,
+          "after": 0,
+          "trials": 39
+        },
+        {
+          "id": 30,
+          "status": "improved",
+          "before": 16,
+          "after": 0,
+          "trials": 48
+        }
+      ],
+      "solid_audits_ok": 15,
+      "solid_audits_blocked_ids": [
+        1,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        13,
+        14,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        25,
+        26,
+        28,
+        29,
+        30,
+        33,
+        35,
+        36,
+        38,
+        40,
+        41,
+        43,
+        44,
+        45,
+        46
+      ],
+      "photo_variants": 180
+    },
+    "artifacts": [
+      {
+        "id": 16907778993,
+        "name": "auditoria-browser-v7-ubuntu-24.04",
+        "bytes": 3914030,
+        "digest": "sha256:d72b78c32e67e8c5e730116a5187095d395416d71c28f29bd2eb964b747c3327"
+      },
+      {
+        "id": 16907334500,
+        "name": "auditoria-browser-v7-windows-2025",
+        "bytes": 2876507,
+        "digest": "sha256:01cab90123a80dcd89bd3e19dd11c71b0aa5d90091371cdfc80b81c6e5d10755"
+      },
+      {
+        "id": 16906814843,
+        "name": "auditoria-fotografica-v2",
+        "bytes": 18148446,
+        "digest": "sha256:7198e583e97918db328338a6697431fd48fffb30595f6941915e1a2321e11c80"
+      }
+    ]
+  },
+  "v8": {
+    "checks": 964,
+    "failures": 0,
+    "scenarios": 120,
+    "totalCoreChecks": 18000,
+    "workflowCommit": "0b3dd6f612b4124a06d2c9a989a02a2fa7e7e8f4",
+    "runs": [
+      {
+        "id": 49605948058,
+        "status": "queued",
+        "conclusion": null
+      }
+    ]
+  },
+  "limitations": [
+    "Correções V7 foram aplicadas e desfeitas nos testes; catálogo intacto.",
+    "Espessamento V8 é candidato geométrico, não certificado físico.",
+    "Redução de espessura exige autorização explícita no editor.",
+    "Sem treinamento real rotulado, homologação do instalador ou integração HIP."
+  ]
+}

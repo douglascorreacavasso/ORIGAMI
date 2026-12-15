@@ -1,0 +1,97 @@
+name: Auditoria fotográfica V2 (experimental)
+on:
+  push:
+    branches: [mimetismo-fotografico-v1]
+    paths:
+      - 'mesa_mimetismo/**'
+      - '.github/workflows/auditoria-foto-v2.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: origami
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: douglascorreacavasso/CIS
+          path: cis
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: douglascorreacavasso/OTA
+          path: ota
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: douglascorreacavasso/VOTRA-Vis-o-ptica-Tridimensional-em-Rob-s-e-Ambientes
+          path: votra
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: douglascorreacavasso/MRC
+          path: mrc
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -m pip install numpy==2.2.6 scipy==1.15.3 opencv-python-headless==4.12.0.88
+      - name: Testes do núcleo e auditoria de fotografias
+        working-directory: origami
+        run: |
+          node mesa_mimetismo/foto_v1.test.cjs
+          node mesa_mimetismo/audit_v2.test.cjs
+          node mesa_mimetismo/geo_v3.test.cjs
+          node mesa_mimetismo/color_v4.test.cjs
+          node mesa_mimetismo/adj_v5.test.cjs
+          node mesa_mimetismo/v6.test.cjs
+          node mesa_mimetismo/repair_v7.test.cjs
+          node mesa_mimetismo/solid_v8.test.cjs
+          node mesa_mimetismo/solid_v9.test.cjs
+          node mesa_mimetismo/solid_v10.test.cjs
+          node mesa_mimetismo/depth_v11.test.cjs
+          node mesa_mimetismo/depth_v12.test.cjs
+          python mesa_mimetismo/treinar_rotulos_v5.py --selftest
+          python mesa_mimetismo/auditar_auxiliares.py --cis ../cis --ota ../ota --votra ../votra --mrc ../mrc --out resultado_foto_v2
+          python mesa_mimetismo/treinar_rotulos_v5.py --feature-selftest --mrc ../mrc --out resultado_foto_v2/atributos_linhas_v12.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: auditoria-fotografica-v2
+          path: origami/resultado_foto_v2/
+          if-no-files-found: warn
+  browser-v12:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2025]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install playwright==1.51.0
+      - if: runner.os == 'Linux'
+        run: python -m playwright install --with-deps chromium
+      - if: runner.os == 'Windows'
+        run: python -m playwright install chromium
+      - name: Chromium real, acervo e malhas
+        run: python mesa_mimetismo/auditar_browser_v12.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: auditoria-browser-v12-${{ matrix.os }}
+          path: resultado_browser_v12/
+          if-no-files-found: warn
