@@ -1,0 +1,44 @@
+{
+  "execution": "V8, módulos integrais recuperados do GitHub e candidato",
+  "checked": 4902,
+  "failed": 0,
+  "groups": {
+    "affine_patch": {
+      "passed": 700,
+      "failed": 0
+    },
+    "rigid_objectivity": {
+      "passed": 700,
+      "failed": 0
+    },
+    "mass": {
+      "passed": 700,
+      "failed": 0
+    },
+    "net_force": {
+      "passed": 700,
+      "failed": 0
+    },
+    "net_torque": {
+      "passed": 700,
+      "failed": 0
+    },
+    "energy_gradient": {
+      "passed": 700,
+      "failed": 0
+    },
+    "rotation_energy": {
+      "passed": 700,
+      "failed": 0
+    },
+    "strain_rejection": {
+      "passed": 1,
+      "failed": 0
+    },
+    "limit_guard": {
+      "passed": 1,
+      "failed": 0
+    }
+  },
+  "scope": "700 casos sintéticos afins, diferenças finitas e invariantes; sem integração de casca"
+}
