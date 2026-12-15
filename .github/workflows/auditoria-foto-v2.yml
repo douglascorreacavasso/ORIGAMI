@@ -49,6 +49,7 @@ jobs:
         run: |
           node mesa_mimetismo/foto_v1.test.cjs
           node mesa_mimetismo/audit_v2.test.cjs
+          node mesa_mimetismo/geo_v3.test.cjs
           python mesa_mimetismo/auditar_auxiliares.py --cis ../cis --ota ../ota --votra ../votra --mrc ../mrc --out resultado_foto_v2
       - uses: actions/upload-artifact@v4
         if: always()
