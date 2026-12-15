@@ -1,0 +1,4798 @@
+{
+  "sourceBlob": "ab7046f617d41aa56bc60b2bccd91a12b855108b",
+  "summary": {
+    "models": 36,
+    "contours": 227,
+    "described": 212,
+    "attempts": 337,
+    "planarAccepted": 62,
+    "tipAccepted": 50,
+    "modelsWithCandidate": 25,
+    "rejections": {
+      "Contorno excede limite de tamanho ou planicidade": 90,
+      "Novo contato ou auditoria inconclusiva": 125,
+      "Face nova degenerada ou estreita": 2,
+      "superfície inválida ou orientação inconsistente": 6,
+      "Fechamento piora topologia": 2
+    }
+  },
+  "rows": [
+    {
+      "id": "v01-gato",
+      "trials": [
+        {
+          "id": 1,
+          "nodes": 32,
+          "closed": true,
+          "perimeterCm": 69.4376134942242,
+          "diameterCm": 22.425109282134915,
+          "deviationCm": 1.5786082346101713,
+          "convex": false,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "reason": "Contorno excede limite de tamanho ou planicidade"
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "nodes": 6,
+          "closed": true,
+          "perimeterCm": 12.702813693154287,
+          "diameterCm": 4.628190499659852,
+          "deviationCm": 0.16931929665102985,
+          "convex": false,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "reason": "Contorno excede limite de tamanho ou planicidade"
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "nodes": 6,
+          "closed": true,
+          "perimeterCm": 12.702813693154287,
+          "diameterCm": 4.628190499659851,
+          "deviationCm": 0.1693192966510293,
+          "convex": false,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "reason": "Contorno excede limite de tamanho ou planicidade"
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "nodes": 3,
+          "closed": true,
+          "perimeterCm": 9.625465405001163,
+          "diameterCm": 4.495581128357333,
+          "deviationCm": 1.7763568394002505e-15,
+          "convex": true,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": true,
+              "faces": 1,
+              "newPairs": 0,
+              "reason": null
+            },
+            {
+              "heightCm": 0.3,
+              "accepted": true,
+              "faces": 3,
+              "newPairs": 0,
+              "reason": null
+            }
+          ]
+        },
+        {
+          "id": 5,
+          "nodes": 3,
+          "closed": true,
+          "perimeterCm": 9.625465405001163,
+          "diameterCm": 4.495581128357333,
+          "deviationCm": 1.8318679906315083e-15,
+          "convex": true,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "faces": 0,
+              "newPairs": 1,
+              "reason": "Novo contato ou auditoria inconclusiva"
+            },
+            {
+              "heightCm": 0.3,
+              "accepted": false,
+              "faces": 0,
+              "newPairs": 2,
+              "reason": "Novo contato ou auditoria inconclusiva"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "v01-raposa",
+      "trials": [
+        {
+          "id": 1,
+          "nodes": 32,
+          "closed": true,
+          "perimeterCm": 68.69971117132174,
+          "diameterCm": 21.70893322461555,
+          "deviationCm": 1.6289589649224652,
+          "convex": false,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "reason": "Contorno excede limite de tamanho ou planicidade"
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "nodes": 6,
+          "closed": true,
+          "perimeterCm": 12.924601234179095,
+          "diameterCm": 4.78135912461869,
+          "deviationCm": 0.09770723455658148,
+          "convex": false,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": true,
+              "faces": 4,
+              "newPairs": 0,
+              "reason": null
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "nodes": 6,
+          "closed": true,
+          "perimeterCm": 12.924601234179091,
+          "diameterCm": 4.781359124618689,
+          "deviationCm": 0.09770723455658104,
+          "convex": false,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": true,
+              "faces": 4,
+              "newPairs": 0,
+              "reason": null
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "nodes": 4,
+          "closed": true,
+          "perimeterCm": 11.844388610892338,
+          "diameterCm": 4.223096022999641,
+          "deviationCm": 0,
+          "convex": true,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": true,
+              "faces": 2,
+              "newPairs": 0,
+              "reason": null
+            },
+            {
+              "heightCm": 0.3,
+              "accepted": true,
+              "faces": 4,
+              "newPairs": 0,
+              "reason": null
+            }
+          ]
+        },
+        {
+          "id": 5,
+          "nodes": 3,
+          "closed": true,
+          "perimeterCm": 10.873461188236075,
+          "diameterCm": 5.148961014651009,
+          "deviationCm": 1.2212453270876722e-15,
+          "convex": true,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "faces": 0,
+              "newPairs": 3,
+              "reason": "Novo contato ou auditoria inconclusiva"
+            },
+            {
+              "heightCm": 0.3,
+              "accepted": false,
+              "faces": 0,
+              "newPairs": 4,
+              "reason": "Novo contato ou auditoria inconclusiva"
+            }
+          ]
+        },
+        {
+          "id": 6,
+          "nodes": 3,
+          "closed": true,
+          "perimeterCm": 10.873461188236075,
+          "diameterCm": 5.148961014651009,
+          "deviationCm": 1.2212453270876722e-15,
+          "convex": true,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "faces": 0,
+              "newPairs": 3,
+              "reason": "Novo contato ou auditoria inconclusiva"
+            },
+            {
+              "heightCm": 0.3,
+              "accepted": false,
+              "faces": 0,
+              "newPairs": 4,
+              "reason": "Novo contato ou auditoria inconclusiva"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "v01-lobo",
+      "trials": [
+        {
+          "id": 1,
+          "nodes": 32,
+          "closed": true,
+          "perimeterCm": 72.68820085716919,
+          "diameterCm": 23.469467434263134,
+          "deviationCm": 1.6467066585962498,
+          "convex": false,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "reason": "Contorno excede limite de tamanho ou planicidade"
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "nodes": 6,
+          "closed": true,
+          "perimeterCm": 12.048700828679735,
+          "diameterCm": 4.837042903010374,
+          "deviationCm": 0.22537629421273375,
+          "convex": false,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "reason": "Contorno excede limite de tamanho ou planicidade"
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "nodes": 6,
+          "closed": true,
+          "perimeterCm": 12.048700828679735,
+          "diameterCm": 4.837042903010374,
+          "deviationCm": 0.2253762942127332,
+          "convex": false,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "reason": "Contorno excede limite de tamanho ou planicidade"
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "nodes": 5,
+          "closed": true,
+          "perimeterCm": 15.812073329876696,
+          "diameterCm": 5.786927268061229,
+          "deviationCm": 8.489836738028765e-16,
+          "convex": true,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": true,
+              "faces": 3,
+              "newPairs": 0,
+              "reason": null
+            },
+            {
+              "heightCm": 0.3,
+              "accepted": true,
+              "faces": 5,
+              "newPairs": 0,
+              "reason": null
+            }
+          ]
+        },
+        {
+          "id": 5,
+          "nodes": 3,
+          "closed": true,
+          "perimeterCm": 9.275716956466027,
+          "diameterCm": 4.2814359918820415,
+          "deviationCm": 1.1102230246251565e-16,
+          "convex": true,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "faces": 0,
+              "newPairs": 5,
+              "reason": "Novo contato ou auditoria inconclusiva"
+            },
+            {
+              "heightCm": 0.3,
+              "accepted": false,
+              "faces": 0,
+              "newPairs": 10,
+              "reason": "Novo contato ou auditoria inconclusiva"
+            }
+          ]
+        },
+        {
+          "id": 6,
+          "nodes": 3,
+          "closed": true,
+          "perimeterCm": 9.275716956466027,
+          "diameterCm": 4.2814359918820415,
+          "deviationCm": 1.1102230246251565e-16,
+          "convex": true,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "faces": 0,
+              "newPairs": 3,
+              "reason": "Novo contato ou auditoria inconclusiva"
+            },
+            {
+              "heightCm": 0.3,
+              "accepted": false,
+              "faces": 0,
+              "newPairs": 6,
+              "reason": "Novo contato ou auditoria inconclusiva"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "v01-anubis",
+      "trials": [
+        {
+          "id": 1,
+          "nodes": 34,
+          "closed": true,
+          "perimeterCm": 77.21072656733388,
+          "diameterCm": 25.29527275999746,
+          "deviationCm": 1.606867132292135,
+          "convex": false,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "reason": "Contorno excede limite de tamanho ou planicidade"
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "nodes": 5,
+          "closed": true,
+          "perimeterCm": 15.114133000805797,
+          "diameterCm": 6.300741704462219,
+          "deviationCm": 0.2365216803055149,
+          "convex": false,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "reason": "Contorno excede limite de tamanho ou planicidade"
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "nodes": 4,
+          "closed": true,
+          "perimeterCm": 11.195560965366479,
+          "diameterCm": 4.99635675403473,
+          "deviationCm": 0.07116072272531493,
+          "convex": true,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": true,
+              "faces": 2,
+              "newPairs": 0,
+              "reason": null
+            },
+            {
+              "heightCm": 0.3,
+              "accepted": true,
+              "faces": 4,
+              "newPairs": 0,
+              "reason": null
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "nodes": 4,
+          "closed": true,
+          "perimeterCm": 15.874704779884508,
+          "diameterCm": 5.626855227738098,
+          "deviationCm": 0,
+          "convex": true,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": true,
+              "faces": 2,
+              "newPairs": 0,
+              "reason": null
+            },
+            {
+              "heightCm": 0.3,
+              "accepted": true,
+              "faces": 4,
+              "newPairs": 0,
+              "reason": null
+            }
+          ]
+        },
+        {
+          "id": 5,
+          "nodes": 3,
+          "closed": true,
+          "perimeterCm": 10.225237238894366,
+          "diameterCm": 4.75143036322515,
+          "deviationCm": 2.220446049250313e-16,
+          "convex": true,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "faces": 0,
+              "newPairs": 2,
+              "reason": "Novo contato ou auditoria inconclusiva"
+            },
+            {
+              "heightCm": 0.3,
+              "accepted": false,
+              "faces": 0,
+              "newPairs": 3,
+              "reason": "Novo contato ou auditoria inconclusiva"
+            }
+          ]
+        },
+        {
+          "id": 6,
+          "nodes": 3,
+          "closed": true,
+          "perimeterCm": 10.225237238894366,
+          "diameterCm": 4.75143036322515,
+          "deviationCm": 2.220446049250313e-16,
+          "convex": true,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "faces": 0,
+              "newPairs": 1,
+              "reason": "Novo contato ou auditoria inconclusiva"
+            },
+            {
+              "heightCm": 0.3,
+              "accepted": false,
+              "faces": 0,
+              "newPairs": 2,
+              "reason": "Novo contato ou auditoria inconclusiva"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "v01-vasto_lorde",
+      "trials": [
+        {
+          "id": 1,
+          "nodes": 36,
+          "closed": true,
+          "perimeterCm": 33.97701889968689,
+          "diameterCm": 10.844784189943924,
+          "deviationCm": 0.794149527015912,
+          "convex": false,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "reason": "Contorno excede limite de tamanho ou planicidade"
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "nodes": 4,
+          "closed": true,
+          "perimeterCm": 6.274292898355848,
+          "diameterCm": 2.2395803140909503,
+          "deviationCm": 0.07427364414623308,
+          "convex": true,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": true,
+              "faces": 2,
+              "newPairs": 0,
+              "reason": null
+            },
+            {
+              "heightCm": 0.3,
+              "accepted": true,
+              "faces": 4,
+              "newPairs": 0,
+              "reason": null
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "nodes": 4,
+          "closed": true,
+          "perimeterCm": 6.274292898355848,
+          "diameterCm": 2.2395803140909503,
+          "deviationCm": 0.07427364414623289,
+          "convex": true,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": true,
+              "faces": 2,
+              "newPairs": 0,
+              "reason": null
+            },
+            {
+              "heightCm": 0.3,
+              "accepted": true,
+              "faces": 4,
+              "newPairs": 0,
+              "reason": null
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "nodes": 5,
+          "closed": true,
+          "perimeterCm": 4.17474964805092,
+          "diameterCm": 1.35097736501361,
+          "deviationCm": 4.579669976578771e-16,
+          "convex": true,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "faces": 0,
+              "newPairs": 6,
+              "reason": "Novo contato ou auditoria inconclusiva"
+            },
+            {
+              "heightCm": 0.3,
+              "accepted": false,
+              "faces": 0,
+              "newPairs": 6,
+              "reason": "Novo contato ou auditoria inconclusiva"
+            }
+          ]
+        },
+        {
+          "id": 5,
+          "nodes": 5,
+          "closed": true,
+          "perimeterCm": 4.17474964805092,
+          "diameterCm": 1.3509773650136099,
+          "deviationCm": 5.065392549852277e-16,
+          "convex": true,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "faces": 0,
+              "newPairs": 5,
+              "reason": "Novo contato ou auditoria inconclusiva"
+            },
+            {
+              "heightCm": 0.3,
+              "accepted": false,
+              "faces": 0,
+              "newPairs": 6,
+              "reason": "Novo contato ou auditoria inconclusiva"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "v01-oni",
+      "trials": [
+        {
+          "id": 1,
+          "nodes": 34,
+          "closed": true,
+          "perimeterCm": 73.87621619646508,
+          "diameterCm": 24.304292391291305,
+          "deviationCm": 1.5195297813742181,
+          "convex": false,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "reason": "Contorno excede limite de tamanho ou planicidade"
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "nodes": 5,
+          "closed": true,
+          "perimeterCm": 14.75318689458944,
+          "diameterCm": 6.112121467890489,
+          "deviationCm": 0.24816441445087478,
+          "convex": false,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "reason": "Contorno excede limite de tamanho ou planicidade"
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "nodes": 4,
+          "closed": true,
+          "perimeterCm": 11.079656474258115,
+          "diameterCm": 4.96022473951206,
+          "deviationCm": 0.06207632263470764,
+          "convex": false,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": true,
+              "faces": 2,
+              "newPairs": 0,
+              "reason": null
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "nodes": 4,
+          "closed": true,
+          "perimeterCm": 5.95301429245669,
+          "diameterCm": 2.104708387348281,
+          "deviationCm": 2.992397996059992e-17,
+          "convex": true,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "faces": 0,
+              "newPairs": 4,
+              "reason": "Novo contato ou auditoria inconclusiva"
+            },
+            {
+              "heightCm": 0.3,
+              "accepted": false,
+              "faces": 0,
+              "newPairs": 6,
+              "reason": "Novo contato ou auditoria inconclusiva"
+            }
+          ]
+        },
+        {
+          "id": 5,
+          "nodes": 4,
+          "closed": true,
+          "perimeterCm": 5.95301429245669,
+          "diameterCm": 2.104708387348281,
+          "deviationCm": 2.992397996059992e-17,
+          "convex": true,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "faces": 0,
+              "newPairs": 3,
+              "reason": "Novo contato ou auditoria inconclusiva"
+            },
+            {
+              "heightCm": 0.3,
+              "accepted": false,
+              "faces": 0,
+              "newPairs": 4,
+              "reason": "Novo contato ou auditoria inconclusiva"
+            }
+          ]
+        },
+        {
+          "id": 6,
+          "nodes": 3,
+          "closed": true,
+          "perimeterCm": 3.2087866725224763,
+          "diameterCm": 1.1480227567354258,
+          "deviationCm": 2.498001805406602e-16,
+          "convex": true,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "faces": 0,
+              "newPairs": 4,
+              "reason": "Novo contato ou auditoria inconclusiva"
+            },
+            {
+              "heightCm": 0.3,
+              "accepted": false,
+              "faces": 0,
+              "newPairs": 8,
+              "reason": "Novo contato ou auditoria inconclusiva"
+            }
+          ]
+        },
+        {
+          "id": 7,
+          "nodes": 3,
+          "closed": true,
+          "perimeterCm": 3.2087866725224767,
+          "diameterCm": 1.1480227567354258,
+          "deviationCm": 2.498001805406602e-16,
+          "convex": true,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "faces": 0,
+              "newPairs": 2,
+              "reason": "Novo contato ou auditoria inconclusiva"
+            },
+            {
+              "heightCm": 0.3,
+              "accepted": false,
+              "faces": 0,
+              "newPairs": 3,
+              "reason": "Novo contato ou auditoria inconclusiva"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "v01-leao",
+      "trials": [
+        {
+          "id": 1,
+          "nodes": 32,
+          "closed": true,
+          "perimeterCm": 60.907790910150204,
+          "diameterCm": 20.054136728934264,
+          "deviationCm": 1.2630741589654915,
+          "convex": false,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "reason": "Contorno excede limite de tamanho ou planicidade"
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "nodes": 6,
+          "closed": true,
+          "perimeterCm": 11.073726493510115,
+          "diameterCm": 4.070893688339382,
+          "deviationCm": 0.11992178237784024,
+          "convex": false,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": true,
+              "faces": 4,
+              "newPairs": 0,
+              "reason": null
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "nodes": 6,
+          "closed": true,
+          "perimeterCm": 11.073726493510115,
+          "diameterCm": 4.070893688339382,
+          "deviationCm": 0.11992178237784001,
+          "convex": false,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": true,
+              "faces": 4,
+              "newPairs": 0,
+              "reason": null
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "nodes": 3,
+          "closed": true,
+          "perimeterCm": 6.8513865388388755,
+          "diameterCm": 2.6627479381022447,
+          "deviationCm": 1.649330738671512e-15,
+          "convex": true,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": true,
+              "faces": 1,
+              "newPairs": 0,
+              "reason": null
+            },
+            {
+              "heightCm": 0.3,
+              "accepted": true,
+              "faces": 3,
+              "newPairs": 0,
+              "reason": null
+            }
+          ]
+        },
+        {
+          "id": 5,
+          "nodes": 3,
+          "closed": true,
+          "perimeterCm": 6.8513865388388755,
+          "diameterCm": 2.662747938102244,
+          "deviationCm": 1.5637391420995572e-15,
+          "convex": true,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": true,
+              "faces": 1,
+              "newPairs": 0,
+              "reason": null
+            },
+            {
+              "heightCm": 0.3,
+              "accepted": true,
+              "faces": 3,
+              "newPairs": 0,
+              "reason": null
+            }
+          ]
+        },
+        {
+          "id": 6,
+          "nodes": 3,
+          "closed": true,
+          "perimeterCm": 6.851386538838879,
+          "diameterCm": 2.6627479381022456,
+          "deviationCm": 1.0200773782069342e-15,
+          "convex": true,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "faces": 0,
+              "newPairs": 2,
+              "reason": "Novo contato ou auditoria inconclusiva"
+            },
+            {
+              "heightCm": 0.3,
+              "accepted": false,
+              "faces": 0,
+              "newPairs": 3,
+              "reason": "Novo contato ou auditoria inconclusiva"
+            }
+          ]
+        },
+        {
+          "id": 7,
+          "nodes": 3,
+          "closed": true,
+          "perimeterCm": 6.851386538838878,
+          "diameterCm": 2.662747938102245,
+          "deviationCm": 4.620522374277168e-16,
+          "convex": true,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "faces": 0,
+              "newPairs": 1,
+              "reason": "Novo contato ou auditoria inconclusiva"
+            },
+            {
+              "heightCm": 0.3,
+              "accepted": false,
+              "faces": 0,
+              "newPairs": 2,
+              "reason": "Novo contato ou auditoria inconclusiva"
+            }
+          ]
+        },
+        {
+          "id": 8,
+          "nodes": 3,
+          "closed": true,
+          "perimeterCm": 6.851386538838878,
+          "diameterCm": 2.662747938102245,
+          "deviationCm": 8.32258793579335e-17,
+          "convex": true,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "faces": 0,
+              "newPairs": 1,
+              "reason": "Novo contato ou auditoria inconclusiva"
+            },
+            {
+              "heightCm": 0.3,
+              "accepted": false,
+              "faces": 0,
+              "newPairs": 2,
+              "reason": "Novo contato ou auditoria inconclusiva"
+            }
+          ]
+        },
+        {
+          "id": 9,
+          "nodes": 3,
+          "closed": true,
+          "perimeterCm": 6.851386538838878,
+          "diameterCm": 2.6627479381022447,
+          "deviationCm": 2.7755575615628914e-17,
+          "convex": true,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "faces": 0,
+              "newPairs": 2,
+              "reason": "Novo contato ou auditoria inconclusiva"
+            },
+            {
+              "heightCm": 0.3,
+              "accepted": false,
+              "faces": 0,
+              "newPairs": 3,
+              "reason": "Novo contato ou auditoria inconclusiva"
+            }
+          ]
+        },
+        {
+          "id": 10,
+          "nodes": 3,
+          "closed": true,
+          "perimeterCm": 6.851386538838877,
+          "diameterCm": 2.6627479381022447,
+          "deviationCm": 2.7755575615628914e-17,
+          "convex": true,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "faces": 0,
+              "newPairs": 2,
+              "reason": "Novo contato ou auditoria inconclusiva"
+            },
+            {
+              "heightCm": 0.3,
+              "accepted": false,
+              "faces": 0,
+              "newPairs": 3,
+              "reason": "Novo contato ou auditoria inconclusiva"
+            }
+          ]
+        },
+        {
+          "id": 11,
+          "nodes": 3,
+          "closed": true,
+          "perimeterCm": 6.8513865388388755,
+          "diameterCm": 2.6627479381022447,
+          "deviationCm": 5.551115123125783e-17,
+          "convex": true,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": true,
+              "faces": 1,
+              "newPairs": 0,
+              "reason": null
+            },
+            {
+              "heightCm": 0.3,
+              "accepted": true,
+              "faces": 3,
+              "newPairs": 0,
+              "reason": null
+            }
+          ]
+        },
+        {
+          "id": 12,
+          "nodes": 3,
+          "closed": true,
+          "perimeterCm": 6.851386538838878,
+          "diameterCm": 2.662747938102245,
+          "deviationCm": 4.667274526944863e-16,
+          "convex": true,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "faces": 0,
+              "newPairs": 2,
+              "reason": "Novo contato ou auditoria inconclusiva"
+            },
+            {
+              "heightCm": 0.3,
+              "accepted": false,
+              "faces": 0,
+              "newPairs": 3,
+              "reason": "Novo contato ou auditoria inconclusiva"
+            }
+          ]
+        },
+        {
+          "id": 13,
+          "nodes": 3,
+          "closed": true,
+          "perimeterCm": 6.851386538838879,
+          "diameterCm": 2.662747938102246,
+          "deviationCm": 4.717222429988317e-16,
+          "convex": true,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "faces": 0,
+              "newPairs": 1,
+              "reason": "Novo contato ou auditoria inconclusiva"
+            },
+            {
+              "heightCm": 0.3,
+              "accepted": false,
+              "faces": 0,
+              "newPairs": 2,
+              "reason": "Novo contato ou auditoria inconclusiva"
+            }
+          ]
+        },
+        {
+          "id": 14,
+          "nodes": 3,
+          "closed": true,
+          "perimeterCm": 6.851386538838875,
+          "diameterCm": 2.6627479381022434,
+          "deviationCm": 0,
+          "convex": true,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": true,
+              "faces": 1,
+              "newPairs": 0,
+              "reason": null
+            },
+            {
+              "heightCm": 0.3,
+              "accepted": true,
+              "faces": 3,
+              "newPairs": 0,
+              "reason": null
+            }
+          ]
+        },
+        {
+          "id": 15,
+          "nodes": 3,
+          "closed": true,
+          "perimeterCm": 6.8513865388388755,
+          "diameterCm": 2.6627479381022447,
+          "deviationCm": 1.649330738671512e-15,
+          "convex": true,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": true,
+              "faces": 1,
+              "newPairs": 0,
+              "reason": null
+            },
+            {
+              "heightCm": 0.3,
+              "accepted": true,
+              "faces": 3,
+              "newPairs": 0,
+              "reason": null
+            }
+          ]
+        },
+        {
+          "id": 16,
+          "nodes": 3,
+          "closed": true,
+          "perimeterCm": 7.6078512517206995,
+          "diameterCm": 2.8529442193952623,
+          "deviationCm": 0,
+          "convex": true,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": true,
+              "faces": 1,
+              "newPairs": 0,
+              "reason": null
+            },
+            {
+              "heightCm": 0.3,
+              "accepted": true,
+              "faces": 3,
+              "newPairs": 0,
+              "reason": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "v01-medico_peste",
+      "trials": [
+        {
+          "id": 1,
+          "nodes": 32,
+          "closed": true,
+          "perimeterCm": 70.02250992181182,
+          "diameterCm": 22.9557094224144,
+          "deviationCm": 1.4776992778587736,
+          "convex": false,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "reason": "Contorno excede limite de tamanho ou planicidade"
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "nodes": 6,
+          "closed": true,
+          "perimeterCm": 15.654968206500376,
+          "diameterCm": 5.63638046915642,
+          "deviationCm": 0.2191038399389036,
+          "convex": false,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "reason": "Contorno excede limite de tamanho ou planicidade"
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "nodes": 6,
+          "closed": true,
+          "perimeterCm": 15.654968206500376,
+          "diameterCm": 5.636380469156421,
+          "deviationCm": 0.21910383993890414,
+          "convex": false,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "reason": "Contorno excede limite de tamanho ou planicidade"
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "nodes": 4,
+          "closed": true,
+          "perimeterCm": 17.509096207406067,
+          "diameterCm": 6.190400330352245,
+          "deviationCm": 5.4504486348723087e-17,
+          "convex": true,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "faces": 0,
+              "newPairs": 1,
+              "reason": "Novo contato ou auditoria inconclusiva"
+            },
+            {
+              "heightCm": 0.3,
+              "accepted": false,
+              "faces": 0,
+              "newPairs": 2,
+              "reason": "Novo contato ou auditoria inconclusiva"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "v01-abobora",
+      "trials": [
+        {
+          "id": 1,
+          "nodes": 12,
+          "closed": true,
+          "perimeterCm": 35.65647379486356,
+          "diameterCm": 11.480502970952697,
+          "deviationCm": 1.7787284773700773e-15,
+          "convex": true,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "reason": "Contorno excede limite de tamanho ou planicidade"
+            },
+            {
+              "heightCm": 0.3,
+              "accepted": false,
+              "reason": "Contorno excede limite de tamanho ou planicidade"
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "nodes": 8,
+          "closed": true,
+          "perimeterCm": 48.738245595869174,
+          "diameterCm": 16.949230680187537,
+          "deviationCm": 1.1452758876258389,
+          "convex": false,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "reason": "Contorno excede limite de tamanho ou planicidade"
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "nodes": 24,
+          "closed": true,
+          "perimeterCm": 139.72128702617152,
+          "error": "Área de contorno nula ou orientação ambígua"
+        }
+      ]
+    },
+    {
+      "id": "v01-batman",
+      "trials": [
+        {
+          "id": 1,
+          "nodes": 44,
+          "closed": true,
+          "perimeterCm": 143.7316471692164,
+          "error": "Contorno projetado autointersectante"
+        },
+        {
+          "id": 2,
+          "nodes": 6,
+          "closed": true,
+          "perimeterCm": 22.40855409397136,
+          "error": "Contorno projetado autointersectante"
+        },
+        {
+          "id": 3,
+          "nodes": 6,
+          "closed": true,
+          "perimeterCm": 21.535031979720642,
+          "diameterCm": 9.266025322355798,
+          "deviationCm": 0.7163970378389193,
+          "convex": false,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "reason": "Contorno excede limite de tamanho ou planicidade"
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "nodes": 3,
+          "closed": true,
+          "perimeterCm": 11.84701794673743,
+          "diameterCm": 5.597079508866377,
+          "deviationCm": 1.1102230246251565e-15,
+          "convex": true,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "faces": 0,
+              "newPairs": 2,
+              "reason": "Novo contato ou auditoria inconclusiva"
+            },
+            {
+              "heightCm": 0.3,
+              "accepted": false,
+              "faces": 0,
+              "newPairs": 3,
+              "reason": "Novo contato ou auditoria inconclusiva"
+            }
+          ]
+        },
+        {
+          "id": 5,
+          "nodes": 3,
+          "closed": true,
+          "perimeterCm": 11.84701794673743,
+          "diameterCm": 5.597079508866377,
+          "deviationCm": 6.661338147750939e-16,
+          "convex": true,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "faces": 0,
+              "newPairs": 1,
+              "reason": "Novo contato ou auditoria inconclusiva"
+            },
+            {
+              "heightCm": 0.3,
+              "accepted": false,
+              "faces": 0,
+              "newPairs": 2,
+              "reason": "Novo contato ou auditoria inconclusiva"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "v01-homem_ferro",
+      "trials": [
+        {
+          "id": 1,
+          "nodes": 38,
+          "closed": true,
+          "perimeterCm": 113.8230146896529,
+          "error": "Contorno projetado autointersectante"
+        },
+        {
+          "id": 2,
+          "nodes": 4,
+          "closed": true,
+          "perimeterCm": 14.448237251064974,
+          "diameterCm": 6.319642510134559,
+          "deviationCm": 0.029209268538639588,
+          "convex": true,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": true,
+              "faces": 2,
+              "newPairs": 0,
+              "reason": null
+            },
+            {
+              "heightCm": 0.3,
+              "accepted": true,
+              "faces": 4,
+              "newPairs": 0,
+              "reason": null
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "nodes": 4,
+          "closed": true,
+          "perimeterCm": 14.448237251064974,
+          "diameterCm": 6.319642510134559,
+          "deviationCm": 0.029209268538639588,
+          "convex": true,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": true,
+              "faces": 2,
+              "newPairs": 0,
+              "reason": null
+            },
+            {
+              "heightCm": 0.3,
+              "accepted": true,
+              "faces": 4,
+              "newPairs": 0,
+              "reason": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "v01-capacete_mercenario",
+      "trials": [
+        {
+          "id": 1,
+          "nodes": 38,
+          "closed": true,
+          "perimeterCm": 113.8230146896529,
+          "error": "Contorno projetado autointersectante"
+        },
+        {
+          "id": 2,
+          "nodes": 4,
+          "closed": true,
+          "perimeterCm": 16.144211304318162,
+          "diameterCm": 6.822556760293512,
+          "deviationCm": 0.07372381342939027,
+          "convex": true,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": true,
+              "faces": 2,
+              "newPairs": 0,
+              "reason": null
+            },
+            {
+              "heightCm": 0.3,
+              "accepted": true,
+              "faces": 4,
+              "newPairs": 0,
+              "reason": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "v01-caveira",
+      "trials": [
+        {
+          "id": 1,
+          "nodes": 32,
+          "closed": true,
+          "perimeterCm": 69.69374025136634,
+          "diameterCm": 22.018674061750204,
+          "deviationCm": 1.5086201818673368,
+          "convex": false,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "reason": "Contorno excede limite de tamanho ou planicidade"
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "nodes": 14,
+          "closed": false,
+          "perimeterCm": 42.095818420460986,
+          "error": "Contorno fechado de 3 a 100 nós necessário"
+        }
+      ]
+    },
+    {
+      "id": "v01-coelho",
+      "trials": [
+        {
+          "id": 1,
+          "nodes": 32,
+          "closed": true,
+          "perimeterCm": 65.99558934740696,
+          "diameterCm": 21.30385381802817,
+          "deviationCm": 1.4579276421854017,
+          "convex": false,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "reason": "Contorno excede limite de tamanho ou planicidade"
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "nodes": 6,
+          "closed": true,
+          "perimeterCm": 12.062625548866738,
+          "diameterCm": 4.374761543343401,
+          "deviationCm": 0.19838782190205034,
+          "convex": false,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "reason": "Contorno excede limite de tamanho ou planicidade"
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "nodes": 6,
+          "closed": true,
+          "perimeterCm": 12.062625548866738,
+          "diameterCm": 4.374761543343401,
+          "deviationCm": 0.19838782190204984,
+          "convex": false,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "reason": "Contorno excede limite de tamanho ou planicidade"
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "nodes": 3,
+          "closed": true,
+          "perimeterCm": 5.9218311214025965,
+          "diameterCm": 2.5226055831597636,
+          "deviationCm": 1.3877787807814457e-15,
+          "convex": true,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": true,
+              "faces": 1,
+              "newPairs": 0,
+              "reason": null
+            },
+            {
+              "heightCm": 0.3,
+              "accepted": false,
+              "faces": 0,
+              "newPairs": 2,
+              "reason": "Novo contato ou auditoria inconclusiva"
+            }
+          ]
+        },
+        {
+          "id": 5,
+          "nodes": 3,
+          "closed": true,
+          "perimeterCm": 5.9218311214025965,
+          "diameterCm": 2.5226055831597636,
+          "deviationCm": 1.3877787807814457e-15,
+          "convex": true,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": true,
+              "faces": 1,
+              "newPairs": 0,
+              "reason": null
+            },
+            {
+              "heightCm": 0.3,
+              "accepted": false,
+              "faces": 0,
+              "newPairs": 2,
+              "reason": "Novo contato ou auditoria inconclusiva"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "v01-porco",
+      "trials": [
+        {
+          "id": 1,
+          "nodes": 32,
+          "closed": true,
+          "perimeterCm": 70.02250992181182,
+          "diameterCm": 22.9557094224144,
+          "deviationCm": 1.4776992778587736,
+          "convex": false,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "reason": "Contorno excede limite de tamanho ou planicidade"
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "nodes": 6,
+          "closed": true,
+          "perimeterCm": 12.697500577754461,
+          "diameterCm": 4.60501215088779,
+          "deviationCm": 0.20882928621268448,
+          "convex": false,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "reason": "Contorno excede limite de tamanho ou planicidade"
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "nodes": 6,
+          "closed": true,
+          "perimeterCm": 12.697500577754461,
+          "diameterCm": 4.60501215088779,
+          "deviationCm": 0.2088292862126841,
+          "convex": false,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "reason": "Contorno excede limite de tamanho ou planicidade"
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "nodes": 3,
+          "closed": true,
+          "perimeterCm": 9.638340821270994,
+          "diameterCm": 4.503848469909034,
+          "deviationCm": 5.551115123125783e-16,
+          "convex": true,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "faces": 0,
+              "newPairs": 5,
+              "reason": "Novo contato ou auditoria inconclusiva"
+            },
+            {
+              "heightCm": 0.3,
+              "accepted": false,
+              "faces": 0,
+              "newPairs": 9,
+              "reason": "Novo contato ou auditoria inconclusiva"
+            }
+          ]
+        },
+        {
+          "id": 5,
+          "nodes": 3,
+          "closed": true,
+          "perimeterCm": 9.638340821270994,
+          "diameterCm": 4.503848469909034,
+          "deviationCm": 6.661338147750939e-16,
+          "convex": true,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "faces": 0,
+              "newPairs": 4,
+              "reason": "Novo contato ou auditoria inconclusiva"
+            },
+            {
+              "heightCm": 0.3,
+              "accepted": false,
+              "faces": 0,
+              "newPairs": 8,
+              "reason": "Novo contato ou auditoria inconclusiva"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "v01-morcego",
+      "trials": [
+        {
+          "id": 1,
+          "nodes": 45,
+          "closed": true,
+          "perimeterCm": 79.04172137368995,
+          "diameterCm": 24.012251631998726,
+          "deviationCm": 3.515843919841623,
+          "convex": false,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "reason": "Contorno excede limite de tamanho ou planicidade"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "v01-borboleta",
+      "trials": [
+        {
+          "id": 1,
+          "nodes": 46,
+          "closed": true,
+          "perimeterCm": 71.03286488260528,
+          "diameterCm": 22,
+          "deviationCm": 2.643558361295005,
+          "convex": false,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "reason": "Contorno excede limite de tamanho ou planicidade"
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "nodes": 12,
+          "closed": true,
+          "perimeterCm": 13.693880535674316,
+          "diameterCm": 4.718604219378627,
+          "deviationCm": 0.4562488593123676,
+          "convex": false,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "reason": "Contorno excede limite de tamanho ou planicidade"
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "nodes": 12,
+          "closed": true,
+          "perimeterCm": 13.693880535674314,
+          "diameterCm": 4.718604219378627,
+          "deviationCm": 0.4562488593123666,
+          "convex": false,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "reason": "Contorno excede limite de tamanho ou planicidade"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "v01-dragao",
+      "trials": [
+        {
+          "id": 1,
+          "nodes": 32,
+          "closed": true,
+          "perimeterCm": 76.30203124535039,
+          "diameterCm": 24.667620210348403,
+          "deviationCm": 1.7080427791783075,
+          "convex": false,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "reason": "Contorno excede limite de tamanho ou planicidade"
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "nodes": 6,
+          "closed": true,
+          "perimeterCm": 12.645765913084059,
+          "diameterCm": 5.078328352000113,
+          "deviationCm": 0.2469374846117135,
+          "convex": false,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "reason": "Contorno excede limite de tamanho ou planicidade"
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "nodes": 6,
+          "closed": true,
+          "perimeterCm": 12.64576591308406,
+          "diameterCm": 5.078328352000113,
+          "deviationCm": 0.24693748461171316,
+          "convex": false,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "reason": "Contorno excede limite de tamanho ou planicidade"
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "nodes": 5,
+          "closed": true,
+          "perimeterCm": 17.196527953526893,
+          "diameterCm": 6.436281995116745,
+          "deviationCm": 8.894114677934895e-16,
+          "convex": true,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": true,
+              "faces": 3,
+              "newPairs": 0,
+              "reason": null
+            },
+            {
+              "heightCm": 0.3,
+              "accepted": true,
+              "faces": 5,
+              "newPairs": 0,
+              "reason": null
+            }
+          ]
+        },
+        {
+          "id": 5,
+          "nodes": 4,
+          "closed": true,
+          "perimeterCm": 5.664707596513727,
+          "diameterCm": 2.002776577466903,
+          "deviationCm": 3.3306690738754696e-16,
+          "convex": true,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "faces": 0,
+              "newPairs": 2,
+              "reason": "Novo contato ou auditoria inconclusiva"
+            },
+            {
+              "heightCm": 0.3,
+              "accepted": false,
+              "faces": 0,
+              "newPairs": 3,
+              "reason": "Novo contato ou auditoria inconclusiva"
+            }
+          ]
+        },
+        {
+          "id": 6,
+          "nodes": 4,
+          "closed": true,
+          "perimeterCm": 5.664707596513727,
+          "diameterCm": 2.002776577466903,
+          "deviationCm": 5.551115123125783e-17,
+          "convex": true,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": true,
+              "faces": 2,
+              "newPairs": 0,
+              "reason": null
+            },
+            {
+              "heightCm": 0.3,
+              "accepted": true,
+              "faces": 4,
+              "newPairs": 0,
+              "reason": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "v01-bufalo",
+      "trials": [
+        {
+          "id": 1,
+          "nodes": 32,
+          "closed": true,
+          "perimeterCm": 45.98487696130637,
+          "diameterCm": 15.075373255370925,
+          "deviationCm": 0.9704282173550046,
+          "convex": false,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "reason": "Contorno excede limite de tamanho ou planicidade"
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "nodes": 6,
+          "closed": true,
+          "perimeterCm": 8.338647135558821,
+          "diameterCm": 3.024183471862851,
+          "deviationCm": 0.13714145698476918,
+          "convex": false,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": true,
+              "faces": 4,
+              "newPairs": 0,
+              "reason": null
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "nodes": 6,
+          "closed": true,
+          "perimeterCm": 8.338647135558821,
+          "diameterCm": 3.0241834718628504,
+          "deviationCm": 0.1371414569847689,
+          "convex": false,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": true,
+              "faces": 4,
+              "newPairs": 0,
+              "reason": null
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "nodes": 5,
+          "closed": true,
+          "perimeterCm": 4.919646512338476,
+          "diameterCm": 1.5920310539197067,
+          "deviationCm": 1.0269562977782698e-15,
+          "convex": true,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "faces": 0,
+              "newPairs": 5,
+              "reason": "Novo contato ou auditoria inconclusiva"
+            },
+            {
+              "heightCm": 0.3,
+              "accepted": false,
+              "faces": 0,
+              "newPairs": 5,
+              "reason": "Novo contato ou auditoria inconclusiva"
+            }
+          ]
+        },
+        {
+          "id": 5,
+          "nodes": 5,
+          "closed": true,
+          "perimeterCm": 4.919646512338476,
+          "diameterCm": 1.5920310539197067,
+          "deviationCm": 1.384309333829492e-15,
+          "convex": true,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "faces": 0,
+              "newPairs": 7,
+              "reason": "Novo contato ou auditoria inconclusiva"
+            },
+            {
+              "heightCm": 0.3,
+              "accepted": false,
+              "faces": 0,
+              "newPairs": 8,
+              "reason": "Novo contato ou auditoria inconclusiva"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "v01-cervo",
+      "trials": [
+        {
+          "id": 1,
+          "nodes": 32,
+          "closed": true,
+          "perimeterCm": 53.97154739195525,
+          "diameterCm": 17.25635335500387,
+          "deviationCm": 1.2416648100552494,
+          "convex": false,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "reason": "Contorno excede limite de tamanho ou planicidade"
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "nodes": 6,
+          "closed": true,
+          "perimeterCm": 9.941500321154871,
+          "diameterCm": 3.6054914505913986,
+          "deviationCm": 0.16350276207800718,
+          "convex": false,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "reason": "Contorno excede limite de tamanho ou planicidade"
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "nodes": 6,
+          "closed": true,
+          "perimeterCm": 9.941500321154873,
+          "diameterCm": 3.6054914505913986,
+          "deviationCm": 0.16350276207800685,
+          "convex": false,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "reason": "Contorno excede limite de tamanho ou planicidade"
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "nodes": 4,
+          "closed": true,
+          "perimeterCm": 8.870358704870249,
+          "diameterCm": 3.149078009085848,
+          "deviationCm": 0,
+          "convex": true,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": true,
+              "faces": 2,
+              "newPairs": 0,
+              "reason": null
+            },
+            {
+              "heightCm": 0.3,
+              "accepted": true,
+              "faces": 4,
+              "newPairs": 0,
+              "reason": null
+            }
+          ]
+        },
+        {
+          "id": 5,
+          "nodes": 3,
+          "closed": true,
+          "perimeterCm": 4.445194805346717,
+          "diameterCm": 1.8276261902285185,
+          "deviationCm": 1.2212453270876722e-15,
+          "convex": true,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "faces": 0,
+              "newPairs": 2,
+              "reason": "Novo contato ou auditoria inconclusiva"
+            },
+            {
+              "heightCm": 0.3,
+              "accepted": false,
+              "faces": 0,
+              "newPairs": 5,
+              "reason": "Novo contato ou auditoria inconclusiva"
+            }
+          ]
+        },
+        {
+          "id": 6,
+          "nodes": 3,
+          "closed": true,
+          "perimeterCm": 4.445194805346717,
+          "diameterCm": 1.8276261902285185,
+          "deviationCm": 2.220446049250313e-16,
+          "convex": true,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "faces": 0,
+              "newPairs": 4,
+              "reason": "Novo contato ou auditoria inconclusiva"
+            },
+            {
+              "heightCm": 0.3,
+              "accepted": false,
+              "faces": 0,
+              "newPairs": 7,
+              "reason": "Novo contato ou auditoria inconclusiva"
+            }
+          ]
+        },
+        {
+          "id": 7,
+          "nodes": 4,
+          "closed": true,
+          "perimeterCm": 2.822386860640534,
+          "diameterCm": 0.9978644441453665,
+          "deviationCm": 1.3183898417423734e-16,
+          "convex": true,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": true,
+              "faces": 2,
+              "newPairs": 0,
+              "reason": null
+            },
+            {
+              "heightCm": 0.3,
+              "accepted": true,
+              "faces": 4,
+              "newPairs": 0,
+              "reason": null
+            }
+          ]
+        },
+        {
+          "id": 8,
+          "nodes": 4,
+          "closed": true,
+          "perimeterCm": 1.8143915532689152,
+          "diameterCm": 0.6414842855220216,
+          "deviationCm": 1.841842650618375e-15,
+          "convex": true,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "faces": 0,
+              "newPairs": 10,
+              "reason": "Novo contato ou auditoria inconclusiva"
+            },
+            {
+              "heightCm": 0.3,
+              "accepted": false,
+              "faces": 0,
+              "newPairs": 19,
+              "reason": "Novo contato ou auditoria inconclusiva"
+            }
+          ]
+        },
+        {
+          "id": 9,
+          "nodes": 4,
+          "closed": true,
+          "perimeterCm": 2.822386860640534,
+          "diameterCm": 0.9978644441453666,
+          "deviationCm": 1.3183898417423734e-16,
+          "convex": true,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": true,
+              "faces": 2,
+              "newPairs": 0,
+              "reason": null
+            },
+            {
+              "heightCm": 0.3,
+              "accepted": true,
+              "faces": 4,
+              "newPairs": 0,
+              "reason": null
+            }
+          ]
+        },
+        {
+          "id": 10,
+          "nodes": 4,
+          "closed": true,
+          "perimeterCm": 1.8143915532689148,
+          "diameterCm": 0.6414842855220216,
+          "deviationCm": 1.8427100123563633e-15,
+          "convex": true,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "faces": 0,
+              "newPairs": 11,
+              "reason": "Novo contato ou auditoria inconclusiva"
+            },
+            {
+              "heightCm": 0.3,
+              "accepted": false,
+              "faces": 0,
+              "newPairs": 17,
+              "reason": "Novo contato ou auditoria inconclusiva"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "v01-urso",
+      "trials": [
+        {
+          "id": 1,
+          "nodes": 32,
+          "closed": true,
+          "perimeterCm": 73.52363541790243,
+          "diameterCm": 24.10349489353512,
+          "deviationCm": 1.5515842417517123,
+          "convex": false,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "reason": "Contorno excede limite de tamanho ou planicidade"
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "nodes": 6,
+          "closed": true,
+          "perimeterCm": 13.332375606642184,
+          "diameterCm": 4.835262758432179,
+          "deviationCm": 0.2192707505233189,
+          "convex": false,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "reason": "Contorno excede limite de tamanho ou planicidade"
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "nodes": 6,
+          "closed": true,
+          "perimeterCm": 13.332375606642183,
+          "diameterCm": 4.835262758432179,
+          "deviationCm": 0.21927075052331824,
+          "convex": false,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "reason": "Contorno excede limite de tamanho ou planicidade"
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "nodes": 6,
+          "closed": true,
+          "perimeterCm": 14.911581972230849,
+          "diameterCm": 4.970527324076949,
+          "deviationCm": 1.6979673476057529e-15,
+          "convex": true,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "faces": 0,
+              "newPairs": 4,
+              "reason": "Novo contato ou auditoria inconclusiva"
+            },
+            {
+              "heightCm": 0.3,
+              "accepted": false,
+              "faces": 0,
+              "newPairs": 7,
+              "reason": "Novo contato ou auditoria inconclusiva"
+            }
+          ]
+        },
+        {
+          "id": 5,
+          "nodes": 12,
+          "closed": true,
+          "perimeterCm": 22.82566148450678,
+          "error": "Área de contorno nula ou orientação ambígua"
+        },
+        {
+          "id": 6,
+          "nodes": 6,
+          "closed": true,
+          "perimeterCm": 14.911581972230849,
+          "diameterCm": 4.970527324076949,
+          "deviationCm": 1.6979673476057529e-15,
+          "convex": true,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "faces": 0,
+              "newPairs": 2,
+              "reason": "Novo contato ou auditoria inconclusiva"
+            },
+            {
+              "heightCm": 0.3,
+              "accepted": false,
+              "faces": 0,
+              "newPairs": 7,
+              "reason": "Novo contato ou auditoria inconclusiva"
+            }
+          ]
+        },
+        {
+          "id": 7,
+          "nodes": 12,
+          "closed": true,
+          "perimeterCm": 22.82566148450678,
+          "error": "Área de contorno nula ou orientação ambígua"
+        }
+      ]
+    },
+    {
+      "id": "v01-panda",
+      "trials": [
+        {
+          "id": 1,
+          "nodes": 32,
+          "closed": true,
+          "perimeterCm": 73.52363541790243,
+          "diameterCm": 24.10349489353512,
+          "deviationCm": 1.5515842417517123,
+          "convex": false,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "reason": "Contorno excede limite de tamanho ou planicidade"
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "nodes": 6,
+          "closed": true,
+          "perimeterCm": 13.332375606642184,
+          "diameterCm": 4.835262758432179,
+          "deviationCm": 0.2192707505233189,
+          "convex": false,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "reason": "Contorno excede limite de tamanho ou planicidade"
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "nodes": 6,
+          "closed": true,
+          "perimeterCm": 13.332375606642183,
+          "diameterCm": 4.835262758432179,
+          "deviationCm": 0.21927075052331824,
+          "convex": false,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "reason": "Contorno excede limite de tamanho ou planicidade"
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "nodes": 6,
+          "closed": true,
+          "perimeterCm": 14.911581972230849,
+          "diameterCm": 4.970527324076949,
+          "deviationCm": 1.6979673476057529e-15,
+          "convex": true,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "faces": 0,
+              "newPairs": 4,
+              "reason": "Novo contato ou auditoria inconclusiva"
+            },
+            {
+              "heightCm": 0.3,
+              "accepted": false,
+              "faces": 0,
+              "newPairs": 7,
+              "reason": "Novo contato ou auditoria inconclusiva"
+            }
+          ]
+        },
+        {
+          "id": 5,
+          "nodes": 12,
+          "closed": true,
+          "perimeterCm": 22.82566148450678,
+          "error": "Área de contorno nula ou orientação ambígua"
+        },
+        {
+          "id": 6,
+          "nodes": 6,
+          "closed": true,
+          "perimeterCm": 14.911581972230849,
+          "diameterCm": 4.970527324076949,
+          "deviationCm": 1.6979673476057529e-15,
+          "convex": true,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "faces": 0,
+              "newPairs": 2,
+              "reason": "Novo contato ou auditoria inconclusiva"
+            },
+            {
+              "heightCm": 0.3,
+              "accepted": false,
+              "faces": 0,
+              "newPairs": 7,
+              "reason": "Novo contato ou auditoria inconclusiva"
+            }
+          ]
+        },
+        {
+          "id": 7,
+          "nodes": 12,
+          "closed": true,
+          "perimeterCm": 22.82566148450678,
+          "error": "Área de contorno nula ou orientação ambígua"
+        }
+      ]
+    },
+    {
+      "id": "v01-coruja",
+      "trials": [
+        {
+          "id": 1,
+          "nodes": 32,
+          "closed": true,
+          "perimeterCm": 69.27929395707797,
+          "diameterCm": 22.425109282134915,
+          "deviationCm": 1.5977698387558152,
+          "convex": false,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "reason": "Contorno excede limite de tamanho ou planicidade"
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "nodes": 8,
+          "closed": true,
+          "perimeterCm": 17.578262202206787,
+          "diameterCm": 6.107471040807017,
+          "deviationCm": 0.43322687601129817,
+          "convex": false,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "reason": "Contorno excede limite de tamanho ou planicidade"
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "nodes": 8,
+          "closed": true,
+          "perimeterCm": 17.578262202206787,
+          "diameterCm": 6.107471040807017,
+          "deviationCm": 0.4332268760112983,
+          "convex": false,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "reason": "Contorno excede limite de tamanho ou planicidade"
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "nodes": 3,
+          "closed": true,
+          "perimeterCm": 4.73033289324761,
+          "diameterCm": 1.5767776310825372,
+          "deviationCm": 0,
+          "convex": true,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": true,
+              "faces": 1,
+              "newPairs": 0,
+              "reason": null
+            },
+            {
+              "heightCm": 0.3,
+              "accepted": true,
+              "faces": 3,
+              "newPairs": 0,
+              "reason": null
+            }
+          ]
+        },
+        {
+          "id": 5,
+          "nodes": 3,
+          "closed": true,
+          "perimeterCm": 6.824272663470941,
+          "diameterCm": 2.9827803751890647,
+          "deviationCm": 3.7470027081099033e-16,
+          "convex": true,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "faces": 0,
+              "newPairs": 4,
+              "reason": "Novo contato ou auditoria inconclusiva"
+            },
+            {
+              "heightCm": 0.3,
+              "accepted": false,
+              "faces": 0,
+              "newPairs": 5,
+              "reason": "Novo contato ou auditoria inconclusiva"
+            }
+          ]
+        },
+        {
+          "id": 6,
+          "nodes": 3,
+          "closed": true,
+          "perimeterCm": 6.824272663470943,
+          "diameterCm": 2.9827803751890647,
+          "deviationCm": 3.608224830031759e-16,
+          "convex": true,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "faces": 0,
+              "newPairs": 2,
+              "reason": "Novo contato ou auditoria inconclusiva"
+            },
+            {
+              "heightCm": 0.3,
+              "accepted": false,
+              "faces": 0,
+              "newPairs": 3,
+              "reason": "Novo contato ou auditoria inconclusiva"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "v01-unicornio",
+      "trials": [
+        {
+          "id": 1,
+          "nodes": 32,
+          "closed": true,
+          "perimeterCm": 69.46904141832312,
+          "diameterCm": 22.425109282134915,
+          "deviationCm": 1.5346606759846333,
+          "convex": false,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "reason": "Contorno excede limite de tamanho ou planicidade"
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "nodes": 6,
+          "closed": true,
+          "perimeterCm": 12.697500577754461,
+          "diameterCm": 4.60501215088779,
+          "deviationCm": 0.20882928621268448,
+          "convex": false,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "reason": "Contorno excede limite de tamanho ou planicidade"
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "nodes": 6,
+          "closed": true,
+          "perimeterCm": 12.697500577754461,
+          "diameterCm": 4.60501215088779,
+          "deviationCm": 0.2088292862126841,
+          "convex": false,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "reason": "Contorno excede limite de tamanho ou planicidade"
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "nodes": 3,
+          "closed": true,
+          "perimeterCm": 6.233506443581681,
+          "diameterCm": 2.6553742980629096,
+          "deviationCm": 1.4710455076283324e-15,
+          "convex": true,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": true,
+              "faces": 1,
+              "newPairs": 0,
+              "reason": null
+            },
+            {
+              "heightCm": 0.3,
+              "accepted": false,
+              "faces": 0,
+              "newPairs": 2,
+              "reason": "Novo contato ou auditoria inconclusiva"
+            }
+          ]
+        },
+        {
+          "id": 5,
+          "nodes": 3,
+          "closed": true,
+          "perimeterCm": 6.233506443581681,
+          "diameterCm": 2.6553742980629096,
+          "deviationCm": 1.4988010832439613e-15,
+          "convex": true,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": true,
+              "faces": 1,
+              "newPairs": 0,
+              "reason": null
+            },
+            {
+              "heightCm": 0.3,
+              "accepted": false,
+              "faces": 0,
+              "newPairs": 2,
+              "reason": "Novo contato ou auditoria inconclusiva"
+            }
+          ]
+        },
+        {
+          "id": 6,
+          "nodes": 5,
+          "closed": true,
+          "perimeterCm": 6.421104741119122,
+          "diameterCm": 2.077913143290767,
+          "deviationCm": 4.440892098500626e-16,
+          "convex": true,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "faces": 0,
+              "newPairs": 4,
+              "reason": "Novo contato ou auditoria inconclusiva"
+            },
+            {
+              "heightCm": 0.3,
+              "accepted": false,
+              "faces": 0,
+              "newPairs": 6,
+              "reason": "Novo contato ou auditoria inconclusiva"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "v01-tigre",
+      "trials": [
+        {
+          "id": 1,
+          "nodes": 32,
+          "closed": true,
+          "perimeterCm": 69.4376134942242,
+          "diameterCm": 22.425109282134915,
+          "deviationCm": 1.5786082346101713,
+          "convex": false,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "reason": "Contorno excede limite de tamanho ou planicidade"
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "nodes": 6,
+          "closed": true,
+          "perimeterCm": 12.702813693154287,
+          "diameterCm": 4.628190499659852,
+          "deviationCm": 0.16931929665102985,
+          "convex": false,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "reason": "Contorno excede limite de tamanho ou planicidade"
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "nodes": 6,
+          "closed": true,
+          "perimeterCm": 12.702813693154287,
+          "diameterCm": 4.628190499659851,
+          "deviationCm": 0.1693192966510293,
+          "convex": false,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "reason": "Contorno excede limite de tamanho ou planicidade"
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "nodes": 3,
+          "closed": true,
+          "perimeterCm": 9.625465405001163,
+          "diameterCm": 4.495581128357333,
+          "deviationCm": 1.7763568394002505e-15,
+          "convex": true,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": true,
+              "faces": 1,
+              "newPairs": 0,
+              "reason": null
+            },
+            {
+              "heightCm": 0.3,
+              "accepted": true,
+              "faces": 3,
+              "newPairs": 0,
+              "reason": null
+            }
+          ]
+        },
+        {
+          "id": 5,
+          "nodes": 3,
+          "closed": true,
+          "perimeterCm": 9.625465405001163,
+          "diameterCm": 4.495581128357333,
+          "deviationCm": 1.8318679906315083e-15,
+          "convex": true,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "faces": 0,
+              "newPairs": 1,
+              "reason": "Novo contato ou auditoria inconclusiva"
+            },
+            {
+              "heightCm": 0.3,
+              "accepted": false,
+              "faces": 0,
+              "newPairs": 2,
+              "reason": "Novo contato ou auditoria inconclusiva"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "v01-cavaleiro",
+      "trials": [
+        {
+          "id": 1,
+          "nodes": 38,
+          "closed": true,
+          "perimeterCm": 118.23333463590868,
+          "error": "Contorno projetado autointersectante"
+        },
+        {
+          "id": 2,
+          "nodes": 4,
+          "closed": true,
+          "perimeterCm": 16.43214138755049,
+          "diameterCm": 7.402514203727482,
+          "deviationCm": 0.01615058248258694,
+          "convex": true,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": true,
+              "faces": 2,
+              "newPairs": 0,
+              "reason": null
+            },
+            {
+              "heightCm": 0.3,
+              "accepted": true,
+              "faces": 4,
+              "newPairs": 0,
+              "reason": null
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "nodes": 4,
+          "closed": true,
+          "perimeterCm": 16.43214138755049,
+          "diameterCm": 7.402514203727482,
+          "deviationCm": 0.01615058248258694,
+          "convex": true,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": true,
+              "faces": 2,
+              "newPairs": 0,
+              "reason": null
+            },
+            {
+              "heightCm": 0.3,
+              "accepted": true,
+              "faces": 4,
+              "newPairs": 0,
+              "reason": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "v01-colombina",
+      "trials": [
+        {
+          "id": 1,
+          "nodes": 40,
+          "closed": true,
+          "perimeterCm": 48.6445617500006,
+          "diameterCm": 18,
+          "deviationCm": 1.7944366040600233,
+          "convex": false,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "reason": "Contorno excede limite de tamanho ou planicidade"
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "nodes": 10,
+          "closed": true,
+          "perimeterCm": 14.054777753058449,
+          "diameterCm": 4.886322616507322,
+          "deviationCm": 0.4217387827179044,
+          "convex": false,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "reason": "Contorno excede limite de tamanho ou planicidade"
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "nodes": 10,
+          "closed": true,
+          "perimeterCm": 14.054777753058449,
+          "diameterCm": 4.886322616507322,
+          "deviationCm": 0.4217387827179052,
+          "convex": false,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "reason": "Contorno excede limite de tamanho ou planicidade"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "v01-papai_noel",
+      "trials": [
+        {
+          "id": 1,
+          "nodes": 28,
+          "closed": true,
+          "perimeterCm": 63.04358428304919,
+          "diameterCm": 21.115830577421836,
+          "deviationCm": 1.8197785628293133,
+          "convex": false,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "reason": "Contorno excede limite de tamanho ou planicidade"
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "nodes": 6,
+          "closed": true,
+          "perimeterCm": 12.455326882165705,
+          "diameterCm": 4.517182833300245,
+          "deviationCm": 0.20484637952332474,
+          "convex": false,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "reason": "Contorno excede limite de tamanho ou planicidade"
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "nodes": 6,
+          "closed": true,
+          "perimeterCm": 12.455326882165707,
+          "diameterCm": 4.517182833300246,
+          "deviationCm": 0.20484637952332435,
+          "convex": false,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "reason": "Contorno excede limite de tamanho ou planicidade"
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "nodes": 9,
+          "closed": true,
+          "perimeterCm": 38.642806891966025,
+          "diameterCm": 18.46414895171059,
+          "deviationCm": 0,
+          "convex": true,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "reason": "Contorno excede limite de tamanho ou planicidade"
+            },
+            {
+              "heightCm": 0.3,
+              "accepted": false,
+              "reason": "Contorno excede limite de tamanho ou planicidade"
+            }
+          ]
+        },
+        {
+          "id": 5,
+          "nodes": 6,
+          "closed": true,
+          "perimeterCm": 7.5011180009562075,
+          "diameterCm": 2.5003726669854034,
+          "deviationCm": 3.3306690738754696e-16,
+          "convex": true,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "faces": 0,
+              "newPairs": 4,
+              "reason": "Novo contato ou auditoria inconclusiva"
+            },
+            {
+              "heightCm": 0.3,
+              "accepted": true,
+              "faces": 6,
+              "newPairs": 0,
+              "reason": null
+            }
+          ]
+        },
+        {
+          "id": 6,
+          "nodes": 12,
+          "closed": true,
+          "perimeterCm": 15.583005165842323,
+          "error": "Área de contorno nula ou orientação ambígua"
+        },
+        {
+          "id": 7,
+          "nodes": 12,
+          "closed": true,
+          "perimeterCm": 15.583005165842325,
+          "error": "Área de contorno nula ou orientação ambígua"
+        },
+        {
+          "id": 8,
+          "nodes": 3,
+          "closed": true,
+          "perimeterCm": 8.999411284708945,
+          "diameterCm": 3.5062730446799675,
+          "deviationCm": 5.551115123125783e-16,
+          "convex": true,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "faces": 0,
+              "newPairs": 4,
+              "reason": "Novo contato ou auditoria inconclusiva"
+            },
+            {
+              "heightCm": 0.3,
+              "accepted": false,
+              "faces": 0,
+              "newPairs": 7,
+              "reason": "Novo contato ou auditoria inconclusiva"
+            }
+          ]
+        },
+        {
+          "id": 9,
+          "nodes": 3,
+          "closed": true,
+          "perimeterCm": 9.585501944034618,
+          "diameterCm": 3.6437645954569704,
+          "deviationCm": 7.771561172376096e-16,
+          "convex": true,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "faces": 0,
+              "newPairs": 4,
+              "reason": "Novo contato ou auditoria inconclusiva"
+            },
+            {
+              "heightCm": 0.3,
+              "accepted": false,
+              "faces": 0,
+              "newPairs": 8,
+              "reason": "Novo contato ou auditoria inconclusiva"
+            }
+          ]
+        },
+        {
+          "id": 10,
+          "nodes": 3,
+          "closed": true,
+          "perimeterCm": 9.592236563859288,
+          "diameterCm": 3.6172921005660648,
+          "deviationCm": 5.551115123125783e-17,
+          "convex": true,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "faces": 0,
+              "newPairs": 4,
+              "reason": "Novo contato ou auditoria inconclusiva"
+            },
+            {
+              "heightCm": 0.3,
+              "accepted": false,
+              "faces": 0,
+              "newPairs": 8,
+              "reason": "Novo contato ou auditoria inconclusiva"
+            }
+          ]
+        },
+        {
+          "id": 11,
+          "nodes": 3,
+          "closed": true,
+          "perimeterCm": 9.585501944034618,
+          "diameterCm": 3.6437645954569695,
+          "deviationCm": 7.216449660063518e-16,
+          "convex": true,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "faces": 0,
+              "newPairs": 5,
+              "reason": "Novo contato ou auditoria inconclusiva"
+            },
+            {
+              "heightCm": 0.3,
+              "accepted": false,
+              "faces": 0,
+              "newPairs": 10,
+              "reason": "Novo contato ou auditoria inconclusiva"
+            }
+          ]
+        },
+        {
+          "id": 12,
+          "nodes": 3,
+          "closed": true,
+          "perimeterCm": 8.999411284708943,
+          "diameterCm": 3.5062730446799666,
+          "deviationCm": 4.440892098500626e-16,
+          "convex": true,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "faces": 0,
+              "newPairs": 4,
+              "reason": "Novo contato ou auditoria inconclusiva"
+            },
+            {
+              "heightCm": 0.3,
+              "accepted": false,
+              "faces": 0,
+              "newPairs": 8,
+              "reason": "Novo contato ou auditoria inconclusiva"
+            }
+          ]
+        },
+        {
+          "id": 13,
+          "nodes": 5,
+          "closed": true,
+          "perimeterCm": 4.723978432143918,
+          "diameterCm": 1.52871153306606,
+          "deviationCm": 2.3418766925686896e-16,
+          "convex": true,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "faces": 0,
+              "newPairs": 6,
+              "reason": "Novo contato ou auditoria inconclusiva"
+            },
+            {
+              "heightCm": 0.3,
+              "accepted": false,
+              "faces": 0,
+              "newPairs": 5,
+              "reason": "Novo contato ou auditoria inconclusiva"
+            }
+          ]
+        },
+        {
+          "id": 14,
+          "nodes": 5,
+          "closed": true,
+          "perimeterCm": 4.723978432143917,
+          "diameterCm": 1.52871153306606,
+          "deviationCm": 1.6479873021779667e-16,
+          "convex": true,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "faces": 0,
+              "newPairs": 3,
+              "reason": "Novo contato ou auditoria inconclusiva"
+            },
+            {
+              "heightCm": 0.3,
+              "accepted": false,
+              "faces": 0,
+              "newPairs": 3,
+              "reason": "Novo contato ou auditoria inconclusiva"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "v01-rena_natal",
+      "trials": [
+        {
+          "id": 1,
+          "nodes": 32,
+          "closed": true,
+          "perimeterCm": 49.14115685304295,
+          "diameterCm": 15.711929857623053,
+          "deviationCm": 1.1305372578390018,
+          "convex": false,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "reason": "Contorno excede limite de tamanho ou planicidade"
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "nodes": 6,
+          "closed": true,
+          "perimeterCm": 9.051747638224425,
+          "diameterCm": 3.2828041712257194,
+          "deviationCm": 0.14886945558241915,
+          "convex": false,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": true,
+              "faces": 4,
+              "newPairs": 0,
+              "reason": null
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "nodes": 6,
+          "closed": true,
+          "perimeterCm": 9.051747638224425,
+          "diameterCm": 3.28280417122572,
+          "deviationCm": 0.14886945558241893,
+          "convex": false,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": true,
+              "faces": 4,
+              "newPairs": 0,
+              "reason": null
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "nodes": 6,
+          "closed": true,
+          "perimeterCm": 10.545773801066806,
+          "diameterCm": 3.8465775766068977,
+          "deviationCm": 0,
+          "convex": true,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": true,
+              "faces": 4,
+              "newPairs": 0,
+              "reason": null
+            },
+            {
+              "heightCm": 0.3,
+              "accepted": true,
+              "faces": 6,
+              "newPairs": 0,
+              "reason": null
+            }
+          ]
+        },
+        {
+          "id": 5,
+          "nodes": 16,
+          "closed": true,
+          "perimeterCm": 10.90951095509746,
+          "error": "Área de contorno nula ou orientação ambígua"
+        },
+        {
+          "id": 6,
+          "nodes": 16,
+          "closed": true,
+          "perimeterCm": 10.90951095509746,
+          "error": "Área de contorno nula ou orientação ambígua"
+        },
+        {
+          "id": 7,
+          "nodes": 3,
+          "closed": true,
+          "perimeterCm": 4.047355055164395,
+          "diameterCm": 1.6640557779548835,
+          "deviationCm": 1.1657341758564144e-15,
+          "convex": true,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "faces": 0,
+              "newPairs": 2,
+              "reason": "Novo contato ou auditoria inconclusiva"
+            },
+            {
+              "heightCm": 0.3,
+              "accepted": false,
+              "faces": 0,
+              "newPairs": 5,
+              "reason": "Novo contato ou auditoria inconclusiva"
+            }
+          ]
+        },
+        {
+          "id": 8,
+          "nodes": 3,
+          "closed": true,
+          "perimeterCm": 4.047355055164395,
+          "diameterCm": 1.6640557779548835,
+          "deviationCm": 1.8041124150158794e-16,
+          "convex": true,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "faces": 0,
+              "newPairs": 4,
+              "reason": "Novo contato ou auditoria inconclusiva"
+            },
+            {
+              "heightCm": 0.3,
+              "accepted": false,
+              "faces": 0,
+              "newPairs": 7,
+              "reason": "Novo contato ou auditoria inconclusiva"
+            }
+          ]
+        },
+        {
+          "id": 9,
+          "nodes": 4,
+          "closed": true,
+          "perimeterCm": 2.7533427092770353,
+          "diameterCm": 0.9734536503301663,
+          "deviationCm": 6.938893903907228e-17,
+          "convex": true,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "faces": 0,
+              "newPairs": 1,
+              "reason": "Novo contato ou auditoria inconclusiva"
+            },
+            {
+              "heightCm": 0.3,
+              "accepted": false,
+              "faces": 0,
+              "newPairs": 2,
+              "reason": "Novo contato ou auditoria inconclusiva"
+            }
+          ]
+        },
+        {
+          "id": 10,
+          "nodes": 4,
+          "closed": true,
+          "perimeterCm": 1.6520056255662214,
+          "diameterCm": 0.5840721901981,
+          "deviationCm": 1.3877787807814457e-17,
+          "convex": true,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": true,
+              "faces": 2,
+              "newPairs": 0,
+              "reason": null
+            },
+            {
+              "heightCm": 0.3,
+              "accepted": true,
+              "faces": 4,
+              "newPairs": 0,
+              "reason": null
+            }
+          ]
+        },
+        {
+          "id": 11,
+          "nodes": 4,
+          "closed": true,
+          "perimeterCm": 1.6520056255662225,
+          "diameterCm": 0.5840721901981006,
+          "deviationCm": 1.3877787807814457e-17,
+          "convex": true,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "faces": 0,
+              "newPairs": 8,
+              "reason": "Novo contato ou auditoria inconclusiva"
+            },
+            {
+              "heightCm": 0.3,
+              "accepted": false,
+              "faces": 0,
+              "newPairs": 21,
+              "reason": "Novo contato ou auditoria inconclusiva"
+            }
+          ]
+        },
+        {
+          "id": 12,
+          "nodes": 4,
+          "closed": true,
+          "perimeterCm": 2.7533427092770353,
+          "diameterCm": 0.9734536503301664,
+          "deviationCm": 8.326672684688674e-17,
+          "convex": true,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": true,
+              "faces": 2,
+              "newPairs": 0,
+              "reason": null
+            },
+            {
+              "heightCm": 0.3,
+              "accepted": true,
+              "faces": 4,
+              "newPairs": 0,
+              "reason": null
+            }
+          ]
+        },
+        {
+          "id": 13,
+          "nodes": 4,
+          "closed": true,
+          "perimeterCm": 1.6520056255662214,
+          "diameterCm": 0.5840721901981,
+          "deviationCm": 1.3877787807814457e-17,
+          "convex": true,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": true,
+              "faces": 2,
+              "newPairs": 0,
+              "reason": null
+            },
+            {
+              "heightCm": 0.3,
+              "accepted": true,
+              "faces": 4,
+              "newPairs": 0,
+              "reason": null
+            }
+          ]
+        },
+        {
+          "id": 14,
+          "nodes": 4,
+          "closed": true,
+          "perimeterCm": 1.6520056255662225,
+          "diameterCm": 0.5840721901981006,
+          "deviationCm": 1.3877787807814457e-17,
+          "convex": true,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "faces": 0,
+              "newPairs": 8,
+              "reason": "Novo contato ou auditoria inconclusiva"
+            },
+            {
+              "heightCm": 0.3,
+              "accepted": false,
+              "faces": 0,
+              "newPairs": 20,
+              "reason": "Novo contato ou auditoria inconclusiva"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "v01-boneco_neve",
+      "trials": [
+        {
+          "id": 1,
+          "nodes": 32,
+          "closed": true,
+          "perimeterCm": 68.41227756282014,
+          "diameterCm": 21.98840640357014,
+          "deviationCm": 1.755929449313383,
+          "convex": false,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "reason": "Contorno excede limite de tamanho ou planicidade"
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "nodes": 6,
+          "closed": true,
+          "perimeterCm": 13.01475608007832,
+          "diameterCm": 4.7605855566331385,
+          "deviationCm": 0.21901725141626038,
+          "convex": false,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "reason": "Contorno excede limite de tamanho ou planicidade"
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "nodes": 6,
+          "closed": true,
+          "perimeterCm": 13.01475608007832,
+          "diameterCm": 4.760585556633139,
+          "deviationCm": 0.21901725141625833,
+          "convex": false,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "reason": "Contorno excede limite de tamanho ou planicidade"
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "nodes": 6,
+          "closed": true,
+          "perimeterCm": 7.100753320109928,
+          "diameterCm": 2.3669177733699764,
+          "deviationCm": 0,
+          "convex": true,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": true,
+              "faces": 4,
+              "newPairs": 0,
+              "reason": null
+            },
+            {
+              "heightCm": 0.3,
+              "accepted": true,
+              "faces": 6,
+              "newPairs": 0,
+              "reason": null
+            }
+          ]
+        },
+        {
+          "id": 5,
+          "nodes": 3,
+          "closed": true,
+          "perimeterCm": 3.535156990051237,
+          "diameterCm": 1.2213667011710088,
+          "deviationCm": 0,
+          "convex": true,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "faces": 0,
+              "newPairs": 1,
+              "reason": "Novo contato ou auditoria inconclusiva"
+            },
+            {
+              "heightCm": 0.3,
+              "accepted": false,
+              "faces": 0,
+              "newPairs": 2,
+              "reason": "Novo contato ou auditoria inconclusiva"
+            }
+          ]
+        },
+        {
+          "id": 6,
+          "nodes": 3,
+          "closed": true,
+          "perimeterCm": 3.535156990051238,
+          "diameterCm": 1.221366701171009,
+          "deviationCm": 0,
+          "convex": true,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "faces": 0,
+              "newPairs": 2,
+              "reason": "Novo contato ou auditoria inconclusiva"
+            },
+            {
+              "heightCm": 0.3,
+              "accepted": false,
+              "faces": 0,
+              "newPairs": 3,
+              "reason": "Novo contato ou auditoria inconclusiva"
+            }
+          ]
+        },
+        {
+          "id": 7,
+          "nodes": 3,
+          "closed": true,
+          "perimeterCm": 3.535156990051238,
+          "diameterCm": 1.221366701171009,
+          "deviationCm": 0,
+          "convex": true,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "faces": 0,
+              "newPairs": 1,
+              "reason": "Novo contato ou auditoria inconclusiva"
+            },
+            {
+              "heightCm": 0.3,
+              "accepted": false,
+              "faces": 0,
+              "newPairs": 2,
+              "reason": "Novo contato ou auditoria inconclusiva"
+            }
+          ]
+        },
+        {
+          "id": 8,
+          "nodes": 3,
+          "closed": true,
+          "perimeterCm": 3.535156990051238,
+          "diameterCm": 1.221366701171009,
+          "deviationCm": 8.085558798122633e-16,
+          "convex": true,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "faces": 0,
+              "newPairs": 2,
+              "reason": "Novo contato ou auditoria inconclusiva"
+            },
+            {
+              "heightCm": 0.3,
+              "accepted": false,
+              "faces": 0,
+              "newPairs": 3,
+              "reason": "Novo contato ou auditoria inconclusiva"
+            }
+          ]
+        },
+        {
+          "id": 9,
+          "nodes": 3,
+          "closed": true,
+          "perimeterCm": 3.535156990051237,
+          "diameterCm": 1.2213667011710088,
+          "deviationCm": 0,
+          "convex": true,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "faces": 0,
+              "newPairs": 2,
+              "reason": "Novo contato ou auditoria inconclusiva"
+            },
+            {
+              "heightCm": 0.3,
+              "accepted": false,
+              "faces": 0,
+              "newPairs": 3,
+              "reason": "Novo contato ou auditoria inconclusiva"
+            }
+          ]
+        },
+        {
+          "id": 10,
+          "nodes": 6,
+          "closed": true,
+          "perimeterCm": 8.739388701673757,
+          "diameterCm": 2.913129567224587,
+          "deviationCm": 9.992007221626409e-16,
+          "convex": true,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": true,
+              "faces": 4,
+              "newPairs": 0,
+              "reason": null
+            },
+            {
+              "heightCm": 0.3,
+              "accepted": true,
+              "faces": 6,
+              "newPairs": 0,
+              "reason": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "recuperado-enc003_gordo_v3",
+      "trials": [
+        {
+          "id": 1,
+          "nodes": 30,
+          "closed": true,
+          "perimeterCm": 94.86447195277226,
+          "diameterCm": 28.345485948500833,
+          "deviationCm": 3.972782087152975,
+          "convex": false,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "reason": "Contorno excede limite de tamanho ou planicidade"
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "nodes": 4,
+          "closed": true,
+          "perimeterCm": 12.861581840124234,
+          "diameterCm": 4.617291464200592,
+          "deviationCm": 1.6653345369377348e-16,
+          "convex": true,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": true,
+              "faces": 2,
+              "newPairs": 0,
+              "reason": null
+            },
+            {
+              "heightCm": 0.3,
+              "accepted": true,
+              "faces": 4,
+              "newPairs": 0,
+              "reason": null
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "nodes": 4,
+          "closed": true,
+          "perimeterCm": 12.861581840124234,
+          "diameterCm": 4.617291464200592,
+          "deviationCm": 1.6653345369377348e-16,
+          "convex": true,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": true,
+              "faces": 2,
+              "newPairs": 0,
+              "reason": null
+            },
+            {
+              "heightCm": 0.3,
+              "accepted": true,
+              "faces": 4,
+              "newPairs": 0,
+              "reason": null
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "nodes": 6,
+          "closed": true,
+          "perimeterCm": 26.569740290857055,
+          "diameterCm": 11.192449469125318,
+          "deviationCm": 0.16166609477577237,
+          "convex": false,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "reason": "Contorno excede limite de tamanho ou planicidade"
+            }
+          ]
+        },
+        {
+          "id": 5,
+          "nodes": 6,
+          "closed": true,
+          "perimeterCm": 26.569740290857055,
+          "diameterCm": 11.192449469125318,
+          "deviationCm": 0.16166609477577215,
+          "convex": false,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "reason": "Contorno excede limite de tamanho ou planicidade"
+            }
+          ]
+        },
+        {
+          "id": 6,
+          "nodes": 10,
+          "closed": true,
+          "perimeterCm": 32.16742108477433,
+          "diameterCm": 11.697522280164982,
+          "deviationCm": 1.1714182544467808,
+          "convex": true,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "reason": "Contorno excede limite de tamanho ou planicidade"
+            },
+            {
+              "heightCm": 0.3,
+              "accepted": false,
+              "reason": "Contorno excede limite de tamanho ou planicidade"
+            }
+          ]
+        },
+        {
+          "id": 7,
+          "nodes": 8,
+          "closed": true,
+          "perimeterCm": 6.677189173455744,
+          "diameterCm": 2.1810420208776953,
+          "deviationCm": 0,
+          "convex": true,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": true,
+              "faces": 6,
+              "newPairs": 0,
+              "reason": null
+            },
+            {
+              "heightCm": 0.3,
+              "accepted": true,
+              "faces": 8,
+              "newPairs": 0,
+              "reason": null
+            }
+          ]
+        },
+        {
+          "id": 8,
+          "nodes": 8,
+          "closed": true,
+          "perimeterCm": 6.677189173455745,
+          "diameterCm": 2.1810420208776953,
+          "deviationCm": 0,
+          "convex": true,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": true,
+              "faces": 6,
+              "newPairs": 0,
+              "reason": null
+            },
+            {
+              "heightCm": 0.3,
+              "accepted": true,
+              "faces": 8,
+              "newPairs": 0,
+              "reason": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "recuperado-enc003_magro_v3",
+      "trials": [
+        {
+          "id": 1,
+          "nodes": 30,
+          "closed": true,
+          "perimeterCm": 63.98921348017572,
+          "diameterCm": 20.106859515941718,
+          "deviationCm": 2.7961926285620042,
+          "convex": false,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "reason": "Contorno excede limite de tamanho ou planicidade"
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "nodes": 4,
+          "closed": true,
+          "perimeterCm": 8.493484184032193,
+          "diameterCm": 3.0491499810629645,
+          "deviationCm": 8.326672684688674e-17,
+          "convex": true,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": true,
+              "faces": 2,
+              "newPairs": 0,
+              "reason": null
+            },
+            {
+              "heightCm": 0.3,
+              "accepted": true,
+              "faces": 4,
+              "newPairs": 0,
+              "reason": null
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "nodes": 4,
+          "closed": true,
+          "perimeterCm": 8.493484184032193,
+          "diameterCm": 3.0491499810629645,
+          "deviationCm": 8.326672684688674e-17,
+          "convex": true,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": true,
+              "faces": 2,
+              "newPairs": 0,
+              "reason": null
+            },
+            {
+              "heightCm": 0.3,
+              "accepted": true,
+              "faces": 4,
+              "newPairs": 0,
+              "reason": null
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "nodes": 6,
+          "closed": true,
+          "perimeterCm": 19.23139687196263,
+          "diameterCm": 8.284008487639676,
+          "deviationCm": 0.12252478819670048,
+          "convex": false,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "reason": "Contorno excede limite de tamanho ou planicidade"
+            }
+          ]
+        },
+        {
+          "id": 5,
+          "nodes": 6,
+          "closed": true,
+          "perimeterCm": 19.231396871962627,
+          "diameterCm": 8.284008487639676,
+          "deviationCm": 0.12252478819670048,
+          "convex": false,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "reason": "Contorno excede limite de tamanho ou planicidade"
+            }
+          ]
+        },
+        {
+          "id": 6,
+          "nodes": 10,
+          "closed": true,
+          "perimeterCm": 20.14465809966468,
+          "diameterCm": 7.724766806598789,
+          "deviationCm": 0.40896259710576144,
+          "convex": true,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "reason": "Contorno excede limite de tamanho ou planicidade"
+            },
+            {
+              "heightCm": 0.3,
+              "accepted": false,
+              "reason": "Contorno excede limite de tamanho ou planicidade"
+            }
+          ]
+        },
+        {
+          "id": 7,
+          "nodes": 4,
+          "closed": true,
+          "perimeterCm": 4.608987265001707,
+          "diameterCm": 1.6295230747425729,
+          "deviationCm": 0,
+          "convex": true,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": true,
+              "faces": 2,
+              "newPairs": 0,
+              "reason": null
+            },
+            {
+              "heightCm": 0.3,
+              "accepted": true,
+              "faces": 4,
+              "newPairs": 0,
+              "reason": null
+            }
+          ]
+        },
+        {
+          "id": 8,
+          "nodes": 4,
+          "closed": true,
+          "perimeterCm": 4.608987265001707,
+          "diameterCm": 1.6295230747425729,
+          "deviationCm": 0,
+          "convex": true,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": true,
+              "faces": 2,
+              "newPairs": 0,
+              "reason": null
+            },
+            {
+              "heightCm": 0.3,
+              "accepted": true,
+              "faces": 4,
+              "newPairs": 0,
+              "reason": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "recuperado-enc003_longo_v3",
+      "trials": [
+        {
+          "id": 1,
+          "nodes": 30,
+          "closed": true,
+          "perimeterCm": 92.16429583020377,
+          "diameterCm": 27.48565403887395,
+          "deviationCm": 3.8123132455177586,
+          "convex": false,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "reason": "Contorno excede limite de tamanho ou planicidade"
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "nodes": 4,
+          "closed": true,
+          "perimeterCm": 12.344687588338807,
+          "diameterCm": 4.431727087568662,
+          "deviationCm": 5.551115123125783e-17,
+          "convex": true,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": true,
+              "faces": 2,
+              "newPairs": 0,
+              "reason": null
+            },
+            {
+              "heightCm": 0.3,
+              "accepted": true,
+              "faces": 4,
+              "newPairs": 0,
+              "reason": null
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "nodes": 4,
+          "closed": true,
+          "perimeterCm": 12.344687588338807,
+          "diameterCm": 4.431727087568662,
+          "deviationCm": 1.1102230246251565e-16,
+          "convex": true,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": true,
+              "faces": 2,
+              "newPairs": 0,
+              "reason": null
+            },
+            {
+              "heightCm": 0.3,
+              "accepted": true,
+              "faces": 4,
+              "newPairs": 0,
+              "reason": null
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "nodes": 6,
+          "closed": true,
+          "perimeterCm": 25.997410252082076,
+          "diameterCm": 11.007027448925378,
+          "deviationCm": 0.1598492238006164,
+          "convex": false,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "reason": "Contorno excede limite de tamanho ou planicidade"
+            }
+          ]
+        },
+        {
+          "id": 5,
+          "nodes": 6,
+          "closed": true,
+          "perimeterCm": 25.99741025208208,
+          "diameterCm": 11.007027448925378,
+          "deviationCm": 0.15984922380061728,
+          "convex": false,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "reason": "Contorno excede limite de tamanho ou planicidade"
+            }
+          ]
+        },
+        {
+          "id": 6,
+          "nodes": 10,
+          "closed": true,
+          "perimeterCm": 30.8473089651518,
+          "diameterCm": 11.227410430634439,
+          "deviationCm": 1.0993031587290059,
+          "convex": true,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "reason": "Contorno excede limite de tamanho ou planicidade"
+            },
+            {
+              "heightCm": 0.3,
+              "accepted": false,
+              "reason": "Contorno excede limite de tamanho ou planicidade"
+            }
+          ]
+        },
+        {
+          "id": 7,
+          "nodes": 3,
+          "closed": true,
+          "perimeterCm": 5.98266000466583,
+          "diameterCm": 1.9942200015552762,
+          "deviationCm": 0,
+          "convex": true,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": true,
+              "faces": 1,
+              "newPairs": 0,
+              "reason": null
+            },
+            {
+              "heightCm": 0.3,
+              "accepted": true,
+              "faces": 3,
+              "newPairs": 0,
+              "reason": null
+            }
+          ]
+        },
+        {
+          "id": 8,
+          "nodes": 3,
+          "closed": true,
+          "perimeterCm": 5.98266000466583,
+          "diameterCm": 1.9942200015552762,
+          "deviationCm": 0,
+          "convex": true,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": true,
+              "faces": 1,
+              "newPairs": 0,
+              "reason": null
+            },
+            {
+              "heightCm": 0.3,
+              "accepted": true,
+              "faces": 3,
+              "newPairs": 0,
+              "reason": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "recuperado-enc003_pedra_v3",
+      "trials": [
+        {
+          "id": 1,
+          "nodes": 30,
+          "closed": true,
+          "perimeterCm": 94.0733950849905,
+          "diameterCm": 28.345485948500833,
+          "deviationCm": 3.9574347949982327,
+          "convex": false,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "reason": "Contorno excede limite de tamanho ou planicidade"
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "nodes": 4,
+          "closed": true,
+          "perimeterCm": 10.19149523269527,
+          "diameterCm": 4.003615970469001,
+          "deviationCm": 2.220446049250313e-16,
+          "convex": true,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": true,
+              "faces": 2,
+              "newPairs": 0,
+              "reason": null
+            },
+            {
+              "heightCm": 0.3,
+              "accepted": true,
+              "faces": 4,
+              "newPairs": 0,
+              "reason": null
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "nodes": 4,
+          "closed": true,
+          "perimeterCm": 10.19149523269527,
+          "diameterCm": 4.003615970469001,
+          "deviationCm": 2.220446049250313e-16,
+          "convex": true,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": true,
+              "faces": 2,
+              "newPairs": 0,
+              "reason": null
+            },
+            {
+              "heightCm": 0.3,
+              "accepted": true,
+              "faces": 4,
+              "newPairs": 0,
+              "reason": null
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "nodes": 6,
+          "closed": true,
+          "perimeterCm": 26.569740290857055,
+          "diameterCm": 11.192449469125318,
+          "deviationCm": 0.16166609477577237,
+          "convex": false,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "reason": "Contorno excede limite de tamanho ou planicidade"
+            }
+          ]
+        },
+        {
+          "id": 5,
+          "nodes": 6,
+          "closed": true,
+          "perimeterCm": 26.569740290857055,
+          "diameterCm": 11.192449469125318,
+          "deviationCm": 0.16166609477577215,
+          "convex": false,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "reason": "Contorno excede limite de tamanho ou planicidade"
+            }
+          ]
+        },
+        {
+          "id": 6,
+          "nodes": 10,
+          "closed": true,
+          "perimeterCm": 31.798510528195433,
+          "diameterCm": 11.697522280164982,
+          "deviationCm": 0.9850612492295188,
+          "convex": true,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "reason": "Contorno excede limite de tamanho ou planicidade"
+            },
+            {
+              "heightCm": 0.3,
+              "accepted": false,
+              "reason": "Contorno excede limite de tamanho ou planicidade"
+            }
+          ]
+        },
+        {
+          "id": 7,
+          "nodes": 6,
+          "closed": true,
+          "perimeterCm": 6.435050098519226,
+          "diameterCm": 2.2633828592993472,
+          "deviationCm": 1.6033158724080152e-15,
+          "convex": true,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": true,
+              "faces": 4,
+              "newPairs": 0,
+              "reason": null
+            },
+            {
+              "heightCm": 0.3,
+              "accepted": true,
+              "faces": 6,
+              "newPairs": 0,
+              "reason": null
+            }
+          ]
+        },
+        {
+          "id": 8,
+          "nodes": 6,
+          "closed": true,
+          "perimeterCm": 6.435050098519226,
+          "diameterCm": 2.2633828592993472,
+          "deviationCm": 1.6033158724080152e-15,
+          "convex": true,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": true,
+              "faces": 4,
+              "newPairs": 0,
+              "reason": null
+            },
+            {
+              "heightCm": 0.3,
+              "accepted": true,
+              "faces": 6,
+              "newPairs": 0,
+              "reason": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "recuperado-enc003_infantil_v1",
+      "trials": [
+        {
+          "id": 1,
+          "nodes": 18,
+          "closed": true,
+          "perimeterCm": 50.10940154598318,
+          "diameterCm": 16.439949724792427,
+          "deviationCm": 0,
+          "convex": true,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "reason": "Contorno excede limite de tamanho ou planicidade"
+            },
+            {
+              "heightCm": 0.3,
+              "accepted": false,
+              "reason": "Contorno excede limite de tamanho ou planicidade"
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "nodes": 4,
+          "closed": true,
+          "perimeterCm": 8.577365073804742,
+          "diameterCm": 3.074386845793312,
+          "deviationCm": 0,
+          "convex": true,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": true,
+              "faces": 2,
+              "newPairs": 0,
+              "reason": null
+            },
+            {
+              "heightCm": 0.3,
+              "accepted": true,
+              "faces": 4,
+              "newPairs": 0,
+              "reason": null
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "nodes": 4,
+          "closed": true,
+          "perimeterCm": 8.577365073804742,
+          "diameterCm": 3.074386845793312,
+          "deviationCm": 0,
+          "convex": true,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": true,
+              "faces": 2,
+              "newPairs": 0,
+              "reason": null
+            },
+            {
+              "heightCm": 0.3,
+              "accepted": true,
+              "faces": 4,
+              "newPairs": 0,
+              "reason": null
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "nodes": 21,
+          "closed": true,
+          "perimeterCm": 18.202599491537942,
+          "diameterCm": 6.915111002210466,
+          "deviationCm": 1.1407506692590348e-17,
+          "convex": false,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "reason": "Face nova degenerada ou estreita"
+            }
+          ]
+        },
+        {
+          "id": 5,
+          "nodes": 21,
+          "closed": true,
+          "perimeterCm": 18.202599491537942,
+          "diameterCm": 6.915111002210466,
+          "deviationCm": 1.1407506692590348e-17,
+          "convex": false,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "reason": "Face nova degenerada ou estreita"
+            }
+          ]
+        },
+        {
+          "id": 6,
+          "nodes": 12,
+          "closed": true,
+          "perimeterCm": 20.268262438823214,
+          "diameterCm": 7.731266751470176,
+          "deviationCm": 1.1407506692590348e-17,
+          "convex": true,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "reason": "superfície inválida ou orientação inconsistente"
+            },
+            {
+              "heightCm": 0.3,
+              "accepted": false,
+              "reason": "superfície inválida ou orientação inconsistente"
+            }
+          ]
+        },
+        {
+          "id": 7,
+          "nodes": 8,
+          "closed": true,
+          "perimeterCm": 4.40652465131281,
+          "diameterCm": 1.4393504783050268,
+          "deviationCm": 0,
+          "convex": true,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "reason": "superfície inválida ou orientação inconsistente"
+            },
+            {
+              "heightCm": 0.3,
+              "accepted": false,
+              "reason": "superfície inválida ou orientação inconsistente"
+            }
+          ]
+        },
+        {
+          "id": 8,
+          "nodes": 8,
+          "closed": true,
+          "perimeterCm": 4.40652465131281,
+          "diameterCm": 1.4393504783050268,
+          "deviationCm": 0,
+          "convex": true,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "reason": "superfície inválida ou orientação inconsistente"
+            },
+            {
+              "heightCm": 0.3,
+              "accepted": false,
+              "reason": "superfície inválida ou orientação inconsistente"
+            }
+          ]
+        },
+        {
+          "id": 9,
+          "nodes": 10,
+          "closed": true,
+          "perimeterCm": 7.7702936875280635,
+          "diameterCm": 2.859121691268248,
+          "deviationCm": 0,
+          "convex": true,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "reason": "Fechamento piora topologia"
+            },
+            {
+              "heightCm": 0.3,
+              "accepted": false,
+              "faces": 0,
+              "newPairs": 28,
+              "reason": "Novo contato ou auditoria inconclusiva"
+            }
+          ]
+        },
+        {
+          "id": 10,
+          "nodes": 10,
+          "closed": true,
+          "perimeterCm": 7.770293687528064,
+          "diameterCm": 2.859121691268248,
+          "deviationCm": 0,
+          "convex": true,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "reason": "Fechamento piora topologia"
+            },
+            {
+              "heightCm": 0.3,
+              "accepted": false,
+              "faces": 0,
+              "newPairs": 38,
+              "reason": "Novo contato ou auditoria inconclusiva"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "recuperado-porco_lowpoly_anterior",
+      "trials": [
+        {
+          "id": 1,
+          "nodes": 32,
+          "closed": true,
+          "perimeterCm": 70.02250992181182,
+          "diameterCm": 22.9557094224144,
+          "deviationCm": 1.4776992778587736,
+          "convex": false,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "reason": "Contorno excede limite de tamanho ou planicidade"
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "nodes": 6,
+          "closed": true,
+          "perimeterCm": 12.697500577754461,
+          "diameterCm": 4.60501215088779,
+          "deviationCm": 0.20882928621268448,
+          "convex": false,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "reason": "Contorno excede limite de tamanho ou planicidade"
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "nodes": 6,
+          "closed": true,
+          "perimeterCm": 12.697500577754461,
+          "diameterCm": 4.60501215088779,
+          "deviationCm": 0.2088292862126841,
+          "convex": false,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "reason": "Contorno excede limite de tamanho ou planicidade"
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "nodes": 3,
+          "closed": true,
+          "perimeterCm": 9.638340821270994,
+          "diameterCm": 4.503848469909034,
+          "deviationCm": 5.551115123125783e-16,
+          "convex": true,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "faces": 0,
+              "newPairs": 5,
+              "reason": "Novo contato ou auditoria inconclusiva"
+            },
+            {
+              "heightCm": 0.3,
+              "accepted": false,
+              "faces": 0,
+              "newPairs": 9,
+              "reason": "Novo contato ou auditoria inconclusiva"
+            }
+          ]
+        },
+        {
+          "id": 5,
+          "nodes": 3,
+          "closed": true,
+          "perimeterCm": 9.638340821270994,
+          "diameterCm": 4.503848469909034,
+          "deviationCm": 6.661338147750939e-16,
+          "convex": true,
+          "candidates": [
+            {
+              "heightCm": 0,
+              "accepted": false,
+              "faces": 0,
+              "newPairs": 4,
+              "reason": "Novo contato ou auditoria inconclusiva"
+            },
+            {
+              "heightCm": 0.3,
+              "accepted": false,
+              "faces": 0,
+              "newPairs": 8,
+              "reason": "Novo contato ou auditoria inconclusiva"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "scope": "Experimento contrafactual em cópias: funções de focinho/fechamento atribuídas apenas para testar algoritmo, não são rótulos anatômicos reais. Nenhum fechamento aplicado ao acervo. Folga .1 mm, diâmetro até 8 cm, desvio planar até .15 cm, ponta .3 cm."
+}
