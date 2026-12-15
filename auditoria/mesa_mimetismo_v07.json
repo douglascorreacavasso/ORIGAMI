@@ -1,0 +1,434 @@
+{
+  "version": "V07-candidate",
+  "base": "63096edb30e43e60496b150934fbd2d997904057",
+  "environment": "JavaScript isolate; pure functions extracted from patched source; no DOM or image decoding",
+  "catalog": {
+    "total": 45,
+    "pass": 45,
+    "fail": 0,
+    "records": [
+      {
+        "id": 1,
+        "name": "Gato geométrico branco",
+        "faces": 15,
+        "triangles": 51,
+        "auxiliary": 3,
+        "status": "pass",
+        "scope": "2D trace geometry only"
+      },
+      {
+        "id": 3,
+        "name": "Gato siamês",
+        "faces": 12,
+        "triangles": 46,
+        "auxiliary": 2,
+        "status": "pass",
+        "scope": "2D trace geometry only"
+      },
+      {
+        "id": 4,
+        "name": "Raposa laranja",
+        "faces": 12,
+        "triangles": 50,
+        "auxiliary": 2,
+        "status": "pass",
+        "scope": "2D trace geometry only"
+      },
+      {
+        "id": 5,
+        "name": "Cachorro orelha caída",
+        "faces": 12,
+        "triangles": 49,
+        "auxiliary": 2,
+        "status": "pass",
+        "scope": "2D trace geometry only"
+      },
+      {
+        "id": 6,
+        "name": "Lobo cinza",
+        "faces": 22,
+        "triangles": 123,
+        "auxiliary": 6,
+        "status": "pass",
+        "scope": "2D trace geometry only"
+      },
+      {
+        "id": 7,
+        "name": "Tiranossauro",
+        "faces": 11,
+        "triangles": 44,
+        "auxiliary": 3,
+        "status": "pass",
+        "scope": "2D trace geometry only"
+      },
+      {
+        "id": 8,
+        "name": "Tricerátopo",
+        "faces": 18,
+        "triangles": 62,
+        "auxiliary": 2,
+        "status": "pass",
+        "scope": "2D trace geometry only"
+      },
+      {
+        "id": 9,
+        "name": "Abóbora",
+        "faces": 17,
+        "triangles": 87,
+        "auxiliary": 1,
+        "status": "pass",
+        "scope": "2D trace geometry only"
+      },
+      {
+        "id": 10,
+        "name": "Diabo vermelho com chifres",
+        "faces": 13,
+        "triangles": 63,
+        "auxiliary": 6,
+        "status": "pass",
+        "scope": "2D trace geometry only"
+      },
+      {
+        "id": 11,
+        "name": "Caveira com chifres",
+        "faces": 18,
+        "triangles": 90,
+        "auxiliary": 5,
+        "status": "pass",
+        "scope": "2D trace geometry only"
+      },
+      {
+        "id": 12,
+        "name": "Caveira com mandíbula",
+        "faces": 11,
+        "triangles": 71,
+        "auxiliary": 3,
+        "status": "pass",
+        "scope": "2D trace geometry only"
+      },
+      {
+        "id": 13,
+        "name": "Seraphim — máscara alada",
+        "faces": 9,
+        "triangles": 61,
+        "auxiliary": 0,
+        "status": "pass",
+        "scope": "2D trace geometry only"
+      },
+      {
+        "id": 14,
+        "name": "Médico da peste com cartola",
+        "faces": 12,
+        "triangles": 66,
+        "auxiliary": 4,
+        "status": "pass",
+        "scope": "2D trace geometry only"
+      },
+      {
+        "id": 15,
+        "name": "Zorro — máscara de olhos",
+        "faces": 5,
+        "triangles": 64,
+        "auxiliary": 5,
+        "status": "pass",
+        "scope": "2D trace geometry only"
+      },
+      {
+        "id": 16,
+        "name": "Máscara geométrica escura",
+        "faces": 11,
+        "triangles": 39,
+        "auxiliary": 3,
+        "status": "pass",
+        "scope": "2D trace geometry only"
+      },
+      {
+        "id": 17,
+        "name": "Arlequim veneziano",
+        "faces": 19,
+        "triangles": 53,
+        "auxiliary": 2,
+        "status": "pass",
+        "scope": "2D trace geometry only"
+      },
+      {
+        "id": 18,
+        "name": "Borboleta — máscara de olhos",
+        "faces": 13,
+        "triangles": 72,
+        "auxiliary": 0,
+        "status": "pass",
+        "scope": "2D trace geometry only"
+      },
+      {
+        "id": 19,
+        "name": "Kitsune branca e vermelha",
+        "faces": 16,
+        "triangles": 85,
+        "auxiliary": 7,
+        "status": "pass",
+        "scope": "2D trace geometry only"
+      },
+      {
+        "id": 20,
+        "name": "Oni vermelho com chifres",
+        "faces": 14,
+        "triangles": 80,
+        "auxiliary": 4,
+        "status": "pass",
+        "scope": "2D trace geometry only"
+      },
+      {
+        "id": 21,
+        "name": "Hannya branca",
+        "faces": 16,
+        "triangles": 103,
+        "auxiliary": 7,
+        "status": "pass",
+        "scope": "2D trace geometry only"
+      },
+      {
+        "id": 22,
+        "name": "Daitengu",
+        "faces": 17,
+        "triangles": 99,
+        "auxiliary": 6,
+        "status": "pass",
+        "scope": "2D trace geometry only"
+      },
+      {
+        "id": 23,
+        "name": "Kitsune demoníaca",
+        "faces": 14,
+        "triangles": 73,
+        "auxiliary": 1,
+        "status": "pass",
+        "scope": "2D trace geometry only"
+      },
+      {
+        "id": 24,
+        "name": "Caveira branca angular",
+        "faces": 18,
+        "triangles": 59,
+        "auxiliary": 4,
+        "status": "pass",
+        "scope": "2D trace geometry only"
+      },
+      {
+        "id": 25,
+        "name": "Dragão verde",
+        "faces": 13,
+        "triangles": 73,
+        "auxiliary": 0,
+        "status": "pass",
+        "scope": "2D trace geometry only"
+      },
+      {
+        "id": 26,
+        "name": "Unicórnio branco",
+        "faces": 13,
+        "triangles": 37,
+        "auxiliary": 0,
+        "status": "pass",
+        "scope": "2D trace geometry only"
+      },
+      {
+        "id": 27,
+        "name": "Coelho branco",
+        "faces": 13,
+        "triangles": 51,
+        "auxiliary": 2,
+        "status": "pass",
+        "scope": "2D trace geometry only"
+      },
+      {
+        "id": 28,
+        "name": "Leão com juba",
+        "faces": 21,
+        "triangles": 88,
+        "auxiliary": 0,
+        "status": "pass",
+        "scope": "2D trace geometry only"
+      },
+      {
+        "id": 29,
+        "name": "Tigre laranja",
+        "faces": 15,
+        "triangles": 73,
+        "auxiliary": 3,
+        "status": "pass",
+        "scope": "2D trace geometry only"
+      },
+      {
+        "id": 30,
+        "name": "Coruja",
+        "faces": 15,
+        "triangles": 67,
+        "auxiliary": 0,
+        "status": "pass",
+        "scope": "2D trace geometry only"
+      },
+      {
+        "id": 31,
+        "name": "Águia branca",
+        "faces": 17,
+        "triangles": 64,
+        "auxiliary": 1,
+        "status": "pass",
+        "scope": "2D trace geometry only"
+      },
+      {
+        "id": 32,
+        "name": "Morcego escuro",
+        "faces": 12,
+        "triangles": 34,
+        "auxiliary": 0,
+        "status": "pass",
+        "scope": "2D trace geometry only"
+      },
+      {
+        "id": 33,
+        "name": "Carneiro com chifres curvos",
+        "faces": 22,
+        "triangles": 73,
+        "auxiliary": 4,
+        "status": "pass",
+        "scope": "2D trace geometry only"
+      },
+      {
+        "id": 34,
+        "name": "Cervo com galhada",
+        "faces": 17,
+        "triangles": 74,
+        "auxiliary": 4,
+        "status": "pass",
+        "scope": "2D trace geometry only"
+      },
+      {
+        "id": 35,
+        "name": "Panda",
+        "faces": 17,
+        "triangles": 79,
+        "auxiliary": 0,
+        "status": "pass",
+        "scope": "2D trace geometry only"
+      },
+      {
+        "id": 36,
+        "name": "Crocodilo",
+        "faces": 14,
+        "triangles": 84,
+        "auxiliary": 0,
+        "status": "pass",
+        "scope": "2D trace geometry only"
+      },
+      {
+        "id": 37,
+        "name": "Tubarão azul",
+        "faces": 14,
+        "triangles": 51,
+        "auxiliary": 1,
+        "status": "pass",
+        "scope": "2D trace geometry only"
+      },
+      {
+        "id": 38,
+        "name": "Robô metálico",
+        "faces": 17,
+        "triangles": 86,
+        "auxiliary": 4,
+        "status": "pass",
+        "scope": "2D trace geometry only"
+      },
+      {
+        "id": 39,
+        "name": "Alienígena verde",
+        "faces": 17,
+        "triangles": 53,
+        "auxiliary": 0,
+        "status": "pass",
+        "scope": "2D trace geometry only"
+      },
+      {
+        "id": 40,
+        "name": "Palhaço azul e branco",
+        "faces": 20,
+        "triangles": 95,
+        "auxiliary": 5,
+        "status": "pass",
+        "scope": "2D trace geometry only"
+      },
+      {
+        "id": 41,
+        "name": "Vampiro branco",
+        "faces": 16,
+        "triangles": 81,
+        "auxiliary": 6,
+        "status": "pass",
+        "scope": "2D trace geometry only"
+      },
+      {
+        "id": 42,
+        "name": "Zumbi verde",
+        "faces": 19,
+        "triangles": 64,
+        "auxiliary": 1,
+        "status": "pass",
+        "scope": "2D trace geometry only"
+      },
+      {
+        "id": 43,
+        "name": "Kitsune ilustrada (frente do desenho)",
+        "faces": 12,
+        "triangles": 62,
+        "auxiliary": 7,
+        "status": "pass",
+        "scope": "2D trace geometry only"
+      },
+      {
+        "id": 44,
+        "name": "Médico da peste bege — duas vistas",
+        "faces": 16,
+        "triangles": 87,
+        "auxiliary": 1,
+        "status": "pass",
+        "scope": "2D trace geometry only"
+      },
+      {
+        "id": 45,
+        "name": "Médico da peste branco",
+        "faces": 12,
+        "triangles": 41,
+        "auxiliary": 2,
+        "status": "pass",
+        "scope": "2D trace geometry only"
+      },
+      {
+        "id": 46,
+        "name": "Raposa low poly — focinho pontudo",
+        "faces": 12,
+        "triangles": 30,
+        "auxiliary": 1,
+        "status": "pass",
+        "scope": "2D trace geometry only"
+      }
+    ]
+  },
+  "stress": {
+    "checks": 4005,
+    "failures": 0
+  },
+  "auxiliary": {
+    "CIS": "README inspected, not run",
+    "MRC": "README inspected, not run",
+    "HIP": "not identified",
+    "OCROTA": "README inspected, not run",
+    "VOTRA": "README inspected, not run"
+  },
+  "limitations": [
+    "No browser interaction or photo comparison",
+    "No 3D global collision test",
+    "No neural training or weights update",
+    "No independent visual validation"
+  ]
+}
