@@ -1,5 +1,9 @@
 # Origami Studio: versão site para a sala de aula
 
+## Laboratório de Física V1 (candidato R4)
+
+[Abrir bancada independente](fisica_laboratorio.html) · [Manual, evidências e limitações](documentos/fisica_v1_r4.md). Cinco cálculos analíticos experimentais, com exemplos hipotéticos. Não altera o simulador ou instalador distribuído.
+
 **Desenvolvido por Douglas Corrêa Cavasso** · contato: douglas.cavasso@gmail.com
 
 [Abrir o site](https://douglascorreacavasso.github.io/ORIGAMI/) · [Baixar a versão local](download/OrigamiStudio_Computador.zip) · [Comparar motor × mãos nos 21 passos](feedback/barco21_maos/RELATORIO_BARCO_21_PASSOS_MOTOR_X_MAOS.html) · [Reportar problema](https://github.com/douglascorreacavasso/ORIGAMI/issues)
