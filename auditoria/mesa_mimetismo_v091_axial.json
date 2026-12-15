@@ -1,0 +1,4833 @@
+{
+  "version": "V09.1 candidate",
+  "base": "b814470324d150c3a5e7ff7fab2b4a75728084da",
+  "scope": "same 180 front-shell models as V09; alternative axial extrusion, not constant normal thickness",
+  "fixtures": [
+    {
+      "name": "sloped heightfield axial shell",
+      "pass": true
+    },
+    {
+      "name": "reversed orientation axial shell",
+      "pass": true
+    },
+    {
+      "name": "stacked surfaces rejected",
+      "pass": true
+    },
+    {
+      "name": "vertical wall rejected",
+      "pass": true
+    },
+    {
+      "name": "invalid thickness rejected",
+      "pass": true
+    }
+  ],
+  "summary": {
+    "pass": 180,
+    "fail": 0,
+    "inconclusive": 0,
+    "error": 0,
+    "recoveredNormalFailures": 114,
+    "normalPassAxialFail": 0
+  },
+  "byProfile": {
+    "140/0.3": {
+      "pass": 45,
+      "fail": 0,
+      "error": 0,
+      "inconclusive": 0
+    },
+    "220/1.2": {
+      "pass": 45,
+      "fail": 0,
+      "error": 0,
+      "inconclusive": 0
+    },
+    "350/3": {
+      "pass": 45,
+      "fail": 0,
+      "error": 0,
+      "inconclusive": 0
+    },
+    "220/8": {
+      "pass": 45,
+      "fail": 0,
+      "error": 0,
+      "inconclusive": 0
+    }
+  },
+  "records": [
+    {
+      "id": 1,
+      "name": "Gato geométrico branco",
+      "profiles": [
+        {
+          "width": 140,
+          "thickness": 0.3,
+          "normal": "fail",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 140,
+            "checked": 1600,
+            "scanned": 4354,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        },
+        {
+          "width": 220,
+          "thickness": 1.2,
+          "normal": "fail",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 140,
+            "checked": 1593,
+            "scanned": 4354,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        },
+        {
+          "width": 350,
+          "thickness": 3,
+          "normal": "fail",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 140,
+            "checked": 1587,
+            "scanned": 4354,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        },
+        {
+          "width": 220,
+          "thickness": 8,
+          "normal": "fail",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 140,
+            "checked": 1540,
+            "scanned": 4354,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Gato siamês",
+      "profiles": [
+        {
+          "width": 140,
+          "thickness": 0.3,
+          "normal": "pass",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 124,
+            "checked": 1556,
+            "scanned": 3262,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        },
+        {
+          "width": 220,
+          "thickness": 1.2,
+          "normal": "pass",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 124,
+            "checked": 1547,
+            "scanned": 3262,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        },
+        {
+          "width": 350,
+          "thickness": 3,
+          "normal": "pass",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 124,
+            "checked": 1542,
+            "scanned": 3262,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        },
+        {
+          "width": 220,
+          "thickness": 8,
+          "normal": "pass",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 124,
+            "checked": 1489,
+            "scanned": 3262,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Raposa laranja",
+      "profiles": [
+        {
+          "width": 140,
+          "thickness": 0.3,
+          "normal": "pass",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 132,
+            "checked": 1859,
+            "scanned": 3454,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        },
+        {
+          "width": 220,
+          "thickness": 1.2,
+          "normal": "pass",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 132,
+            "checked": 1853,
+            "scanned": 3454,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        },
+        {
+          "width": 350,
+          "thickness": 3,
+          "normal": "pass",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 132,
+            "checked": 1852,
+            "scanned": 3454,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        },
+        {
+          "width": 220,
+          "thickness": 8,
+          "normal": "fail",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 132,
+            "checked": 1803,
+            "scanned": 3454,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Cachorro orelha caída",
+      "profiles": [
+        {
+          "width": 140,
+          "thickness": 0.3,
+          "normal": "pass",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 136,
+            "checked": 1604,
+            "scanned": 3388,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        },
+        {
+          "width": 220,
+          "thickness": 1.2,
+          "normal": "pass",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 136,
+            "checked": 1606,
+            "scanned": 3388,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        },
+        {
+          "width": 350,
+          "thickness": 3,
+          "normal": "pass",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 136,
+            "checked": 1604,
+            "scanned": 3388,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        },
+        {
+          "width": 220,
+          "thickness": 8,
+          "normal": "pass",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 136,
+            "checked": 1551,
+            "scanned": 3388,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "Lobo cinza",
+      "profiles": [
+        {
+          "width": 140,
+          "thickness": 0.3,
+          "normal": "fail",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 308,
+            "checked": 4244,
+            "scanned": 15634,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        },
+        {
+          "width": 220,
+          "thickness": 1.2,
+          "normal": "fail",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 308,
+            "checked": 4225,
+            "scanned": 15634,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        },
+        {
+          "width": 350,
+          "thickness": 3,
+          "normal": "fail",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 308,
+            "checked": 4220,
+            "scanned": 15634,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        },
+        {
+          "width": 220,
+          "thickness": 8,
+          "normal": "fail",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 308,
+            "checked": 4118,
+            "scanned": 15634,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Tiranossauro",
+      "profiles": [
+        {
+          "width": 140,
+          "thickness": 0.3,
+          "normal": "fail",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 144,
+            "checked": 1683,
+            "scanned": 3812,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        },
+        {
+          "width": 220,
+          "thickness": 1.2,
+          "normal": "fail",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 144,
+            "checked": 1678,
+            "scanned": 3812,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        },
+        {
+          "width": 350,
+          "thickness": 3,
+          "normal": "fail",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 144,
+            "checked": 1677,
+            "scanned": 3812,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        },
+        {
+          "width": 220,
+          "thickness": 8,
+          "normal": "fail",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 144,
+            "checked": 1642,
+            "scanned": 3812,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "name": "Tricerátopo",
+      "profiles": [
+        {
+          "width": 140,
+          "thickness": 0.3,
+          "normal": "fail",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 172,
+            "checked": 2045,
+            "scanned": 4830,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        },
+        {
+          "width": 220,
+          "thickness": 1.2,
+          "normal": "fail",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 172,
+            "checked": 2039,
+            "scanned": 4830,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        },
+        {
+          "width": 350,
+          "thickness": 3,
+          "normal": "fail",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 172,
+            "checked": 2024,
+            "scanned": 4830,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        },
+        {
+          "width": 220,
+          "thickness": 8,
+          "normal": "fail",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 172,
+            "checked": 1967,
+            "scanned": 4830,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "name": "Abóbora",
+      "profiles": [
+        {
+          "width": 140,
+          "thickness": 0.3,
+          "normal": "fail",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 212,
+            "checked": 3013,
+            "scanned": 7150,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        },
+        {
+          "width": 220,
+          "thickness": 1.2,
+          "normal": "fail",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 212,
+            "checked": 2993,
+            "scanned": 7150,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        },
+        {
+          "width": 350,
+          "thickness": 3,
+          "normal": "fail",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 212,
+            "checked": 2986,
+            "scanned": 7150,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        },
+        {
+          "width": 220,
+          "thickness": 8,
+          "normal": "fail",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 212,
+            "checked": 2904,
+            "scanned": 7150,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "name": "Diabo vermelho com chifres",
+      "profiles": [
+        {
+          "width": 140,
+          "thickness": 0.3,
+          "normal": "fail",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 176,
+            "checked": 2021,
+            "scanned": 5428,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        },
+        {
+          "width": 220,
+          "thickness": 1.2,
+          "normal": "fail",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 176,
+            "checked": 2015,
+            "scanned": 5428,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        },
+        {
+          "width": 350,
+          "thickness": 3,
+          "normal": "fail",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 176,
+            "checked": 1994,
+            "scanned": 5428,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        },
+        {
+          "width": 220,
+          "thickness": 8,
+          "normal": "fail",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 176,
+            "checked": 1910,
+            "scanned": 5428,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "name": "Caveira com chifres",
+      "profiles": [
+        {
+          "width": 140,
+          "thickness": 0.3,
+          "normal": "fail",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 252,
+            "checked": 3020,
+            "scanned": 10426,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        },
+        {
+          "width": 220,
+          "thickness": 1.2,
+          "normal": "fail",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 252,
+            "checked": 3012,
+            "scanned": 10426,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        },
+        {
+          "width": 350,
+          "thickness": 3,
+          "normal": "fail",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 252,
+            "checked": 2994,
+            "scanned": 10426,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        },
+        {
+          "width": 220,
+          "thickness": 8,
+          "normal": "fail",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 252,
+            "checked": 2851,
+            "scanned": 10426,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "name": "Caveira com mandíbula",
+      "profiles": [
+        {
+          "width": 140,
+          "thickness": 0.3,
+          "normal": "pass",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 172,
+            "checked": 2120,
+            "scanned": 5886,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        },
+        {
+          "width": 220,
+          "thickness": 1.2,
+          "normal": "pass",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 172,
+            "checked": 2093,
+            "scanned": 5886,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        },
+        {
+          "width": 350,
+          "thickness": 3,
+          "normal": "pass",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 172,
+            "checked": 2088,
+            "scanned": 5886,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        },
+        {
+          "width": 220,
+          "thickness": 8,
+          "normal": "pass",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 172,
+            "checked": 2010,
+            "scanned": 5886,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "name": "Seraphim — máscara alada",
+      "profiles": [
+        {
+          "width": 140,
+          "thickness": 0.3,
+          "normal": "fail",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 180,
+            "checked": 2675,
+            "scanned": 5486,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        },
+        {
+          "width": 220,
+          "thickness": 1.2,
+          "normal": "fail",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 180,
+            "checked": 2653,
+            "scanned": 5486,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        },
+        {
+          "width": 350,
+          "thickness": 3,
+          "normal": "fail",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 180,
+            "checked": 2632,
+            "scanned": 5486,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        },
+        {
+          "width": 220,
+          "thickness": 8,
+          "normal": "fail",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 180,
+            "checked": 2425,
+            "scanned": 5486,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "name": "Médico da peste com cartola",
+      "profiles": [
+        {
+          "width": 140,
+          "thickness": 0.3,
+          "normal": "fail",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 176,
+            "checked": 2103,
+            "scanned": 7136,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        },
+        {
+          "width": 220,
+          "thickness": 1.2,
+          "normal": "fail",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 176,
+            "checked": 2092,
+            "scanned": 7136,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        },
+        {
+          "width": 350,
+          "thickness": 3,
+          "normal": "fail",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 176,
+            "checked": 2078,
+            "scanned": 7136,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        },
+        {
+          "width": 220,
+          "thickness": 8,
+          "normal": "fail",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 176,
+            "checked": 1995,
+            "scanned": 7136,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "name": "Zorro — máscara de olhos",
+      "profiles": [
+        {
+          "width": 140,
+          "thickness": 0.3,
+          "normal": "pass",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 168,
+            "checked": 3234,
+            "scanned": 5344,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        },
+        {
+          "width": 220,
+          "thickness": 1.2,
+          "normal": "pass",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 168,
+            "checked": 3144,
+            "scanned": 5344,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        },
+        {
+          "width": 350,
+          "thickness": 3,
+          "normal": "pass",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 168,
+            "checked": 3068,
+            "scanned": 5344,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        },
+        {
+          "width": 220,
+          "thickness": 8,
+          "normal": "pass",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 168,
+            "checked": 2643,
+            "scanned": 5344,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "name": "Máscara geométrica escura",
+      "profiles": [
+        {
+          "width": 140,
+          "thickness": 0.3,
+          "normal": "pass",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 108,
+            "checked": 1178,
+            "scanned": 2198,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        },
+        {
+          "width": 220,
+          "thickness": 1.2,
+          "normal": "pass",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 108,
+            "checked": 1178,
+            "scanned": 2198,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        },
+        {
+          "width": 350,
+          "thickness": 3,
+          "normal": "pass",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 108,
+            "checked": 1175,
+            "scanned": 2198,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        },
+        {
+          "width": 220,
+          "thickness": 8,
+          "normal": "pass",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 108,
+            "checked": 1135,
+            "scanned": 2198,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "name": "Arlequim veneziano",
+      "profiles": [
+        {
+          "width": 140,
+          "thickness": 0.3,
+          "normal": "pass",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 156,
+            "checked": 1724,
+            "scanned": 3546,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        },
+        {
+          "width": 220,
+          "thickness": 1.2,
+          "normal": "pass",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 156,
+            "checked": 1718,
+            "scanned": 3546,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        },
+        {
+          "width": 350,
+          "thickness": 3,
+          "normal": "pass",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 156,
+            "checked": 1718,
+            "scanned": 3546,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        },
+        {
+          "width": 220,
+          "thickness": 8,
+          "normal": "pass",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 156,
+            "checked": 1647,
+            "scanned": 3546,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "name": "Borboleta — máscara de olhos",
+      "profiles": [
+        {
+          "width": 140,
+          "thickness": 0.3,
+          "normal": "pass",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 220,
+            "checked": 2998,
+            "scanned": 6370,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        },
+        {
+          "width": 220,
+          "thickness": 1.2,
+          "normal": "fail",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 220,
+            "checked": 2947,
+            "scanned": 6370,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        },
+        {
+          "width": 350,
+          "thickness": 3,
+          "normal": "fail",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 220,
+            "checked": 2884,
+            "scanned": 6370,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        },
+        {
+          "width": 220,
+          "thickness": 8,
+          "normal": "fail",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 220,
+            "checked": 2579,
+            "scanned": 6370,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "name": "Kitsune branca e vermelha",
+      "profiles": [
+        {
+          "width": 140,
+          "thickness": 0.3,
+          "normal": "fail",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 208,
+            "checked": 2689,
+            "scanned": 8440,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        },
+        {
+          "width": 220,
+          "thickness": 1.2,
+          "normal": "fail",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 208,
+            "checked": 2680,
+            "scanned": 8440,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        },
+        {
+          "width": 350,
+          "thickness": 3,
+          "normal": "fail",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 208,
+            "checked": 2660,
+            "scanned": 8440,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        },
+        {
+          "width": 220,
+          "thickness": 8,
+          "normal": "pass",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 208,
+            "checked": 2588,
+            "scanned": 8440,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "name": "Oni vermelho com chifres",
+      "profiles": [
+        {
+          "width": 140,
+          "thickness": 0.3,
+          "normal": "fail",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 200,
+            "checked": 2587,
+            "scanned": 7692,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        },
+        {
+          "width": 220,
+          "thickness": 1.2,
+          "normal": "fail",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 200,
+            "checked": 2560,
+            "scanned": 7692,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        },
+        {
+          "width": 350,
+          "thickness": 3,
+          "normal": "fail",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 200,
+            "checked": 2554,
+            "scanned": 7692,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        },
+        {
+          "width": 220,
+          "thickness": 8,
+          "normal": "pass",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 200,
+            "checked": 2467,
+            "scanned": 7692,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "name": "Hannya branca",
+      "profiles": [
+        {
+          "width": 140,
+          "thickness": 0.3,
+          "normal": "fail",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 248,
+            "checked": 3379,
+            "scanned": 12236,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        },
+        {
+          "width": 220,
+          "thickness": 1.2,
+          "normal": "fail",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 248,
+            "checked": 3366,
+            "scanned": 12236,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        },
+        {
+          "width": 350,
+          "thickness": 3,
+          "normal": "fail",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 248,
+            "checked": 3314,
+            "scanned": 12236,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        },
+        {
+          "width": 220,
+          "thickness": 8,
+          "normal": "pass",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 248,
+            "checked": 3151,
+            "scanned": 12236,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "name": "Daitengu",
+      "profiles": [
+        {
+          "width": 140,
+          "thickness": 0.3,
+          "normal": "fail",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 244,
+            "checked": 3698,
+            "scanned": 10854,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        },
+        {
+          "width": 220,
+          "thickness": 1.2,
+          "normal": "fail",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 244,
+            "checked": 3668,
+            "scanned": 10854,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        },
+        {
+          "width": 350,
+          "thickness": 3,
+          "normal": "fail",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 244,
+            "checked": 3658,
+            "scanned": 10854,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        },
+        {
+          "width": 220,
+          "thickness": 8,
+          "normal": "fail",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 244,
+            "checked": 3449,
+            "scanned": 10854,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "name": "Kitsune demoníaca",
+      "profiles": [
+        {
+          "width": 140,
+          "thickness": 0.3,
+          "normal": "fail",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 188,
+            "checked": 3133,
+            "scanned": 7466,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        },
+        {
+          "width": 220,
+          "thickness": 1.2,
+          "normal": "fail",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 188,
+            "checked": 3121,
+            "scanned": 7466,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        },
+        {
+          "width": 350,
+          "thickness": 3,
+          "normal": "fail",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 188,
+            "checked": 3101,
+            "scanned": 7466,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        },
+        {
+          "width": 220,
+          "thickness": 8,
+          "normal": "fail",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 188,
+            "checked": 2997,
+            "scanned": 7466,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "name": "Caveira branca angular",
+      "profiles": [
+        {
+          "width": 140,
+          "thickness": 0.3,
+          "normal": "pass",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 148,
+            "checked": 1752,
+            "scanned": 4794,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        },
+        {
+          "width": 220,
+          "thickness": 1.2,
+          "normal": "pass",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 148,
+            "checked": 1746,
+            "scanned": 4794,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        },
+        {
+          "width": 350,
+          "thickness": 3,
+          "normal": "pass",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 148,
+            "checked": 1737,
+            "scanned": 4794,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        },
+        {
+          "width": 220,
+          "thickness": 8,
+          "normal": "pass",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 148,
+            "checked": 1672,
+            "scanned": 4794,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "name": "Dragão verde",
+      "profiles": [
+        {
+          "width": 140,
+          "thickness": 0.3,
+          "normal": "fail",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 184,
+            "checked": 2974,
+            "scanned": 8644,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        },
+        {
+          "width": 220,
+          "thickness": 1.2,
+          "normal": "fail",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 184,
+            "checked": 2970,
+            "scanned": 8644,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        },
+        {
+          "width": 350,
+          "thickness": 3,
+          "normal": "fail",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 184,
+            "checked": 2969,
+            "scanned": 8644,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        },
+        {
+          "width": 220,
+          "thickness": 8,
+          "normal": "fail",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 184,
+            "checked": 2938,
+            "scanned": 8644,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "name": "Unicórnio branco",
+      "profiles": [
+        {
+          "width": 140,
+          "thickness": 0.3,
+          "normal": "fail",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 116,
+            "checked": 1312,
+            "scanned": 2698,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        },
+        {
+          "width": 220,
+          "thickness": 1.2,
+          "normal": "fail",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 116,
+            "checked": 1310,
+            "scanned": 2698,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        },
+        {
+          "width": 350,
+          "thickness": 3,
+          "normal": "fail",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 116,
+            "checked": 1303,
+            "scanned": 2698,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        },
+        {
+          "width": 220,
+          "thickness": 8,
+          "normal": "fail",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 116,
+            "checked": 1268,
+            "scanned": 2698,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "name": "Coelho branco",
+      "profiles": [
+        {
+          "width": 140,
+          "thickness": 0.3,
+          "normal": "pass",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 140,
+            "checked": 1700,
+            "scanned": 4162,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        },
+        {
+          "width": 220,
+          "thickness": 1.2,
+          "normal": "pass",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 140,
+            "checked": 1693,
+            "scanned": 4162,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        },
+        {
+          "width": 350,
+          "thickness": 3,
+          "normal": "pass",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 140,
+            "checked": 1688,
+            "scanned": 4162,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        },
+        {
+          "width": 220,
+          "thickness": 8,
+          "normal": "pass",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 140,
+            "checked": 1637,
+            "scanned": 4162,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "name": "Leão com juba",
+      "profiles": [
+        {
+          "width": 140,
+          "thickness": 0.3,
+          "normal": "fail",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 216,
+            "checked": 3346,
+            "scanned": 9244,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        },
+        {
+          "width": 220,
+          "thickness": 1.2,
+          "normal": "fail",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 216,
+            "checked": 3326,
+            "scanned": 9244,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        },
+        {
+          "width": 350,
+          "thickness": 3,
+          "normal": "fail",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 216,
+            "checked": 3318,
+            "scanned": 9244,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        },
+        {
+          "width": 220,
+          "thickness": 8,
+          "normal": "fail",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 216,
+            "checked": 3191,
+            "scanned": 9244,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "name": "Tigre laranja",
+      "profiles": [
+        {
+          "width": 140,
+          "thickness": 0.3,
+          "normal": "fail",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 188,
+            "checked": 2718,
+            "scanned": 7278,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        },
+        {
+          "width": 220,
+          "thickness": 1.2,
+          "normal": "fail",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 188,
+            "checked": 2698,
+            "scanned": 7278,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        },
+        {
+          "width": 350,
+          "thickness": 3,
+          "normal": "fail",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 188,
+            "checked": 2691,
+            "scanned": 7278,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        },
+        {
+          "width": 220,
+          "thickness": 8,
+          "normal": "fail",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 188,
+            "checked": 2573,
+            "scanned": 7278,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "name": "Coruja",
+      "profiles": [
+        {
+          "width": 140,
+          "thickness": 0.3,
+          "normal": "fail",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 160,
+            "checked": 2336,
+            "scanned": 4548,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        },
+        {
+          "width": 220,
+          "thickness": 1.2,
+          "normal": "fail",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 160,
+            "checked": 2340,
+            "scanned": 4548,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        },
+        {
+          "width": 350,
+          "thickness": 3,
+          "normal": "fail",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 160,
+            "checked": 2328,
+            "scanned": 4548,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        },
+        {
+          "width": 220,
+          "thickness": 8,
+          "normal": "fail",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 160,
+            "checked": 2079,
+            "scanned": 4548,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "name": "Águia branca",
+      "profiles": [
+        {
+          "width": 140,
+          "thickness": 0.3,
+          "normal": "pass",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 184,
+            "checked": 2450,
+            "scanned": 5484,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        },
+        {
+          "width": 220,
+          "thickness": 1.2,
+          "normal": "pass",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 184,
+            "checked": 2443,
+            "scanned": 5484,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        },
+        {
+          "width": 350,
+          "thickness": 3,
+          "normal": "pass",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 184,
+            "checked": 2420,
+            "scanned": 5484,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        },
+        {
+          "width": 220,
+          "thickness": 8,
+          "normal": "pass",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 184,
+            "checked": 2305,
+            "scanned": 5484,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "name": "Morcego escuro",
+      "profiles": [
+        {
+          "width": 140,
+          "thickness": 0.3,
+          "normal": "pass",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 104,
+            "checked": 1152,
+            "scanned": 2272,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        },
+        {
+          "width": 220,
+          "thickness": 1.2,
+          "normal": "pass",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 104,
+            "checked": 1152,
+            "scanned": 2272,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        },
+        {
+          "width": 350,
+          "thickness": 3,
+          "normal": "pass",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 104,
+            "checked": 1146,
+            "scanned": 2272,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        },
+        {
+          "width": 220,
+          "thickness": 8,
+          "normal": "pass",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 104,
+            "checked": 1092,
+            "scanned": 2272,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        }
+      ]
+    },
+    {
+      "id": 33,
+      "name": "Carneiro com chifres curvos",
+      "profiles": [
+        {
+          "width": 140,
+          "thickness": 0.3,
+          "normal": "fail",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 204,
+            "checked": 2723,
+            "scanned": 5494,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        },
+        {
+          "width": 220,
+          "thickness": 1.2,
+          "normal": "fail",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 204,
+            "checked": 2703,
+            "scanned": 5494,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        },
+        {
+          "width": 350,
+          "thickness": 3,
+          "normal": "fail",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 204,
+            "checked": 2685,
+            "scanned": 5494,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        },
+        {
+          "width": 220,
+          "thickness": 8,
+          "normal": "fail",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 204,
+            "checked": 2568,
+            "scanned": 5494,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        }
+      ]
+    },
+    {
+      "id": 34,
+      "name": "Cervo com galhada",
+      "profiles": [
+        {
+          "width": 140,
+          "thickness": 0.3,
+          "normal": "pass",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 212,
+            "checked": 2906,
+            "scanned": 6002,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        },
+        {
+          "width": 220,
+          "thickness": 1.2,
+          "normal": "pass",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 212,
+            "checked": 2892,
+            "scanned": 6002,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        },
+        {
+          "width": 350,
+          "thickness": 3,
+          "normal": "fail",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 212,
+            "checked": 2889,
+            "scanned": 6002,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        },
+        {
+          "width": 220,
+          "thickness": 8,
+          "normal": "pass",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 212,
+            "checked": 2848,
+            "scanned": 6002,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        }
+      ]
+    },
+    {
+      "id": 35,
+      "name": "Panda",
+      "profiles": [
+        {
+          "width": 140,
+          "thickness": 0.3,
+          "normal": "fail",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 208,
+            "checked": 2968,
+            "scanned": 7124,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        },
+        {
+          "width": 220,
+          "thickness": 1.2,
+          "normal": "fail",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 208,
+            "checked": 2951,
+            "scanned": 7124,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        },
+        {
+          "width": 350,
+          "thickness": 3,
+          "normal": "fail",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 208,
+            "checked": 2931,
+            "scanned": 7124,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        },
+        {
+          "width": 220,
+          "thickness": 8,
+          "normal": "fail",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 208,
+            "checked": 2825,
+            "scanned": 7124,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        }
+      ]
+    },
+    {
+      "id": 36,
+      "name": "Crocodilo",
+      "profiles": [
+        {
+          "width": 140,
+          "thickness": 0.3,
+          "normal": "fail",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 288,
+            "checked": 4520,
+            "scanned": 13400,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        },
+        {
+          "width": 220,
+          "thickness": 1.2,
+          "normal": "fail",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 288,
+            "checked": 4516,
+            "scanned": 13400,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        },
+        {
+          "width": 350,
+          "thickness": 3,
+          "normal": "fail",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 288,
+            "checked": 4501,
+            "scanned": 13400,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        },
+        {
+          "width": 220,
+          "thickness": 8,
+          "normal": "fail",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 288,
+            "checked": 4383,
+            "scanned": 13400,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        }
+      ]
+    },
+    {
+      "id": 37,
+      "name": "Tubarão azul",
+      "profiles": [
+        {
+          "width": 140,
+          "thickness": 0.3,
+          "normal": "pass",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 152,
+            "checked": 1691,
+            "scanned": 3928,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        },
+        {
+          "width": 220,
+          "thickness": 1.2,
+          "normal": "pass",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 152,
+            "checked": 1688,
+            "scanned": 3928,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        },
+        {
+          "width": 350,
+          "thickness": 3,
+          "normal": "pass",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 152,
+            "checked": 1688,
+            "scanned": 3928,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        },
+        {
+          "width": 220,
+          "thickness": 8,
+          "normal": "pass",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 152,
+            "checked": 1675,
+            "scanned": 3928,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        }
+      ]
+    },
+    {
+      "id": 38,
+      "name": "Robô metálico",
+      "profiles": [
+        {
+          "width": 140,
+          "thickness": 0.3,
+          "normal": "fail",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 204,
+            "checked": 2656,
+            "scanned": 6634,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        },
+        {
+          "width": 220,
+          "thickness": 1.2,
+          "normal": "fail",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 204,
+            "checked": 2585,
+            "scanned": 6634,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        },
+        {
+          "width": 350,
+          "thickness": 3,
+          "normal": "fail",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 204,
+            "checked": 2558,
+            "scanned": 6634,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        },
+        {
+          "width": 220,
+          "thickness": 8,
+          "normal": "fail",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 204,
+            "checked": 2326,
+            "scanned": 6634,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        }
+      ]
+    },
+    {
+      "id": 39,
+      "name": "Alienígena verde",
+      "profiles": [
+        {
+          "width": 140,
+          "thickness": 0.3,
+          "normal": "pass",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 136,
+            "checked": 1706,
+            "scanned": 3116,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        },
+        {
+          "width": 220,
+          "thickness": 1.2,
+          "normal": "pass",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 136,
+            "checked": 1706,
+            "scanned": 3116,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        },
+        {
+          "width": 350,
+          "thickness": 3,
+          "normal": "pass",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 136,
+            "checked": 1689,
+            "scanned": 3116,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        },
+        {
+          "width": 220,
+          "thickness": 8,
+          "normal": "pass",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 136,
+            "checked": 1583,
+            "scanned": 3116,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        }
+      ]
+    },
+    {
+      "id": 40,
+      "name": "Palhaço azul e branco",
+      "profiles": [
+        {
+          "width": 140,
+          "thickness": 0.3,
+          "normal": "fail",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 248,
+            "checked": 3366,
+            "scanned": 10120,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        },
+        {
+          "width": 220,
+          "thickness": 1.2,
+          "normal": "fail",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 248,
+            "checked": 3341,
+            "scanned": 10120,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        },
+        {
+          "width": 350,
+          "thickness": 3,
+          "normal": "fail",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 248,
+            "checked": 3329,
+            "scanned": 10120,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        },
+        {
+          "width": 220,
+          "thickness": 8,
+          "normal": "pass",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 248,
+            "checked": 3162,
+            "scanned": 10120,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        }
+      ]
+    },
+    {
+      "id": 41,
+      "name": "Vampiro branco",
+      "profiles": [
+        {
+          "width": 140,
+          "thickness": 0.3,
+          "normal": "fail",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 204,
+            "checked": 2643,
+            "scanned": 7022,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        },
+        {
+          "width": 220,
+          "thickness": 1.2,
+          "normal": "fail",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 204,
+            "checked": 2616,
+            "scanned": 7022,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        },
+        {
+          "width": 350,
+          "thickness": 3,
+          "normal": "fail",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 204,
+            "checked": 2586,
+            "scanned": 7022,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        },
+        {
+          "width": 220,
+          "thickness": 8,
+          "normal": "pass",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 204,
+            "checked": 2446,
+            "scanned": 7022,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        }
+      ]
+    },
+    {
+      "id": 42,
+      "name": "Zumbi verde",
+      "profiles": [
+        {
+          "width": 140,
+          "thickness": 0.3,
+          "normal": "pass",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 164,
+            "checked": 1840,
+            "scanned": 5350,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        },
+        {
+          "width": 220,
+          "thickness": 1.2,
+          "normal": "pass",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 164,
+            "checked": 1839,
+            "scanned": 5350,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        },
+        {
+          "width": 350,
+          "thickness": 3,
+          "normal": "pass",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 164,
+            "checked": 1833,
+            "scanned": 5350,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        },
+        {
+          "width": 220,
+          "thickness": 8,
+          "normal": "pass",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 164,
+            "checked": 1733,
+            "scanned": 5350,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        }
+      ]
+    },
+    {
+      "id": 43,
+      "name": "Kitsune ilustrada (frente do desenho)",
+      "profiles": [
+        {
+          "width": 140,
+          "thickness": 0.3,
+          "normal": "pass",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 160,
+            "checked": 2684,
+            "scanned": 5628,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        },
+        {
+          "width": 220,
+          "thickness": 1.2,
+          "normal": "fail",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 160,
+            "checked": 2679,
+            "scanned": 5628,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        },
+        {
+          "width": 350,
+          "thickness": 3,
+          "normal": "fail",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 160,
+            "checked": 2667,
+            "scanned": 5628,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        },
+        {
+          "width": 220,
+          "thickness": 8,
+          "normal": "fail",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 160,
+            "checked": 2576,
+            "scanned": 5628,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        }
+      ]
+    },
+    {
+      "id": 44,
+      "name": "Médico da peste bege — duas vistas",
+      "profiles": [
+        {
+          "width": 140,
+          "thickness": 0.3,
+          "normal": "fail",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 232,
+            "checked": 3176,
+            "scanned": 5896,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        },
+        {
+          "width": 220,
+          "thickness": 1.2,
+          "normal": "fail",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 232,
+            "checked": 3160,
+            "scanned": 5896,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        },
+        {
+          "width": 350,
+          "thickness": 3,
+          "normal": "fail",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 232,
+            "checked": 3155,
+            "scanned": 5896,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        },
+        {
+          "width": 220,
+          "thickness": 8,
+          "normal": "fail",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 232,
+            "checked": 2914,
+            "scanned": 5896,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        }
+      ]
+    },
+    {
+      "id": 45,
+      "name": "Médico da peste branco",
+      "profiles": [
+        {
+          "width": 140,
+          "thickness": 0.3,
+          "normal": "fail",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 120,
+            "checked": 1379,
+            "scanned": 2468,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        },
+        {
+          "width": 220,
+          "thickness": 1.2,
+          "normal": "fail",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 120,
+            "checked": 1379,
+            "scanned": 2468,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        },
+        {
+          "width": 350,
+          "thickness": 3,
+          "normal": "fail",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 120,
+            "checked": 1375,
+            "scanned": 2468,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        },
+        {
+          "width": 220,
+          "thickness": 8,
+          "normal": "pass",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 120,
+            "checked": 1344,
+            "scanned": 2468,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        }
+      ]
+    },
+    {
+      "id": 46,
+      "name": "Raposa low poly — focinho pontudo",
+      "profiles": [
+        {
+          "width": 140,
+          "thickness": 0.3,
+          "normal": "fail",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 92,
+            "checked": 1002,
+            "scanned": 2022,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        },
+        {
+          "width": 220,
+          "thickness": 1.2,
+          "normal": "fail",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 92,
+            "checked": 1002,
+            "scanned": 2022,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        },
+        {
+          "width": 350,
+          "thickness": 3,
+          "normal": "fail",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 92,
+            "checked": 997,
+            "scanned": 2022,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        },
+        {
+          "width": 220,
+          "thickness": 8,
+          "normal": "fail",
+          "axial": {
+            "status": "pass",
+            "complete": true,
+            "closed": true,
+            "epsilon": 0.000001,
+            "faces": 92,
+            "checked": 1004,
+            "scanned": 2022,
+            "issues": {
+              "invalid": 0,
+              "degenerate": 0,
+              "duplicate": 0,
+              "nonManifold": 0,
+              "orientation": 0,
+              "boundary": 0,
+              "intersections": 0
+            },
+            "examples": [],
+            "scope": "static triangular surfaces; no swept motion, minimum clearance or manufacturing proof"
+          }
+        }
+      ]
+    }
+  ]
+}
