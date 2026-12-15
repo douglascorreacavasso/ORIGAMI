@@ -1,0 +1,103 @@
+{
+  "date": "2026-12-15",
+  "scope": "Auditoria de dados JSON reais e funções JS; não é homologação de WebGL nem de fidelidade visual",
+  "source": {
+    "mascaras": "e701ac466b05eadc43d62b44bd1a8726c69e3fa9",
+    "enciclopedia": "78e4aa23c97e0360b9efb7db6839c11132e36a41",
+    "porcos": "b515eec66ba8c868faf5a126545bf7f1c297a77d"
+  },
+  "families": 240,
+  "categories": 12,
+  "variants": 1200,
+  "issues": [],
+  "duplicateNames": [],
+  "searches": 4800,
+  "tests": [
+    {
+      "name": "catálogo vazio mantém todas as 240 famílias",
+      "ok": true
+    },
+    {
+      "name": "acentos e separadores",
+      "ok": true
+    },
+    {
+      "name": "termos em ordem independente",
+      "ok": true
+    },
+    {
+      "name": "busca por peça",
+      "ok": true
+    },
+    {
+      "name": "sem resultado",
+      "ok": true
+    },
+    {
+      "name": "não revela variantes ocultas",
+      "ok": true
+    },
+    {
+      "name": "estresse preserva registros",
+      "ok": true
+    }
+  ],
+  "mesh": [
+    {
+      "id": "enc003_gordo_v3",
+      "vertices": 132,
+      "faces": 188,
+      "invalidVertices": 0,
+      "invalidFaces": 0,
+      "degenerate": 0
+    },
+    {
+      "id": "enc003_magro_v3",
+      "vertices": 124,
+      "faces": 180,
+      "invalidVertices": 0,
+      "invalidFaces": 0,
+      "degenerate": 0
+    },
+    {
+      "id": "enc003_longo_v3",
+      "vertices": 122,
+      "faces": 178,
+      "invalidVertices": 0,
+      "invalidFaces": 0,
+      "degenerate": 0
+    },
+    {
+      "id": "enc003_pedra_v3",
+      "vertices": 128,
+      "faces": 184,
+      "invalidVertices": 0,
+      "invalidFaces": 0,
+      "degenerate": 0
+    },
+    {
+      "id": "enc003_infantil_v1",
+      "vertices": 116,
+      "faces": 112,
+      "invalidVertices": 0,
+      "invalidFaces": 0,
+      "degenerate": 1
+    },
+    {
+      "id": "porco_lowpoly_anterior",
+      "vertices": 122,
+      "faces": 148,
+      "invalidVertices": 0,
+      "invalidFaces": 0,
+      "degenerate": 0
+    }
+  ],
+  "auxiliary": {
+    "CIS": "fonte consultada; não executado",
+    "MRC": "README consultado; não executado",
+    "HIP": "repositório não identificado",
+    "OTA": "fonte consultada; não executado",
+    "VOTRA": "fonte consultada; não executado"
+  },
+  "training": "Não executado; observações não equivalem a treinamento neural."
+}
