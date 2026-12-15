@@ -2,7 +2,7 @@
 No production model is replaced. Split is by reference, not by individual segment.
 Only confirmed/rejected labels are used; uncertain labels remain unlabelled.
 """
-import argparse, base64, importlib.util, json, re, sys
+import argparse, base64, hashlib, importlib.util, json, re, sys
 from pathlib import Path
 import numpy as np
 
@@ -39,15 +39,61 @@ def selftest():
     except ValueError:pass
     print(json.dumps({"synthetic_training":True,"examples":len(y),"holdout":r["holdout"],"real_training":False}))
 
-def main():
-    p=argparse.ArgumentParser();p.add_argument("--selftest",action="store_true");p.add_argument("--labels");p.add_argument("--mrc");p.add_argument("--html",default="mesa_mimetismo/index.html");p.add_argument("--out");a=p.parse_args()
-    if a.selftest:selftest();return
-    if not all([a.labels,a.mrc,a.out]):p.error("Use --labels, --mrc e --out, ou --selftest.")
-    import cv2
-    root=Path(a.mrc)/"programa/motores/MCR_V6";sys.path.insert(0,str(root.resolve()))
-    spec=importlib.util.spec_from_file_location("mrc_line_features",root/"mcr6_extratores.py")
+def load_inputs(mrc_path,html):
+    root=Path(mrc_path)/"programa/motores/MCR_V6";sys.path.insert(0,str(root.resolve()))
+    source=root/"mcr6_extratores.py"
+    spec=importlib.util.spec_from_file_location("mrc_line_features",source)
     mrc=importlib.util.module_from_spec(spec);spec.loader.exec_module(mrc)
-    refs={r["id"]:r for r in json.loads(re.search(r'<script id="refs" type="application/json">([\s\S]*?)</script>',Path(a.html).read_text(encoding="utf8")).group(1))}
+    content=Path(html).read_bytes()
+    refs={r["id"]:r for r in json.loads(re.search(r'<script id="refs" type="application/json">([\s\S]*?)</script>',content.decode("utf8")).group(1))}
+    return mrc,refs,{"html_sha256":hashlib.sha256(content).hexdigest(),"mrc_extractor_sha256":hashlib.sha256(source.read_bytes()).hexdigest()}
+
+def decode_photo(r):
+    import cv2
+    g=cv2.imdecode(np.frombuffer(base64.b64decode(r["photo"].split(",",1)[1],validate=True),np.uint8),cv2.IMREAD_GRAYSCALE)
+    if g is None:raise ValueError("Foto não decodificada")
+    return g
+
+def line_features(mrc,g,a0,b0):
+    import cv2
+    h,w=g.shape;pa=np.asarray(a0,dtype=float)*[w-1,h-1];pb=np.asarray(b0,dtype=float)*[w-1,h-1]
+    length=np.linalg.norm(pb-pa)
+    if length<1e-6:return None
+    d=(pb-pa)/length;normal=np.array([-d[1],d[0]]);center=(pa+pb)/2
+    uu,vv=np.meshgrid(np.linspace(-.5,.5,48),np.linspace(-8,8,17))
+    xy=center+uu[...,None]*(pb-pa)+vv[...,None]*normal
+    strip=cv2.remap(g,xy[...,0].astype(np.float32),xy[...,1].astype(np.float32),cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE)
+    f=mrc.extrair_imagem(strip,lado=96)
+    mat=np.asarray(f["linhas"][0]);col=np.asarray(f["colunas"][0])
+    if mat.ndim!=2 or col.ndim!=2 or mat.shape[1]!=4 or col.shape[1]!=4:raise ValueError("Formato de atributos MRC incompatível")
+    features=np.r_[mat.mean(0),mat.std(0),col.mean(0),col.std(0),length/max(w,h),np.mean(np.abs(strip[7].astype(float)-strip[9].astype(float)))]
+    if features.shape!=(18,) or not np.isfinite(features).all():raise ValueError("Atributos inválidos")
+    return features
+
+def feature_selftest(mrc,refs,provenance,out):
+    rows=[];count=0;skipped=0;max_delta=0.
+    for i,r in sorted(refs.items()):
+        g=decode_photo(r);n=0;delta=0.
+        for path in r["paths"]:
+            for a,b in zip(path,path[1:]):
+                x=line_features(mrc,g,a,b)
+                if x is None:skipped+=1;continue
+                y=line_features(mrc,g,b,a)
+                err=float(np.max(np.abs(x-y)))
+                delta=max(delta,err);n+=1
+        count+=n;max_delta=max(max_delta,delta);rows.append({"refId":i,"segments":n,"max_reverse_delta":delta})
+    result={"schema":"origami-line-feature-audit/1","references":len(rows),"segments":count,"skipped_degenerate":skipped,"dimensions":18,"max_reverse_delta":max_delta,"labels_used":0,"real_training":False,"provenance":provenance,"rows":rows}
+    if not rows or count==0:raise ValueError("Nenhum atributo extraído")
+    if out:Path(out).write_text(json.dumps(result,ensure_ascii=False,indent=2,allow_nan=False),encoding="utf8")
+    print(json.dumps({k:v for k,v in result.items() if k!="rows"}))
+
+def main():
+    p=argparse.ArgumentParser();p.add_argument("--selftest",action="store_true");p.add_argument("--feature-selftest",action="store_true");p.add_argument("--labels");p.add_argument("--mrc");p.add_argument("--html",default="mesa_mimetismo/index.html");p.add_argument("--out");a=p.parse_args()
+    if a.selftest:selftest();return
+    if not a.mrc:p.error("Informe --mrc.")
+    mrc,refs,provenance=load_inputs(a.mrc,a.html)
+    if a.feature_selftest:feature_selftest(mrc,refs,provenance,a.out);return
+    if not all([a.labels,a.out]):p.error("Use --labels, --mrc e --out, ou --selftest/--feature-selftest.")
     doc=json.loads(Path(a.labels).read_text(encoding="utf8"))
     if doc.get("schema")!="origami-line-review/1":raise ValueError("Formato de rótulos incompatível")
     X=[];y=[];groups=[];seen=set();images={}
@@ -58,21 +104,10 @@ def main():
         seen.add((i,j,k));r=refs[i];a0,b0=r["paths"][j][k:k+2]
         if row["a"]!=a0 or row["b"]!=b0:raise ValueError("Geometria incompatível com referência")
         if row["label"]=="uncertain":continue
-        if i not in images:
-            images[i]=cv2.imdecode(np.frombuffer(base64.b64decode(r["photo"].split(",",1)[1],validate=True),np.uint8),cv2.IMREAD_GRAYSCALE)
-            if images[i] is None:raise ValueError("Foto não decodificada")
-        g=images[i];h,w=g.shape;pa=np.asarray(a0)*[w-1,h-1];pb=np.asarray(b0)*[w-1,h-1]
-        if np.linalg.norm(pb-pa)<1e-6:continue
-        # Rotate a narrow strip around the selected segment.
-        d=(pb-pa)/np.linalg.norm(pb-pa);normal=np.array([-d[1],d[0]]);center=(pa+pb)/2
-        uu,vv=np.meshgrid(np.linspace(-.5,.5,48),np.linspace(-8,8,17))
-        xy=center+uu[...,None]*(pb-pa)+vv[...,None]*normal
-        strip=cv2.remap(g,xy[...,0].astype(np.float32),xy[...,1].astype(np.float32),cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE)
-        f=mrc.extrair_imagem(strip,lado=96)
-        # Averages/stds are invariant to reversing endpoint order, unlike arbitrary signed offsets.
-        mat=f["linhas"][0];col=f["colunas"][0]
-        features=np.r_[mat.mean(0),mat.std(0),col.mean(0),col.std(0),np.linalg.norm(pb-pa)/max(w,h),np.mean(np.abs(strip[7].astype(float)-strip[9].astype(float)))]
+        if i not in images:images[i]=decode_photo(r)
+        features=line_features(mrc,images[i],a0,b0)
+        if features is None:continue
         X.append(features);y.append(int(row["label"]=="confirmed"));groups.append(i)
-    result=fit(X,y,groups);result["real_training"]=True;result["feature_source"]="MRC V6 extrair_imagem + strip features; human labels, split by reference ID"
+    result=fit(X,y,groups);result["real_training"]=True;result["feature_source"]="MRC V6 extrair_imagem + strip features; supplied labels, split by reference ID";result["provenance"]={**provenance,"labels_sha256":hashlib.sha256(Path(a.labels).read_bytes()).hexdigest()};result["label_origin"]="provided_review_file_not_independently_verified"
     Path(a.out).write_text(json.dumps(result,ensure_ascii=False,indent=2,allow_nan=False),encoding="utf8");print(json.dumps({k:v for k,v in result.items() if k!="model"}))
 if __name__=="__main__":main()
