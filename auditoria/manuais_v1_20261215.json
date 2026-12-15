@@ -1,0 +1,85 @@
+{
+  "baseline": {
+    "pages": 30,
+    "peak": 30,
+    "inlineInfo": true
+  },
+  "tests": [
+    {
+      "name": "A4 false 1",
+      "ok": true,
+      "pages": 1,
+      "peak": 1,
+      "released": 1,
+      "bytes": 847
+    },
+    {
+      "name": "A4 true 100",
+      "ok": true,
+      "pages": 100,
+      "peak": 1,
+      "released": 100,
+      "bytes": 48068
+    },
+    {
+      "name": "carta false 500",
+      "ok": true,
+      "pages": 500,
+      "peak": 1,
+      "released": 500,
+      "bytes": 237979
+    },
+    {
+      "name": "carta true 1000",
+      "ok": true,
+      "pages": 1000,
+      "peak": 1,
+      "released": 1000,
+      "bytes": 478980
+    },
+    {
+      "name": "vazio",
+      "ok": true,
+      "message": "Manual sem páginas."
+    },
+    {
+      "name": "papel",
+      "ok": true,
+      "message": "Formato de papel inválido."
+    },
+    {
+      "name": "jpeg nulo",
+      "ok": true,
+      "message": "Página 1: Codificação JPEG retornou vazio"
+    },
+    {
+      "name": "jpeg inválido",
+      "ok": true,
+      "message": "Página 1: JPEG inválido"
+    },
+    {
+      "name": "falha de render",
+      "ok": true,
+      "message": "Página 1: render"
+    }
+  ],
+  "scope": "Mocks de canvas/JPEG; não são imagens decodificáveis nem testes de renderização, navegador ou impressão.",
+  "base_blob": "eed121195a7df39e540f13d9133e1607767a087f",
+  "syntax_scripts": 2,
+  "publication": "candidate script only; index.html unchanged",
+  "auxiliares": {
+    "CIS": "interface consultada, não executado",
+    "MRC": "README consultado, não executado",
+    "HIP": "planejamento/identidade no índice; sem implementação confirmada",
+    "OCROTA": "README consultado, não executado",
+    "OTA": "README consultado, não executado",
+    "VOTRA": "README consultado, não executado"
+  },
+  "pending": [
+    "renderização e impressão reais",
+    "validação 3D e visual",
+    "integrações obrigatórias",
+    "treinamento real",
+    "regressão completa e pacote desktop"
+  ]
+}
