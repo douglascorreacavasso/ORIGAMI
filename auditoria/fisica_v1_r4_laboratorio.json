@@ -1,0 +1,6 @@
+{
+  "execution": "V8, módulos integrais, DOM simulado",
+  "checked": 25,
+  "failed": 0,
+  "scope": "controlador, não teste de navegador ou inspeção visual"
+}
