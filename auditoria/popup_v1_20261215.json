@@ -1,0 +1,43 @@
+{
+  "data": "2026-12-15",
+  "motor_sha": "d10d06334ddaf7086337df00443ad023b3183f5a",
+  "execucao": "Motor JavaScript real do repositório executado em V8; script publicado executado com require injetado.",
+  "metricas": {
+    "modelos": 66,
+    "quadros": 2442,
+    "poligonos": 124542,
+    "vertices": 874643,
+    "pares_colisao": 0,
+    "modelos_abaixo": 0,
+    "estresse": 1000,
+    "negativos_rejeitados": 500,
+    "positivos_preservados": 500,
+    "controle_colisao": 1
+  },
+  "regressao_geometrica": {
+    "quadros_comparados": 2442,
+    "divergencias": 0,
+    "comparacao": "JSON de todos os polígonos antes/depois"
+  },
+  "limites": [
+    "Ângulos amostrados; 0° internamente limitado a 0,6°",
+    "Colisões coplanares, espessura, contatos de cola e fatias de mesma peça não completamente cobertos",
+    "Motor 90°, outros motores 180°, browser, pacote local e auxiliares não executados",
+    "index.html ainda não sincronizado: erro h2 no upload"
+  ],
+  "treinamento": {
+    "estado": "dados de avaliação, não treinamento de rede neural",
+    "casos_negativos": [
+      "NaN",
+      "Infinity",
+      "contorno vazio",
+      "contorno repetido",
+      "vértice não finito",
+      "posição não finita",
+      "null",
+      "articulação inviável",
+      "pai ausente",
+      "ciclo"
+    ]
+  }
+}
