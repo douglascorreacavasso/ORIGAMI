@@ -406,6 +406,10 @@ def material_por_gramatura(perfil: str = 'copy_80', gramatura: float | None = No
                            sentido: str = 'MD', umidade_extra_pct: float = 0.0) -> Material:
     """Gramatura g/m² + espessura m -> Material SI. densidade = (g/m²)/1000/espessura. sentido: MD (a favor da fibra) ou CD (contra, metade da
     rigidez em papel). umidade_extra_pct: papel perde ~10% de rigidez por 1% de umidade (regra prática)."""
+    if gramatura is not None and (not np.isfinite(gramatura) or gramatura <= 0):
+        raise ValueError('Gramatura inválida')
+    if not np.isfinite(umidade_extra_pct) or umidade_extra_pct < 0:
+        raise ValueError('Umidade extra inválida')
     papel = perfil in PAPEIS or perfil in PERFIS_PAPEL
     if perfil in PAPEIS or perfil in PLASTICOS or perfil in LAMINADOS:
         if perfil in PAPEIS:
@@ -434,7 +438,7 @@ def material_por_gramatura(perfil: str = 'copy_80', gramatura: float | None = No
 
 
 def massa_folha_g(largura_mm: float, altura_mm: float, gramatura: float) -> float:
-    if min(largura_mm, altura_mm, gramatura) <= 0:
+    if not np.isfinite([largura_mm, altura_mm, gramatura]).all() or min(largura_mm, altura_mm, gramatura) <= 0:
         raise ValueError('Medidas precisam ser positivas')
     return largura_mm / 1000 * altura_mm / 1000 * gramatura
 
@@ -458,14 +462,14 @@ class EngenheiroOrigamiV04(EngenheiroOrigami):
         self.cd = 1.2
 
     def adicionar_carga(self, painel: int, massa_kg: float, fracao: float = 0.5):
-        if not 0 <= painel <= self.n or massa_kg < 0 or not 0 <= fracao <= 1:
+        if not isinstance(painel, (int, np.integer)) or not 0 <= painel <= self.n or not np.isfinite([massa_kg, fracao]).all() or massa_kg < 0 or not 0 <= fracao <= 1:
             raise ValueError('Carga inválida')
         self.cargas.append((int(painel), float(fracao), float(massa_kg)))
         return self
 
     def definir_vento(self, velocidade_ms: float, direcao_xz=(1.0, 0.0), cd: float = 1.2):
         d = np.asarray(direcao_xz, float)
-        if velocidade_ms < 0 or cd < 0 or np.linalg.norm(d) == 0:
+        if d.shape != (2,) or not np.isfinite(d).all() or not np.isfinite([velocidade_ms, cd]).all() or velocidade_ms < 0 or cd < 0 or not np.isfinite(np.linalg.norm(d)) or np.linalg.norm(d) == 0:
             raise ValueError('Vento inválido')
         self.vento_ms, self.vento_dir, self.cd = float(velocidade_ms), d / np.linalg.norm(d), float(cd)
         return self
@@ -522,9 +526,10 @@ class EngenheiroOrigamiV04(EngenheiroOrigami):
         estavel = bool(np.all(np.linalg.eigvalsh(0.5 * (K + K.T)) > 0))
         no_limite = bool(np.any(np.abs(q) >= lim - 1e-4))
         res_max = float(np.max(np.abs(self.residuo(q))))
-        return {'status': 'convergente' if res_max < 1e-6 * max(1.0, float(np.max(self.rigidezes))) and not no_limite else 'nao_comprovado',
+        folga = self.folga(q)
+        return {'status': 'convergente' if res_max < 1e-6 * max(1.0, float(np.max(self.rigidezes))) and not no_limite and estavel and not folga['contato'] else 'nao_comprovado',
                 'angulos_graus': np.rad2deg(q).tolist(), 'residuo_max_N_m': res_max, 'estavel': estavel, 'no_limite_angular': no_limite,
-                'energia': self.energia(q), 'folga': self.folga(q), 'ponta_xz_m': self.faixa.coordenadas(np.rad2deg(q))[-2][[0, 2]].tolist()}
+                'energia': self.energia(q), 'folga': folga, 'ponta_xz_m': self.faixa.coordenadas(np.rad2deg(q))[-2][[0, 2]].tolist()}
 
     def folga(self, q):
         """Distância mínima real entre painéis não adjacentes no corte XZ (exato para esta faixa prismática), contra a espessura."""
@@ -535,27 +540,38 @@ class EngenheiroOrigamiV04(EngenheiroOrigami):
             t = np.clip(np.dot(p - a, ab) / max(np.dot(ab, ab), 1e-30), 0, 1)
             return float(np.linalg.norm(p - (a + t * ab)))
         menor, par = float('inf'), None
+        contatos = []
+        cruzamentos = set(self.faixa.colisao_aproximada(self.faixa.coordenadas(np.rad2deg(q))))
         for i in range(len(v) - 1):
             for j in range(i + 2, len(v) - 1):
                 d = min(dist_ps(v[i], v[j], v[j + 1]), dist_ps(v[i + 1], v[j], v[j + 1]), dist_ps(v[j], v[i], v[i + 1]), dist_ps(v[j + 1], v[i], v[i + 1]))
-                if self.faixa.colisao_aproximada(self.faixa.coordenadas(np.rad2deg(q))):
+                if (i, j) in cruzamentos:
                     d = 0.0
+                esp_par = (self.materiais_painel[i].espessura + self.materiais_painel[j].espessura) / 2
+                if d < esp_par:
+                    contatos.append((i, j))
                 if d < menor:
                     menor, par = d, (i, j)
-        esp = max(m.espessura for m in self.materiais_painel)
-        return {'folga_min_m': None if par is None else menor, 'par': par, 'contato': par is not None and menor < esp}
+        return {'folga_min_m': None if par is None else menor, 'par': par, 'contato': bool(contatos), 'pares_contato': contatos}
 
     def capacidade_carga(self, painel: int, fracao: float = 1.0, deflexao_max_m: float = 0.01, massa_max_kg: float = 5.0):
         """Maior massa cuja deflexão da ponta do ponto carregado fica dentro do limite, por bisseção. É modelo, não ensaio."""
+        if not isinstance(painel, (int, np.integer)) or not 0 <= painel <= self.n or not np.isfinite([fracao, deflexao_max_m, massa_max_kg]).all() or not 0 <= fracao <= 1 or deflexao_max_m <= 0 or massa_max_kg <= 0:
+            raise ValueError('Limites de carga inválidos')
         base = list(self.cargas)
 
         def deflexao(m):
             self.cargas = base + [(painel, fracao, m)]
-            r = self.equilibrar_v04()
-            q = np.deg2rad(r['angulos_graus'])
-            self.cargas = base
-            z0 = self._ponto(self.reposo, painel, fracao)[0]
-            return float(np.linalg.norm(self._ponto(q, painel, fracao)[0] - z0)), r['no_limite_angular'] or not r['estavel']
+            try:
+                r = self.equilibrar_v04()
+                q = np.deg2rad(r['angulos_graus'])
+                z0 = self._ponto(self.reposo, painel, fracao)[0]
+                return float(np.linalg.norm(self._ponto(q, painel, fracao)[0] - z0)), r['status'] != 'convergente'
+            finally:
+                self.cargas = base
+        d0, ruim0 = deflexao(0.0)
+        if d0 > deflexao_max_m or ruim0:
+            return {'massa_max_kg': 0.0, 'observacao': 'Estado sem carga adicional não comprovado'}
         lo, hi = 0.0, massa_max_kg
         d, ruim = deflexao(hi)
         if d <= deflexao_max_m and not ruim:
@@ -578,6 +594,8 @@ class EngenheiroOrigamiV04(EngenheiroOrigami):
     def evoluir_v04(self, q0, tempo=1.0, velocidade0=None, intervalos=100, max_step=0.002):
         q0 = np.deg2rad(np.asarray(q0, float))
         dq0 = np.zeros(self.n) if velocidade0 is None else np.asarray(velocidade0, float)
+        if q0.shape != (self.n,) or dq0.shape != (self.n,) or not np.isfinite(q0).all() or not np.isfinite(dq0).all() or np.any(abs(q0) > self.limite) or not np.isfinite([tempo,max_step]).all() or tempo <= 0 or max_step <= 0 or not isinstance(intervalos, (int, np.integer)) or intervalos < 2:
+            raise ValueError('Entrada dinâmica inválida')
 
         def rhs(t, y):
             q, dq = y[:self.n], y[self.n:]
@@ -799,6 +817,8 @@ def executar(comando: dict) -> dict:
     elif op == 'impacto':
         e = EngenheiroOrigamiV04(p['larguras_m'], p['altura_m'], material_por_gramatura(p.get('perfil', 'copy_80')))
         m, h = float(p['massa_kg']), float(p['altura_queda_m'])
+        if not np.isfinite([m,h]).all() or m <= 0 or h < 0:
+            raise ValueError('Massa de impacto positiva e altura não negativa são necessárias')
         e.adicionar_carga(e.n, 0.001, 1.0)
         q = np.deg2rad(e.equilibrar_v04()['angulos_graus'])
         k = 0.001 * e.g / max(float(np.linalg.norm(e._ponto(q, e.n, 1.0)[0] - e._ponto(e.reposo, e.n, 1.0)[0])), 1e-6)     # rigidez medida na própria estrutura
