@@ -1,0 +1,42 @@
+{
+  "regression": [
+    {
+      "suite": "mesa_mascaras_3d_v1",
+      "passed": 13,
+      "stress": 1000
+    },
+    {
+      "suite": "mesa_mascaras_3d_topologia",
+      "passed": 11,
+      "stress": 1000
+    },
+    {
+      "suite": "mesa_mascaras_3d_costuras",
+      "passed": 7,
+      "stress": 500
+    },
+    {
+      "suite": "mesa_mascaras_3d_componentes",
+      "passed": 10,
+      "stress": 500
+    },
+    {
+      "suite": "mesa_mascaras_3d_export_component",
+      "passed": 4,
+      "stress": 0
+    },
+    {
+      "suite": "mesa_mascaras_3d_revisao",
+      "passed": 12,
+      "stress": 500
+    },
+    {
+      "suite": "mesa_mascaras_3d_reparo",
+      "passed": 12,
+      "stress": 300
+    }
+  ],
+  "total": 69,
+  "stress": 3800,
+  "scope": "Seis suítes anteriores reexecutadas; nova suíte executada antes da publicação. Sem navegador ou montagem física."
+}
