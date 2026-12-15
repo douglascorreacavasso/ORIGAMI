@@ -1,0 +1,51 @@
+{
+  "version": "V5",
+  "date": "2026-12-15",
+  "v4_browser_confirmation": {
+    "run": 49558067105,
+    "job": 152589921635,
+    "source": "https://github.com/douglascorreacavasso/ORIGAMI/actions/runs/49558067105",
+    "result": {
+      "ui_errors": [],
+      "page_errors": [],
+      "visual_approval": false,
+      "processed": 45,
+      "mesh_generated": 45,
+      "mesh_errors": 0,
+      "photo_variants": 180
+    },
+    "artifacts": [
+      {
+        "id": 16886288634,
+        "name": "auditoria-browser-v4",
+        "bytes": 2549057
+      },
+      {
+        "id": 16887752406,
+        "name": "auditoria-fotografica-v2",
+        "bytes": 18148455
+      }
+    ]
+  },
+  "v5_core": {
+    "checks": 4803,
+    "failures": 0,
+    "scenarios": 300,
+    "seed": 151226,
+    "scope": "Execução do núcleo equivalente no ambiente JavaScript, sem malhas reais nesta etapa"
+  },
+  "v5_ci": {
+    "run": 49598346241,
+    "status": "não confirmado neste registro"
+  },
+  "training": {
+    "human_labels_available": 0,
+    "real_training": false,
+    "model_promoted": false
+  },
+  "limitations": [
+    "V4 geração de malha e ausência de erro de execução não significam aprovação visual ou ausência de interseções.",
+    "V5 adjacências avaliam superfícies sem espessura; aproximações numéricas podem ser indeterminadas.",
+    "Treinamento real exige rótulos humanos em múltiplas referências; HIP permanece não localizado inequivocamente."
+  ]
+}
