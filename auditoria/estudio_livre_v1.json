@@ -1,0 +1,19 @@
+{
+  "scope": "testes sintéticos do núcleo transacional; motor original carregado via GitHub",
+  "motor_sha": "56a45afac3ddef37ab678c7d1839ec50e18f3953",
+  "tentativas": 240,
+  "aceitas": 240,
+  "rejeitadas": 0,
+  "amostras": [],
+  "assertions": 263,
+  "seed": 1901,
+  "external": {
+    "CIS": "não executado",
+    "MRC": "não executado",
+    "HIP": "não localizado",
+    "OTA": "não executado",
+    "VOTRA": "não executado"
+  },
+  "browser": "não testado",
+  "training": "nenhum treinamento neural executado"
+}
