@@ -2,13 +2,13 @@
   "schema": "origami-physics-fixture-v1",
   "date": "2026-12-15",
   "source": "douglascorreacavasso/ORIGAMI",
-  "execution": "Python/NumPy/OpenCV; rotinas selecionadas transcritas do código lido e executadas isoladamente em bancada sintética",
+  "execution": "Execução Python local em container, NumPy 2.3.5 e OpenCV; transcrição das quatro rotinas selecionadas, sem execução dos aplicativos completos.",
   "training": "fixture rotulada para futura ingestão; nenhum peso neural atualizado; sem homologação de aplicativo",
   "labels": {
     "control": "esperado válido no teste",
     "fault": "falha plantada e detectada"
   },
-  "status": "synthetic_test_pass",
+  "status": "synthetic_test_reproduced_r2",
   "auxiliary": {
     "CIS": {
       "routine": "comparar_capturas.py::geometria",
@@ -172,5 +172,31 @@
     "Python NERAEL candidato não executado integralmente",
     "sem calibração laboratorial, atrito dinâmico, ruptura, contato 3D completo, screenshots reais e regressão de todos os modelos",
     "sem treinamento de rede neural"
+  ],
+  "verification": {
+    "date": "2026-12-15",
+    "round": "R2",
+    "method": "Execução Python local em container, NumPy 2.3.5 e OpenCV; transcrição das quatro rotinas selecionadas, sem execução dos aplicativos completos.",
+    "note": "Os resultados numéricos R1 foram publicados antes de haver evidência de execução verificável; reproduzidos nesta R2. Não contar R1 como execução independente.",
+    "status": "reproduced_on_synthetic_fixture",
+    "neural_training": false
+  },
+  "publication_r2": [
+    {
+      "tool": "CIS",
+      "commit": "d435c43b16d6f47e4aa2cf1d70494a4962f67974"
+    },
+    {
+      "tool": "MRC",
+      "commit": "8b2707f224444ba26afc9c16fa0b9ef8370f632d"
+    },
+    {
+      "tool": "OTA",
+      "commit": "1b4f074e61b92185997ab3ff223754203790e2a0"
+    },
+    {
+      "tool": "VOTRA",
+      "commit": "87313a8c6038a83080878d8dc67b934afbcf671c"
+    }
   ]
 }
