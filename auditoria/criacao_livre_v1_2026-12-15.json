@@ -1,0 +1,57 @@
+{
+  "module": "Estúdio de Criação Livre / Criar sua dobra",
+  "base": "63096edb30e43e60496b150934fbd2d997904057",
+  "execution": "V8 JavaScript: motores reais (arquivo e HTML), handlers reais; DOM/Three.js/câmera simulados; sem renderização",
+  "results": {
+    "source": {
+      "checks": 939,
+      "accepted": 300,
+      "rejected": 20,
+      "operations": 320,
+      "seed": 20261215,
+      "sequences": 40,
+      "maxFaces": 160
+    },
+    "embeddedCandidate": {
+      "checks": 939,
+      "accepted": 300,
+      "rejected": 20,
+      "operations": 320,
+      "seed": 20261215,
+      "sequences": 40,
+      "maxFaces": 160
+    }
+  },
+  "scope": "40 sequências de 8 operações em cada motor com sementes idênticas; as operações válidas preservaram a área UV e passaram em camadasOk. Não equivale a ausência de atravessamentos durante animação.",
+  "index": "A atualização direta do index de 8,6 MB falhou com erro de transporte h2. O sincronizador preserva o restante do HTML e foi testado em memória. Executar node sincronizar_criacao_livre_v1.js para aplicar se ainda não incorporado.",
+  "reproduce": [
+    "node tests/criacao_livre_v1.test.cjs",
+    "node sincronizar_criacao_livre_v1.js --check"
+  ],
+  "limitations": [
+    "CIS, MRC, HIP, OTA/OCROTA e VOTRA não executados; HIP não encontrado (404). Nenhuma rede neural treinada.",
+    "Sem navegador real, teste de estresse exaustivo, regressão do acervo completo, certificação de colisões 3D ou pacote desktop atualizado."
+  ],
+  "trainingCandidates": [
+    {
+      "input": "eixo coincidente, não finito, fora do papel ou tangente",
+      "expected": "rejeição sem alteração do projeto"
+    },
+    {
+      "input": "quadro intermediário, tipo/camada inválidos",
+      "expected": "rejeição sem alteração do projeto"
+    },
+    {
+      "input": "editar etapa de catálogo",
+      "expected": "cópia livre, original preservado"
+    },
+    {
+      "input": "editar etapa anterior da folha livre",
+      "expected": "pedir confirmação, preservar se cancelado"
+    },
+    {
+      "input": "vértices 3D carregam UV além de XYZ",
+      "expected": "validar todos os valores, não exigir exatamente três coordenadas"
+    }
+  ]
+}
