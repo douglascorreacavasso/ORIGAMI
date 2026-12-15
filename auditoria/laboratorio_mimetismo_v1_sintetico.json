@@ -1,0 +1,83 @@
+{
+  "date": "2026-12-15",
+  "scope": "núcleo JavaScript isolado, fixtures sintéticas",
+  "tests": [
+    {
+      "name": "tetraedro fechado",
+      "pass": true
+    },
+    {
+      "name": "malha mesa/1",
+      "pass": true
+    },
+    {
+      "name": "erro de exportação",
+      "pass": true
+    },
+    {
+      "name": "índice inválido",
+      "pass": true
+    },
+    {
+      "name": "coordenada não finita",
+      "pass": true
+    },
+    {
+      "name": "triângulo repetido",
+      "pass": true
+    },
+    {
+      "name": "triângulo degenerado",
+      "pass": true
+    },
+    {
+      "name": "aresta não manifold",
+      "pass": true
+    },
+    {
+      "name": "orientação incompatível",
+      "pass": true
+    },
+    {
+      "name": "folha aberta não é defeito automático",
+      "pass": true
+    },
+    {
+      "name": "componentes separados",
+      "pass": true
+    },
+    {
+      "name": "4 vistas idênticas",
+      "pass": true
+    },
+    {
+      "name": "deslocamento detectado",
+      "pass": true
+    },
+    {
+      "name": "vista de perfil vazia",
+      "pass": true
+    },
+    {
+      "name": "vértice não utilizado não altera silhueta",
+      "pass": true
+    }
+  ],
+  "stress": {
+    "seed": 42,
+    "executed": 1000,
+    "failed": 0
+  },
+  "notExecuted": [
+    "interface navegador",
+    "acervo real completo",
+    "baseline de versão anterior do laboratório",
+    "CIS",
+    "MRC",
+    "HIP",
+    "OCROTA/OTA",
+    "VOTRA",
+    "treinamento neural",
+    "regressão global"
+  ]
+}
