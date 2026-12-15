@@ -1,0 +1,302 @@
+{
+  "schema": 1,
+  "source": "dados/mascaras_fixadas_v15.js",
+  "sourceBlob": "ab7046f617d41aa56bc60b2bccd91a12b855108b",
+  "scope": "Cópias históricas, auditoria numérica local estática; não é avaliação visual, física, aprovação ou treinamento de rede neural.",
+  "summary": {
+    "total": 36,
+    "clear": 6,
+    "contactOrUncertain": 0,
+    "invalid": 30
+  },
+  "rows": [
+    {
+      "id": "v01-gato",
+      "name": "Gato low-poly (Polyform)",
+      "error": "componentes separados: declarar costuras de montagem antes de importar"
+    },
+    {
+      "id": "v01-raposa",
+      "name": "Raposa low-poly",
+      "error": "componentes separados: declarar costuras de montagem antes de importar"
+    },
+    {
+      "id": "v01-lobo",
+      "name": "Lobo low-poly",
+      "error": "componentes separados: declarar costuras de montagem antes de importar"
+    },
+    {
+      "id": "v01-anubis",
+      "name": "Anúbis (molde da foto)",
+      "error": "componentes separados: declarar costuras de montagem antes de importar"
+    },
+    {
+      "id": "v01-vasto_lorde",
+      "name": "Máscara Vasto Lorde (chifres)",
+      "error": "componentes separados: declarar costuras de montagem antes de importar"
+    },
+    {
+      "id": "v01-oni",
+      "name": "Oni (máscara japonesa de chifres)",
+      "error": "componentes separados: declarar costuras de montagem antes de importar"
+    },
+    {
+      "id": "v01-leao",
+      "name": "Leão low-poly com juba",
+      "error": "componentes separados: declarar costuras de montagem antes de importar"
+    },
+    {
+      "id": "v01-medico_peste",
+      "name": "Médico da peste (bico longo)",
+      "error": "componentes separados: declarar costuras de montagem antes de importar"
+    },
+    {
+      "id": "v01-abobora",
+      "name": "Capacete de abóbora (12 gomos)",
+      "error": "componentes separados: declarar costuras de montagem antes de importar"
+    },
+    {
+      "id": "v01-batman",
+      "name": "Capuz de morcego (orelhas pontudas)",
+      "error": "componentes separados: declarar costuras de montagem antes de importar"
+    },
+    {
+      "id": "v01-homem_ferro",
+      "name": "Capacete de armadura (viseira)",
+      "faces": 176,
+      "unused": 22,
+      "dimensionsCm": [
+        20,
+        20.06961669880897,
+        17.053420885800158
+      ],
+      "mirrorIoU": 0.9719334719334719,
+      "contact": {
+        "ok": true,
+        "blocked": 0,
+        "uncertain": 0,
+        "budgetExceeded": false,
+        "tested": 1097,
+        "adjacent": 1040,
+        "evaluations": 2194,
+        "examples": [],
+        "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+      }
+    },
+    {
+      "id": "v01-capacete_mercenario",
+      "name": "Capacete de mercenário (um olho)",
+      "faces": 178,
+      "unused": 22,
+      "dimensionsCm": [
+        20,
+        20.06961669880897,
+        16.340219619496192
+      ],
+      "mirrorIoU": 0.9237804878048781,
+      "contact": {
+        "ok": true,
+        "blocked": 0,
+        "uncertain": 0,
+        "budgetExceeded": false,
+        "tested": 1120,
+        "adjacent": 1067,
+        "evaluations": 2240,
+        "examples": [],
+        "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+      }
+    },
+    {
+      "id": "v01-caveira",
+      "name": "Caveira low-poly",
+      "error": "superfície inválida ou orientação inconsistente"
+    },
+    {
+      "id": "v01-coelho",
+      "name": "Coelho low-poly",
+      "error": "componentes separados: declarar costuras de montagem antes de importar"
+    },
+    {
+      "id": "v01-porco",
+      "name": "Porco low-poly",
+      "error": "componentes separados: declarar costuras de montagem antes de importar"
+    },
+    {
+      "id": "v01-morcego",
+      "name": "Morcego (máscara de olhos)",
+      "faces": 69,
+      "unused": 54,
+      "dimensionsCm": [
+        24,
+        7.172920460995226,
+        4.501103826515648
+      ],
+      "mirrorIoU": 0.8827586206896552,
+      "contact": {
+        "ok": true,
+        "blocked": 0,
+        "uncertain": 0,
+        "budgetExceeded": false,
+        "tested": 372,
+        "adjacent": 294,
+        "evaluations": 744,
+        "examples": [],
+        "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+      }
+    },
+    {
+      "id": "v01-borboleta",
+      "name": "Borboleta (máscara de olhos)",
+      "faces": 166,
+      "unused": 70,
+      "dimensionsCm": [
+        22,
+        11.200000000000001,
+        4.75413328755563
+      ],
+      "mirrorIoU": 1,
+      "contact": {
+        "ok": true,
+        "blocked": 0,
+        "uncertain": 0,
+        "budgetExceeded": false,
+        "tested": 896,
+        "adjacent": 854,
+        "evaluations": 1792,
+        "examples": [],
+        "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+      }
+    },
+    {
+      "id": "v01-dragao",
+      "name": "Dragão low-poly",
+      "error": "componentes separados: declarar costuras de montagem antes de importar"
+    },
+    {
+      "id": "v01-bufalo",
+      "name": "Búfalo (chifres largos)",
+      "error": "componentes separados: declarar costuras de montagem antes de importar"
+    },
+    {
+      "id": "v01-cervo",
+      "name": "Cervo com galhada",
+      "error": "componentes separados: declarar costuras de montagem antes de importar"
+    },
+    {
+      "id": "v01-urso",
+      "name": "Urso low-poly",
+      "error": "componentes separados: declarar costuras de montagem antes de importar"
+    },
+    {
+      "id": "v01-panda",
+      "name": "Panda",
+      "error": "componentes separados: declarar costuras de montagem antes de importar"
+    },
+    {
+      "id": "v01-coruja",
+      "name": "Coruja",
+      "error": "componentes separados: declarar costuras de montagem antes de importar"
+    },
+    {
+      "id": "v01-unicornio",
+      "name": "Unicórnio",
+      "error": "componentes separados: declarar costuras de montagem antes de importar"
+    },
+    {
+      "id": "v01-tigre",
+      "name": "Tigre",
+      "error": "componentes separados: declarar costuras de montagem antes de importar"
+    },
+    {
+      "id": "v01-cavaleiro",
+      "name": "Elmo de cavaleiro",
+      "faces": 176,
+      "unused": 22,
+      "dimensionsCm": [
+        20,
+        20.255141913687623,
+        18.390048614662042
+      ],
+      "mirrorIoU": 0.9726603575184016,
+      "contact": {
+        "ok": true,
+        "blocked": 0,
+        "uncertain": 0,
+        "budgetExceeded": false,
+        "tested": 1098,
+        "adjacent": 1040,
+        "evaluations": 2196,
+        "examples": [],
+        "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+      }
+    },
+    {
+      "id": "v01-colombina",
+      "name": "Colombina veneziana",
+      "faces": 80,
+      "unused": 50,
+      "dimensionsCm": [
+        18,
+        5.333333333333334,
+        4.0878652811626495
+      ],
+      "mirrorIoU": 1,
+      "contact": {
+        "ok": true,
+        "blocked": 0,
+        "uncertain": 0,
+        "budgetExceeded": false,
+        "tested": 334,
+        "adjacent": 312,
+        "evaluations": 668,
+        "examples": [],
+        "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+      }
+    },
+    {
+      "id": "v01-papai_noel",
+      "name": "Papai Noel",
+      "error": "componentes separados: declarar costuras de montagem antes de importar"
+    },
+    {
+      "id": "v01-rena_natal",
+      "name": "Rena de Natal (nariz vermelho)",
+      "error": "componentes separados: declarar costuras de montagem antes de importar"
+    },
+    {
+      "id": "v01-boneco_neve",
+      "name": "Boneco de neve",
+      "error": "componentes separados: declarar costuras de montagem antes de importar"
+    },
+    {
+      "id": "recuperado-enc003_gordo_v3",
+      "name": "Porco gordo · narinas redondas",
+      "error": "componentes separados: declarar costuras de montagem antes de importar"
+    },
+    {
+      "id": "recuperado-enc003_magro_v3",
+      "name": "Porco magro · narinas quadradas",
+      "error": "componentes separados: declarar costuras de montagem antes de importar"
+    },
+    {
+      "id": "recuperado-enc003_longo_v3",
+      "name": "Porco de focinho longo · narinas triangulares",
+      "error": "componentes separados: declarar costuras de montagem antes de importar"
+    },
+    {
+      "id": "recuperado-enc003_pedra_v3",
+      "name": "Porco gordo · narinas de pedra · olhos finos",
+      "error": "componentes separados: declarar costuras de montagem antes de importar"
+    },
+    {
+      "id": "recuperado-enc003_infantil_v1",
+      "name": "Porco infantil plano (camadas, sem dobra)",
+      "error": "superfície inválida ou orientação inconsistente; componentes separados: declarar costuras de montagem antes de importar"
+    },
+    {
+      "id": "recuperado-porco_lowpoly_anterior",
+      "name": "Porco low-poly (anterior à enciclopédia)",
+      "error": "componentes separados: declarar costuras de montagem antes de importar"
+    }
+  ]
+}

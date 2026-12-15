@@ -1,0 +1,545 @@
+{
+  "sourceBlob": "ab7046f617d41aa56bc60b2bccd91a12b855108b",
+  "sources": [
+    "6c8e00228df35e867877918ace4b1c8d9ef89000",
+    "6a56f2cbae38ba4e3c902cbbad1788ff225157ff"
+  ],
+  "summary": {
+    "improvementEither": 24,
+    "localBetter": 4,
+    "rigidBetter": 17,
+    "tie": 15,
+    "localOnly": 3,
+    "rigidOnly": 3,
+    "localBestTotalRemoved": 223,
+    "rigidBestTotalRemoved": 339
+  },
+  "rows": [
+    {
+      "id": "v01-gato",
+      "baseline": 4,
+      "rigidRemoved": 4,
+      "localRemoved": 2,
+      "bestLocal": {
+        "face": 115,
+        "rings": 1,
+        "deltaCm": -0.075,
+        "moved": 11,
+        "distortion": {
+          "valid": true,
+          "maxEdgeChange": 0.011738829073144164,
+          "maxAreaChange": 0.015058725473620083,
+          "minNormalCos": 0.9996981260703679,
+          "maxShiftCm": 0.07499999999999968
+        },
+        "remaining": 2
+      }
+    },
+    {
+      "id": "v01-raposa",
+      "baseline": 22,
+      "rigidRemoved": 8,
+      "localRemoved": 0,
+      "bestLocal": null
+    },
+    {
+      "id": "v01-lobo",
+      "baseline": 27,
+      "rigidRemoved": 12,
+      "localRemoved": 7,
+      "bestLocal": {
+        "face": 125,
+        "rings": 1,
+        "deltaCm": -0.075,
+        "moved": 4,
+        "distortion": {
+          "valid": true,
+          "maxEdgeChange": 0.003452326279781648,
+          "maxAreaChange": 0.004986886200665008,
+          "minNormalCos": 0.9999263860473304,
+          "maxShiftCm": 0.07500000000000037
+        },
+        "remaining": 20
+      }
+    },
+    {
+      "id": "v01-anubis",
+      "baseline": 20,
+      "rigidRemoved": 5,
+      "localRemoved": 0,
+      "bestLocal": null
+    },
+    {
+      "id": "v01-vasto_lorde",
+      "baseline": 30,
+      "rigidRemoved": 0,
+      "localRemoved": 0,
+      "bestLocal": null
+    },
+    {
+      "id": "v01-oni",
+      "baseline": 17,
+      "rigidRemoved": 3,
+      "localRemoved": 3,
+      "bestLocal": {
+        "face": 224,
+        "rings": 1,
+        "deltaCm": 0.075,
+        "moved": 4,
+        "distortion": {
+          "valid": true,
+          "maxEdgeChange": 0.012937916211260392,
+          "maxAreaChange": 0.0031725260692101465,
+          "minNormalCos": 0.9979702021860847,
+          "maxShiftCm": 0.07500000000000033
+        },
+        "remaining": 14
+      }
+    },
+    {
+      "id": "v01-leao",
+      "baseline": 23,
+      "rigidRemoved": 5,
+      "localRemoved": 1,
+      "bestLocal": {
+        "face": 101,
+        "rings": 1,
+        "deltaCm": 0.075,
+        "moved": 8,
+        "distortion": {
+          "valid": true,
+          "maxEdgeChange": 0.013709725225581004,
+          "maxAreaChange": 0.01562736907093576,
+          "minNormalCos": 0.9996324866576015,
+          "maxShiftCm": 0.07500000000000004
+        },
+        "remaining": 22
+      }
+    },
+    {
+      "id": "v01-medico_peste",
+      "baseline": 5,
+      "rigidRemoved": 5,
+      "localRemoved": 5,
+      "bestLocal": {
+        "face": 44,
+        "rings": 1,
+        "deltaCm": -0.075,
+        "moved": 14,
+        "distortion": {
+          "valid": true,
+          "maxEdgeChange": 0.00492382412281378,
+          "maxAreaChange": 0.008053264485978762,
+          "minNormalCos": 0.9994345608556057,
+          "maxShiftCm": 0.07499999999999968
+        },
+        "remaining": 0
+      }
+    },
+    {
+      "id": "v01-abobora",
+      "baseline": 89,
+      "rigidRemoved": 1,
+      "localRemoved": 28,
+      "bestLocal": {
+        "face": 136,
+        "rings": 1,
+        "deltaCm": 0.075,
+        "moved": 10,
+        "distortion": {
+          "valid": true,
+          "maxEdgeChange": 0.012195668866482379,
+          "maxAreaChange": 0.013039778132559743,
+          "minNormalCos": 0.9999801201666093,
+          "maxShiftCm": 0.07500000000000041
+        },
+        "remaining": 61
+      }
+    },
+    {
+      "id": "v01-batman",
+      "baseline": 6,
+      "rigidRemoved": 3,
+      "localRemoved": 2,
+      "bestLocal": {
+        "face": 127,
+        "rings": 1,
+        "deltaCm": 0.15,
+        "moved": 4,
+        "distortion": {
+          "valid": true,
+          "maxEdgeChange": 0.019660373948623855,
+          "maxAreaChange": 0.023997644744981006,
+          "minNormalCos": 0.9999175111323111,
+          "maxShiftCm": 0.15000000000000016
+        },
+        "remaining": 4
+      }
+    },
+    {
+      "id": "v01-homem_ferro",
+      "baseline": 0,
+      "rigidRemoved": 0,
+      "localRemoved": 0,
+      "bestLocal": null
+    },
+    {
+      "id": "v01-capacete_mercenario",
+      "baseline": 0,
+      "rigidRemoved": 0,
+      "localRemoved": 0,
+      "bestLocal": null
+    },
+    {
+      "id": "v01-caveira",
+      "baseline": 0,
+      "rigidRemoved": 0,
+      "localRemoved": 0,
+      "bestLocal": null
+    },
+    {
+      "id": "v01-coelho",
+      "baseline": 0,
+      "rigidRemoved": 0,
+      "localRemoved": 0,
+      "bestLocal": null
+    },
+    {
+      "id": "v01-porco",
+      "baseline": 36,
+      "rigidRemoved": 36,
+      "localRemoved": 18,
+      "bestLocal": {
+        "face": 120,
+        "rings": 1,
+        "deltaCm": 0.075,
+        "moved": 10,
+        "distortion": {
+          "valid": true,
+          "maxEdgeChange": 0.011769374995009074,
+          "maxAreaChange": 0.011769374995008963,
+          "minNormalCos": 0.9998327000011693,
+          "maxShiftCm": 0.07499999999999968
+        },
+        "remaining": 18
+      }
+    },
+    {
+      "id": "v01-morcego",
+      "baseline": 0,
+      "rigidRemoved": 0,
+      "localRemoved": 0,
+      "bestLocal": null
+    },
+    {
+      "id": "v01-borboleta",
+      "baseline": 0,
+      "rigidRemoved": 0,
+      "localRemoved": 0,
+      "bestLocal": null
+    },
+    {
+      "id": "v01-dragao",
+      "baseline": 18,
+      "rigidRemoved": 2,
+      "localRemoved": 2,
+      "bestLocal": {
+        "face": 118,
+        "rings": 1,
+        "deltaCm": -0.22499999999999998,
+        "moved": 6,
+        "distortion": {
+          "valid": true,
+          "maxEdgeChange": 0.010625762170758613,
+          "maxAreaChange": 0.010754610497051509,
+          "minNormalCos": 0.999942868184404,
+          "maxShiftCm": 0.22500000000000145
+        },
+        "remaining": 16
+      }
+    },
+    {
+      "id": "v01-bufalo",
+      "baseline": 19,
+      "rigidRemoved": 0,
+      "localRemoved": 0,
+      "bestLocal": null
+    },
+    {
+      "id": "v01-cervo",
+      "baseline": 67,
+      "rigidRemoved": 15,
+      "localRemoved": 0,
+      "bestLocal": null
+    },
+    {
+      "id": "v01-urso",
+      "baseline": 30,
+      "rigidRemoved": 0,
+      "localRemoved": 9,
+      "bestLocal": {
+        "face": 131,
+        "rings": 1,
+        "deltaCm": 0.075,
+        "moved": 10,
+        "distortion": {
+          "valid": true,
+          "maxEdgeChange": 0.018241914623460698,
+          "maxAreaChange": 0.019392251432579943,
+          "minNormalCos": 0.9996510866151688,
+          "maxShiftCm": 0.07500000000000037
+        },
+        "remaining": 21
+      }
+    },
+    {
+      "id": "v01-panda",
+      "baseline": 30,
+      "rigidRemoved": 0,
+      "localRemoved": 9,
+      "bestLocal": {
+        "face": 131,
+        "rings": 1,
+        "deltaCm": 0.075,
+        "moved": 10,
+        "distortion": {
+          "valid": true,
+          "maxEdgeChange": 0.018241914623460698,
+          "maxAreaChange": 0.019392251432579943,
+          "minNormalCos": 0.9996510866151688,
+          "maxShiftCm": 0.07500000000000037
+        },
+        "remaining": 21
+      }
+    },
+    {
+      "id": "v01-coruja",
+      "baseline": 10,
+      "rigidRemoved": 5,
+      "localRemoved": 3,
+      "bestLocal": {
+        "face": 115,
+        "rings": 1,
+        "deltaCm": 0.075,
+        "moved": 4,
+        "distortion": {
+          "valid": true,
+          "maxEdgeChange": 0.0053362591407120075,
+          "maxAreaChange": 0.005668729890338398,
+          "minNormalCos": 0.9998432326925799,
+          "maxShiftCm": 0.07499999999999968
+        },
+        "remaining": 7
+      }
+    },
+    {
+      "id": "v01-unicornio",
+      "baseline": 3,
+      "rigidRemoved": 2,
+      "localRemoved": 1,
+      "bestLocal": {
+        "face": 109,
+        "rings": 0,
+        "deltaCm": -0.075,
+        "moved": 3,
+        "distortion": {
+          "valid": true,
+          "maxEdgeChange": 0.005392951601575158,
+          "maxAreaChange": 0.006359056131344687,
+          "minNormalCos": 0.9993036264250296,
+          "maxShiftCm": 0.07499999999999968
+        },
+        "remaining": 2
+      }
+    },
+    {
+      "id": "v01-tigre",
+      "baseline": 4,
+      "rigidRemoved": 4,
+      "localRemoved": 2,
+      "bestLocal": {
+        "face": 115,
+        "rings": 1,
+        "deltaCm": -0.075,
+        "moved": 11,
+        "distortion": {
+          "valid": true,
+          "maxEdgeChange": 0.011738829073144164,
+          "maxAreaChange": 0.015058725473620083,
+          "minNormalCos": 0.9996981260703679,
+          "maxShiftCm": 0.07499999999999968
+        },
+        "remaining": 2
+      }
+    },
+    {
+      "id": "v01-cavaleiro",
+      "baseline": 0,
+      "rigidRemoved": 0,
+      "localRemoved": 0,
+      "bestLocal": null
+    },
+    {
+      "id": "v01-colombina",
+      "baseline": 0,
+      "rigidRemoved": 0,
+      "localRemoved": 0,
+      "bestLocal": null
+    },
+    {
+      "id": "v01-papai_noel",
+      "baseline": 123,
+      "rigidRemoved": 0,
+      "localRemoved": 0,
+      "bestLocal": null
+    },
+    {
+      "id": "v01-rena_natal",
+      "baseline": 155,
+      "rigidRemoved": 0,
+      "localRemoved": 0,
+      "bestLocal": null
+    },
+    {
+      "id": "v01-boneco_neve",
+      "baseline": 164,
+      "rigidRemoved": 0,
+      "localRemoved": 9,
+      "bestLocal": {
+        "face": 188,
+        "rings": 1,
+        "deltaCm": -0.15,
+        "moved": 9,
+        "distortion": {
+          "valid": true,
+          "maxEdgeChange": 0.018128212450982062,
+          "maxAreaChange": 0.01813214205948266,
+          "minNormalCos": 0.9997768545746765,
+          "maxShiftCm": 0.15000000000000016
+        },
+        "remaining": 155
+      }
+    },
+    {
+      "id": "recuperado-enc003_gordo_v3",
+      "baseline": 35,
+      "rigidRemoved": 25,
+      "localRemoved": 14,
+      "bestLocal": {
+        "face": 130,
+        "rings": 1,
+        "deltaCm": 0.15,
+        "moved": 9,
+        "distortion": {
+          "valid": true,
+          "maxEdgeChange": 0.019749588639272786,
+          "maxAreaChange": 0.020185965815772144,
+          "minNormalCos": 0.997622649769387,
+          "maxShiftCm": 0.15000000000000044
+        },
+        "remaining": 21
+      }
+    },
+    {
+      "id": "recuperado-enc003_magro_v3",
+      "baseline": 30,
+      "rigidRemoved": 30,
+      "localRemoved": 12,
+      "bestLocal": {
+        "face": 130,
+        "rings": 1,
+        "deltaCm": 0.075,
+        "moved": 9,
+        "distortion": {
+          "valid": true,
+          "maxEdgeChange": 0.011638475371187895,
+          "maxAreaChange": 0.011893990671599353,
+          "minNormalCos": 0.9989199704010353,
+          "maxShiftCm": 0.07500000000000025
+        },
+        "remaining": 18
+      }
+    },
+    {
+      "id": "recuperado-enc003_longo_v3",
+      "baseline": 34,
+      "rigidRemoved": 24,
+      "localRemoved": 8,
+      "bestLocal": {
+        "face": 130,
+        "rings": 1,
+        "deltaCm": 0.075,
+        "moved": 9,
+        "distortion": {
+          "valid": true,
+          "maxEdgeChange": 0.006597891882989093,
+          "maxAreaChange": 0.016924441647332644,
+          "minNormalCos": 0.9833572279766266,
+          "maxShiftCm": 0.07500000000000002
+        },
+        "remaining": 26
+      }
+    },
+    {
+      "id": "recuperado-enc003_pedra_v3",
+      "baseline": 35,
+      "rigidRemoved": 25,
+      "localRemoved": 12,
+      "bestLocal": {
+        "face": 130,
+        "rings": 1,
+        "deltaCm": 0.075,
+        "moved": 9,
+        "distortion": {
+          "valid": true,
+          "maxEdgeChange": 0.009874882006700392,
+          "maxAreaChange": 0.015742680387740515,
+          "minNormalCos": 0.9845013105270607,
+          "maxShiftCm": 0.07500000000000022
+        },
+        "remaining": 23
+      }
+    },
+    {
+      "id": "recuperado-enc003_infantil_v1",
+      "baseline": 92,
+      "rigidRemoved": 89,
+      "localRemoved": 58,
+      "bestLocal": {
+        "face": 111,
+        "rings": 1,
+        "deltaCm": 0.075,
+        "moved": 10,
+        "distortion": {
+          "valid": true,
+          "maxEdgeChange": 0.0014895077306755766,
+          "maxAreaChange": 0.015941664333536165,
+          "minNormalCos": 0.9843084845388301,
+          "maxShiftCm": 0.075
+        },
+        "remaining": 34
+      }
+    },
+    {
+      "id": "recuperado-porco_lowpoly_anterior",
+      "baseline": 36,
+      "rigidRemoved": 36,
+      "localRemoved": 18,
+      "bestLocal": {
+        "face": 120,
+        "rings": 1,
+        "deltaCm": 0.075,
+        "moved": 10,
+        "distortion": {
+          "valid": true,
+          "maxEdgeChange": 0.011769374995009074,
+          "maxAreaChange": 0.011769374995008963,
+          "minNormalCos": 0.9998327000011693,
+          "maxShiftCm": 0.07499999999999968
+        },
+        "remaining": 18
+      }
+    }
+  ],
+  "scope": "Comparação exploratória de melhores candidatas independentes na mesma folga (0,1 mm), mesmas malhas, deslocamento até 3 mm. Orçamentos e espaços de busca distintos. Não somar melhorias entre métodos nem declarar validade física."
+}

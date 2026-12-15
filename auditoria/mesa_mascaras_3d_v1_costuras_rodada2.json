@@ -1,0 +1,349 @@
+{
+  "sourceBlob": "ab7046f617d41aa56bc60b2bccd91a12b855108b",
+  "tests": {
+    "passed": 7,
+    "rows": {
+      "candidate in real scale": "pass",
+      "tight tolerance rejects": "pass",
+      "stitch connects and preserves original": "pass",
+      "invalid candidate rejected": "pass",
+      "budget reported": "pass",
+      "no candidate on connected mesh": "pass",
+      "500 scaled seam searches": "pass"
+    },
+    "stress": 500
+  },
+  "summary": {
+    "models": 36,
+    "modelsWithCandidates": 0,
+    "totalCandidates": 0,
+    "budgetExceeded": 0,
+    "errors": 0
+  },
+  "rows": [
+    {
+      "id": "v01-gato",
+      "candidates": [],
+      "total": 0,
+      "tested": 273,
+      "budgetExceeded": false,
+      "toleranceCm": 0.2,
+      "scope": "Arestas de fronteira opostas em componentes distintos; proximidade não prova correspondência anatômica nem ausência de colisão."
+    },
+    {
+      "id": "v01-raposa",
+      "candidates": [],
+      "total": 0,
+      "tested": 473,
+      "budgetExceeded": false,
+      "toleranceCm": 0.2,
+      "scope": "Arestas de fronteira opostas em componentes distintos; proximidade não prova correspondência anatômica nem ausência de colisão."
+    },
+    {
+      "id": "v01-lobo",
+      "candidates": [],
+      "total": 0,
+      "tested": 523,
+      "budgetExceeded": false,
+      "toleranceCm": 0.2,
+      "scope": "Arestas de fronteira opostas em componentes distintos; proximidade não prova correspondência anatômica nem ausência de colisão."
+    },
+    {
+      "id": "v01-anubis",
+      "candidates": [],
+      "total": 0,
+      "tested": 463,
+      "budgetExceeded": false,
+      "toleranceCm": 0.2,
+      "scope": "Arestas de fronteira opostas em componentes distintos; proximidade não prova correspondência anatômica nem ausência de colisão."
+    },
+    {
+      "id": "v01-vasto_lorde",
+      "candidates": [],
+      "total": 0,
+      "tested": 465,
+      "budgetExceeded": false,
+      "toleranceCm": 0.2,
+      "scope": "Arestas de fronteira opostas em componentes distintos; proximidade não prova correspondência anatômica nem ausência de colisão."
+    },
+    {
+      "id": "v01-oni",
+      "candidates": [],
+      "total": 0,
+      "tested": 675,
+      "budgetExceeded": false,
+      "toleranceCm": 0.2,
+      "scope": "Arestas de fronteira opostas em componentes distintos; proximidade não prova correspondência anatômica nem ausência de colisão."
+    },
+    {
+      "id": "v01-leao",
+      "candidates": [],
+      "total": 0,
+      "tested": 2418,
+      "budgetExceeded": false,
+      "toleranceCm": 0.2,
+      "scope": "Arestas de fronteira opostas em componentes distintos; proximidade não prova correspondência anatômica nem ausência de colisão."
+    },
+    {
+      "id": "v01-medico_peste",
+      "candidates": [],
+      "total": 0,
+      "tested": 176,
+      "budgetExceeded": false,
+      "toleranceCm": 0.2,
+      "scope": "Arestas de fronteira opostas em componentes distintos; proximidade não prova correspondência anatômica nem ausência de colisão."
+    },
+    {
+      "id": "v01-abobora",
+      "candidates": [],
+      "total": 0,
+      "tested": 0,
+      "budgetExceeded": false,
+      "toleranceCm": 0.2,
+      "scope": "Arestas de fronteira opostas em componentes distintos; proximidade não prova correspondência anatômica nem ausência de colisão."
+    },
+    {
+      "id": "v01-batman",
+      "candidates": [],
+      "total": 0,
+      "tested": 345,
+      "budgetExceeded": false,
+      "toleranceCm": 0.2,
+      "scope": "Arestas de fronteira opostas em componentes distintos; proximidade não prova correspondência anatômica nem ausência de colisão."
+    },
+    {
+      "id": "v01-homem_ferro",
+      "candidates": [],
+      "total": 0,
+      "tested": 0,
+      "budgetExceeded": false,
+      "toleranceCm": 0.2,
+      "scope": "Arestas de fronteira opostas em componentes distintos; proximidade não prova correspondência anatômica nem ausência de colisão."
+    },
+    {
+      "id": "v01-capacete_mercenario",
+      "candidates": [],
+      "total": 0,
+      "tested": 0,
+      "budgetExceeded": false,
+      "toleranceCm": 0.2,
+      "scope": "Arestas de fronteira opostas em componentes distintos; proximidade não prova correspondência anatômica nem ausência de colisão."
+    },
+    {
+      "id": "v01-caveira",
+      "candidates": [],
+      "total": 0,
+      "tested": 0,
+      "budgetExceeded": false,
+      "toleranceCm": 0.2,
+      "scope": "Arestas de fronteira opostas em componentes distintos; proximidade não prova correspondência anatômica nem ausência de colisão."
+    },
+    {
+      "id": "v01-coelho",
+      "candidates": [],
+      "total": 0,
+      "tested": 273,
+      "budgetExceeded": false,
+      "toleranceCm": 0.2,
+      "scope": "Arestas de fronteira opostas em componentes distintos; proximidade não prova correspondência anatômica nem ausência de colisão."
+    },
+    {
+      "id": "v01-porco",
+      "candidates": [],
+      "total": 0,
+      "tested": 273,
+      "budgetExceeded": false,
+      "toleranceCm": 0.2,
+      "scope": "Arestas de fronteira opostas em componentes distintos; proximidade não prova correspondência anatômica nem ausência de colisão."
+    },
+    {
+      "id": "v01-morcego",
+      "candidates": [],
+      "total": 0,
+      "tested": 0,
+      "budgetExceeded": false,
+      "toleranceCm": 0.2,
+      "scope": "Arestas de fronteira opostas em componentes distintos; proximidade não prova correspondência anatômica nem ausência de colisão."
+    },
+    {
+      "id": "v01-borboleta",
+      "candidates": [],
+      "total": 0,
+      "tested": 0,
+      "budgetExceeded": false,
+      "toleranceCm": 0.2,
+      "scope": "Arestas de fronteira opostas em componentes distintos; proximidade não prova correspondência anatômica nem ausência de colisão."
+    },
+    {
+      "id": "v01-dragao",
+      "candidates": [],
+      "total": 0,
+      "tested": 628,
+      "budgetExceeded": false,
+      "toleranceCm": 0.2,
+      "scope": "Arestas de fronteira opostas em componentes distintos; proximidade não prova correspondência anatômica nem ausência de colisão."
+    },
+    {
+      "id": "v01-bufalo",
+      "candidates": [],
+      "total": 0,
+      "tested": 465,
+      "budgetExceeded": false,
+      "toleranceCm": 0.2,
+      "scope": "Arestas de fronteira opostas em componentes distintos; proximidade não prova correspondência anatômica nem ausência de colisão."
+    },
+    {
+      "id": "v01-cervo",
+      "candidates": [],
+      "total": 0,
+      "tested": 1433,
+      "budgetExceeded": false,
+      "toleranceCm": 0.2,
+      "scope": "Arestas de fronteira opostas em componentes distintos; proximidade não prova correspondência anatômica nem ausência de colisão."
+    },
+    {
+      "id": "v01-urso",
+      "candidates": [],
+      "total": 0,
+      "tested": 1908,
+      "budgetExceeded": false,
+      "toleranceCm": 0.2,
+      "scope": "Arestas de fronteira opostas em componentes distintos; proximidade não prova correspondência anatômica nem ausência de colisão."
+    },
+    {
+      "id": "v01-panda",
+      "candidates": [],
+      "total": 0,
+      "tested": 1908,
+      "budgetExceeded": false,
+      "toleranceCm": 0.2,
+      "scope": "Arestas de fronteira opostas em componentes distintos; proximidade não prova correspondência anatômica nem ausência de colisão."
+    },
+    {
+      "id": "v01-coruja",
+      "candidates": [],
+      "total": 0,
+      "tested": 459,
+      "budgetExceeded": false,
+      "toleranceCm": 0.2,
+      "scope": "Arestas de fronteira opostas em componentes distintos; proximidade não prova correspondência anatômica nem ausência de colisão."
+    },
+    {
+      "id": "v01-unicornio",
+      "candidates": [],
+      "total": 0,
+      "tested": 523,
+      "budgetExceeded": false,
+      "toleranceCm": 0.2,
+      "scope": "Arestas de fronteira opostas em componentes distintos; proximidade não prova correspondência anatômica nem ausência de colisão."
+    },
+    {
+      "id": "v01-tigre",
+      "candidates": [],
+      "total": 0,
+      "tested": 273,
+      "budgetExceeded": false,
+      "toleranceCm": 0.2,
+      "scope": "Arestas de fronteira opostas em componentes distintos; proximidade não prova correspondência anatômica nem ausência de colisão."
+    },
+    {
+      "id": "v01-cavaleiro",
+      "candidates": [],
+      "total": 0,
+      "tested": 0,
+      "budgetExceeded": false,
+      "toleranceCm": 0.2,
+      "scope": "Arestas de fronteira opostas em componentes distintos; proximidade não prova correspondência anatômica nem ausência de colisão."
+    },
+    {
+      "id": "v01-colombina",
+      "candidates": [],
+      "total": 0,
+      "tested": 0,
+      "budgetExceeded": false,
+      "toleranceCm": 0.2,
+      "scope": "Arestas de fronteira opostas em componentes distintos; proximidade não prova correspondência anatômica nem ausência de colisão."
+    },
+    {
+      "id": "v01-papai_noel",
+      "candidates": [],
+      "total": 0,
+      "tested": 4214,
+      "budgetExceeded": false,
+      "toleranceCm": 0.2,
+      "scope": "Arestas de fronteira opostas em componentes distintos; proximidade não prova correspondência anatômica nem ausência de colisão."
+    },
+    {
+      "id": "v01-rena_natal",
+      "candidates": [],
+      "total": 0,
+      "tested": 4717,
+      "budgetExceeded": false,
+      "toleranceCm": 0.2,
+      "scope": "Arestas de fronteira opostas em componentes distintos; proximidade não prova correspondência anatômica nem ausência de colisão."
+    },
+    {
+      "id": "v01-boneco_neve",
+      "candidates": [],
+      "total": 0,
+      "tested": 1494,
+      "budgetExceeded": false,
+      "toleranceCm": 0.2,
+      "scope": "Arestas de fronteira opostas em componentes distintos; proximidade não prova correspondência anatômica nem ausência de colisão."
+    },
+    {
+      "id": "recuperado-enc003_gordo_v3",
+      "candidates": [],
+      "total": 0,
+      "tested": 1792,
+      "budgetExceeded": false,
+      "toleranceCm": 0.2,
+      "scope": "Arestas de fronteira opostas em componentes distintos; proximidade não prova correspondência anatômica nem ausência de colisão."
+    },
+    {
+      "id": "recuperado-enc003_magro_v3",
+      "candidates": [],
+      "total": 0,
+      "tested": 1392,
+      "budgetExceeded": false,
+      "toleranceCm": 0.2,
+      "scope": "Arestas de fronteira opostas em componentes distintos; proximidade não prova correspondência anatômica nem ausência de colisão."
+    },
+    {
+      "id": "recuperado-enc003_longo_v3",
+      "candidates": [],
+      "total": 0,
+      "tested": 1292,
+      "budgetExceeded": false,
+      "toleranceCm": 0.2,
+      "scope": "Arestas de fronteira opostas em componentes distintos; proximidade não prova correspondência anatômica nem ausência de colisão."
+    },
+    {
+      "id": "recuperado-enc003_pedra_v3",
+      "candidates": [],
+      "total": 0,
+      "tested": 1592,
+      "budgetExceeded": false,
+      "toleranceCm": 0.2,
+      "scope": "Arestas de fronteira opostas em componentes distintos; proximidade não prova correspondência anatômica nem ausência de colisão."
+    },
+    {
+      "id": "recuperado-enc003_infantil_v1",
+      "candidates": [],
+      "total": 0,
+      "tested": 5457,
+      "budgetExceeded": false,
+      "toleranceCm": 0.2,
+      "scope": "Arestas de fronteira opostas em componentes distintos; proximidade não prova correspondência anatômica nem ausência de colisão."
+    },
+    {
+      "id": "recuperado-porco_lowpoly_anterior",
+      "candidates": [],
+      "total": 0,
+      "tested": 273,
+      "budgetExceeded": false,
+      "toleranceCm": 0.2,
+      "scope": "Arestas de fronteira opostas em componentes distintos; proximidade não prova correspondência anatômica nem ausência de colisão."
+    }
+  ]
+}

@@ -1,0 +1,6459 @@
+{
+  "sourceBlob": "ab7046f617d41aa56bc60b2bccd91a12b855108b",
+  "tests": {
+    "passed": 12,
+    "rows": {
+      "all pair identifiers": "pass",
+      "rigid candidate resolves overlap": "pass",
+      "minimum successful displacement chosen": "pass",
+      "thickness changes clearance": "pass",
+      "no repair when clear": "pass",
+      "shared vertex prevents rigid translation": "pass",
+      "invalid thickness": "pass",
+      "invalid shift": "pass",
+      "preserve fixed component": "pass",
+      "reject new contact pairs": "pass",
+      "budget fails closed": "pass",
+      "300 rigid repairs across scales": "pass"
+    },
+    "stress": 300
+  },
+  "summary": {
+    "models": 36,
+    "errors": 0,
+    "blockedAt01": 28,
+    "blockedAt05": 30,
+    "modelsWithImprovement": 21,
+    "modelsWithClearCandidate": 6,
+    "attempts": 416,
+    "budget": 0
+  },
+  "rows": [
+    {
+      "id": "v01-gato",
+      "base": 4,
+      "thick": 9,
+      "uncertain": 0,
+      "budget": false,
+      "components": 3,
+      "trials": [
+        {
+          "component": 1,
+          "removed": 4,
+          "deltaCm": -0.075,
+          "remaining": 0,
+          "attempts": [
+            {
+              "deltaCm": -0.075,
+              "remaining": 0,
+              "newPairs": [],
+              "removed": 4,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.075,
+              "remaining": 0,
+              "newPairs": [],
+              "removed": 4,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.15,
+              "remaining": 0,
+              "newPairs": [],
+              "removed": 4,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.15,
+              "remaining": 0,
+              "newPairs": [],
+              "removed": 4,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.22499999999999998,
+              "remaining": 0,
+              "newPairs": [],
+              "removed": 4,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.22499999999999998,
+              "remaining": 0,
+              "newPairs": [],
+              "removed": 4,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.3,
+              "remaining": 0,
+              "newPairs": [],
+              "removed": 4,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.3,
+              "remaining": 0,
+              "newPairs": [],
+              "removed": 4,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            }
+          ]
+        },
+        {
+          "component": 2,
+          "removed": 2,
+          "deltaCm": -0.075,
+          "remaining": 2,
+          "attempts": [
+            {
+              "deltaCm": -0.075,
+              "remaining": 2,
+              "newPairs": [],
+              "removed": 2,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.075,
+              "remaining": 2,
+              "newPairs": [],
+              "removed": 2,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.15,
+              "remaining": 2,
+              "newPairs": [],
+              "removed": 2,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.15,
+              "remaining": 2,
+              "newPairs": [],
+              "removed": 2,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.22499999999999998,
+              "remaining": 2,
+              "newPairs": [],
+              "removed": 2,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.22499999999999998,
+              "remaining": 2,
+              "newPairs": [],
+              "removed": 2,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.3,
+              "remaining": 2,
+              "newPairs": [],
+              "removed": 2,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.3,
+              "remaining": 2,
+              "newPairs": [],
+              "removed": 2,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "v01-raposa",
+      "base": 22,
+      "thick": 33,
+      "uncertain": 0,
+      "budget": false,
+      "components": 4,
+      "trials": [
+        {
+          "component": 1,
+          "removed": 8,
+          "deltaCm": 0.15,
+          "remaining": 14,
+          "attempts": [
+            {
+              "deltaCm": -0.075,
+              "remaining": 28,
+              "newPairs": [
+                "101:122",
+                "102:124",
+                "105:123",
+                "112:127",
+                "113:127",
+                "117:125"
+              ],
+              "removed": -6,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.075,
+              "remaining": 16,
+              "newPairs": [],
+              "removed": 6,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.15,
+              "remaining": 25,
+              "newPairs": [
+                "100:122",
+                "101:122",
+                "102:124",
+                "105:123",
+                "117:125"
+              ],
+              "removed": -3,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.15,
+              "remaining": 14,
+              "newPairs": [],
+              "removed": 8,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.22499999999999998,
+              "remaining": 15,
+              "newPairs": [
+                "103:122"
+              ],
+              "removed": 7,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.22499999999999998,
+              "remaining": 14,
+              "newPairs": [],
+              "removed": 8,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.3,
+              "remaining": 14,
+              "newPairs": [],
+              "removed": 8,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.3,
+              "remaining": 14,
+              "newPairs": [],
+              "removed": 8,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            }
+          ]
+        },
+        {
+          "component": 2,
+          "removed": 0,
+          "deltaCm": null,
+          "remaining": 22,
+          "attempts": [
+            {
+              "deltaCm": -0.075,
+              "remaining": 22,
+              "newPairs": [],
+              "removed": 0,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.075,
+              "remaining": 22,
+              "newPairs": [],
+              "removed": 0,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.15,
+              "remaining": 22,
+              "newPairs": [],
+              "removed": 0,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.15,
+              "remaining": 22,
+              "newPairs": [],
+              "removed": 0,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.22499999999999998,
+              "remaining": 22,
+              "newPairs": [],
+              "removed": 0,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.22499999999999998,
+              "remaining": 22,
+              "newPairs": [],
+              "removed": 0,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.3,
+              "remaining": 22,
+              "newPairs": [],
+              "removed": 0,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.3,
+              "remaining": 22,
+              "newPairs": [],
+              "removed": 0,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            }
+          ],
+          "reason": "Nenhuma alternativa reduziu contatos sem criar novos pares bloqueados"
+        }
+      ]
+    },
+    {
+      "id": "v01-lobo",
+      "base": 27,
+      "thick": 32,
+      "uncertain": 0,
+      "budget": false,
+      "components": 4,
+      "trials": [
+        {
+          "component": 1,
+          "removed": 12,
+          "deltaCm": 0.15,
+          "remaining": 15,
+          "attempts": [
+            {
+              "deltaCm": -0.075,
+              "remaining": 31,
+              "newPairs": [
+                "100:123",
+                "105:123",
+                "112:128",
+                "113:128"
+              ],
+              "removed": -4,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.075,
+              "remaining": 17,
+              "newPairs": [],
+              "removed": 10,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.15,
+              "remaining": 31,
+              "newPairs": [
+                "100:123",
+                "102:123",
+                "103:123",
+                "105:123",
+                "115:126"
+              ],
+              "removed": -4,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.15,
+              "remaining": 15,
+              "newPairs": [],
+              "removed": 12,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.22499999999999998,
+              "remaining": 30,
+              "newPairs": [
+                "100:123",
+                "102:123",
+                "103:123",
+                "115:126"
+              ],
+              "removed": -3,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.22499999999999998,
+              "remaining": 15,
+              "newPairs": [],
+              "removed": 12,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.3,
+              "remaining": 31,
+              "newPairs": [
+                "100:123",
+                "102:123",
+                "103:123",
+                "115:126",
+                "47:118",
+                "47:122"
+              ],
+              "removed": -4,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.3,
+              "remaining": 15,
+              "newPairs": [],
+              "removed": 12,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            }
+          ]
+        },
+        {
+          "component": 2,
+          "removed": 0,
+          "deltaCm": null,
+          "remaining": 27,
+          "attempts": [
+            {
+              "deltaCm": -0.075,
+              "remaining": 27,
+              "newPairs": [],
+              "removed": 0,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.075,
+              "remaining": 27,
+              "newPairs": [],
+              "removed": 0,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.15,
+              "remaining": 27,
+              "newPairs": [],
+              "removed": 0,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.15,
+              "remaining": 27,
+              "newPairs": [],
+              "removed": 0,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.22499999999999998,
+              "remaining": 27,
+              "newPairs": [],
+              "removed": 0,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.22499999999999998,
+              "remaining": 27,
+              "newPairs": [],
+              "removed": 0,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.3,
+              "remaining": 27,
+              "newPairs": [],
+              "removed": 0,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.3,
+              "remaining": 29,
+              "newPairs": [
+                "47:118",
+                "47:122"
+              ],
+              "removed": -2,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            }
+          ],
+          "reason": "Nenhuma alternativa reduziu contatos sem criar novos pares bloqueados"
+        }
+      ]
+    },
+    {
+      "id": "v01-anubis",
+      "base": 20,
+      "thick": 31,
+      "uncertain": 0,
+      "budget": false,
+      "components": 4,
+      "trials": [
+        {
+          "component": 1,
+          "removed": 5,
+          "deltaCm": 0.15,
+          "remaining": 15,
+          "attempts": [
+            {
+              "deltaCm": -0.075,
+              "remaining": 31,
+              "newPairs": [
+                "121:141",
+                "122:140",
+                "122:141",
+                "124:139",
+                "124:140",
+                "129:143",
+                "129:144",
+                "130:143",
+                "130:144",
+                "132:142",
+                "132:143"
+              ],
+              "removed": -11,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.075,
+              "remaining": 17,
+              "newPairs": [],
+              "removed": 3,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.15,
+              "remaining": 29,
+              "newPairs": [
+                "119:139",
+                "121:140",
+                "122:139",
+                "122:140",
+                "124:139",
+                "124:140",
+                "127:142",
+                "127:144",
+                "128:142",
+                "129:142",
+                "129:144",
+                "130:142",
+                "132:142"
+              ],
+              "removed": -9,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.15,
+              "remaining": 15,
+              "newPairs": [],
+              "removed": 5,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.22499999999999998,
+              "remaining": 23,
+              "newPairs": [
+                "121:139",
+                "121:140",
+                "122:139",
+                "122:140",
+                "127:142",
+                "127:144",
+                "129:142",
+                "129:144"
+              ],
+              "removed": -3,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.22499999999999998,
+              "remaining": 15,
+              "newPairs": [],
+              "removed": 5,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.3,
+              "remaining": 15,
+              "newPairs": [],
+              "removed": 5,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.3,
+              "remaining": 15,
+              "newPairs": [],
+              "removed": 5,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            }
+          ]
+        },
+        {
+          "component": 2,
+          "removed": 0,
+          "deltaCm": null,
+          "remaining": 20,
+          "attempts": [
+            {
+              "deltaCm": -0.075,
+              "remaining": 20,
+              "newPairs": [],
+              "removed": 0,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.075,
+              "remaining": 20,
+              "newPairs": [],
+              "removed": 0,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.15,
+              "remaining": 20,
+              "newPairs": [],
+              "removed": 0,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.15,
+              "remaining": 20,
+              "newPairs": [],
+              "removed": 0,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.22499999999999998,
+              "remaining": 20,
+              "newPairs": [],
+              "removed": 0,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.22499999999999998,
+              "remaining": 20,
+              "newPairs": [],
+              "removed": 0,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.3,
+              "remaining": 20,
+              "newPairs": [],
+              "removed": 0,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.3,
+              "remaining": 20,
+              "newPairs": [],
+              "removed": 0,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            }
+          ],
+          "reason": "Nenhuma alternativa reduziu contatos sem criar novos pares bloqueados"
+        }
+      ]
+    },
+    {
+      "id": "v01-vasto_lorde",
+      "base": 30,
+      "thick": 39,
+      "uncertain": 0,
+      "budget": false,
+      "components": 3,
+      "trials": [
+        {
+          "component": 1,
+          "removed": 0,
+          "deltaCm": null,
+          "remaining": 30,
+          "attempts": [
+            {
+              "deltaCm": -0.075,
+              "remaining": 29,
+              "newPairs": [
+                "130:156",
+                "91:148"
+              ],
+              "removed": 1,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.075,
+              "remaining": 32,
+              "newPairs": [
+                "108:148",
+                "108:157",
+                "109:151",
+                "111:151",
+                "128:154",
+                "144:209",
+                "146:208",
+                "146:209",
+                "147:207",
+                "147:210"
+              ],
+              "removed": -2,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.15,
+              "remaining": 23,
+              "newPairs": [
+                "130:156",
+                "91:148"
+              ],
+              "removed": 7,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.15,
+              "remaining": 22,
+              "newPairs": [
+                "108:148",
+                "108:151",
+                "109:151",
+                "111:151",
+                "128:154",
+                "129:157",
+                "144:209",
+                "146:209",
+                "147:210"
+              ],
+              "removed": 8,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.22499999999999998,
+              "remaining": 19,
+              "newPairs": [
+                "111:149",
+                "111:156",
+                "130:156",
+                "91:148"
+              ],
+              "removed": 11,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.22499999999999998,
+              "remaining": 20,
+              "newPairs": [
+                "108:148",
+                "108:151",
+                "109:151",
+                "111:151",
+                "128:154",
+                "129:157",
+                "144:209",
+                "146:209",
+                "147:210"
+              ],
+              "removed": 10,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.3,
+              "remaining": 14,
+              "newPairs": [
+                "111:149",
+                "111:156",
+                "125:207",
+                "125:208",
+                "130:156",
+                "91:148"
+              ],
+              "removed": 16,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.3,
+              "remaining": 22,
+              "newPairs": [
+                "105:203",
+                "105:206",
+                "108:148",
+                "108:151",
+                "109:151",
+                "111:150",
+                "111:151",
+                "124:206",
+                "125:206",
+                "126:206",
+                "127:206",
+                "128:154",
+                "129:154",
+                "129:157",
+                "144:209",
+                "146:209",
+                "147:210"
+              ],
+              "removed": 8,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            }
+          ],
+          "reason": "Nenhuma alternativa reduziu contatos sem criar novos pares bloqueados"
+        },
+        {
+          "component": 2,
+          "removed": 0,
+          "deltaCm": null,
+          "remaining": 30,
+          "attempts": [
+            {
+              "deltaCm": -0.075,
+              "remaining": 29,
+              "newPairs": [
+                "108:148",
+                "108:157",
+                "109:151",
+                "111:151",
+                "128:154"
+              ],
+              "removed": 1,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.075,
+              "remaining": 30,
+              "newPairs": [
+                "130:156",
+                "91:148"
+              ],
+              "removed": 0,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.15,
+              "remaining": 25,
+              "newPairs": [
+                "108:148",
+                "108:151",
+                "109:151",
+                "111:151",
+                "128:154",
+                "129:157"
+              ],
+              "removed": 5,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.15,
+              "remaining": 26,
+              "newPairs": [
+                "130:156",
+                "91:148"
+              ],
+              "removed": 4,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.22499999999999998,
+              "remaining": 25,
+              "newPairs": [
+                "108:148",
+                "108:151",
+                "109:151",
+                "111:151",
+                "128:154",
+                "129:157"
+              ],
+              "removed": 5,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.22499999999999998,
+              "remaining": 25,
+              "newPairs": [
+                "111:149",
+                "111:156",
+                "130:156",
+                "91:148"
+              ],
+              "removed": 5,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.3,
+              "remaining": 26,
+              "newPairs": [
+                "108:148",
+                "108:151",
+                "109:151",
+                "111:150",
+                "111:151",
+                "128:154",
+                "129:154",
+                "129:157"
+              ],
+              "removed": 4,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.3,
+              "remaining": 22,
+              "newPairs": [
+                "111:149",
+                "111:156",
+                "130:156",
+                "91:148"
+              ],
+              "removed": 8,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            }
+          ],
+          "reason": "Nenhuma alternativa reduziu contatos sem criar novos pares bloqueados"
+        }
+      ]
+    },
+    {
+      "id": "v01-oni",
+      "base": 17,
+      "thick": 30,
+      "uncertain": 0,
+      "budget": false,
+      "components": 5,
+      "trials": [
+        {
+          "component": 1,
+          "removed": 0,
+          "deltaCm": null,
+          "remaining": 17,
+          "attempts": [
+            {
+              "deltaCm": -0.075,
+              "remaining": 13,
+              "newPairs": [
+                "30:227"
+              ],
+              "removed": 4,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.075,
+              "remaining": 20,
+              "newPairs": [
+                "13:226",
+                "22:223",
+                "4:223",
+                "4:224",
+                "5:223",
+                "5:224",
+                "5:225",
+                "6:223",
+                "6:224",
+                "7:223",
+                "7:224"
+              ],
+              "removed": -3,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.15,
+              "remaining": 14,
+              "newPairs": [
+                "130:182",
+                "23:225",
+                "30:227"
+              ],
+              "removed": 3,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.15,
+              "remaining": 18,
+              "newPairs": [
+                "13:226",
+                "4:223",
+                "4:224",
+                "5:223",
+                "5:224",
+                "5:225",
+                "6:223",
+                "6:224",
+                "7:223",
+                "7:224"
+              ],
+              "removed": -1,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.22499999999999998,
+              "remaining": 10,
+              "newPairs": [
+                "130:179",
+                "23:225",
+                "30:227"
+              ],
+              "removed": 7,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.22499999999999998,
+              "remaining": 14,
+              "newPairs": [
+                "13:226",
+                "4:223",
+                "4:224",
+                "5:223",
+                "5:224",
+                "5:225"
+              ],
+              "removed": 3,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.3,
+              "remaining": 10,
+              "newPairs": [
+                "122:141",
+                "130:179",
+                "23:225",
+                "30:227"
+              ],
+              "removed": 7,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.3,
+              "remaining": 16,
+              "newPairs": [
+                "12:226",
+                "12:227",
+                "13:226",
+                "4:223",
+                "4:224",
+                "5:223",
+                "5:224",
+                "5:225"
+              ],
+              "removed": 1,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            }
+          ],
+          "reason": "Nenhuma alternativa reduziu contatos sem criar novos pares bloqueados"
+        },
+        {
+          "component": 4,
+          "removed": 3,
+          "deltaCm": 0.075,
+          "remaining": 14,
+          "attempts": [
+            {
+              "deltaCm": -0.075,
+              "remaining": 20,
+              "newPairs": [
+                "22:223",
+                "4:223",
+                "4:224",
+                "5:223",
+                "5:224",
+                "5:225",
+                "6:223",
+                "6:224",
+                "7:223",
+                "7:224"
+              ],
+              "removed": -3,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.075,
+              "remaining": 14,
+              "newPairs": [],
+              "removed": 3,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.15,
+              "remaining": 18,
+              "newPairs": [
+                "4:223",
+                "4:224",
+                "5:223",
+                "5:224",
+                "5:225",
+                "6:223",
+                "6:224",
+                "7:223",
+                "7:224"
+              ],
+              "removed": -1,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.15,
+              "remaining": 15,
+              "newPairs": [
+                "23:225"
+              ],
+              "removed": 2,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.22499999999999998,
+              "remaining": 14,
+              "newPairs": [
+                "4:223",
+                "4:224",
+                "5:223",
+                "5:224",
+                "5:225"
+              ],
+              "removed": 3,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.22499999999999998,
+              "remaining": 13,
+              "newPairs": [
+                "23:225"
+              ],
+              "removed": 4,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.3,
+              "remaining": 14,
+              "newPairs": [
+                "4:223",
+                "4:224",
+                "5:223",
+                "5:224",
+                "5:225"
+              ],
+              "removed": 3,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.3,
+              "remaining": 12,
+              "newPairs": [
+                "23:225"
+              ],
+              "removed": 5,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "v01-leao",
+      "base": 23,
+      "thick": 26,
+      "uncertain": 0,
+      "budget": false,
+      "components": 14,
+      "trials": [
+        {
+          "component": 1,
+          "removed": 5,
+          "deltaCm": 0.15,
+          "remaining": 18,
+          "attempts": [
+            {
+              "deltaCm": -0.075,
+              "remaining": 20,
+              "newPairs": [
+                "102:127",
+                "103:127",
+                "115:142"
+              ],
+              "removed": 3,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.075,
+              "remaining": 20,
+              "newPairs": [],
+              "removed": 3,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.15,
+              "remaining": 27,
+              "newPairs": [
+                "100:125",
+                "102:127",
+                "103:127",
+                "115:142",
+                "73:121",
+                "80:148",
+                "81:148",
+                "82:121",
+                "98:148",
+                "99:148"
+              ],
+              "removed": -4,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.15,
+              "remaining": 18,
+              "newPairs": [],
+              "removed": 5,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.22499999999999998,
+              "remaining": 26,
+              "newPairs": [
+                "100:125",
+                "102:127",
+                "103:127",
+                "115:142",
+                "73:121",
+                "80:148",
+                "81:148",
+                "82:121",
+                "98:148",
+                "99:148"
+              ],
+              "removed": -3,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.22499999999999998,
+              "remaining": 17,
+              "newPairs": [
+                "116:142"
+              ],
+              "removed": 6,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.3,
+              "remaining": 35,
+              "newPairs": [
+                "100:125",
+                "102:127",
+                "103:127",
+                "115:142",
+                "54:118",
+                "55:118",
+                "71:151",
+                "72:118",
+                "73:118",
+                "73:119",
+                "73:121",
+                "80:151",
+                "80:153",
+                "81:148",
+                "82:121",
+                "82:122",
+                "98:148",
+                "99:148",
+                "99:150"
+              ],
+              "removed": -12,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.3,
+              "remaining": 13,
+              "newPairs": [
+                "116:142"
+              ],
+              "removed": 10,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            }
+          ]
+        },
+        {
+          "component": 4,
+          "removed": 5,
+          "deltaCm": -0.3,
+          "remaining": 18,
+          "attempts": [
+            {
+              "deltaCm": -0.075,
+              "remaining": 22,
+              "newPairs": [],
+              "removed": 1,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.075,
+              "remaining": 22,
+              "newPairs": [],
+              "removed": 1,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.15,
+              "remaining": 21,
+              "newPairs": [],
+              "removed": 2,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.15,
+              "remaining": 23,
+              "newPairs": [
+                "100:125"
+              ],
+              "removed": 0,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.22499999999999998,
+              "remaining": 21,
+              "newPairs": [],
+              "removed": 2,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.22499999999999998,
+              "remaining": 22,
+              "newPairs": [
+                "100:125"
+              ],
+              "removed": 1,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.3,
+              "remaining": 18,
+              "newPairs": [],
+              "removed": 5,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.3,
+              "remaining": 22,
+              "newPairs": [
+                "100:125"
+              ],
+              "removed": 1,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "v01-medico_peste",
+      "base": 5,
+      "thick": 6,
+      "uncertain": 0,
+      "budget": false,
+      "components": 2,
+      "trials": [
+        {
+          "component": 1,
+          "removed": 5,
+          "deltaCm": -0.075,
+          "remaining": 0,
+          "attempts": [
+            {
+              "deltaCm": -0.075,
+              "remaining": 0,
+              "newPairs": [],
+              "removed": 5,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.075,
+              "remaining": 6,
+              "newPairs": [
+                "45:118"
+              ],
+              "removed": -1,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.15,
+              "remaining": 0,
+              "newPairs": [],
+              "removed": 5,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.15,
+              "remaining": 7,
+              "newPairs": [
+                "43:118",
+                "45:118"
+              ],
+              "removed": -2,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.22499999999999998,
+              "remaining": 0,
+              "newPairs": [],
+              "removed": 5,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.22499999999999998,
+              "remaining": 7,
+              "newPairs": [
+                "43:118",
+                "44:121",
+                "45:118"
+              ],
+              "removed": -2,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.3,
+              "remaining": 0,
+              "newPairs": [],
+              "removed": 5,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.3,
+              "remaining": 8,
+              "newPairs": [
+                "43:118",
+                "44:121",
+                "45:118",
+                "46:120"
+              ],
+              "removed": -3,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            }
+          ]
+        },
+        {
+          "component": 2,
+          "removed": 5,
+          "deltaCm": 0.075,
+          "remaining": 0,
+          "attempts": [
+            {
+              "deltaCm": -0.075,
+              "remaining": 6,
+              "newPairs": [
+                "45:118"
+              ],
+              "removed": -1,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.075,
+              "remaining": 0,
+              "newPairs": [],
+              "removed": 5,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.15,
+              "remaining": 7,
+              "newPairs": [
+                "43:118",
+                "45:118"
+              ],
+              "removed": -2,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.15,
+              "remaining": 0,
+              "newPairs": [],
+              "removed": 5,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.22499999999999998,
+              "remaining": 7,
+              "newPairs": [
+                "43:118",
+                "44:121",
+                "45:118"
+              ],
+              "removed": -2,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.22499999999999998,
+              "remaining": 0,
+              "newPairs": [],
+              "removed": 5,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.3,
+              "remaining": 8,
+              "newPairs": [
+                "43:118",
+                "44:121",
+                "45:118",
+                "46:120"
+              ],
+              "removed": -3,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.3,
+              "remaining": 0,
+              "newPairs": [],
+              "removed": 5,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "v01-abobora",
+      "base": 89,
+      "thick": 90,
+      "uncertain": 0,
+      "budget": false,
+      "components": 2,
+      "trials": [
+        {
+          "component": 1,
+          "removed": 1,
+          "deltaCm": -0.075,
+          "remaining": 88,
+          "attempts": [
+            {
+              "deltaCm": -0.075,
+              "remaining": 88,
+              "newPairs": [],
+              "removed": 1,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.075,
+              "remaining": 88,
+              "newPairs": [
+                "141:164"
+              ],
+              "removed": 1,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.15,
+              "remaining": 88,
+              "newPairs": [],
+              "removed": 1,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.15,
+              "remaining": 88,
+              "newPairs": [
+                "141:164"
+              ],
+              "removed": 1,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.22499999999999998,
+              "remaining": 88,
+              "newPairs": [
+                "144:161",
+                "146:156"
+              ],
+              "removed": 1,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.22499999999999998,
+              "remaining": 88,
+              "newPairs": [
+                "141:164",
+                "145:152"
+              ],
+              "removed": 1,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.3,
+              "remaining": 88,
+              "newPairs": [
+                "144:161",
+                "146:156"
+              ],
+              "removed": 1,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.3,
+              "remaining": 88,
+              "newPairs": [
+                "139:148",
+                "141:164",
+                "145:152"
+              ],
+              "removed": 1,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            }
+          ]
+        },
+        {
+          "component": 2,
+          "removed": 1,
+          "deltaCm": 0.075,
+          "remaining": 88,
+          "attempts": [
+            {
+              "deltaCm": -0.075,
+              "remaining": 88,
+              "newPairs": [
+                "141:164"
+              ],
+              "removed": 1,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.075,
+              "remaining": 88,
+              "newPairs": [],
+              "removed": 1,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.15,
+              "remaining": 88,
+              "newPairs": [
+                "141:164"
+              ],
+              "removed": 1,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.15,
+              "remaining": 88,
+              "newPairs": [],
+              "removed": 1,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.22499999999999998,
+              "remaining": 88,
+              "newPairs": [
+                "141:164",
+                "145:152"
+              ],
+              "removed": 1,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.22499999999999998,
+              "remaining": 88,
+              "newPairs": [
+                "144:161",
+                "146:156"
+              ],
+              "removed": 1,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.3,
+              "remaining": 88,
+              "newPairs": [
+                "139:148",
+                "141:164",
+                "145:152"
+              ],
+              "removed": 1,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.3,
+              "remaining": 88,
+              "newPairs": [
+                "144:161",
+                "146:156"
+              ],
+              "removed": 1,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "v01-batman",
+      "base": 6,
+      "thick": 9,
+      "uncertain": 0,
+      "budget": false,
+      "components": 3,
+      "trials": [
+        {
+          "component": 1,
+          "removed": 3,
+          "deltaCm": -0.15,
+          "remaining": 3,
+          "attempts": [
+            {
+              "deltaCm": -0.075,
+              "remaining": 7,
+              "newPairs": [
+                "121:130"
+              ],
+              "removed": -1,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.075,
+              "remaining": 6,
+              "newPairs": [
+                "119:131"
+              ],
+              "removed": 0,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.15,
+              "remaining": 3,
+              "newPairs": [],
+              "removed": 3,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.15,
+              "remaining": 5,
+              "newPairs": [
+                "119:131"
+              ],
+              "removed": 1,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.22499999999999998,
+              "remaining": 3,
+              "newPairs": [],
+              "removed": 3,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.22499999999999998,
+              "remaining": 5,
+              "newPairs": [
+                "111:128"
+              ],
+              "removed": 1,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.3,
+              "remaining": 3,
+              "newPairs": [],
+              "removed": 3,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.3,
+              "remaining": 5,
+              "newPairs": [
+                "111:128"
+              ],
+              "removed": 1,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            }
+          ]
+        },
+        {
+          "component": 2,
+          "removed": 2,
+          "deltaCm": 0.15,
+          "remaining": 4,
+          "attempts": [
+            {
+              "deltaCm": -0.075,
+              "remaining": 5,
+              "newPairs": [],
+              "removed": 1,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.075,
+              "remaining": 6,
+              "newPairs": [],
+              "removed": 0,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.15,
+              "remaining": 5,
+              "newPairs": [],
+              "removed": 1,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.15,
+              "remaining": 4,
+              "newPairs": [],
+              "removed": 2,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.22499999999999998,
+              "remaining": 6,
+              "newPairs": [
+                "111:128"
+              ],
+              "removed": 0,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.22499999999999998,
+              "remaining": 4,
+              "newPairs": [],
+              "removed": 2,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.3,
+              "remaining": 6,
+              "newPairs": [
+                "111:128"
+              ],
+              "removed": 0,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.3,
+              "remaining": 4,
+              "newPairs": [],
+              "removed": 2,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "v01-homem_ferro",
+      "base": 0,
+      "thick": 0,
+      "uncertain": 0,
+      "budget": false,
+      "components": 1,
+      "trials": []
+    },
+    {
+      "id": "v01-capacete_mercenario",
+      "base": 0,
+      "thick": 0,
+      "uncertain": 0,
+      "budget": false,
+      "components": 1,
+      "trials": []
+    },
+    {
+      "id": "v01-caveira",
+      "base": 0,
+      "thick": 0,
+      "uncertain": 0,
+      "budget": false,
+      "components": 1,
+      "trials": []
+    },
+    {
+      "id": "v01-coelho",
+      "base": 0,
+      "thick": 8,
+      "uncertain": 0,
+      "budget": false,
+      "components": 3,
+      "trials": []
+    },
+    {
+      "id": "v01-porco",
+      "base": 36,
+      "thick": 46,
+      "uncertain": 0,
+      "budget": false,
+      "components": 4,
+      "trials": [
+        {
+          "component": 1,
+          "removed": 36,
+          "deltaCm": -0.22499999999999998,
+          "remaining": 0,
+          "attempts": [
+            {
+              "deltaCm": -0.075,
+              "remaining": 8,
+              "newPairs": [
+                "112:147"
+              ],
+              "removed": 28,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.075,
+              "remaining": 31,
+              "newPairs": [
+                "101:144",
+                "102:143",
+                "42:126",
+                "42:128",
+                "62:122",
+                "62:126",
+                "62:127",
+                "63:118",
+                "63:122",
+                "63:123",
+                "65:118"
+              ],
+              "removed": 5,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.15,
+              "remaining": 6,
+              "newPairs": [],
+              "removed": 30,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.15,
+              "remaining": 40,
+              "newPairs": [
+                "101:144",
+                "102:143",
+                "42:126",
+                "42:128",
+                "42:130",
+                "42:131",
+                "42:132",
+                "43:132",
+                "44:124",
+                "44:128",
+                "44:132",
+                "44:136",
+                "44:140",
+                "45:132",
+                "45:136",
+                "45:140",
+                "62:122",
+                "62:126",
+                "62:127",
+                "63:118",
+                "63:122",
+                "63:123",
+                "65:118"
+              ],
+              "removed": -4,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.22499999999999998,
+              "remaining": 0,
+              "newPairs": [],
+              "removed": 36,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.22499999999999998,
+              "remaining": 36,
+              "newPairs": [
+                "101:144",
+                "102:143",
+                "24:132",
+                "25:132",
+                "26:132",
+                "27:132",
+                "27:136",
+                "42:126",
+                "42:130",
+                "42:131",
+                "42:132",
+                "43:132",
+                "44:132",
+                "44:136",
+                "44:140",
+                "45:132",
+                "46:140",
+                "62:122",
+                "62:126",
+                "62:127",
+                "63:118",
+                "63:122",
+                "63:123",
+                "65:118"
+              ],
+              "removed": 0,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.3,
+              "remaining": 0,
+              "newPairs": [],
+              "removed": 36,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.3,
+              "remaining": 33,
+              "newPairs": [
+                "100:143",
+                "101:143",
+                "101:144",
+                "117:147",
+                "24:132",
+                "24:136",
+                "25:132",
+                "26:132",
+                "26:136",
+                "27:136",
+                "27:140",
+                "42:126",
+                "42:130",
+                "42:131",
+                "42:132",
+                "44:140",
+                "46:118",
+                "46:140",
+                "62:122",
+                "62:126",
+                "62:127",
+                "63:118",
+                "63:122",
+                "63:123",
+                "65:118"
+              ],
+              "removed": 3,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            }
+          ]
+        },
+        {
+          "component": 2,
+          "removed": 18,
+          "deltaCm": 0.075,
+          "remaining": 18,
+          "attempts": [
+            {
+              "deltaCm": -0.075,
+              "remaining": 38,
+              "newPairs": [
+                "42:126",
+                "42:128",
+                "62:122",
+                "62:126",
+                "62:127",
+                "63:118",
+                "63:122",
+                "63:123",
+                "65:118"
+              ],
+              "removed": -2,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.075,
+              "remaining": 18,
+              "newPairs": [],
+              "removed": 18,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.15,
+              "remaining": 50,
+              "newPairs": [
+                "42:126",
+                "42:128",
+                "42:130",
+                "42:131",
+                "42:132",
+                "43:132",
+                "44:124",
+                "44:128",
+                "44:132",
+                "44:136",
+                "44:140",
+                "45:132",
+                "45:136",
+                "45:140",
+                "62:122",
+                "62:126",
+                "62:127",
+                "63:118",
+                "63:122",
+                "63:123",
+                "65:118"
+              ],
+              "removed": -14,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.15,
+              "remaining": 18,
+              "newPairs": [],
+              "removed": 18,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.22499999999999998,
+              "remaining": 46,
+              "newPairs": [
+                "24:132",
+                "25:132",
+                "26:132",
+                "27:132",
+                "27:136",
+                "42:126",
+                "42:130",
+                "42:131",
+                "42:132",
+                "43:132",
+                "44:132",
+                "44:136",
+                "44:140",
+                "45:132",
+                "46:140",
+                "62:122",
+                "62:126",
+                "62:127",
+                "63:118",
+                "63:122",
+                "63:123",
+                "65:118"
+              ],
+              "removed": -10,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.22499999999999998,
+              "remaining": 18,
+              "newPairs": [],
+              "removed": 18,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.3,
+              "remaining": 45,
+              "newPairs": [
+                "24:132",
+                "24:136",
+                "25:132",
+                "26:132",
+                "26:136",
+                "27:136",
+                "27:140",
+                "42:126",
+                "42:130",
+                "42:131",
+                "42:132",
+                "44:140",
+                "46:118",
+                "46:140",
+                "62:122",
+                "62:126",
+                "62:127",
+                "63:118",
+                "63:122",
+                "63:123",
+                "65:118"
+              ],
+              "removed": -9,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.3,
+              "remaining": 18,
+              "newPairs": [],
+              "removed": 18,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "v01-morcego",
+      "base": 0,
+      "thick": 11,
+      "uncertain": 0,
+      "budget": false,
+      "components": 1,
+      "trials": []
+    },
+    {
+      "id": "v01-borboleta",
+      "base": 0,
+      "thick": 0,
+      "uncertain": 0,
+      "budget": false,
+      "components": 1,
+      "trials": []
+    },
+    {
+      "id": "v01-dragao",
+      "base": 18,
+      "thick": 19,
+      "uncertain": 0,
+      "budget": false,
+      "components": 4,
+      "trials": [
+        {
+          "component": 1,
+          "removed": 2,
+          "deltaCm": 0.22499999999999998,
+          "remaining": 16,
+          "attempts": [
+            {
+              "deltaCm": -0.075,
+              "remaining": 18,
+              "newPairs": [],
+              "removed": 0,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.075,
+              "remaining": 18,
+              "newPairs": [],
+              "removed": 0,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.15,
+              "remaining": 18,
+              "newPairs": [],
+              "removed": 0,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.15,
+              "remaining": 18,
+              "newPairs": [],
+              "removed": 0,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.22499999999999998,
+              "remaining": 18,
+              "newPairs": [],
+              "removed": 0,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.22499999999999998,
+              "remaining": 16,
+              "newPairs": [],
+              "removed": 2,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.3,
+              "remaining": 19,
+              "newPairs": [
+                "105:125"
+              ],
+              "removed": -1,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.3,
+              "remaining": 17,
+              "newPairs": [
+                "45:119"
+              ],
+              "removed": 1,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            }
+          ]
+        },
+        {
+          "component": 2,
+          "removed": 2,
+          "deltaCm": -0.22499999999999998,
+          "remaining": 16,
+          "attempts": [
+            {
+              "deltaCm": -0.075,
+              "remaining": 18,
+              "newPairs": [],
+              "removed": 0,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.075,
+              "remaining": 18,
+              "newPairs": [],
+              "removed": 0,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.15,
+              "remaining": 18,
+              "newPairs": [],
+              "removed": 0,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.15,
+              "remaining": 18,
+              "newPairs": [],
+              "removed": 0,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.22499999999999998,
+              "remaining": 16,
+              "newPairs": [],
+              "removed": 2,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.22499999999999998,
+              "remaining": 18,
+              "newPairs": [],
+              "removed": 0,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.3,
+              "remaining": 17,
+              "newPairs": [
+                "45:119"
+              ],
+              "removed": 1,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.3,
+              "remaining": 18,
+              "newPairs": [],
+              "removed": 0,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "v01-bufalo",
+      "base": 19,
+      "thick": 22,
+      "uncertain": 0,
+      "budget": false,
+      "components": 3,
+      "trials": [
+        {
+          "component": 1,
+          "removed": 0,
+          "deltaCm": null,
+          "remaining": 19,
+          "attempts": [
+            {
+              "deltaCm": -0.075,
+              "remaining": 22,
+              "newPairs": [
+                "100:126",
+                "101:126",
+                "116:177",
+                "99:178"
+              ],
+              "removed": -3,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.075,
+              "remaining": 18,
+              "newPairs": [
+                "101:124"
+              ],
+              "removed": 1,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.15,
+              "remaining": 21,
+              "newPairs": [
+                "100:126",
+                "101:126",
+                "116:177",
+                "85:121",
+                "99:178"
+              ],
+              "removed": -2,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.15,
+              "remaining": 17,
+              "newPairs": [
+                "101:124"
+              ],
+              "removed": 2,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.22499999999999998,
+              "remaining": 19,
+              "newPairs": [
+                "100:126",
+                "101:126",
+                "116:177",
+                "117:180",
+                "85:118",
+                "85:121",
+                "99:178"
+              ],
+              "removed": 0,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.22499999999999998,
+              "remaining": 19,
+              "newPairs": [
+                "101:124",
+                "96:176",
+                "98:176",
+                "99:176"
+              ],
+              "removed": 0,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.3,
+              "remaining": 16,
+              "newPairs": [
+                "100:126",
+                "116:177",
+                "117:180",
+                "85:118",
+                "85:121",
+                "99:178"
+              ],
+              "removed": 3,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.3,
+              "remaining": 16,
+              "newPairs": [
+                "101:124",
+                "82:118",
+                "82:119",
+                "96:173",
+                "98:173",
+                "98:176",
+                "99:176"
+              ],
+              "removed": 3,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            }
+          ],
+          "reason": "Nenhuma alternativa reduziu contatos sem criar novos pares bloqueados"
+        },
+        {
+          "component": 2,
+          "removed": 0,
+          "deltaCm": null,
+          "remaining": 19,
+          "attempts": [
+            {
+              "deltaCm": -0.075,
+              "remaining": 18,
+              "newPairs": [
+                "101:124"
+              ],
+              "removed": 1,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.075,
+              "remaining": 20,
+              "newPairs": [
+                "100:126",
+                "101:126"
+              ],
+              "removed": -1,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.15,
+              "remaining": 18,
+              "newPairs": [
+                "101:124"
+              ],
+              "removed": 1,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.15,
+              "remaining": 20,
+              "newPairs": [
+                "100:126",
+                "101:126",
+                "85:121"
+              ],
+              "removed": -1,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.22499999999999998,
+              "remaining": 18,
+              "newPairs": [
+                "101:124"
+              ],
+              "removed": 1,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.22499999999999998,
+              "remaining": 18,
+              "newPairs": [
+                "100:126",
+                "101:126",
+                "85:118",
+                "85:121"
+              ],
+              "removed": 1,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.3,
+              "remaining": 17,
+              "newPairs": [
+                "101:124",
+                "82:118",
+                "82:119"
+              ],
+              "removed": 2,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.3,
+              "remaining": 15,
+              "newPairs": [
+                "100:126",
+                "85:118",
+                "85:121"
+              ],
+              "removed": 4,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            }
+          ],
+          "reason": "Nenhuma alternativa reduziu contatos sem criar novos pares bloqueados"
+        }
+      ]
+    },
+    {
+      "id": "v01-cervo",
+      "base": 67,
+      "thick": 101,
+      "uncertain": 0,
+      "budget": false,
+      "components": 8,
+      "trials": [
+        {
+          "component": 1,
+          "removed": 15,
+          "deltaCm": -0.075,
+          "remaining": 52,
+          "attempts": [
+            {
+              "deltaCm": -0.075,
+              "remaining": 52,
+              "newPairs": [],
+              "removed": 15,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.075,
+              "remaining": 72,
+              "newPairs": [
+                "100:124",
+                "102:123",
+                "114:127",
+                "116:126",
+                "83:124",
+                "98:126",
+                "99:126"
+              ],
+              "removed": -5,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.15,
+              "remaining": 52,
+              "newPairs": [],
+              "removed": 15,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.15,
+              "remaining": 72,
+              "newPairs": [
+                "100:123",
+                "100:124",
+                "101:122",
+                "101:124",
+                "102:123",
+                "115:127",
+                "116:126",
+                "116:127",
+                "117:127",
+                "83:124",
+                "98:126",
+                "99:126",
+                "99:127"
+              ],
+              "removed": -5,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.22499999999999998,
+              "remaining": 52,
+              "newPairs": [],
+              "removed": 15,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.22499999999999998,
+              "remaining": 64,
+              "newPairs": [
+                "100:123",
+                "100:124",
+                "101:122",
+                "101:124",
+                "116:126",
+                "116:127",
+                "83:124",
+                "99:126",
+                "99:127"
+              ],
+              "removed": 3,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.3,
+              "remaining": 52,
+              "newPairs": [],
+              "removed": 15,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.3,
+              "remaining": 64,
+              "newPairs": [
+                "100:123",
+                "100:124",
+                "101:122",
+                "101:124",
+                "116:126",
+                "116:127",
+                "83:124",
+                "99:126",
+                "99:127"
+              ],
+              "removed": 3,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            }
+          ]
+        },
+        {
+          "component": 7,
+          "removed": 0,
+          "deltaCm": null,
+          "remaining": 67,
+          "attempts": [
+            {
+              "deltaCm": -0.075,
+              "remaining": 64,
+              "newPairs": [
+                "212:236",
+                "212:239",
+                "213:236",
+                "215:236",
+                "215:239",
+                "217:240",
+                "220:236",
+                "220:237"
+              ],
+              "removed": 3,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.075,
+              "remaining": 60,
+              "newPairs": [
+                "215:241",
+                "222:241",
+                "223:243"
+              ],
+              "removed": 7,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.15,
+              "remaining": 60,
+              "newPairs": [
+                "215:236",
+                "217:242",
+                "217:243",
+                "220:236",
+                "220:237",
+                "222:236",
+                "223:236"
+              ],
+              "removed": 7,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.15,
+              "remaining": 61,
+              "newPairs": [
+                "218:240",
+                "218:243",
+                "220:238",
+                "220:243",
+                "222:238",
+                "222:241",
+                "223:238",
+                "223:243"
+              ],
+              "removed": 6,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.22499999999999998,
+              "remaining": 56,
+              "newPairs": [
+                "215:236",
+                "217:242",
+                "222:236",
+                "222:237",
+                "223:236",
+                "223:237"
+              ],
+              "removed": 11,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.22499999999999998,
+              "remaining": 61,
+              "newPairs": [
+                "218:240",
+                "218:243",
+                "220:238",
+                "220:243",
+                "222:238",
+                "222:241",
+                "223:238",
+                "223:240",
+                "223:243"
+              ],
+              "removed": 6,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.3,
+              "remaining": 53,
+              "newPairs": [
+                "215:236",
+                "217:242",
+                "222:236",
+                "222:237"
+              ],
+              "removed": 14,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.3,
+              "remaining": 61,
+              "newPairs": [
+                "218:240",
+                "218:243",
+                "220:238",
+                "220:240",
+                "220:243",
+                "222:238",
+                "222:241",
+                "223:238",
+                "223:240"
+              ],
+              "removed": 6,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            }
+          ],
+          "reason": "Nenhuma alternativa reduziu contatos sem criar novos pares bloqueados"
+        }
+      ]
+    },
+    {
+      "id": "v01-urso",
+      "base": 30,
+      "thick": 30,
+      "uncertain": 0,
+      "budget": false,
+      "components": 3,
+      "trials": []
+    },
+    {
+      "id": "v01-panda",
+      "base": 30,
+      "thick": 30,
+      "uncertain": 0,
+      "budget": false,
+      "components": 3,
+      "trials": []
+    },
+    {
+      "id": "v01-coruja",
+      "base": 10,
+      "thick": 13,
+      "uncertain": 0,
+      "budget": false,
+      "components": 4,
+      "trials": [
+        {
+          "component": 1,
+          "removed": 5,
+          "deltaCm": -0.075,
+          "remaining": 5,
+          "attempts": [
+            {
+              "deltaCm": -0.075,
+              "remaining": 5,
+              "newPairs": [],
+              "removed": 5,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.075,
+              "remaining": 13,
+              "newPairs": [
+                "107:118",
+                "94:114",
+                "95:114"
+              ],
+              "removed": -3,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.15,
+              "remaining": 5,
+              "newPairs": [],
+              "removed": 5,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.15,
+              "remaining": 11,
+              "newPairs": [
+                "109:118",
+                "92:114",
+                "93:114"
+              ],
+              "removed": -1,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.22499999999999998,
+              "remaining": 5,
+              "newPairs": [],
+              "removed": 5,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.22499999999999998,
+              "remaining": 5,
+              "newPairs": [],
+              "removed": 5,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.3,
+              "remaining": 5,
+              "newPairs": [],
+              "removed": 5,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.3,
+              "remaining": 5,
+              "newPairs": [],
+              "removed": 5,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            }
+          ]
+        },
+        {
+          "component": 2,
+          "removed": 0,
+          "deltaCm": null,
+          "remaining": 10,
+          "attempts": [
+            {
+              "deltaCm": -0.075,
+              "remaining": 10,
+              "newPairs": [],
+              "removed": 0,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.075,
+              "remaining": 10,
+              "newPairs": [],
+              "removed": 0,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.15,
+              "remaining": 10,
+              "newPairs": [],
+              "removed": 0,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.15,
+              "remaining": 10,
+              "newPairs": [],
+              "removed": 0,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.22499999999999998,
+              "remaining": 10,
+              "newPairs": [],
+              "removed": 0,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.22499999999999998,
+              "remaining": 10,
+              "newPairs": [],
+              "removed": 0,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.3,
+              "remaining": 10,
+              "newPairs": [],
+              "removed": 0,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.3,
+              "remaining": 10,
+              "newPairs": [],
+              "removed": 0,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            }
+          ],
+          "reason": "Nenhuma alternativa reduziu contatos sem criar novos pares bloqueados"
+        }
+      ]
+    },
+    {
+      "id": "v01-unicornio",
+      "base": 3,
+      "thick": 9,
+      "uncertain": 0,
+      "budget": false,
+      "components": 4,
+      "trials": [
+        {
+          "component": 1,
+          "removed": 2,
+          "deltaCm": -0.3,
+          "remaining": 1,
+          "attempts": [
+            {
+              "deltaCm": -0.075,
+              "remaining": 2,
+              "newPairs": [],
+              "removed": 1,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.075,
+              "remaining": 4,
+              "newPairs": [
+                "109:124",
+                "109:125"
+              ],
+              "removed": -1,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.15,
+              "remaining": 2,
+              "newPairs": [],
+              "removed": 1,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.15,
+              "remaining": 3,
+              "newPairs": [
+                "109:124"
+              ],
+              "removed": 0,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.22499999999999998,
+              "remaining": 2,
+              "newPairs": [],
+              "removed": 1,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.22499999999999998,
+              "remaining": 3,
+              "newPairs": [
+                "109:124"
+              ],
+              "removed": 0,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.3,
+              "remaining": 1,
+              "newPairs": [],
+              "removed": 2,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.3,
+              "remaining": 3,
+              "newPairs": [
+                "109:124"
+              ],
+              "removed": 0,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            }
+          ]
+        },
+        {
+          "component": 4,
+          "removed": 2,
+          "deltaCm": 0.3,
+          "remaining": 1,
+          "attempts": [
+            {
+              "deltaCm": -0.075,
+              "remaining": 4,
+              "newPairs": [
+                "109:124",
+                "109:125"
+              ],
+              "removed": -1,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.075,
+              "remaining": 2,
+              "newPairs": [],
+              "removed": 1,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.15,
+              "remaining": 3,
+              "newPairs": [
+                "109:124"
+              ],
+              "removed": 0,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.15,
+              "remaining": 2,
+              "newPairs": [],
+              "removed": 1,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.22499999999999998,
+              "remaining": 3,
+              "newPairs": [
+                "109:124"
+              ],
+              "removed": 0,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.22499999999999998,
+              "remaining": 2,
+              "newPairs": [],
+              "removed": 1,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.3,
+              "remaining": 3,
+              "newPairs": [
+                "109:124"
+              ],
+              "removed": 0,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.3,
+              "remaining": 1,
+              "newPairs": [],
+              "removed": 2,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "v01-tigre",
+      "base": 4,
+      "thick": 9,
+      "uncertain": 0,
+      "budget": false,
+      "components": 3,
+      "trials": [
+        {
+          "component": 1,
+          "removed": 4,
+          "deltaCm": -0.075,
+          "remaining": 0,
+          "attempts": [
+            {
+              "deltaCm": -0.075,
+              "remaining": 0,
+              "newPairs": [],
+              "removed": 4,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.075,
+              "remaining": 0,
+              "newPairs": [],
+              "removed": 4,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.15,
+              "remaining": 0,
+              "newPairs": [],
+              "removed": 4,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.15,
+              "remaining": 0,
+              "newPairs": [],
+              "removed": 4,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.22499999999999998,
+              "remaining": 0,
+              "newPairs": [],
+              "removed": 4,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.22499999999999998,
+              "remaining": 0,
+              "newPairs": [],
+              "removed": 4,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.3,
+              "remaining": 0,
+              "newPairs": [],
+              "removed": 4,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.3,
+              "remaining": 0,
+              "newPairs": [],
+              "removed": 4,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            }
+          ]
+        },
+        {
+          "component": 2,
+          "removed": 2,
+          "deltaCm": -0.075,
+          "remaining": 2,
+          "attempts": [
+            {
+              "deltaCm": -0.075,
+              "remaining": 2,
+              "newPairs": [],
+              "removed": 2,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.075,
+              "remaining": 2,
+              "newPairs": [],
+              "removed": 2,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.15,
+              "remaining": 2,
+              "newPairs": [],
+              "removed": 2,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.15,
+              "remaining": 2,
+              "newPairs": [],
+              "removed": 2,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.22499999999999998,
+              "remaining": 2,
+              "newPairs": [],
+              "removed": 2,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.22499999999999998,
+              "remaining": 2,
+              "newPairs": [],
+              "removed": 2,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.3,
+              "remaining": 2,
+              "newPairs": [],
+              "removed": 2,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.3,
+              "remaining": 2,
+              "newPairs": [],
+              "removed": 2,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "v01-cavaleiro",
+      "base": 0,
+      "thick": 0,
+      "uncertain": 0,
+      "budget": false,
+      "components": 1,
+      "trials": []
+    },
+    {
+      "id": "v01-colombina",
+      "base": 0,
+      "thick": 0,
+      "uncertain": 0,
+      "budget": false,
+      "components": 1,
+      "trials": []
+    },
+    {
+      "id": "v01-papai_noel",
+      "base": 123,
+      "thick": 135,
+      "uncertain": 0,
+      "budget": false,
+      "components": 11,
+      "trials": [
+        {
+          "component": 2,
+          "removed": 0,
+          "deltaCm": null,
+          "remaining": 123,
+          "attempts": [
+            {
+              "deltaCm": -0.075,
+              "remaining": 123,
+              "newPairs": [
+                "85:209",
+                "88:194"
+              ],
+              "removed": 0,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.075,
+              "remaining": 121,
+              "newPairs": [
+                "83:210"
+              ],
+              "removed": 2,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.15,
+              "remaining": 122,
+              "newPairs": [
+                "85:209",
+                "88:194",
+                "88:206"
+              ],
+              "removed": 1,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.15,
+              "remaining": 120,
+              "newPairs": [
+                "83:210"
+              ],
+              "removed": 3,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.22499999999999998,
+              "remaining": 123,
+              "newPairs": [
+                "85:209",
+                "86:209",
+                "87:182",
+                "88:194",
+                "88:206",
+                "90:207",
+                "90:208"
+              ],
+              "removed": 0,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.22499999999999998,
+              "remaining": 125,
+              "newPairs": [
+                "82:210",
+                "83:210",
+                "87:184",
+                "88:184",
+                "88:196",
+                "89:196"
+              ],
+              "removed": -2,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.3,
+              "remaining": 122,
+              "newPairs": [
+                "85:209",
+                "86:209",
+                "87:182",
+                "88:194",
+                "88:206",
+                "90:207",
+                "90:208"
+              ],
+              "removed": 1,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.3,
+              "remaining": 126,
+              "newPairs": [
+                "82:210",
+                "83:210",
+                "86:172",
+                "87:172",
+                "87:184",
+                "88:184",
+                "88:195",
+                "88:196",
+                "89:196",
+                "89:203"
+              ],
+              "removed": -3,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            }
+          ],
+          "reason": "Nenhuma alternativa reduziu contatos sem criar novos pares bloqueados"
+        },
+        {
+          "component": 1,
+          "removed": 0,
+          "deltaCm": null,
+          "remaining": 123,
+          "attempts": [
+            {
+              "deltaCm": -0.075,
+              "remaining": 116,
+              "newPairs": [
+                "24:256"
+              ],
+              "removed": 7,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.075,
+              "remaining": 126,
+              "newPairs": [
+                "0:241",
+                "25:262",
+                "25:265",
+                "26:296",
+                "28:296",
+                "9:293",
+                "9:296"
+              ],
+              "removed": -3,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.15,
+              "remaining": 111,
+              "newPairs": [
+                "24:256"
+              ],
+              "removed": 12,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.15,
+              "remaining": 126,
+              "newPairs": [
+                "0:241",
+                "11:296",
+                "25:262",
+                "25:265",
+                "28:296",
+                "28:305",
+                "28:307",
+                "28:308",
+                "8:256",
+                "9:293",
+                "9:296"
+              ],
+              "removed": -3,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.22499999999999998,
+              "remaining": 107,
+              "newPairs": [
+                "15:251",
+                "24:256"
+              ],
+              "removed": 16,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.22499999999999998,
+              "remaining": 124,
+              "newPairs": [
+                "0:241",
+                "11:293",
+                "11:296",
+                "24:265",
+                "25:262",
+                "25:265",
+                "28:296",
+                "28:305",
+                "28:307",
+                "28:308",
+                "7:265",
+                "7:266",
+                "7:267",
+                "7:274",
+                "8:256",
+                "9:293"
+              ],
+              "removed": -1,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.3,
+              "remaining": 108,
+              "newPairs": [
+                "0:242",
+                "15:251",
+                "16:255",
+                "1:242",
+                "3:242"
+              ],
+              "removed": 15,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.3,
+              "remaining": 123,
+              "newPairs": [
+                "0:241",
+                "11:293",
+                "11:296",
+                "11:305",
+                "24:262",
+                "24:265",
+                "24:274",
+                "25:262",
+                "28:305",
+                "28:307",
+                "28:308",
+                "7:266",
+                "7:267",
+                "7:274",
+                "8:256",
+                "9:293"
+              ],
+              "removed": 0,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            }
+          ],
+          "reason": "Nenhuma alternativa reduziu contatos sem criar novos pares bloqueados"
+        }
+      ]
+    },
+    {
+      "id": "v01-rena_natal",
+      "base": 155,
+      "thick": 225,
+      "uncertain": 0,
+      "budget": false,
+      "components": 11,
+      "trials": [
+        {
+          "component": 1,
+          "removed": 0,
+          "deltaCm": null,
+          "remaining": 155,
+          "attempts": [
+            {
+              "deltaCm": -0.075,
+              "remaining": 141,
+              "newPairs": [
+                "105:197"
+              ],
+              "removed": 14,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.075,
+              "remaining": 158,
+              "newPairs": [
+                "100:190",
+                "102:189",
+                "114:193",
+                "116:192",
+                "44:123",
+                "83:190",
+                "98:192",
+                "99:192"
+              ],
+              "removed": -3,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.15,
+              "remaining": 140,
+              "newPairs": [
+                "105:194"
+              ],
+              "removed": 15,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.15,
+              "remaining": 154,
+              "newPairs": [
+                "100:189",
+                "100:190",
+                "101:188",
+                "101:190",
+                "116:192",
+                "116:193",
+                "117:193",
+                "44:123",
+                "83:190",
+                "98:192",
+                "99:192",
+                "99:193"
+              ],
+              "removed": 1,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.22499999999999998,
+              "remaining": 140,
+              "newPairs": [
+                "105:194"
+              ],
+              "removed": 15,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.22499999999999998,
+              "remaining": 149,
+              "newPairs": [
+                "100:189",
+                "100:190",
+                "101:188",
+                "101:190",
+                "116:192",
+                "116:193",
+                "44:123",
+                "83:190",
+                "99:192",
+                "99:193"
+              ],
+              "removed": 6,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.3,
+              "remaining": 143,
+              "newPairs": [
+                "10:122",
+                "11:122",
+                "28:122",
+                "8:122"
+              ],
+              "removed": 12,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.3,
+              "remaining": 149,
+              "newPairs": [
+                "100:189",
+                "100:190",
+                "101:188",
+                "101:190",
+                "116:192",
+                "116:193",
+                "44:123",
+                "83:190",
+                "99:192",
+                "99:193"
+              ],
+              "removed": 6,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            }
+          ],
+          "reason": "Nenhuma alternativa reduziu contatos sem criar novos pares bloqueados"
+        },
+        {
+          "component": 9,
+          "removed": 0,
+          "deltaCm": null,
+          "remaining": 155,
+          "attempts": [
+            {
+              "deltaCm": -0.075,
+              "remaining": 160,
+              "newPairs": [
+                "287:326",
+                "292:324",
+                "292:326",
+                "292:327",
+                "293:322",
+                "294:326",
+                "294:328",
+                "294:329",
+                "300:322",
+                "301:322",
+                "306:342",
+                "307:342",
+                "309:342",
+                "309:345",
+                "311:349"
+              ],
+              "removed": -5,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.075,
+              "remaining": 170,
+              "newPairs": [
+                "291:324",
+                "296:322",
+                "296:323",
+                "296:328",
+                "298:324",
+                "298:325",
+                "299:322",
+                "299:323",
+                "299:328",
+                "300:324",
+                "300:325",
+                "300:327",
+                "301:324",
+                "301:325",
+                "301:329",
+                "303:346",
+                "303:347",
+                "308:346",
+                "308:347",
+                "309:346",
+                "309:347",
+                "312:348",
+                "314:349",
+                "317:349"
+              ],
+              "removed": -15,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.15,
+              "remaining": 154,
+              "newPairs": [
+                "287:326",
+                "292:326",
+                "293:322",
+                "294:326",
+                "294:328",
+                "294:329",
+                "295:326",
+                "300:322",
+                "301:322",
+                "301:323",
+                "306:342",
+                "307:342",
+                "309:342",
+                "311:348",
+                "314:342",
+                "314:343",
+                "316:342",
+                "317:342"
+              ],
+              "removed": 1,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.15,
+              "remaining": 153,
+              "newPairs": [
+                "291:324",
+                "296:328",
+                "298:324",
+                "298:329",
+                "299:328",
+                "300:324",
+                "300:327",
+                "301:324",
+                "301:329",
+                "309:347",
+                "312:346",
+                "312:348",
+                "312:349",
+                "314:349",
+                "316:344",
+                "316:347",
+                "317:346",
+                "317:349"
+              ],
+              "removed": 2,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.22499999999999998,
+              "remaining": 144,
+              "newPairs": [
+                "293:322",
+                "294:328",
+                "294:329",
+                "295:328",
+                "295:329",
+                "300:322",
+                "300:323",
+                "309:342",
+                "311:348",
+                "314:343",
+                "316:342",
+                "316:343",
+                "317:343"
+              ],
+              "removed": 11,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.22499999999999998,
+              "remaining": 153,
+              "newPairs": [
+                "291:324",
+                "296:326",
+                "296:328",
+                "296:329",
+                "298:324",
+                "298:329",
+                "299:328",
+                "300:324",
+                "300:327",
+                "301:324",
+                "301:326",
+                "301:329",
+                "312:346",
+                "312:348",
+                "312:349",
+                "314:344",
+                "314:346",
+                "314:349",
+                "316:344",
+                "316:347",
+                "317:344",
+                "317:346"
+              ],
+              "removed": 2,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.3,
+              "remaining": 137,
+              "newPairs": [
+                "293:322",
+                "294:328",
+                "295:328",
+                "300:322",
+                "300:323",
+                "309:342",
+                "311:348",
+                "316:342",
+                "316:343"
+              ],
+              "removed": 18,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.3,
+              "remaining": 154,
+              "newPairs": [
+                "291:324",
+                "296:326",
+                "296:328",
+                "296:329",
+                "298:324",
+                "298:329",
+                "299:328",
+                "300:324",
+                "300:327",
+                "301:324",
+                "301:326",
+                "301:327",
+                "301:329",
+                "312:346",
+                "312:349",
+                "314:344",
+                "314:346",
+                "314:349",
+                "315:346",
+                "315:349",
+                "316:344",
+                "316:347",
+                "317:344",
+                "317:346",
+                "317:347"
+              ],
+              "removed": 1,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            }
+          ],
+          "reason": "Nenhuma alternativa reduziu contatos sem criar novos pares bloqueados"
+        }
+      ]
+    },
+    {
+      "id": "v01-boneco_neve",
+      "base": 164,
+      "thick": 169,
+      "uncertain": 0,
+      "budget": false,
+      "components": 11,
+      "trials": [
+        {
+          "component": 4,
+          "removed": 0,
+          "deltaCm": null,
+          "remaining": 164,
+          "attempts": [
+            {
+              "deltaCm": -0.075,
+              "remaining": 143,
+              "newPairs": [
+                "171:172",
+                "172:250"
+              ],
+              "removed": 21,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.075,
+              "remaining": 143,
+              "newPairs": [
+                "147:192",
+                "192:230"
+              ],
+              "removed": 21,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.15,
+              "remaining": 130,
+              "newPairs": [
+                "171:172",
+                "172:250",
+                "176:214",
+                "192:236",
+                "192:237",
+                "208:246",
+                "209:244",
+                "209:245"
+              ],
+              "removed": 34,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.15,
+              "remaining": 130,
+              "newPairs": [
+                "147:192",
+                "172:216",
+                "172:217",
+                "188:226",
+                "189:224",
+                "189:225",
+                "192:230",
+                "196:234"
+              ],
+              "removed": 34,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.22499999999999998,
+              "remaining": 130,
+              "newPairs": [
+                "171:172",
+                "172:250",
+                "176:214",
+                "192:236",
+                "192:237",
+                "208:244",
+                "208:246",
+                "209:244",
+                "209:245"
+              ],
+              "removed": 34,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.22499999999999998,
+              "remaining": 130,
+              "newPairs": [
+                "147:192",
+                "172:216",
+                "172:217",
+                "188:224",
+                "188:226",
+                "189:224",
+                "189:225",
+                "192:230",
+                "196:234"
+              ],
+              "removed": 34,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.3,
+              "remaining": 142,
+              "newPairs": [
+                "171:172",
+                "172:250",
+                "173:248",
+                "173:249",
+                "176:214",
+                "180:218",
+                "188:232",
+                "188:233",
+                "192:232",
+                "192:233",
+                "192:236",
+                "192:237",
+                "193:232",
+                "193:233",
+                "208:244",
+                "208:246",
+                "208:248",
+                "208:249",
+                "209:244",
+                "209:245",
+                "209:249"
+              ],
+              "removed": 22,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.3,
+              "remaining": 142,
+              "newPairs": [
+                "147:192",
+                "172:212",
+                "172:213",
+                "172:216",
+                "172:217",
+                "173:212",
+                "173:213",
+                "188:224",
+                "188:226",
+                "188:228",
+                "188:229",
+                "189:224",
+                "189:225",
+                "189:229",
+                "192:230",
+                "193:228",
+                "193:229",
+                "196:234",
+                "200:238",
+                "208:212",
+                "208:213"
+              ],
+              "removed": 22,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            }
+          ],
+          "reason": "Nenhuma alternativa reduziu contatos sem criar novos pares bloqueados"
+        },
+        {
+          "component": 5,
+          "removed": 0,
+          "deltaCm": null,
+          "remaining": 164,
+          "attempts": [
+            {
+              "deltaCm": -0.075,
+              "remaining": 145,
+              "newPairs": [
+                "192:230"
+              ],
+              "removed": 19,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.075,
+              "remaining": 145,
+              "newPairs": [
+                "172:250"
+              ],
+              "removed": 19,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.15,
+              "remaining": 132,
+              "newPairs": [
+                "172:216",
+                "172:217",
+                "188:226",
+                "189:224",
+                "189:225",
+                "192:230",
+                "196:234"
+              ],
+              "removed": 32,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.15,
+              "remaining": 132,
+              "newPairs": [
+                "172:250",
+                "176:214",
+                "192:236",
+                "192:237",
+                "208:246",
+                "209:244",
+                "209:245"
+              ],
+              "removed": 32,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.22499999999999998,
+              "remaining": 132,
+              "newPairs": [
+                "172:216",
+                "172:217",
+                "188:224",
+                "188:226",
+                "189:224",
+                "189:225",
+                "192:230",
+                "196:234"
+              ],
+              "removed": 32,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.22499999999999998,
+              "remaining": 132,
+              "newPairs": [
+                "172:250",
+                "176:214",
+                "192:236",
+                "192:237",
+                "208:244",
+                "208:246",
+                "209:244",
+                "209:245"
+              ],
+              "removed": 32,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.3,
+              "remaining": 144,
+              "newPairs": [
+                "172:212",
+                "172:213",
+                "172:216",
+                "172:217",
+                "173:212",
+                "173:213",
+                "188:224",
+                "188:226",
+                "188:228",
+                "188:229",
+                "189:224",
+                "189:225",
+                "189:229",
+                "192:230",
+                "193:228",
+                "193:229",
+                "196:234",
+                "200:238",
+                "208:212",
+                "208:213"
+              ],
+              "removed": 20,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.3,
+              "remaining": 144,
+              "newPairs": [
+                "172:250",
+                "173:248",
+                "173:249",
+                "176:214",
+                "180:218",
+                "188:232",
+                "188:233",
+                "192:232",
+                "192:233",
+                "192:236",
+                "192:237",
+                "193:232",
+                "193:233",
+                "208:244",
+                "208:246",
+                "208:248",
+                "208:249",
+                "209:244",
+                "209:245",
+                "209:249"
+              ],
+              "removed": 20,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            }
+          ],
+          "reason": "Nenhuma alternativa reduziu contatos sem criar novos pares bloqueados"
+        }
+      ]
+    },
+    {
+      "id": "recuperado-enc003_gordo_v3",
+      "base": 35,
+      "thick": 39,
+      "uncertain": 0,
+      "budget": false,
+      "components": 4,
+      "trials": [
+        {
+          "component": 1,
+          "removed": 25,
+          "deltaCm": -0.3,
+          "remaining": 10,
+          "attempts": [
+            {
+              "deltaCm": -0.075,
+              "remaining": 18,
+              "newPairs": [],
+              "removed": 17,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.075,
+              "remaining": 38,
+              "newPairs": [
+                "64:122",
+                "64:123",
+                "70:121",
+                "70:138"
+              ],
+              "removed": -3,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.15,
+              "remaining": 14,
+              "newPairs": [],
+              "removed": 21,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.15,
+              "remaining": 44,
+              "newPairs": [
+                "0:111",
+                "12:114",
+                "14:114",
+                "2:111",
+                "64:122",
+                "64:123",
+                "70:121",
+                "70:138",
+                "81:128",
+                "87:132"
+              ],
+              "removed": -9,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.22499999999999998,
+              "remaining": 14,
+              "newPairs": [],
+              "removed": 21,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.22499999999999998,
+              "remaining": 44,
+              "newPairs": [
+                "0:111",
+                "12:114",
+                "14:114",
+                "2:111",
+                "64:122",
+                "64:123",
+                "70:121",
+                "70:138",
+                "81:128",
+                "87:132"
+              ],
+              "removed": -9,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.3,
+              "remaining": 10,
+              "newPairs": [],
+              "removed": 25,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.3,
+              "remaining": 50,
+              "newPairs": [
+                "0:111",
+                "12:114",
+                "12:115",
+                "14:114",
+                "15:114",
+                "1:111",
+                "2:111",
+                "2:112",
+                "64:122",
+                "64:123",
+                "70:121",
+                "70:138",
+                "78:127",
+                "81:128",
+                "87:132",
+                "88:137"
+              ],
+              "removed": -15,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            }
+          ]
+        },
+        {
+          "component": 4,
+          "removed": 25,
+          "deltaCm": 0.3,
+          "remaining": 10,
+          "attempts": [
+            {
+              "deltaCm": -0.075,
+              "remaining": 38,
+              "newPairs": [
+                "64:122",
+                "64:123",
+                "70:121",
+                "70:138"
+              ],
+              "removed": -3,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.075,
+              "remaining": 18,
+              "newPairs": [],
+              "removed": 17,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.15,
+              "remaining": 40,
+              "newPairs": [
+                "64:122",
+                "64:123",
+                "70:121",
+                "70:138",
+                "81:128",
+                "87:132"
+              ],
+              "removed": -5,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.15,
+              "remaining": 14,
+              "newPairs": [],
+              "removed": 21,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.22499999999999998,
+              "remaining": 40,
+              "newPairs": [
+                "64:122",
+                "64:123",
+                "70:121",
+                "70:138",
+                "81:128",
+                "87:132"
+              ],
+              "removed": -5,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.22499999999999998,
+              "remaining": 14,
+              "newPairs": [],
+              "removed": 21,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.3,
+              "remaining": 42,
+              "newPairs": [
+                "64:122",
+                "64:123",
+                "70:121",
+                "70:138",
+                "78:127",
+                "81:128",
+                "87:132",
+                "88:137"
+              ],
+              "removed": -7,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.3,
+              "remaining": 10,
+              "newPairs": [],
+              "removed": 25,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "recuperado-enc003_magro_v3",
+      "base": 30,
+      "thick": 50,
+      "uncertain": 0,
+      "budget": false,
+      "components": 4,
+      "trials": [
+        {
+          "component": 1,
+          "removed": 30,
+          "deltaCm": -0.3,
+          "remaining": 0,
+          "attempts": [
+            {
+              "deltaCm": -0.075,
+              "remaining": 10,
+              "newPairs": [],
+              "removed": 20,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.075,
+              "remaining": 45,
+              "newPairs": [
+                "64:122",
+                "64:123",
+                "70:121",
+                "70:138",
+                "73:139",
+                "78:124",
+                "78:125",
+                "78:126",
+                "79:126",
+                "79:129",
+                "88:134",
+                "88:136",
+                "88:139",
+                "89:134",
+                "89:135"
+              ],
+              "removed": -15,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.15,
+              "remaining": 4,
+              "newPairs": [],
+              "removed": 26,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.15,
+              "remaining": 50,
+              "newPairs": [
+                "0:111",
+                "12:114",
+                "14:114",
+                "2:111",
+                "64:122",
+                "64:123",
+                "70:121",
+                "70:138",
+                "73:139",
+                "78:124",
+                "78:125",
+                "78:126",
+                "78:127",
+                "79:126",
+                "79:129",
+                "88:134",
+                "88:136",
+                "88:137",
+                "88:139",
+                "89:134",
+                "89:135"
+              ],
+              "removed": -20,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.22499999999999998,
+              "remaining": 4,
+              "newPairs": [],
+              "removed": 26,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.22499999999999998,
+              "remaining": 52,
+              "newPairs": [
+                "0:111",
+                "12:114",
+                "14:114",
+                "15:114",
+                "1:111",
+                "2:111",
+                "64:122",
+                "64:123",
+                "70:121",
+                "70:138",
+                "71:139",
+                "73:139",
+                "78:124",
+                "78:125",
+                "78:126",
+                "78:127",
+                "79:126",
+                "79:129",
+                "88:134",
+                "88:136",
+                "88:137",
+                "88:139",
+                "89:134",
+                "89:135"
+              ],
+              "removed": -22,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.3,
+              "remaining": 0,
+              "newPairs": [],
+              "removed": 30,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.3,
+              "remaining": 54,
+              "newPairs": [
+                "0:111",
+                "0:112",
+                "12:115",
+                "14:114",
+                "14:115",
+                "15:114",
+                "1:111",
+                "2:112",
+                "64:122",
+                "64:123",
+                "70:121",
+                "70:138",
+                "71:139",
+                "73:139",
+                "78:124",
+                "78:125",
+                "78:126",
+                "78:127",
+                "79:126",
+                "79:129",
+                "88:134",
+                "88:136",
+                "88:137",
+                "88:139",
+                "89:134",
+                "89:135"
+              ],
+              "removed": -24,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            }
+          ]
+        },
+        {
+          "component": 4,
+          "removed": 30,
+          "deltaCm": 0.3,
+          "remaining": 0,
+          "attempts": [
+            {
+              "deltaCm": -0.075,
+              "remaining": 45,
+              "newPairs": [
+                "64:122",
+                "64:123",
+                "70:121",
+                "70:138",
+                "73:139",
+                "78:124",
+                "78:125",
+                "78:126",
+                "79:126",
+                "79:129",
+                "88:134",
+                "88:136",
+                "88:139",
+                "89:134",
+                "89:135"
+              ],
+              "removed": -15,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.075,
+              "remaining": 10,
+              "newPairs": [],
+              "removed": 20,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.15,
+              "remaining": 46,
+              "newPairs": [
+                "64:122",
+                "64:123",
+                "70:121",
+                "70:138",
+                "73:139",
+                "78:124",
+                "78:125",
+                "78:126",
+                "78:127",
+                "79:126",
+                "79:129",
+                "88:134",
+                "88:136",
+                "88:137",
+                "88:139",
+                "89:134",
+                "89:135"
+              ],
+              "removed": -16,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.15,
+              "remaining": 4,
+              "newPairs": [],
+              "removed": 26,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.22499999999999998,
+              "remaining": 46,
+              "newPairs": [
+                "64:122",
+                "64:123",
+                "70:121",
+                "70:138",
+                "71:139",
+                "73:139",
+                "78:124",
+                "78:125",
+                "78:126",
+                "78:127",
+                "79:126",
+                "79:129",
+                "88:134",
+                "88:136",
+                "88:137",
+                "88:139",
+                "89:134",
+                "89:135"
+              ],
+              "removed": -16,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.22499999999999998,
+              "remaining": 4,
+              "newPairs": [],
+              "removed": 26,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.3,
+              "remaining": 46,
+              "newPairs": [
+                "64:122",
+                "64:123",
+                "70:121",
+                "70:138",
+                "71:139",
+                "73:139",
+                "78:124",
+                "78:125",
+                "78:126",
+                "78:127",
+                "79:126",
+                "79:129",
+                "88:134",
+                "88:136",
+                "88:137",
+                "88:139",
+                "89:134",
+                "89:135"
+              ],
+              "removed": -16,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.3,
+              "remaining": 0,
+              "newPairs": [],
+              "removed": 30,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "recuperado-enc003_longo_v3",
+      "base": 34,
+      "thick": 39,
+      "uncertain": 0,
+      "budget": false,
+      "components": 4,
+      "trials": [
+        {
+          "component": 1,
+          "removed": 24,
+          "deltaCm": -0.3,
+          "remaining": 10,
+          "attempts": [
+            {
+              "deltaCm": -0.075,
+              "remaining": 16,
+              "newPairs": [],
+              "removed": 18,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.075,
+              "remaining": 38,
+              "newPairs": [
+                "64:122",
+                "64:123",
+                "70:121",
+                "70:138"
+              ],
+              "removed": -4,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.15,
+              "remaining": 14,
+              "newPairs": [],
+              "removed": 20,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.15,
+              "remaining": 45,
+              "newPairs": [
+                "0:111",
+                "12:114",
+                "14:114",
+                "2:111",
+                "64:122",
+                "64:123",
+                "70:121",
+                "70:138",
+                "80:125",
+                "81:128",
+                "87:132"
+              ],
+              "removed": -11,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.22499999999999998,
+              "remaining": 14,
+              "newPairs": [],
+              "removed": 20,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.22499999999999998,
+              "remaining": 46,
+              "newPairs": [
+                "0:111",
+                "12:114",
+                "14:114",
+                "15:114",
+                "1:111",
+                "2:111",
+                "64:122",
+                "64:123",
+                "70:121",
+                "70:138",
+                "80:125",
+                "81:128",
+                "87:132"
+              ],
+              "removed": -12,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.3,
+              "remaining": 10,
+              "newPairs": [],
+              "removed": 24,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.3,
+              "remaining": 52,
+              "newPairs": [
+                "0:111",
+                "0:112",
+                "12:114",
+                "12:115",
+                "14:114",
+                "14:115",
+                "15:114",
+                "1:111",
+                "2:111",
+                "2:112",
+                "64:122",
+                "64:123",
+                "70:121",
+                "70:138",
+                "78:127",
+                "80:125",
+                "81:128",
+                "87:132",
+                "88:137"
+              ],
+              "removed": -18,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            }
+          ]
+        },
+        {
+          "component": 4,
+          "removed": 24,
+          "deltaCm": 0.3,
+          "remaining": 10,
+          "attempts": [
+            {
+              "deltaCm": -0.075,
+              "remaining": 38,
+              "newPairs": [
+                "64:122",
+                "64:123",
+                "70:121",
+                "70:138"
+              ],
+              "removed": -4,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.075,
+              "remaining": 16,
+              "newPairs": [],
+              "removed": 18,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.15,
+              "remaining": 41,
+              "newPairs": [
+                "64:122",
+                "64:123",
+                "70:121",
+                "70:138",
+                "80:125",
+                "81:128",
+                "87:132"
+              ],
+              "removed": -7,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.15,
+              "remaining": 14,
+              "newPairs": [],
+              "removed": 20,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.22499999999999998,
+              "remaining": 40,
+              "newPairs": [
+                "64:122",
+                "64:123",
+                "70:121",
+                "70:138",
+                "80:125",
+                "81:128",
+                "87:132"
+              ],
+              "removed": -6,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.22499999999999998,
+              "remaining": 14,
+              "newPairs": [],
+              "removed": 20,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.3,
+              "remaining": 42,
+              "newPairs": [
+                "64:122",
+                "64:123",
+                "70:121",
+                "70:138",
+                "78:127",
+                "80:125",
+                "81:128",
+                "87:132",
+                "88:137"
+              ],
+              "removed": -8,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.3,
+              "remaining": 10,
+              "newPairs": [],
+              "removed": 24,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "recuperado-enc003_pedra_v3",
+      "base": 35,
+      "thick": 42,
+      "uncertain": 0,
+      "budget": false,
+      "components": 4,
+      "trials": [
+        {
+          "component": 1,
+          "removed": 25,
+          "deltaCm": -0.22499999999999998,
+          "remaining": 10,
+          "attempts": [
+            {
+              "deltaCm": -0.075,
+              "remaining": 16,
+              "newPairs": [],
+              "removed": 19,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.075,
+              "remaining": 38,
+              "newPairs": [
+                "64:122",
+                "64:123",
+                "70:121",
+                "70:138"
+              ],
+              "removed": -3,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.15,
+              "remaining": 14,
+              "newPairs": [],
+              "removed": 21,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.15,
+              "remaining": 44,
+              "newPairs": [
+                "0:111",
+                "12:114",
+                "14:114",
+                "2:111",
+                "64:122",
+                "64:123",
+                "70:121",
+                "70:138",
+                "81:128",
+                "87:132"
+              ],
+              "removed": -9,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.22499999999999998,
+              "remaining": 10,
+              "newPairs": [],
+              "removed": 25,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.22499999999999998,
+              "remaining": 44,
+              "newPairs": [
+                "0:111",
+                "12:114",
+                "14:114",
+                "2:111",
+                "64:122",
+                "64:123",
+                "70:121",
+                "70:138",
+                "81:128",
+                "87:132"
+              ],
+              "removed": -9,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.3,
+              "remaining": 10,
+              "newPairs": [],
+              "removed": 25,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.3,
+              "remaining": 50,
+              "newPairs": [
+                "0:111",
+                "12:114",
+                "12:115",
+                "14:114",
+                "15:114",
+                "1:111",
+                "2:111",
+                "2:112",
+                "64:122",
+                "64:123",
+                "70:121",
+                "70:138",
+                "78:127",
+                "81:128",
+                "87:132",
+                "88:137"
+              ],
+              "removed": -15,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            }
+          ]
+        },
+        {
+          "component": 4,
+          "removed": 25,
+          "deltaCm": 0.22499999999999998,
+          "remaining": 10,
+          "attempts": [
+            {
+              "deltaCm": -0.075,
+              "remaining": 38,
+              "newPairs": [
+                "64:122",
+                "64:123",
+                "70:121",
+                "70:138"
+              ],
+              "removed": -3,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.075,
+              "remaining": 16,
+              "newPairs": [],
+              "removed": 19,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.15,
+              "remaining": 40,
+              "newPairs": [
+                "64:122",
+                "64:123",
+                "70:121",
+                "70:138",
+                "81:128",
+                "87:132"
+              ],
+              "removed": -5,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.15,
+              "remaining": 14,
+              "newPairs": [],
+              "removed": 21,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.22499999999999998,
+              "remaining": 40,
+              "newPairs": [
+                "64:122",
+                "64:123",
+                "70:121",
+                "70:138",
+                "81:128",
+                "87:132"
+              ],
+              "removed": -5,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.22499999999999998,
+              "remaining": 10,
+              "newPairs": [],
+              "removed": 25,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.3,
+              "remaining": 42,
+              "newPairs": [
+                "64:122",
+                "64:123",
+                "70:121",
+                "70:138",
+                "78:127",
+                "81:128",
+                "87:132",
+                "88:137"
+              ],
+              "removed": -7,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.3,
+              "remaining": 10,
+              "newPairs": [],
+              "removed": 25,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "recuperado-enc003_infantil_v1",
+      "base": 92,
+      "thick": 102,
+      "uncertain": 0,
+      "budget": false,
+      "components": 6,
+      "trials": [
+        {
+          "component": 4,
+          "removed": 89,
+          "deltaCm": 0.075,
+          "remaining": 3,
+          "attempts": [
+            {
+              "deltaCm": -0.075,
+              "remaining": 66,
+              "newPairs": [
+                "10:66",
+                "14:69",
+                "15:67",
+                "15:70",
+                "15:71",
+                "15:72",
+                "15:73",
+                "15:74",
+                "15:75",
+                "15:76",
+                "15:77",
+                "15:78",
+                "15:79",
+                "15:80",
+                "15:81",
+                "15:82",
+                "15:83",
+                "15:84",
+                "15:86",
+                "15:88",
+                "15:90",
+                "15:92",
+                "15:94",
+                "15:95",
+                "16:66",
+                "16:76",
+                "18:67",
+                "18:68",
+                "18:69",
+                "18:70",
+                "18:72",
+                "18:73",
+                "18:74",
+                "18:75",
+                "18:76",
+                "18:77",
+                "18:78",
+                "18:79",
+                "18:80",
+                "18:81",
+                "18:82",
+                "18:83",
+                "18:85",
+                "18:87",
+                "18:89",
+                "18:91",
+                "18:93",
+                "18:94",
+                "18:95",
+                "19:66",
+                "19:76",
+                "22:66",
+                "9:66",
+                "9:67",
+                "9:71",
+                "9:72",
+                "9:75",
+                "9:76",
+                "9:80",
+                "9:81",
+                "9:83",
+                "9:84",
+                "9:86"
+              ],
+              "removed": 26,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.075,
+              "remaining": 3,
+              "newPairs": [],
+              "removed": 89,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.15,
+              "remaining": 3,
+              "newPairs": [],
+              "removed": 89,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.15,
+              "remaining": 3,
+              "newPairs": [],
+              "removed": 89,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.22499999999999998,
+              "remaining": 3,
+              "newPairs": [],
+              "removed": 89,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.22499999999999998,
+              "remaining": 3,
+              "newPairs": [],
+              "removed": 89,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.3,
+              "remaining": 3,
+              "newPairs": [],
+              "removed": 89,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.3,
+              "remaining": 3,
+              "newPairs": [],
+              "removed": 89,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            }
+          ]
+        },
+        {
+          "component": 6,
+          "removed": 58,
+          "deltaCm": 0.075,
+          "remaining": 34,
+          "attempts": [
+            {
+              "deltaCm": -0.075,
+              "remaining": 43,
+              "newPairs": [
+                "15:104",
+                "15:105",
+                "15:106",
+                "15:107",
+                "15:108",
+                "15:109",
+                "15:110",
+                "15:111",
+                "9:105"
+              ],
+              "removed": 49,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.075,
+              "remaining": 34,
+              "newPairs": [],
+              "removed": 58,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.15,
+              "remaining": 34,
+              "newPairs": [],
+              "removed": 58,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.15,
+              "remaining": 34,
+              "newPairs": [],
+              "removed": 58,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.22499999999999998,
+              "remaining": 34,
+              "newPairs": [],
+              "removed": 58,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.22499999999999998,
+              "remaining": 34,
+              "newPairs": [],
+              "removed": 58,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.3,
+              "remaining": 34,
+              "newPairs": [],
+              "removed": 58,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.3,
+              "remaining": 34,
+              "newPairs": [],
+              "removed": 58,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "recuperado-porco_lowpoly_anterior",
+      "base": 36,
+      "thick": 46,
+      "uncertain": 0,
+      "budget": false,
+      "components": 4,
+      "trials": [
+        {
+          "component": 1,
+          "removed": 36,
+          "deltaCm": -0.22499999999999998,
+          "remaining": 0,
+          "attempts": [
+            {
+              "deltaCm": -0.075,
+              "remaining": 8,
+              "newPairs": [
+                "112:147"
+              ],
+              "removed": 28,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.075,
+              "remaining": 31,
+              "newPairs": [
+                "101:144",
+                "102:143",
+                "42:126",
+                "42:128",
+                "62:122",
+                "62:126",
+                "62:127",
+                "63:118",
+                "63:122",
+                "63:123",
+                "65:118"
+              ],
+              "removed": 5,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.15,
+              "remaining": 6,
+              "newPairs": [],
+              "removed": 30,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.15,
+              "remaining": 40,
+              "newPairs": [
+                "101:144",
+                "102:143",
+                "42:126",
+                "42:128",
+                "42:130",
+                "42:131",
+                "42:132",
+                "43:132",
+                "44:124",
+                "44:128",
+                "44:132",
+                "44:136",
+                "44:140",
+                "45:132",
+                "45:136",
+                "45:140",
+                "62:122",
+                "62:126",
+                "62:127",
+                "63:118",
+                "63:122",
+                "63:123",
+                "65:118"
+              ],
+              "removed": -4,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.22499999999999998,
+              "remaining": 0,
+              "newPairs": [],
+              "removed": 36,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.22499999999999998,
+              "remaining": 36,
+              "newPairs": [
+                "101:144",
+                "102:143",
+                "24:132",
+                "25:132",
+                "26:132",
+                "27:132",
+                "27:136",
+                "42:126",
+                "42:130",
+                "42:131",
+                "42:132",
+                "43:132",
+                "44:132",
+                "44:136",
+                "44:140",
+                "45:132",
+                "46:140",
+                "62:122",
+                "62:126",
+                "62:127",
+                "63:118",
+                "63:122",
+                "63:123",
+                "65:118"
+              ],
+              "removed": 0,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.3,
+              "remaining": 0,
+              "newPairs": [],
+              "removed": 36,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.3,
+              "remaining": 33,
+              "newPairs": [
+                "100:143",
+                "101:143",
+                "101:144",
+                "117:147",
+                "24:132",
+                "24:136",
+                "25:132",
+                "26:132",
+                "26:136",
+                "27:136",
+                "27:140",
+                "42:126",
+                "42:130",
+                "42:131",
+                "42:132",
+                "44:140",
+                "46:118",
+                "46:140",
+                "62:122",
+                "62:126",
+                "62:127",
+                "63:118",
+                "63:122",
+                "63:123",
+                "65:118"
+              ],
+              "removed": 3,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            }
+          ]
+        },
+        {
+          "component": 2,
+          "removed": 18,
+          "deltaCm": 0.075,
+          "remaining": 18,
+          "attempts": [
+            {
+              "deltaCm": -0.075,
+              "remaining": 38,
+              "newPairs": [
+                "42:126",
+                "42:128",
+                "62:122",
+                "62:126",
+                "62:127",
+                "63:118",
+                "63:122",
+                "63:123",
+                "65:118"
+              ],
+              "removed": -2,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.075,
+              "remaining": 18,
+              "newPairs": [],
+              "removed": 18,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.15,
+              "remaining": 50,
+              "newPairs": [
+                "42:126",
+                "42:128",
+                "42:130",
+                "42:131",
+                "42:132",
+                "43:132",
+                "44:124",
+                "44:128",
+                "44:132",
+                "44:136",
+                "44:140",
+                "45:132",
+                "45:136",
+                "45:140",
+                "62:122",
+                "62:126",
+                "62:127",
+                "63:118",
+                "63:122",
+                "63:123",
+                "65:118"
+              ],
+              "removed": -14,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.15,
+              "remaining": 18,
+              "newPairs": [],
+              "removed": 18,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.22499999999999998,
+              "remaining": 46,
+              "newPairs": [
+                "24:132",
+                "25:132",
+                "26:132",
+                "27:132",
+                "27:136",
+                "42:126",
+                "42:130",
+                "42:131",
+                "42:132",
+                "43:132",
+                "44:132",
+                "44:136",
+                "44:140",
+                "45:132",
+                "46:140",
+                "62:122",
+                "62:126",
+                "62:127",
+                "63:118",
+                "63:122",
+                "63:123",
+                "65:118"
+              ],
+              "removed": -10,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.22499999999999998,
+              "remaining": 18,
+              "newPairs": [],
+              "removed": 18,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": -0.3,
+              "remaining": 45,
+              "newPairs": [
+                "24:132",
+                "24:136",
+                "25:132",
+                "26:132",
+                "26:136",
+                "27:136",
+                "27:140",
+                "42:126",
+                "42:130",
+                "42:131",
+                "42:132",
+                "44:140",
+                "46:118",
+                "46:140",
+                "62:122",
+                "62:126",
+                "62:127",
+                "63:118",
+                "63:122",
+                "63:123",
+                "65:118"
+              ],
+              "removed": -9,
+              "eligible": false,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "deltaCm": 0.3,
+              "remaining": 18,
+              "newPairs": [],
+              "removed": 18,
+              "eligible": true,
+              "budgetExceeded": false,
+              "uncertain": 0
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "scope": "Candidatas rígidas independentes, deslocamento Z até 3 mm, 2 componentes mais envolvidos por modelo. Acervo não modificado. Sem validação anatômica/física."
+}

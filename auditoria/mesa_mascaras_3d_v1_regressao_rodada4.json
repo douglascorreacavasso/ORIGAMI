@@ -1,0 +1,106 @@
+{
+  "regression": [
+    {
+      "suite": "mesa_mascaras_3d_v1",
+      "passed": 13,
+      "cases": {
+        "interior edge conforming": "pass",
+        "boundary edge": "pass",
+        "reject invalid edge": "pass",
+        "reject repeated vertex": "pass",
+        "reject empty mesh": "pass",
+        "orphan excluded from scale": "pass",
+        "zero width rejected": "pass",
+        "flat surface static audit": "pass",
+        "collision budget inconclusive": "pass",
+        "overlapping layout rejected": "pass",
+        "valid layout and requested gap": "pass",
+        "metric unfold A4 A3 Letter": "pass",
+        "1000 independent scaled edge edits": "pass"
+      },
+      "stress": 1000,
+      "scope": "synthetic fixtures, real ORIGAMI JS modules; not browser or external engines"
+    },
+    {
+      "suite": "mesa_mascaras_3d_topologia",
+      "passed": 11,
+      "rows": {
+        "connected and boundary loop": "pass",
+        "separate by edges": "pass",
+        "extract without changing original": "pass",
+        "exact welding recovers connection": "pass",
+        "orientation repair": "pass",
+        "weld degeneracy rejected": "pass",
+        "weld duplicate face rejected": "pass",
+        "vertex edit copies input": "pass",
+        "nonfinite coordinate rejected": "pass",
+        "nonmanifold reorientation rejected": "pass",
+        "1000 disconnected copies repaired": "pass"
+      },
+      "stress": 1000
+    },
+    {
+      "suite": "mesa_mascaras_3d_costuras",
+      "passed": 7,
+      "rows": {
+        "candidate in real scale": "pass",
+        "tight tolerance rejects": "pass",
+        "stitch connects and preserves original": "pass",
+        "invalid candidate rejected": "pass",
+        "budget reported": "pass",
+        "no candidate on connected mesh": "pass",
+        "500 scaled seam searches": "pass"
+      },
+      "stress": 500
+    },
+    {
+      "suite": "mesa_mascaras_3d_componentes",
+      "passed": 10,
+      "rows": {
+        "two separated components inspected": "pass",
+        "bridge preserves original vertices": "pass",
+        "bridge edge order independent": "pass",
+        "reject excessive gap": "pass",
+        "reject same component": "pass",
+        "ignore orphan in physical scale": "pass",
+        "cross-component contact detected": "pass",
+        "bridge fails closed with intersection": "pass",
+        "bridge fails closed on budget": "pass",
+        "500 scale invariant bridge trials": "pass"
+      },
+      "stress": 500
+    },
+    {
+      "suite": "mesa_mascaras_3d_export_component",
+      "passed": 4,
+      "tests": {
+        "first_width_cm": true,
+        "second_position_cm": true,
+        "original_unchanged": true,
+        "reject_invalid_index": true
+      }
+    },
+    {
+      "suite": "mesa_mascaras_3d_revisao",
+      "passed": 12,
+      "rows": {
+        "transverse crossing": "pass",
+        "coplanar area": "pass",
+        "shared edge not classified as overlap": "pass",
+        "near parallel not confirmed": "pass",
+        "degenerate inconclusive": "pass",
+        "crossing symmetric in order": "pass",
+        "closed boundary perimeter": "pass",
+        "exact vertex symmetry": "pass",
+        "asymmetry and orphan ignored": "pass",
+        "symmetry budget": "pass",
+        "actual contact engine examples classified": "pass",
+        "500 translated and scaled crossing/overlap checks": "pass"
+      },
+      "stress": 500
+    }
+  ],
+  "total": 57,
+  "stress": 3500,
+  "scope": "Reexecução focada dos módulos JavaScript; não abrange navegador nem montagem física."
+}

@@ -1,0 +1,29 @@
+{
+  "passed": 13,
+  "cases": {
+    "interior edge conforming": "pass",
+    "boundary edge": "pass",
+    "reject invalid edge": "pass",
+    "reject repeated vertex": "pass",
+    "reject empty mesh": "pass",
+    "orphan excluded from scale": "pass",
+    "zero width rejected": "pass",
+    "flat surface static audit": "pass",
+    "collision budget inconclusive": "pass",
+    "overlapping layout rejected": "pass",
+    "valid layout and requested gap": "pass",
+    "metric unfold A4 A3 Letter": "pass",
+    "1000 independent scaled edge edits": "pass"
+  },
+  "stress": 1000,
+  "scope": "synthetic fixtures, real ORIGAMI JS modules; not browser or external engines",
+  "external": {
+    "CIS": "not_run",
+    "MRC": "not_run",
+    "HIP": "not_located",
+    "OTA": "not_run",
+    "VOTRA": "not_run"
+  },
+  "browser": "not_run",
+  "training": "not_run"
+}

@@ -1,0 +1,17 @@
+{
+  "newTests": [
+    {
+      "suite": "mesa_mascaras_3d_espelho",
+      "passed": 12,
+      "stress": 100
+    },
+    {
+      "suite": "mesa_mascaras_3d_espelho_ui",
+      "passed": 6,
+      "stress": 0
+    }
+  ],
+  "accumulatedUniqueTests": 129,
+  "accumulatedSyntheticTrials": 4300,
+  "scope": "Novas suítes executadas; anteriores não reexecutadas nesta rodada. Fluxo com DOM/Canvas simulados, sem navegador real, validação física ou neural."
+}

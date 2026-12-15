@@ -1,0 +1,2021 @@
+{
+  "sourceBlob": "ab7046f617d41aa56bc60b2bccd91a12b855108b",
+  "summary": {
+    "models": 36,
+    "errors": 0,
+    "matchedPairs": 794,
+    "central": 165,
+    "unmatched": 2609,
+    "attempts": 56,
+    "acceptedDirections": 9,
+    "modelsWithCandidate": 5,
+    "modelsWithFewerContacts": 0
+  },
+  "rows": [
+    {
+      "id": "v01-gato",
+      "vertices": 88,
+      "pairs": 4,
+      "central": 0,
+      "protected": 2,
+      "unmatched": 80,
+      "trials": [
+        {
+          "side": "left",
+          "accepted": false,
+          "editedPairs": 0,
+          "errorBefore": null,
+          "errorAfter": null,
+          "remaining": null,
+          "originalBlocked": 4,
+          "distortion": null,
+          "attempts": [],
+          "reason": "Nenhum par editável com erro mensurável"
+        },
+        {
+          "side": "right",
+          "accepted": false,
+          "editedPairs": 0,
+          "errorBefore": null,
+          "errorAfter": null,
+          "remaining": null,
+          "originalBlocked": 4,
+          "distortion": null,
+          "attempts": [],
+          "reason": "Nenhum par editável com erro mensurável"
+        }
+      ]
+    },
+    {
+      "id": "v01-raposa",
+      "vertices": 93,
+      "pairs": 6,
+      "central": 1,
+      "protected": 3,
+      "unmatched": 80,
+      "trials": [
+        {
+          "side": "left",
+          "accepted": false,
+          "editedPairs": 0,
+          "errorBefore": null,
+          "errorAfter": null,
+          "remaining": null,
+          "originalBlocked": 22,
+          "distortion": null,
+          "attempts": [],
+          "reason": "Nenhum par editável com erro mensurável"
+        },
+        {
+          "side": "right",
+          "accepted": false,
+          "editedPairs": 0,
+          "errorBefore": null,
+          "errorAfter": null,
+          "remaining": null,
+          "originalBlocked": 22,
+          "distortion": null,
+          "attempts": [],
+          "reason": "Nenhum par editável com erro mensurável"
+        }
+      ]
+    },
+    {
+      "id": "v01-lobo",
+      "vertices": 94,
+      "pairs": 4,
+      "central": 1,
+      "protected": 3,
+      "unmatched": 85,
+      "trials": [
+        {
+          "side": "left",
+          "accepted": false,
+          "editedPairs": 0,
+          "errorBefore": null,
+          "errorAfter": null,
+          "remaining": null,
+          "originalBlocked": 27,
+          "distortion": null,
+          "attempts": [],
+          "reason": "Nenhum par editável com erro mensurável"
+        },
+        {
+          "side": "right",
+          "accepted": false,
+          "editedPairs": 0,
+          "errorBefore": null,
+          "errorAfter": null,
+          "remaining": null,
+          "originalBlocked": 27,
+          "distortion": null,
+          "attempts": [],
+          "reason": "Nenhum par editável com erro mensurável"
+        }
+      ]
+    },
+    {
+      "id": "v01-anubis",
+      "vertices": 101,
+      "pairs": 6,
+      "central": 1,
+      "protected": 3,
+      "unmatched": 88,
+      "trials": [
+        {
+          "side": "left",
+          "accepted": false,
+          "editedPairs": 0,
+          "errorBefore": null,
+          "errorAfter": null,
+          "remaining": null,
+          "originalBlocked": 20,
+          "distortion": null,
+          "attempts": [],
+          "reason": "Nenhum par editável com erro mensurável"
+        },
+        {
+          "side": "right",
+          "accepted": false,
+          "editedPairs": 0,
+          "errorBefore": null,
+          "errorAfter": null,
+          "remaining": null,
+          "originalBlocked": 20,
+          "distortion": null,
+          "attempts": [],
+          "reason": "Nenhum par editável com erro mensurável"
+        }
+      ]
+    },
+    {
+      "id": "v01-vasto_lorde",
+      "vertices": 157,
+      "pairs": 39,
+      "central": 7,
+      "protected": 9,
+      "unmatched": 72,
+      "trials": [
+        {
+          "side": "left",
+          "accepted": false,
+          "editedPairs": 0,
+          "errorBefore": null,
+          "errorAfter": null,
+          "remaining": null,
+          "originalBlocked": 30,
+          "distortion": null,
+          "attempts": [
+            {
+              "strength": 0.125,
+              "distortion": {
+                "valid": true,
+                "edge": 0.09501987477013718,
+                "area": 0.08454133718911594,
+                "cos": 0.9999565701212046,
+                "shiftCm": 0.032208144264788595
+              },
+              "eligible": false,
+              "reason": "limite geométrico"
+            },
+            {
+              "strength": 0.25,
+              "distortion": {
+                "valid": true,
+                "edge": 0.19127502888764258,
+                "area": 0.1679744874470268,
+                "cos": 0.9998279039870225,
+                "shiftCm": 0.06441628852957769
+              },
+              "eligible": false,
+              "reason": "limite geométrico"
+            },
+            {
+              "strength": 0.5,
+              "distortion": {
+                "valid": true,
+                "edge": 0.3864591438533853,
+                "area": 0.33151658959008623,
+                "cos": 0.9992291808190455,
+                "shiftCm": 0.12883257705915538
+              },
+              "eligible": false,
+              "reason": "limite geométrico"
+            },
+            {
+              "strength": 1,
+              "distortion": {
+                "valid": true,
+                "edge": 0.7834024194886395,
+                "area": 0.6453109879582457,
+                "cos": 0.9960314738888675,
+                "shiftCm": 0.2576651541183102
+              },
+              "eligible": false,
+              "reason": "limite geométrico"
+            }
+          ],
+          "reason": "Nenhuma candidata dentro dos limites sem novos contatos"
+        },
+        {
+          "side": "right",
+          "accepted": false,
+          "editedPairs": 0,
+          "errorBefore": null,
+          "errorAfter": null,
+          "remaining": null,
+          "originalBlocked": 30,
+          "distortion": null,
+          "attempts": [
+            {
+              "strength": 0.125,
+              "distortion": {
+                "valid": true,
+                "edge": 0.07825468842084526,
+                "area": 0.09057307796922287,
+                "cos": 0.9999631855130904,
+                "shiftCm": 0.032208144264788595
+              },
+              "eligible": false,
+              "reason": "limite geométrico"
+            },
+            {
+              "strength": 0.25,
+              "distortion": {
+                "valid": true,
+                "edge": 0.1570684472082411,
+                "area": 0.17952166746194909,
+                "cos": 0.9998524212454967,
+                "shiftCm": 0.06441628852957769
+              },
+              "eligible": false,
+              "reason": "limite geométrico"
+            },
+            {
+              "strength": 0.5,
+              "distortion": {
+                "valid": true,
+                "edge": 0.3159707308056121,
+                "area": 0.35255066041145766,
+                "cos": 0.9994073848739217,
+                "shiftCm": 0.12883257705915485
+              },
+              "eligible": false,
+              "reason": "limite geométrico"
+            },
+            {
+              "strength": 1,
+              "distortion": {
+                "valid": true,
+                "edge": 0.6371361134075668,
+                "area": 0.6791906615208787,
+                "cos": 0.9976277734024065,
+                "shiftCm": 0.2576651541183102
+              },
+              "eligible": false,
+              "reason": "limite geométrico"
+            }
+          ],
+          "reason": "Nenhuma candidata dentro dos limites sem novos contatos"
+        }
+      ]
+    },
+    {
+      "id": "v01-oni",
+      "vertices": 146,
+      "pairs": 29,
+      "central": 0,
+      "protected": 2,
+      "unmatched": 88,
+      "trials": [
+        {
+          "side": "left",
+          "accepted": false,
+          "editedPairs": 0,
+          "errorBefore": null,
+          "errorAfter": null,
+          "remaining": null,
+          "originalBlocked": 17,
+          "distortion": null,
+          "attempts": [],
+          "reason": "Nenhum par editável com erro mensurável"
+        },
+        {
+          "side": "right",
+          "accepted": false,
+          "editedPairs": 0,
+          "errorBefore": null,
+          "errorAfter": null,
+          "remaining": null,
+          "originalBlocked": 17,
+          "distortion": null,
+          "attempts": [],
+          "reason": "Nenhum par editável com erro mensurável"
+        }
+      ]
+    },
+    {
+      "id": "v01-leao",
+      "vertices": 132,
+      "pairs": 24,
+      "central": 4,
+      "protected": 6,
+      "unmatched": 80,
+      "trials": [
+        {
+          "side": "left",
+          "accepted": false,
+          "editedPairs": 0,
+          "errorBefore": null,
+          "errorAfter": null,
+          "remaining": null,
+          "originalBlocked": 23,
+          "distortion": null,
+          "attempts": [],
+          "reason": "Nenhum par editável com erro mensurável"
+        },
+        {
+          "side": "right",
+          "accepted": false,
+          "editedPairs": 0,
+          "errorBefore": null,
+          "errorAfter": null,
+          "remaining": null,
+          "originalBlocked": 23,
+          "distortion": null,
+          "attempts": [],
+          "reason": "Nenhum par editável com erro mensurável"
+        }
+      ]
+    },
+    {
+      "id": "v01-medico_peste",
+      "vertices": 109,
+      "pairs": 7,
+      "central": 15,
+      "protected": 17,
+      "unmatched": 80,
+      "trials": [
+        {
+          "side": "left",
+          "accepted": false,
+          "editedPairs": 0,
+          "errorBefore": null,
+          "errorAfter": null,
+          "remaining": null,
+          "originalBlocked": 5,
+          "distortion": null,
+          "attempts": [],
+          "reason": "Nenhum par editável com erro mensurável"
+        },
+        {
+          "side": "right",
+          "accepted": false,
+          "editedPairs": 0,
+          "errorBefore": null,
+          "errorAfter": null,
+          "remaining": null,
+          "originalBlocked": 5,
+          "distortion": null,
+          "attempts": [],
+          "reason": "Nenhum par editável com erro mensurável"
+        }
+      ]
+    },
+    {
+      "id": "v01-abobora",
+      "vertices": 107,
+      "pairs": 33,
+      "central": 27,
+      "protected": 29,
+      "unmatched": 14,
+      "trials": [
+        {
+          "side": "left",
+          "accepted": false,
+          "editedPairs": 0,
+          "errorBefore": null,
+          "errorAfter": null,
+          "remaining": null,
+          "originalBlocked": 89,
+          "distortion": null,
+          "attempts": [],
+          "reason": "Nenhum par editável com erro mensurável"
+        },
+        {
+          "side": "right",
+          "accepted": false,
+          "editedPairs": 0,
+          "errorBefore": null,
+          "errorAfter": null,
+          "remaining": null,
+          "originalBlocked": 89,
+          "distortion": null,
+          "attempts": [],
+          "reason": "Nenhum par editável com erro mensurável"
+        }
+      ]
+    },
+    {
+      "id": "v01-batman",
+      "vertices": 98,
+      "pairs": 28,
+      "central": 2,
+      "protected": 4,
+      "unmatched": 40,
+      "trials": [
+        {
+          "side": "left",
+          "accepted": true,
+          "editedPairs": 2,
+          "errorBefore": 0.5014542708069011,
+          "errorAfter": 0.37609070310517684,
+          "remaining": 6,
+          "originalBlocked": 6,
+          "distortion": {
+            "valid": true,
+            "edge": 0.016203666471099387,
+            "area": 0.0290924931272587,
+            "cos": 0.999819161718159,
+            "shiftCm": 0.06702421591317614
+          },
+          "attempts": [
+            {
+              "strength": 0.125,
+              "distortion": {
+                "valid": true,
+                "edge": 0.008096492722084347,
+                "area": 0.014500387756058108,
+                "cos": 0.9999534836534761,
+                "shiftCm": 0.03351210795658807
+              },
+              "eligible": true,
+              "error": 0.43877248695603865,
+              "newPairs": [],
+              "remaining": 6,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "strength": 0.25,
+              "distortion": {
+                "valid": true,
+                "edge": 0.016203666471099387,
+                "area": 0.0290924931272587,
+                "cos": 0.999819161718159,
+                "shiftCm": 0.06702421591317614
+              },
+              "eligible": true,
+              "error": 0.37609070310517684,
+              "newPairs": [],
+              "remaining": 6,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "strength": 0.5,
+              "distortion": {
+                "valid": true,
+                "edge": 0.03244905026218925,
+                "area": 0.05853666087090437,
+                "cos": 0.9993161566530755,
+                "shiftCm": 0.13404843182635304
+              },
+              "eligible": false,
+              "reason": "limite geométrico"
+            },
+            {
+              "strength": 1,
+              "distortion": {
+                "valid": true,
+                "edge": 0.06505732912803319,
+                "area": 0.11836858823883678,
+                "cos": 0.9975473086137276,
+                "shiftCm": 0.26809686365270674
+              },
+              "eligible": false,
+              "reason": "limite geométrico"
+            }
+          ],
+          "reason": null
+        },
+        {
+          "side": "right",
+          "accepted": true,
+          "editedPairs": 2,
+          "errorBefore": 0.5014542708069011,
+          "errorAfter": 0.43877248695603865,
+          "remaining": 6,
+          "originalBlocked": 6,
+          "distortion": {
+            "valid": true,
+            "edge": 0.01072257561689327,
+            "area": 0.014352030525037751,
+            "cos": 0.9999943624017936,
+            "shiftCm": 0.03351210795658807
+          },
+          "attempts": [
+            {
+              "strength": 0.125,
+              "distortion": {
+                "valid": true,
+                "edge": 0.01072257561689327,
+                "area": 0.014352030525037751,
+                "cos": 0.9999943624017936,
+                "shiftCm": 0.03351210795658807
+              },
+              "eligible": true,
+              "error": 0.43877248695603865,
+              "newPairs": [],
+              "remaining": 6,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "strength": 0.25,
+              "distortion": {
+                "valid": true,
+                "edge": 0.021435136847391956,
+                "area": 0.02869261931687428,
+                "cos": 0.9999767786098412,
+                "shiftCm": 0.06702421591317614
+              },
+              "eligible": false,
+              "reason": "limite geométrico"
+            },
+            {
+              "strength": 0.5,
+              "distortion": {
+                "valid": true,
+                "edge": 0.04282887150274661,
+                "area": 0.057337383378253115,
+                "cos": 0.9999013799113714,
+                "shiftCm": 0.13404843182635368
+              },
+              "eligible": false,
+              "reason": "limite geométrico"
+            },
+            {
+              "strength": 1,
+              "distortion": {
+                "valid": true,
+                "edge": 0.0854805173222497,
+                "area": 0.11446477737989524,
+                "cos": 0.999552902800371,
+                "shiftCm": 0.26809686365270674
+              },
+              "eligible": false,
+              "reason": "limite geométrico"
+            }
+          ],
+          "reason": null
+        }
+      ]
+    },
+    {
+      "id": "v01-homem_ferro",
+      "vertices": 110,
+      "pairs": 26,
+      "central": 4,
+      "protected": 6,
+      "unmatched": 54,
+      "trials": [
+        {
+          "side": "left",
+          "accepted": true,
+          "editedPairs": 26,
+          "errorBefore": 1.3403176006715822,
+          "errorAfter": 1.1727779005876433,
+          "remaining": 0,
+          "originalBlocked": 0,
+          "distortion": {
+            "valid": true,
+            "edge": 0.013560173118174479,
+            "area": 0.0168954012943614,
+            "cos": 0.9999628658613685,
+            "shiftCm": 0.0334018298793476
+          },
+          "attempts": [
+            {
+              "strength": 0.125,
+              "distortion": {
+                "valid": true,
+                "edge": 0.013560173118174479,
+                "area": 0.0168954012943614,
+                "cos": 0.9999628658613685,
+                "shiftCm": 0.0334018298793476
+              },
+              "eligible": true,
+              "error": 1.1727779005876433,
+              "newPairs": [],
+              "remaining": 0,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "strength": 0.25,
+              "distortion": {
+                "valid": true,
+                "edge": 0.027148738066302247,
+                "area": 0.03379812094159762,
+                "cos": 0.9998552718820856,
+                "shiftCm": 0.06680365975869523
+              },
+              "eligible": false,
+              "reason": "limite geométrico"
+            },
+            {
+              "strength": 0.5,
+              "distortion": {
+                "valid": true,
+                "edge": 0.054406650404118295,
+                "area": 0.06762412476737678,
+                "cos": 0.9994500121882809,
+                "shiftCm": 0.13360731951739063
+              },
+              "eligible": false,
+              "reason": "limite geométrico"
+            },
+            {
+              "strength": 1,
+              "distortion": {
+                "valid": true,
+                "edge": 0.10921777194967985,
+                "area": 0.1353498103284334,
+                "cos": 0.9980089366732124,
+                "shiftCm": 0.2672146390347812
+              },
+              "eligible": false,
+              "reason": "limite geométrico"
+            }
+          ],
+          "reason": null
+        },
+        {
+          "side": "right",
+          "accepted": true,
+          "editedPairs": 25,
+          "errorBefore": 1.073102961636801,
+          "errorAfter": 0.9389650914322097,
+          "remaining": 0,
+          "originalBlocked": 0,
+          "distortion": {
+            "valid": true,
+            "edge": 0.016480711277647497,
+            "area": 0.020766496038332694,
+            "cos": 0.9999910087694065,
+            "shiftCm": 0.03282415129088698
+          },
+          "attempts": [
+            {
+              "strength": 0.125,
+              "distortion": {
+                "valid": true,
+                "edge": 0.016480711277647497,
+                "area": 0.020766496038332694,
+                "cos": 0.9999910087694065,
+                "shiftCm": 0.03282415129088698
+              },
+              "eligible": true,
+              "error": 0.9389650914322097,
+              "newPairs": [],
+              "remaining": 0,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "strength": 0.25,
+              "distortion": {
+                "valid": true,
+                "edge": 0.032956482946229326,
+                "area": 0.04155061584733488,
+                "cos": 0.9999654556734751,
+                "shiftCm": 0.0656483025817741
+              },
+              "eligible": false,
+              "reason": "limite geométrico"
+            },
+            {
+              "strength": 0.5,
+              "distortion": {
+                "valid": true,
+                "edge": 0.06589216203749548,
+                "area": 0.08316766788746688,
+                "cos": 0.9998722307487274,
+                "shiftCm": 0.1312966051635482
+              },
+              "eligible": false,
+              "reason": "limite geométrico"
+            },
+            {
+              "strength": 1,
+              "distortion": {
+                "valid": true,
+                "edge": 0.1316916408025932,
+                "area": 0.1665726284998057,
+                "cos": 0.9994901892685693,
+                "shiftCm": 0.2625932103270982
+              },
+              "eligible": false,
+              "reason": "limite geométrico"
+            }
+          ],
+          "reason": null
+        }
+      ]
+    },
+    {
+      "id": "v01-capacete_mercenario",
+      "vertices": 110,
+      "pairs": 16,
+      "central": 4,
+      "protected": 6,
+      "unmatched": 74,
+      "trials": [
+        {
+          "side": "left",
+          "accepted": true,
+          "editedPairs": 16,
+          "errorBefore": 1.4318504281693103,
+          "errorAfter": 1.252869124648151,
+          "remaining": 0,
+          "originalBlocked": 0,
+          "distortion": {
+            "valid": true,
+            "edge": 0.014253714344975688,
+            "area": 0.016930860177117646,
+            "cos": 0.9999523176480779,
+            "shiftCm": 0.0334018298793476
+          },
+          "attempts": [
+            {
+              "strength": 0.125,
+              "distortion": {
+                "valid": true,
+                "edge": 0.014253714344975688,
+                "area": 0.016930860177117646,
+                "cos": 0.9999523176480779,
+                "shiftCm": 0.0334018298793476
+              },
+              "eligible": true,
+              "error": 1.252869124648151,
+              "newPairs": [],
+              "remaining": 0,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "strength": 0.25,
+              "distortion": {
+                "valid": true,
+                "edge": 0.028534099802752122,
+                "area": 0.03387240897533461,
+                "cos": 0.9998141130990501,
+                "shiftCm": 0.06680365975869523
+              },
+              "eligible": false,
+              "reason": "limite geométrico"
+            },
+            {
+              "strength": 0.5,
+              "distortion": {
+                "valid": true,
+                "edge": 0.05717055872820809,
+                "area": 0.06778553708045276,
+                "cos": 0.9992933134920822,
+                "shiftCm": 0.13360731951739063
+              },
+              "eligible": false,
+              "reason": "limite geométrico"
+            },
+            {
+              "strength": 1,
+              "distortion": {
+                "valid": true,
+                "edge": 0.11471897166676315,
+                "area": 0.13571935567966986,
+                "cos": 0.9974404709063194,
+                "shiftCm": 0.2672146390347812
+              },
+              "eligible": false,
+              "reason": "limite geométrico"
+            }
+          ],
+          "reason": null
+        },
+        {
+          "side": "right",
+          "accepted": true,
+          "editedPairs": 15,
+          "errorBefore": 1.1646357891345291,
+          "errorAfter": 1.0190563154927177,
+          "remaining": 0,
+          "originalBlocked": 0,
+          "distortion": {
+            "valid": true,
+            "edge": 0.016534228733622203,
+            "area": 0.020766496038332694,
+            "cos": 0.9999871497978003,
+            "shiftCm": 0.03282415129088698
+          },
+          "attempts": [
+            {
+              "strength": 0.125,
+              "distortion": {
+                "valid": true,
+                "edge": 0.016534228733622203,
+                "area": 0.020766496038332694,
+                "cos": 0.9999871497978003,
+                "shiftCm": 0.03282415129088698
+              },
+              "eligible": true,
+              "error": 1.0190563154927177,
+              "newPairs": [],
+              "remaining": 0,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "strength": 0.25,
+              "distortion": {
+                "valid": true,
+                "edge": 0.03306099858277878,
+                "area": 0.04155061584733488,
+                "cos": 0.9999500095183551,
+                "shiftCm": 0.0656483025817741
+              },
+              "eligible": false,
+              "reason": "limite geométrico"
+            },
+            {
+              "strength": 0.5,
+              "distortion": {
+                "valid": true,
+                "edge": 0.06609057786644823,
+                "area": 0.08316766788746688,
+                "cos": 0.9998106651598462,
+                "shiftCm": 0.1312966051635482
+              },
+              "eligible": false,
+              "reason": "limite geométrico"
+            },
+            {
+              "strength": 1,
+              "distortion": {
+                "valid": true,
+                "edge": 0.13204113415146068,
+                "area": 0.1665726284998057,
+                "cos": 0.9993183485547646,
+                "shiftCm": 0.2625932103270982
+              },
+              "eligible": false,
+              "reason": "limite geométrico"
+            }
+          ],
+          "reason": null
+        }
+      ]
+    },
+    {
+      "id": "v01-caveira",
+      "vertices": 84,
+      "pairs": 0,
+      "central": 0,
+      "protected": 2,
+      "unmatched": 84,
+      "trials": [
+        {
+          "side": "left",
+          "accepted": false,
+          "editedPairs": 0,
+          "errorBefore": null,
+          "errorAfter": null,
+          "remaining": null,
+          "originalBlocked": 0,
+          "distortion": null,
+          "attempts": [],
+          "reason": "Nenhum par editável com erro mensurável"
+        },
+        {
+          "side": "right",
+          "accepted": false,
+          "editedPairs": 0,
+          "errorBefore": null,
+          "errorAfter": null,
+          "remaining": null,
+          "originalBlocked": 0,
+          "distortion": null,
+          "attempts": [],
+          "reason": "Nenhum par editável com erro mensurável"
+        }
+      ]
+    },
+    {
+      "id": "v01-coelho",
+      "vertices": 88,
+      "pairs": 4,
+      "central": 0,
+      "protected": 2,
+      "unmatched": 80,
+      "trials": [
+        {
+          "side": "left",
+          "accepted": false,
+          "editedPairs": 0,
+          "errorBefore": null,
+          "errorAfter": null,
+          "remaining": null,
+          "originalBlocked": 0,
+          "distortion": null,
+          "attempts": [],
+          "reason": "Nenhum par editável com erro mensurável"
+        },
+        {
+          "side": "right",
+          "accepted": false,
+          "editedPairs": 0,
+          "errorBefore": null,
+          "errorAfter": null,
+          "remaining": null,
+          "originalBlocked": 0,
+          "distortion": null,
+          "attempts": [],
+          "reason": "Nenhum par editável com erro mensurável"
+        }
+      ]
+    },
+    {
+      "id": "v01-porco",
+      "vertices": 102,
+      "pairs": 10,
+      "central": 2,
+      "protected": 4,
+      "unmatched": 80,
+      "trials": [
+        {
+          "side": "left",
+          "accepted": false,
+          "editedPairs": 0,
+          "errorBefore": null,
+          "errorAfter": null,
+          "remaining": null,
+          "originalBlocked": 36,
+          "distortion": null,
+          "attempts": [],
+          "reason": "Nenhum par editável com erro mensurável"
+        },
+        {
+          "side": "right",
+          "accepted": false,
+          "editedPairs": 0,
+          "errorBefore": null,
+          "errorAfter": null,
+          "remaining": null,
+          "originalBlocked": 36,
+          "distortion": null,
+          "attempts": [],
+          "reason": "Nenhum par editável com erro mensurável"
+        }
+      ]
+    },
+    {
+      "id": "v01-morcego",
+      "vertices": 58,
+      "pairs": 3,
+      "central": 1,
+      "protected": 3,
+      "unmatched": 51,
+      "trials": [
+        {
+          "side": "left",
+          "accepted": false,
+          "editedPairs": 0,
+          "errorBefore": null,
+          "errorAfter": null,
+          "remaining": null,
+          "originalBlocked": 0,
+          "distortion": null,
+          "attempts": [
+            {
+              "strength": 0.125,
+              "distortion": {
+                "valid": true,
+                "edge": 0.09677397827114365,
+                "area": 0.24036922285690798,
+                "cos": 0.9981759131105038,
+                "shiftCm": 0.037027315264154335
+              },
+              "eligible": false,
+              "reason": "limite geométrico"
+            },
+            {
+              "strength": 0.25,
+              "distortion": {
+                "valid": true,
+                "edge": 0.1935298882402664,
+                "area": 0.4754286588789959,
+                "cos": 0.9845949420331802,
+                "shiftCm": 0.0740546305283085
+              },
+              "eligible": false,
+              "reason": "limite geométrico"
+            },
+            {
+              "strength": 0.5,
+              "distortion": {
+                "valid": true,
+                "edge": 0.38695328371693594,
+                "area": 0.8136154220737482,
+                "cos": 0.1769490736494789,
+                "shiftCm": 0.1481092610566173
+              },
+              "eligible": false,
+              "reason": "limite geométrico"
+            },
+            {
+              "strength": 1,
+              "distortion": {
+                "valid": true,
+                "edge": 0.772392160111669,
+                "area": 0.9092678602651787,
+                "cos": -0.9307708128095628,
+                "shiftCm": 0.29621852211323446
+              },
+              "eligible": false,
+              "reason": "limite geométrico"
+            }
+          ],
+          "reason": "Nenhuma candidata dentro dos limites sem novos contatos"
+        },
+        {
+          "side": "right",
+          "accepted": false,
+          "editedPairs": 0,
+          "errorBefore": null,
+          "errorAfter": null,
+          "remaining": null,
+          "originalBlocked": 0,
+          "distortion": null,
+          "attempts": [
+            {
+              "strength": 0.125,
+              "distortion": {
+                "valid": true,
+                "edge": 0.1239561199770356,
+                "area": 0.2262022218550439,
+                "cos": 0.9992393259067583,
+                "shiftCm": 0.037027315264154335
+              },
+              "eligible": false,
+              "reason": "limite geométrico"
+            },
+            {
+              "strength": 0.25,
+              "distortion": {
+                "valid": true,
+                "edge": 0.24795372794402848,
+                "area": 0.45368828473017975,
+                "cos": 0.9978335647472344,
+                "shiftCm": 0.07405463052830862
+              },
+              "eligible": false,
+              "reason": "limite geométrico"
+            },
+            {
+              "strength": 0.5,
+              "distortion": {
+                "valid": true,
+                "edge": 0.49603214051895583,
+                "area": 0.9106759704127407,
+                "cos": 0.9949766238785909,
+                "shiftCm": 0.1481092610566172
+              },
+              "eligible": false,
+              "reason": "limite geométrico"
+            },
+            {
+              "strength": 1,
+              "distortion": {
+                "valid": true,
+                "edge": 0.992376705364524,
+                "area": 1.8281476181737366,
+                "cos": 0.8540702811857107,
+                "shiftCm": 0.29621852211323446
+              },
+              "eligible": false,
+              "reason": "limite geométrico"
+            }
+          ],
+          "reason": "Nenhuma candidata dentro dos limites sem novos contatos"
+        }
+      ]
+    },
+    {
+      "id": "v01-borboleta",
+      "vertices": 117,
+      "pairs": 56,
+      "central": 5,
+      "protected": 7,
+      "unmatched": 0,
+      "trials": [
+        {
+          "side": "left",
+          "accepted": false,
+          "editedPairs": 0,
+          "errorBefore": null,
+          "errorAfter": null,
+          "remaining": null,
+          "originalBlocked": 0,
+          "distortion": null,
+          "attempts": [],
+          "reason": "Nenhum par editável com erro mensurável"
+        },
+        {
+          "side": "right",
+          "accepted": false,
+          "editedPairs": 0,
+          "errorBefore": null,
+          "errorAfter": null,
+          "remaining": null,
+          "originalBlocked": 0,
+          "distortion": null,
+          "attempts": [],
+          "reason": "Nenhum par editável com erro mensurável"
+        }
+      ]
+    },
+    {
+      "id": "v01-dragao",
+      "vertices": 136,
+      "pairs": 25,
+      "central": 1,
+      "protected": 3,
+      "unmatched": 85,
+      "trials": [
+        {
+          "side": "left",
+          "accepted": false,
+          "editedPairs": 0,
+          "errorBefore": null,
+          "errorAfter": null,
+          "remaining": null,
+          "originalBlocked": 18,
+          "distortion": null,
+          "attempts": [],
+          "reason": "Nenhum par editável com erro mensurável"
+        },
+        {
+          "side": "right",
+          "accepted": false,
+          "editedPairs": 0,
+          "errorBefore": null,
+          "errorAfter": null,
+          "remaining": null,
+          "originalBlocked": 18,
+          "distortion": null,
+          "attempts": [],
+          "reason": "Nenhum par editável com erro mensurável"
+        }
+      ]
+    },
+    {
+      "id": "v01-bufalo",
+      "vertices": 142,
+      "pairs": 1,
+      "central": 0,
+      "protected": 2,
+      "unmatched": 140,
+      "trials": [
+        {
+          "side": "left",
+          "accepted": false,
+          "editedPairs": 0,
+          "errorBefore": null,
+          "errorAfter": null,
+          "remaining": null,
+          "originalBlocked": 19,
+          "distortion": null,
+          "attempts": [],
+          "reason": "Nenhum par editável com erro mensurável"
+        },
+        {
+          "side": "right",
+          "accepted": false,
+          "editedPairs": 0,
+          "errorBefore": null,
+          "errorAfter": null,
+          "remaining": null,
+          "originalBlocked": 19,
+          "distortion": null,
+          "attempts": [],
+          "reason": "Nenhum par editável com erro mensurável"
+        }
+      ]
+    },
+    {
+      "id": "v01-cervo",
+      "vertices": 169,
+      "pairs": 44,
+      "central": 1,
+      "protected": 3,
+      "unmatched": 80,
+      "trials": [
+        {
+          "side": "left",
+          "accepted": false,
+          "editedPairs": 0,
+          "errorBefore": null,
+          "errorAfter": null,
+          "remaining": null,
+          "originalBlocked": 67,
+          "distortion": null,
+          "attempts": [],
+          "reason": "Nenhum par editável com erro mensurável"
+        },
+        {
+          "side": "right",
+          "accepted": false,
+          "editedPairs": 0,
+          "errorBefore": null,
+          "errorAfter": null,
+          "remaining": null,
+          "originalBlocked": 67,
+          "distortion": null,
+          "attempts": [],
+          "reason": "Nenhum par editável com erro mensurável"
+        }
+      ]
+    },
+    {
+      "id": "v01-urso",
+      "vertices": 116,
+      "pairs": 12,
+      "central": 0,
+      "protected": 2,
+      "unmatched": 92,
+      "trials": [
+        {
+          "side": "left",
+          "accepted": false,
+          "editedPairs": 0,
+          "errorBefore": null,
+          "errorAfter": null,
+          "remaining": null,
+          "originalBlocked": 30,
+          "distortion": null,
+          "attempts": [],
+          "reason": "Nenhum par editável com erro mensurável"
+        },
+        {
+          "side": "right",
+          "accepted": false,
+          "editedPairs": 0,
+          "errorBefore": null,
+          "errorAfter": null,
+          "remaining": null,
+          "originalBlocked": 30,
+          "distortion": null,
+          "attempts": [],
+          "reason": "Nenhum par editável com erro mensurável"
+        }
+      ]
+    },
+    {
+      "id": "v01-panda",
+      "vertices": 116,
+      "pairs": 12,
+      "central": 0,
+      "protected": 2,
+      "unmatched": 92,
+      "trials": [
+        {
+          "side": "left",
+          "accepted": false,
+          "editedPairs": 0,
+          "errorBefore": null,
+          "errorAfter": null,
+          "remaining": null,
+          "originalBlocked": 30,
+          "distortion": null,
+          "attempts": [],
+          "reason": "Nenhum par editável com erro mensurável"
+        },
+        {
+          "side": "right",
+          "accepted": false,
+          "editedPairs": 0,
+          "errorBefore": null,
+          "errorAfter": null,
+          "remaining": null,
+          "originalBlocked": 30,
+          "distortion": null,
+          "attempts": [],
+          "reason": "Nenhum par editável com erro mensurável"
+        }
+      ]
+    },
+    {
+      "id": "v01-coruja",
+      "vertices": 90,
+      "pairs": 4,
+      "central": 1,
+      "protected": 3,
+      "unmatched": 81,
+      "trials": [
+        {
+          "side": "left",
+          "accepted": false,
+          "editedPairs": 0,
+          "errorBefore": null,
+          "errorAfter": null,
+          "remaining": null,
+          "originalBlocked": 10,
+          "distortion": null,
+          "attempts": [],
+          "reason": "Nenhum par editável com erro mensurável"
+        },
+        {
+          "side": "right",
+          "accepted": false,
+          "editedPairs": 0,
+          "errorBefore": null,
+          "errorAfter": null,
+          "remaining": null,
+          "originalBlocked": 10,
+          "distortion": null,
+          "attempts": [],
+          "reason": "Nenhum par editável com erro mensurável"
+        }
+      ]
+    },
+    {
+      "id": "v01-unicornio",
+      "vertices": 114,
+      "pairs": 4,
+      "central": 1,
+      "protected": 3,
+      "unmatched": 105,
+      "trials": [
+        {
+          "side": "left",
+          "accepted": false,
+          "editedPairs": 0,
+          "errorBefore": null,
+          "errorAfter": null,
+          "remaining": null,
+          "originalBlocked": 3,
+          "distortion": null,
+          "attempts": [],
+          "reason": "Nenhum par editável com erro mensurável"
+        },
+        {
+          "side": "right",
+          "accepted": false,
+          "editedPairs": 0,
+          "errorBefore": null,
+          "errorAfter": null,
+          "remaining": null,
+          "originalBlocked": 3,
+          "distortion": null,
+          "attempts": [],
+          "reason": "Nenhum par editável com erro mensurável"
+        }
+      ]
+    },
+    {
+      "id": "v01-tigre",
+      "vertices": 88,
+      "pairs": 4,
+      "central": 0,
+      "protected": 2,
+      "unmatched": 80,
+      "trials": [
+        {
+          "side": "left",
+          "accepted": false,
+          "editedPairs": 0,
+          "errorBefore": null,
+          "errorAfter": null,
+          "remaining": null,
+          "originalBlocked": 4,
+          "distortion": null,
+          "attempts": [],
+          "reason": "Nenhum par editável com erro mensurável"
+        },
+        {
+          "side": "right",
+          "accepted": false,
+          "editedPairs": 0,
+          "errorBefore": null,
+          "errorAfter": null,
+          "remaining": null,
+          "originalBlocked": 4,
+          "distortion": null,
+          "attempts": [],
+          "reason": "Nenhum par editável com erro mensurável"
+        }
+      ]
+    },
+    {
+      "id": "v01-cavaleiro",
+      "vertices": 110,
+      "pairs": 26,
+      "central": 4,
+      "protected": 6,
+      "unmatched": 54,
+      "trials": [
+        {
+          "side": "left",
+          "accepted": true,
+          "editedPairs": 25,
+          "errorBefore": 1.699054445817144,
+          "errorAfter": 1.4866726400900083,
+          "remaining": 0,
+          "originalBlocked": 0,
+          "distortion": {
+            "valid": true,
+            "edge": 0.013942249482659985,
+            "area": 0.01717321888623724,
+            "cos": 0.999926541846907,
+            "shiftCm": 0.034036898821990166
+          },
+          "attempts": [
+            {
+              "strength": 0.125,
+              "distortion": {
+                "valid": true,
+                "edge": 0.013942249482659985,
+                "area": 0.01717321888623724,
+                "cos": 0.999926541846907,
+                "shiftCm": 0.034036898821990166
+              },
+              "eligible": true,
+              "error": 1.4866726400900083,
+              "newPairs": [],
+              "remaining": 0,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "strength": 0.25,
+              "distortion": {
+                "valid": true,
+                "edge": 0.02792774682183441,
+                "area": 0.034371422990186584,
+                "cos": 0.9997124972020734,
+                "shiftCm": 0.06807379764398062
+              },
+              "eligible": false,
+              "reason": "limite geométrico"
+            },
+            {
+              "strength": 0.5,
+              "distortion": {
+                "valid": true,
+                "edge": 0.056021606705860094,
+                "area": 0.06883796079543725,
+                "cos": 0.9988988933936308,
+                "shiftCm": 0.13614759528796275
+              },
+              "eligible": false,
+              "reason": "limite geométrico"
+            },
+            {
+              "strength": 1,
+              "distortion": {
+                "valid": true,
+                "edge": 0.11265726146376664,
+                "area": 0.13802178934945464,
+                "cos": 0.9959597608548912,
+                "shiftCm": 0.27229519057592344
+              },
+              "eligible": false,
+              "reason": "limite geométrico"
+            }
+          ],
+          "reason": null
+        },
+        {
+          "side": "right",
+          "accepted": true,
+          "editedPairs": 25,
+          "errorBefore": 1.699054445817144,
+          "errorAfter": 1.4866726400900065,
+          "remaining": 0,
+          "originalBlocked": 0,
+          "distortion": {
+            "valid": true,
+            "edge": 0.016928873609027062,
+            "area": 0.020655397111737805,
+            "cos": 0.999981280984015,
+            "shiftCm": 0.034036898821990166
+          },
+          "attempts": [
+            {
+              "strength": 0.125,
+              "distortion": {
+                "valid": true,
+                "edge": 0.016928873609027062,
+                "area": 0.020655397111737805,
+                "cos": 0.999981280984015,
+                "shiftCm": 0.034036898821990166
+              },
+              "eligible": true,
+              "error": 1.4866726400900065,
+              "newPairs": [],
+              "remaining": 0,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "strength": 0.25,
+              "distortion": {
+                "valid": true,
+                "edge": 0.033847865222759066,
+                "area": 0.041343286705220805,
+                "cos": 0.9999231860795516,
+                "shiftCm": 0.06807379764398062
+              },
+              "eligible": false,
+              "reason": "limite geométrico"
+            },
+            {
+              "strength": 0.5,
+              "distortion": {
+                "valid": true,
+                "edge": 0.06765405087017817,
+                "area": 0.08280909091567401,
+                "cos": 0.9996763718882503,
+                "shiftCm": 0.13614759528796075
+              },
+              "eligible": false,
+              "reason": "limite geométrico"
+            },
+            {
+              "strength": 1,
+              "distortion": {
+                "valid": true,
+                "edge": 0.13512183928846544,
+                "area": 0.16605593265911778,
+                "cos": 0.998559032130525,
+                "shiftCm": 0.27229519057592344
+              },
+              "eligible": false,
+              "reason": "limite geométrico"
+            }
+          ],
+          "reason": null
+        }
+      ]
+    },
+    {
+      "id": "v01-colombina",
+      "vertices": 69,
+      "pairs": 32,
+      "central": 5,
+      "protected": 7,
+      "unmatched": 0,
+      "trials": [
+        {
+          "side": "left",
+          "accepted": false,
+          "editedPairs": 0,
+          "errorBefore": null,
+          "errorAfter": null,
+          "remaining": null,
+          "originalBlocked": 0,
+          "distortion": null,
+          "attempts": [],
+          "reason": "Nenhum par editável com erro mensurável"
+        },
+        {
+          "side": "right",
+          "accepted": false,
+          "editedPairs": 0,
+          "errorBefore": null,
+          "errorAfter": null,
+          "remaining": null,
+          "originalBlocked": 0,
+          "distortion": null,
+          "attempts": [],
+          "reason": "Nenhum par editável com erro mensurável"
+        }
+      ]
+    },
+    {
+      "id": "v01-papai_noel",
+      "vertices": 223,
+      "pairs": 0,
+      "central": 0,
+      "protected": 2,
+      "unmatched": 223,
+      "trials": [
+        {
+          "side": "left",
+          "accepted": false,
+          "editedPairs": 0,
+          "errorBefore": null,
+          "errorAfter": null,
+          "remaining": null,
+          "originalBlocked": 123,
+          "distortion": null,
+          "attempts": [],
+          "reason": "Nenhum par editável com erro mensurável"
+        },
+        {
+          "side": "right",
+          "accepted": false,
+          "editedPairs": 0,
+          "errorBefore": null,
+          "errorAfter": null,
+          "remaining": null,
+          "originalBlocked": 123,
+          "distortion": null,
+          "attempts": [],
+          "reason": "Nenhum par editável com erro mensurável"
+        }
+      ]
+    },
+    {
+      "id": "v01-rena_natal",
+      "vertices": 245,
+      "pairs": 67,
+      "central": 25,
+      "protected": 27,
+      "unmatched": 86,
+      "trials": [
+        {
+          "side": "left",
+          "accepted": false,
+          "editedPairs": 0,
+          "errorBefore": null,
+          "errorAfter": null,
+          "remaining": null,
+          "originalBlocked": 155,
+          "distortion": null,
+          "attempts": [],
+          "reason": "Nenhum par editável com erro mensurável"
+        },
+        {
+          "side": "right",
+          "accepted": false,
+          "editedPairs": 0,
+          "errorBefore": null,
+          "errorAfter": null,
+          "remaining": null,
+          "originalBlocked": 155,
+          "distortion": null,
+          "attempts": [],
+          "reason": "Nenhum par editável com erro mensurável"
+        }
+      ]
+    },
+    {
+      "id": "v01-boneco_neve",
+      "vertices": 226,
+      "pairs": 51,
+      "central": 19,
+      "protected": 21,
+      "unmatched": 105,
+      "trials": [
+        {
+          "side": "left",
+          "accepted": false,
+          "editedPairs": 0,
+          "errorBefore": null,
+          "errorAfter": null,
+          "remaining": null,
+          "originalBlocked": 164,
+          "distortion": null,
+          "attempts": [],
+          "reason": "Nenhum par editável com erro mensurável"
+        },
+        {
+          "side": "right",
+          "accepted": false,
+          "editedPairs": 0,
+          "errorBefore": null,
+          "errorAfter": null,
+          "remaining": null,
+          "originalBlocked": 164,
+          "distortion": null,
+          "attempts": [],
+          "reason": "Nenhum par editável com erro mensurável"
+        }
+      ]
+    },
+    {
+      "id": "recuperado-enc003_gordo_v3",
+      "vertices": 132,
+      "pairs": 52,
+      "central": 8,
+      "protected": 10,
+      "unmatched": 20,
+      "trials": [
+        {
+          "side": "left",
+          "accepted": false,
+          "editedPairs": 0,
+          "errorBefore": null,
+          "errorAfter": null,
+          "remaining": null,
+          "originalBlocked": 35,
+          "distortion": null,
+          "attempts": [],
+          "reason": "Nenhum par editável com erro mensurável"
+        },
+        {
+          "side": "right",
+          "accepted": false,
+          "editedPairs": 0,
+          "errorBefore": null,
+          "errorAfter": null,
+          "remaining": null,
+          "originalBlocked": 35,
+          "distortion": null,
+          "attempts": [],
+          "reason": "Nenhum par editável com erro mensurável"
+        }
+      ]
+    },
+    {
+      "id": "recuperado-enc003_magro_v3",
+      "vertices": 124,
+      "pairs": 50,
+      "central": 8,
+      "protected": 10,
+      "unmatched": 16,
+      "trials": [
+        {
+          "side": "left",
+          "accepted": false,
+          "editedPairs": 0,
+          "errorBefore": null,
+          "errorAfter": null,
+          "remaining": null,
+          "originalBlocked": 30,
+          "distortion": null,
+          "attempts": [],
+          "reason": "Nenhum par editável com erro mensurável"
+        },
+        {
+          "side": "right",
+          "accepted": false,
+          "editedPairs": 0,
+          "errorBefore": null,
+          "errorAfter": null,
+          "remaining": null,
+          "originalBlocked": 30,
+          "distortion": null,
+          "attempts": [],
+          "reason": "Nenhum par editável com erro mensurável"
+        }
+      ]
+    },
+    {
+      "id": "recuperado-enc003_longo_v3",
+      "vertices": 122,
+      "pairs": 49,
+      "central": 8,
+      "protected": 10,
+      "unmatched": 16,
+      "trials": [
+        {
+          "side": "left",
+          "accepted": false,
+          "editedPairs": 0,
+          "errorBefore": null,
+          "errorAfter": null,
+          "remaining": null,
+          "originalBlocked": 34,
+          "distortion": null,
+          "attempts": [],
+          "reason": "Nenhum par editável com erro mensurável"
+        },
+        {
+          "side": "right",
+          "accepted": false,
+          "editedPairs": 0,
+          "errorBefore": null,
+          "errorAfter": null,
+          "remaining": null,
+          "originalBlocked": 34,
+          "distortion": null,
+          "attempts": [],
+          "reason": "Nenhum par editável com erro mensurável"
+        }
+      ]
+    },
+    {
+      "id": "recuperado-enc003_pedra_v3",
+      "vertices": 128,
+      "pairs": 50,
+      "central": 8,
+      "protected": 10,
+      "unmatched": 20,
+      "trials": [
+        {
+          "side": "left",
+          "accepted": false,
+          "editedPairs": 0,
+          "errorBefore": null,
+          "errorAfter": null,
+          "remaining": null,
+          "originalBlocked": 35,
+          "distortion": null,
+          "attempts": [],
+          "reason": "Nenhum par editável com erro mensurável"
+        },
+        {
+          "side": "right",
+          "accepted": false,
+          "editedPairs": 0,
+          "errorBefore": null,
+          "errorAfter": null,
+          "remaining": null,
+          "originalBlocked": 35,
+          "distortion": null,
+          "attempts": [],
+          "reason": "Nenhum par editável com erro mensurável"
+        }
+      ]
+    },
+    {
+      "id": "recuperado-enc003_infantil_v1",
+      "vertices": 116,
+      "pairs": 6,
+      "central": 0,
+      "protected": 2,
+      "unmatched": 104,
+      "trials": [
+        {
+          "side": "left",
+          "accepted": false,
+          "editedPairs": 0,
+          "errorBefore": null,
+          "errorAfter": null,
+          "remaining": null,
+          "originalBlocked": 92,
+          "distortion": null,
+          "attempts": [
+            {
+              "strength": 0.125,
+              "distortion": {
+                "valid": true,
+                "edge": 0.03765335215207566,
+                "area": 0.018026285386976815,
+                "cos": 1,
+                "shiftCm": 0.032846501530309005
+              },
+              "eligible": false,
+              "reason": "limite geométrico"
+            },
+            {
+              "strength": 0.25,
+              "distortion": {
+                "valid": true,
+                "edge": 0.0755024126508097,
+                "area": 0.03605257077395341,
+                "cos": 1,
+                "shiftCm": 0.06569300306061765
+              },
+              "eligible": false,
+              "reason": "limite geométrico"
+            },
+            {
+              "strength": 0.5,
+              "distortion": {
+                "valid": true,
+                "edge": 0.15171038193061626,
+                "area": 0.07210514154790604,
+                "cos": 1,
+                "shiftCm": 0.13138600612123533
+              },
+              "eligible": false,
+              "reason": "limite geométrico"
+            },
+            {
+              "strength": 1,
+              "distortion": {
+                "valid": true,
+                "edge": 0.3057477957626027,
+                "area": 0.1442102830958124,
+                "cos": 1,
+                "shiftCm": 0.26277201224247065
+              },
+              "eligible": false,
+              "reason": "limite geométrico"
+            }
+          ],
+          "reason": "Nenhuma candidata dentro dos limites sem novos contatos"
+        },
+        {
+          "side": "right",
+          "accepted": true,
+          "editedPairs": 1,
+          "errorBefore": 0.26277201224247065,
+          "errorAfter": 0.22992551071216166,
+          "remaining": 92,
+          "originalBlocked": 92,
+          "distortion": {
+            "valid": true,
+            "edge": 0.017002753252811864,
+            "area": 0.035021747446858376,
+            "cos": 1,
+            "shiftCm": 0.032846501530309005
+          },
+          "attempts": [
+            {
+              "strength": 0.125,
+              "distortion": {
+                "valid": true,
+                "edge": 0.017002753252811864,
+                "area": 0.035021747446858376,
+                "cos": 1,
+                "shiftCm": 0.032846501530309005
+              },
+              "eligible": true,
+              "error": 0.22992551071216166,
+              "newPairs": [],
+              "remaining": 92,
+              "budgetExceeded": false,
+              "uncertain": 0
+            },
+            {
+              "strength": 0.25,
+              "distortion": {
+                "valid": true,
+                "edge": 0.03402010398506938,
+                "area": 0.0700434948937172,
+                "cos": 1,
+                "shiftCm": 0.06569300306061765
+              },
+              "eligible": false,
+              "reason": "limite geométrico"
+            },
+            {
+              "strength": 0.5,
+              "distortion": {
+                "valid": true,
+                "edge": 0.06809580641502544,
+                "area": 0.1400869897874324,
+                "cos": 1,
+                "shiftCm": 0.13138600612123533
+              },
+              "eligible": false,
+              "reason": "limite geométrico"
+            },
+            {
+              "strength": 1,
+              "distortion": {
+                "valid": true,
+                "edge": 0.13639399264772445,
+                "area": 0.2801739795748648,
+                "cos": 1,
+                "shiftCm": 0.26277201224247065
+              },
+              "eligible": false,
+              "reason": "limite geométrico"
+            }
+          ],
+          "reason": null
+        }
+      ]
+    },
+    {
+      "id": "recuperado-porco_lowpoly_anterior",
+      "vertices": 102,
+      "pairs": 10,
+      "central": 2,
+      "protected": 4,
+      "unmatched": 80,
+      "trials": [
+        {
+          "side": "left",
+          "accepted": false,
+          "editedPairs": 0,
+          "errorBefore": null,
+          "errorAfter": null,
+          "remaining": null,
+          "originalBlocked": 36,
+          "distortion": null,
+          "attempts": [],
+          "reason": "Nenhum par editável com erro mensurável"
+        },
+        {
+          "side": "right",
+          "accepted": false,
+          "editedPairs": 0,
+          "errorBefore": null,
+          "errorAfter": null,
+          "remaining": null,
+          "originalBlocked": 36,
+          "distortion": null,
+          "attempts": [],
+          "reason": "Nenhum par editável com erro mensurável"
+        }
+      ]
+    }
+  ],
+  "scope": "Candidatas independentes em cópias, eixo X central, tolerância .3 cm, faixa central protegida .1 cm, deslocamento até .3 cm, arestas 2%, área 4%, normal 15°, folga .1 mm. Correspondência geométrica, não anatômica. Erros somados só nos pares editáveis de cada direção."
+}
