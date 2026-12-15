@@ -1,0 +1,69 @@
+{
+  "date": "2026-12-15",
+  "beforeBlob": "1321650a6a1a1ba6adfd050fd6dcaa38805901fd",
+  "afterBlob": "11377eafac7f58e9dd0ea59e65e52578197749d5",
+  "before": {
+    "invalid": 23,
+    "accepted": [
+      "NaN vertex",
+      "null vertex",
+      "infinite displacement",
+      "NaN displacement",
+      "short displacement",
+      "string displacement",
+      "NaN gap",
+      "negative gap",
+      "infinite gap",
+      "null gap",
+      "sparse vertex",
+      "overflow triangle",
+      "empty shown",
+      "unknown shown",
+      "duplicate shown",
+      "NaN distance",
+      "NaN budget",
+      "infinite budget",
+      "incomplete plan",
+      "unknown start"
+    ],
+    "validChecks": 2003,
+    "actual": [
+      {
+        "width": 15,
+        "pages": 1,
+        "pieces": 12,
+        "joins": 11,
+        "ok": true
+      },
+      {
+        "width": 22,
+        "pages": 2,
+        "pieces": 15,
+        "joins": 14,
+        "ok": true
+      }
+    ]
+  },
+  "after": {
+    "invalid": 23,
+    "accepted": [],
+    "validChecks": 2003,
+    "actual": [
+      {
+        "width": 15,
+        "pages": 1,
+        "pieces": 12,
+        "joins": 11,
+        "ok": true
+      },
+      {
+        "width": 22,
+        "pages": 2,
+        "pieces": 15,
+        "joins": 14,
+        "ok": true
+      }
+    ]
+  },
+  "scope": "Execução de módulos JavaScript reais em V8, sem renderização; testes analíticos de translação e duas máscaras humanoides. Não certifica montagem física, cola, espessura local, acervo total ou barco."
+}
