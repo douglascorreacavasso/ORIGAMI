@@ -182,13 +182,14 @@ function enquadrar(forcar){if(!estados[passo])return;var f=estados[passo],b=MO.c
     var sp=passo>0?receita().passos[passo-1]:null;if(sp&&(sp.grupos||typeof sp.pose3d==="function"))try{[.25,.5,.75].forEach(function(uu){MO.quadro(estados[passo-1],sp,passo,uu,GAP).forEach(function(q){q.pts.forEach(function(v){b.x0=Math.min(b.x0,v[0]);b.x1=Math.max(b.x1,v[0]);b.y0=Math.min(b.y0,v[1]);b.y1=Math.max(b.y1,v[1]);z0=Math.min(z0,v[2]);z1=Math.max(z1,v[2]);});});});b.cx=(b.x0+b.x1)/2;b.cy=(b.y0+b.y1)/2;}catch(e){}
     var d=Math.max(b.x1-b.x0,b.y1-b.y0,z1-z0,.3),alvo=new THREE.Vector3(b.cx,b.cy,(z0+z1)/2),off=cam.position.clone().sub(ctl.target),D=off.length(),Dd=2.3*d;
     ctl.target.copy(alvo);if(forcar||D/Dd>1.8||D/Dd<.55)off.multiplyScalar(Dd/D);cam.position.copy(alvo).add(off);ctl.update();}
-function ir(i){passo=Math.max(0,Math.min(receita().passos.length,i));$("passoPct").value=100;mostrar();if(document.querySelector("main").className.indexOf("p-dobrar")===0)enquadrar();}
+function ir(i){pararAnimacaoDobras();passo=Math.max(0,Math.min(receita().passos.length,i));$("passoPct").value=100;mostrar();if(document.querySelector("main").className.indexOf("p-dobrar")===0)enquadrar();}
 function lista(){var ol=$("lista");ol.innerHTML="";receita().passos.forEach(function(s,i){var li=document.createElement("li");li.textContent=s.t;li.onclick=function(){ir(i+1);};ol.appendChild(li);});}
-function escolher(k){atual=k;calcular();lista();passo=receita().passos.length?1:0;$("passoPct").value=100;ver("livre");mostrar();faixaDobra();}
-var anim=null;
-function animar(){var r=receita();if(!r.passos.length)return;if(anim){clearInterval(anim);anim=null;$("play").textContent="▶ Animar";return;}
+function escolher(k){pararAnimacaoDobras();atual=k;calcular();lista();passo=receita().passos.length?1:0;$("passoPct").value=100;ver("livre");mostrar();faixaDobra();}
+var anim=null,geracaoAnim=0;
+function pararAnimacaoDobras(){geracaoAnim++;if(anim!==null)clearInterval(anim);anim=null;$("play").textContent="▶ Animar";}
+function animar(){var r=receita();if(!r.passos.length)return;if(anim!==null){pararAnimacaoDobras();return;}
     if(passo>=r.passos.length)passo=0;$("play").textContent="⏸ Pausar";var u0=+$("passoPct").value,u=(passo>=1&&u0>0&&u0<100)?u0/100:0;passo=Math.max(1,passo+(passo?0:1));/* 10/11: pausado no meio, continua dali (antes recomeçava o passo do zero) */enquadrar();
-    anim=setInterval(function(){var sp=receita().passos[Math.max(0,Math.min(receita().passos.length-1,passo-(u>=1?0:1)))];u+=.025/(MO.duracao&&sp?MO.duracao(sp):1);if(u>=1){u=0;$("passoPct").value=100;mostrar();if(passo>=r.passos.length){enquadrar();clearInterval(anim);anim=null;$("play").textContent="▶ Animar";return;}passo++;enquadrar();}$("passoPct").value=u*100;mostrar();},30);}
+    var token=++geracaoAnim;anim=setInterval(function(){if(token!==geracaoAnim)return;if(receita()!==r||passo<1||passo>r.passos.length){pararAnimacaoDobras();return;}var sp=r.passos[Math.max(0,Math.min(receita().passos.length-1,passo-(u>=1?0:1)))];u+=.025/(MO.duracao&&sp?MO.duracao(sp):1);if(u>=1){u=0;$("passoPct").value=100;mostrar();if(passo>=r.passos.length){enquadrar();pararAnimacaoDobras();return;}passo++;enquadrar();}$("passoPct").value=u*100;mostrar();},30);}
 $("ant").onclick=function(){ir(passo-1);};$("prox").onclick=function(){ir(passo+1);};$("play").onclick=animar;$("passoPct").oninput=mostrar;
 $("receita").innerHTML=Object.keys(RECEITAS).map(function(k){return '<option value="'+k+'">'+RECEITAS[k].nome+"</option>";}).join("");
 $("receita").onchange=function(){escolher(this.value);};
