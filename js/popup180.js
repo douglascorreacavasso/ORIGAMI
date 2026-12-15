@@ -111,6 +111,22 @@ function conferir(pecas,livro,opc){var cena=resolverCena(pecas,180),avisos=cena.
         var ab=poligonos3D(pecas,180).polis.filter(function(q){return q.id===p.id;}),zmin=1e9;ab.forEach(function(q){q.pts.forEach(function(v){zmin=Math.min(zmin,v[2]);zmax=Math.max(zmax,v[2]);});});
         if(zmin<-.05)avisos.push({id:p.id,grave:true,t:p.nome+": aberta, ela passa por baixo da página.",corrige:"dir"});
         p.alturaAberto=zmax;});
+    // Livro 180 V1: verifica a equação de fechamento, inclusive em V assimétrico.
+    // A pose 0 usa a aproximação de 0,6° do motor; não certifica espessura física.
+    var falhasV=Object.create(null);
+    for(var thV=0;thV<=180;thV+=3){
+        var poseV=resolverCena(pecas,thV);
+        pecas.forEach(function(p){
+            if(falhasV[p.id])return;
+            var v=poseV.V[p.id];if(!v)return;
+            var fE=(p.phiE!=null?p.phiE:p.phi)*RAD,fD=(p.phiD!=null?p.phiD:p.phi)*RAD;
+            var residual=Math.max(Math.abs(dot(v.R,v.gE)-Math.cos(fE)),Math.abs(dot(v.R,v.gD)-Math.cos(fD)));
+            if(!v.ok||!Number.isFinite(residual)||residual>1e-6){
+                falhasV[p.id]=true;
+                avisos.push({id:p.id,grave:true,t:(p.nome||p.id)+": articulação incompatível a "+thV+"° (equação de fechamento do V). Revise os ângulos de cola e vinco.",corrige:"cinematica",angulo:thV});
+            }
+        });
+    }
     if(!(opc&&opc.semCruzamento)){cruzamentos(pecas,opc).forEach(function(c){avisos.push({id:c.id,grave:true,t:c.nomeA+" atravessa "+c.nomeB+" com o livro a "+c.angulo+"°. Peça não pode passar por dentro de peça em nenhum ângulo.",corrige:"cruza",outro:c.outro,angulo:c.angulo});});
         abaixoDaPagina(pecas,opc).forEach(function(c){var p=pecas.filter(function(x){return x.id===c.id;})[0];avisos.push({id:c.id,grave:true,t:(p?p.nome:c.id)+": com o livro a "+c.angulo+"° ela passa "+c.prof.toFixed(1)+" cm por baixo da página.",corrige:"dir"});});}
     soltas(pecas).forEach(function(x){avisos.push({id:x.id,grave:true,t:x.nome+": a aba de cola do lado "+(x.lado==="E"?"esquerdo":"direito")+" fica só "+Math.round(x.dentro*100)+"% sobre o papel de "+(x.pai||"quem a segura")+": a peça fica solta no ar.",corrige:"solta"});});

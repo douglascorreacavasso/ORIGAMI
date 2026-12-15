@@ -1,0 +1,646 @@
+{
+  "sourceBefore": "f0efc60a87c81dc253a66572e2ef3e54f7f3631b",
+  "scope": "motor JS, sem renderização, colisão completa ou espessura",
+  "book": {
+    "largura": 20,
+    "altura": 28
+  },
+  "angularStep": 3,
+  "closedApproximation": 0.6,
+  "poses": 7986,
+  "polygons": 16830,
+  "models": [
+    {
+      "id": "heroi",
+      "invalid": 0,
+      "nonfinite": 0,
+      "kinematicWarnings": 0,
+      "otherWarnings": [
+        "tam"
+      ],
+      "svgInvalid": false
+    },
+    {
+      "id": "globo",
+      "invalid": 0,
+      "nonfinite": 0,
+      "kinematicWarnings": 0,
+      "otherWarnings": [],
+      "svgInvalid": false
+    },
+    {
+      "id": "castelo",
+      "invalid": 0,
+      "nonfinite": 0,
+      "kinematicWarnings": 0,
+      "otherWarnings": [
+        "tam"
+      ],
+      "svgInvalid": false
+    },
+    {
+      "id": "dragao",
+      "invalid": 0,
+      "nonfinite": 0,
+      "kinematicWarnings": 0,
+      "otherWarnings": [],
+      "svgInvalid": false
+    },
+    {
+      "id": "coracao",
+      "invalid": 0,
+      "nonfinite": 0,
+      "kinematicWarnings": 0,
+      "otherWarnings": [
+        "tam"
+      ],
+      "svgInvalid": false
+    },
+    {
+      "id": "arvore",
+      "invalid": 0,
+      "nonfinite": 0,
+      "kinematicWarnings": 0,
+      "otherWarnings": [
+        "tam"
+      ],
+      "svgInvalid": false
+    },
+    {
+      "id": "balao",
+      "invalid": 0,
+      "nonfinite": 0,
+      "kinematicWarnings": 0,
+      "otherWarnings": [
+        "tam"
+      ],
+      "svgInvalid": false
+    },
+    {
+      "id": "estrela",
+      "invalid": 0,
+      "nonfinite": 0,
+      "kinematicWarnings": 0,
+      "otherWarnings": [
+        "tam"
+      ],
+      "svgInvalid": false
+    },
+    {
+      "id": "casa",
+      "invalid": 0,
+      "nonfinite": 0,
+      "kinematicWarnings": 0,
+      "otherWarnings": [
+        "tam"
+      ],
+      "svgInvalid": false
+    },
+    {
+      "id": "castelo_grande",
+      "invalid": 0,
+      "nonfinite": 0,
+      "kinematicWarnings": 0,
+      "otherWarnings": [],
+      "svgInvalid": false
+    },
+    {
+      "id": "cubo_dois_v",
+      "invalid": 0,
+      "nonfinite": 0,
+      "kinematicWarnings": 0,
+      "otherWarnings": [],
+      "svgInvalid": false
+    },
+    {
+      "id": "torre_eiffel_diagonal",
+      "invalid": 0,
+      "nonfinite": 0,
+      "kinematicWarnings": 0,
+      "otherWarnings": [],
+      "svgInvalid": false
+    },
+    {
+      "id": "eiffel_fatias",
+      "invalid": 0,
+      "nonfinite": 0,
+      "kinematicWarnings": 0,
+      "otherWarnings": [],
+      "svgInvalid": false
+    },
+    {
+      "id": "esfera_fatias",
+      "invalid": 0,
+      "nonfinite": 0,
+      "kinematicWarnings": 0,
+      "otherWarnings": [],
+      "svgInvalid": false
+    },
+    {
+      "id": "pera_fatias",
+      "invalid": 0,
+      "nonfinite": 0,
+      "kinematicWarnings": 0,
+      "otherWarnings": [],
+      "svgInvalid": false
+    },
+    {
+      "id": "x_dois_v",
+      "invalid": 0,
+      "nonfinite": 0,
+      "kinematicWarnings": 0,
+      "otherWarnings": [
+        "solta",
+        "solta"
+      ],
+      "svgInvalid": false
+    },
+    {
+      "id": "x_torre",
+      "invalid": 0,
+      "nonfinite": 0,
+      "kinematicWarnings": 0,
+      "otherWarnings": [
+        "solta",
+        "solta"
+      ],
+      "svgInvalid": false
+    },
+    {
+      "id": "alavanca",
+      "invalid": 0,
+      "nonfinite": 0,
+      "kinematicWarnings": 0,
+      "otherWarnings": [],
+      "svgInvalid": false
+    },
+    {
+      "id": "giro_disco",
+      "invalid": 0,
+      "nonfinite": 0,
+      "kinematicWarnings": 0,
+      "otherWarnings": [],
+      "svgInvalid": false
+    },
+    {
+      "id": "giro_caixa",
+      "invalid": 0,
+      "nonfinite": 0,
+      "kinematicWarnings": 0,
+      "otherWarnings": [],
+      "svgInvalid": false
+    },
+    {
+      "id": "flor_rosa_vermelha",
+      "invalid": 0,
+      "nonfinite": 0,
+      "kinematicWarnings": 0,
+      "otherWarnings": [],
+      "svgInvalid": false
+    },
+    {
+      "id": "flor_rosa_branca",
+      "invalid": 0,
+      "nonfinite": 0,
+      "kinematicWarnings": 0,
+      "otherWarnings": [],
+      "svgInvalid": false
+    },
+    {
+      "id": "flor_lirio_rosa",
+      "invalid": 0,
+      "nonfinite": 0,
+      "kinematicWarnings": 0,
+      "otherWarnings": [],
+      "svgInvalid": false
+    },
+    {
+      "id": "flor_lirio_laranja",
+      "invalid": 0,
+      "nonfinite": 0,
+      "kinematicWarnings": 0,
+      "otherWarnings": [],
+      "svgInvalid": false
+    },
+    {
+      "id": "flor_margarida",
+      "invalid": 0,
+      "nonfinite": 0,
+      "kinematicWarnings": 0,
+      "otherWarnings": [],
+      "svgInvalid": false
+    },
+    {
+      "id": "flor_gerbera",
+      "invalid": 0,
+      "nonfinite": 0,
+      "kinematicWarnings": 0,
+      "otherWarnings": [],
+      "svgInvalid": false
+    },
+    {
+      "id": "flor_cravo",
+      "invalid": 0,
+      "nonfinite": 0,
+      "kinematicWarnings": 0,
+      "otherWarnings": [],
+      "svgInvalid": false
+    },
+    {
+      "id": "flor_tulipa",
+      "invalid": 0,
+      "nonfinite": 0,
+      "kinematicWarnings": 0,
+      "otherWarnings": [],
+      "svgInvalid": false
+    },
+    {
+      "id": "flor_narciso",
+      "invalid": 0,
+      "nonfinite": 0,
+      "kinematicWarnings": 0,
+      "otherWarnings": [],
+      "svgInvalid": false
+    },
+    {
+      "id": "flor_orquidea",
+      "invalid": 0,
+      "nonfinite": 0,
+      "kinematicWarnings": 0,
+      "otherWarnings": [],
+      "svgInvalid": false
+    },
+    {
+      "id": "flor_orquidea_roxa",
+      "invalid": 0,
+      "nonfinite": 0,
+      "kinematicWarnings": 0,
+      "otherWarnings": [],
+      "svgInvalid": false
+    },
+    {
+      "id": "flor_fresia",
+      "invalid": 0,
+      "nonfinite": 0,
+      "kinematicWarnings": 0,
+      "otherWarnings": [],
+      "svgInvalid": false
+    },
+    {
+      "id": "castelo_mecanismo",
+      "invalid": 0,
+      "nonfinite": 0,
+      "kinematicWarnings": 0,
+      "otherWarnings": [],
+      "svgInvalid": false
+    },
+    {
+      "id": "castelo_foto",
+      "invalid": 0,
+      "nonfinite": 0,
+      "kinematicWarnings": 0,
+      "otherWarnings": [],
+      "svgInvalid": false
+    },
+    {
+      "id": "sistema_solar",
+      "invalid": 0,
+      "nonfinite": 0,
+      "kinematicWarnings": 0,
+      "otherWarnings": [],
+      "svgInvalid": false
+    },
+    {
+      "id": "galaxia",
+      "invalid": 0,
+      "nonfinite": 0,
+      "kinematicWarnings": 0,
+      "otherWarnings": [],
+      "svgInvalid": false
+    },
+    {
+      "id": "gigante",
+      "invalid": 0,
+      "nonfinite": 0,
+      "kinematicWarnings": 0,
+      "otherWarnings": [],
+      "svgInvalid": false
+    },
+    {
+      "id": "heroina",
+      "invalid": 0,
+      "nonfinite": 0,
+      "kinematicWarnings": 0,
+      "otherWarnings": [],
+      "svgInvalid": false
+    },
+    {
+      "id": "louva_deus",
+      "invalid": 0,
+      "nonfinite": 0,
+      "kinematicWarnings": 0,
+      "otherWarnings": [],
+      "svgInvalid": false
+    },
+    {
+      "id": "oceano",
+      "invalid": 0,
+      "nonfinite": 0,
+      "kinematicWarnings": 0,
+      "otherWarnings": [],
+      "svgInvalid": false
+    },
+    {
+      "id": "natal_arvore",
+      "invalid": 0,
+      "nonfinite": 0,
+      "kinematicWarnings": 0,
+      "otherWarnings": [],
+      "svgInvalid": false
+    },
+    {
+      "id": "natal_presepio",
+      "invalid": 0,
+      "nonfinite": 0,
+      "kinematicWarnings": 0,
+      "otherWarnings": [],
+      "svgInvalid": false
+    },
+    {
+      "id": "natal_treno",
+      "invalid": 0,
+      "nonfinite": 0,
+      "kinematicWarnings": 0,
+      "otherWarnings": [],
+      "svgInvalid": false
+    },
+    {
+      "id": "natal_boneco",
+      "invalid": 0,
+      "nonfinite": 0,
+      "kinematicWarnings": 0,
+      "otherWarnings": [],
+      "svgInvalid": false
+    },
+    {
+      "id": "natal_lareira",
+      "invalid": 0,
+      "nonfinite": 0,
+      "kinematicWarnings": 0,
+      "otherWarnings": [],
+      "svgInvalid": false
+    },
+    {
+      "id": "natal_sinos",
+      "invalid": 0,
+      "nonfinite": 0,
+      "kinematicWarnings": 0,
+      "otherWarnings": [],
+      "svgInvalid": false
+    },
+    {
+      "id": "natal_guirlanda",
+      "invalid": 0,
+      "nonfinite": 0,
+      "kinematicWarnings": 0,
+      "otherWarnings": [],
+      "svgInvalid": false
+    },
+    {
+      "id": "natal_vila",
+      "invalid": 0,
+      "nonfinite": 0,
+      "kinematicWarnings": 0,
+      "otherWarnings": [],
+      "svgInvalid": false
+    },
+    {
+      "id": "natal_anjo",
+      "invalid": 0,
+      "nonfinite": 0,
+      "kinematicWarnings": 0,
+      "otherWarnings": [],
+      "svgInvalid": false
+    },
+    {
+      "id": "natal_renas",
+      "invalid": 0,
+      "nonfinite": 0,
+      "kinematicWarnings": 0,
+      "otherWarnings": [],
+      "svgInvalid": false
+    },
+    {
+      "id": "ano_fogos",
+      "invalid": 0,
+      "nonfinite": 0,
+      "kinematicWarnings": 0,
+      "otherWarnings": [],
+      "svgInvalid": false
+    },
+    {
+      "id": "ano_brinde",
+      "invalid": 0,
+      "nonfinite": 0,
+      "kinematicWarnings": 0,
+      "otherWarnings": [],
+      "svgInvalid": false
+    },
+    {
+      "id": "ano_relogio",
+      "invalid": 0,
+      "nonfinite": 0,
+      "kinematicWarnings": 0,
+      "otherWarnings": [],
+      "svgInvalid": false
+    },
+    {
+      "id": "ano_2027",
+      "invalid": 0,
+      "nonfinite": 0,
+      "kinematicWarnings": 0,
+      "otherWarnings": [],
+      "svgInvalid": false
+    },
+    {
+      "id": "ano_praia",
+      "invalid": 0,
+      "nonfinite": 0,
+      "kinematicWarnings": 0,
+      "otherWarnings": [],
+      "svgInvalid": false
+    },
+    {
+      "id": "ano_champanhe",
+      "invalid": 0,
+      "nonfinite": 0,
+      "kinematicWarnings": 0,
+      "otherWarnings": [],
+      "svgInvalid": false
+    },
+    {
+      "id": "ano_baloes",
+      "invalid": 0,
+      "nonfinite": 0,
+      "kinematicWarnings": 0,
+      "otherWarnings": [],
+      "svgInvalid": false
+    },
+    {
+      "id": "ano_chapeus",
+      "invalid": 0,
+      "nonfinite": 0,
+      "kinematicWarnings": 0,
+      "otherWarnings": [],
+      "svgInvalid": false
+    },
+    {
+      "id": "ano_estrela_cadente",
+      "invalid": 0,
+      "nonfinite": 0,
+      "kinematicWarnings": 0,
+      "otherWarnings": [],
+      "svgInvalid": false
+    },
+    {
+      "id": "ano_calendario",
+      "invalid": 0,
+      "nonfinite": 0,
+      "kinematicWarnings": 0,
+      "otherWarnings": [],
+      "svgInvalid": false
+    },
+    {
+      "id": "dragao_tabuleiro",
+      "invalid": 0,
+      "nonfinite": 0,
+      "kinematicWarnings": 0,
+      "otherWarnings": [],
+      "svgInvalid": false
+    },
+    {
+      "id": "heroi_cidade",
+      "invalid": 0,
+      "nonfinite": 0,
+      "kinematicWarnings": 0,
+      "otherWarnings": [],
+      "svgInvalid": false
+    },
+    {
+      "id": "cidade_grande",
+      "invalid": 0,
+      "nonfinite": 0,
+      "kinematicWarnings": 0,
+      "otherWarnings": [],
+      "svgInvalid": false
+    },
+    {
+      "id": "floresta_grande",
+      "invalid": 0,
+      "nonfinite": 0,
+      "kinematicWarnings": 0,
+      "otherWarnings": [],
+      "svgInvalid": false
+    },
+    {
+      "id": "floresta_explode",
+      "invalid": 0,
+      "nonfinite": 0,
+      "kinematicWarnings": 0,
+      "otherWarnings": [],
+      "svgInvalid": false
+    },
+    {
+      "id": "navio_pirata",
+      "invalid": 0,
+      "nonfinite": 0,
+      "kinematicWarnings": 0,
+      "otherWarnings": [],
+      "svgInvalid": false
+    }
+  ],
+  "synthetic": {
+    "incompatible": {
+      "input": [
+        {
+          "id": 1,
+          "nome": "V incompatível",
+          "pai": null,
+          "y0": 0,
+          "a": 45,
+          "phi": 80,
+          "aE": 45,
+          "aD": 45,
+          "phiE": 30,
+          "phiD": 80,
+          "forma": [
+            [
+              0,
+              -1
+            ],
+            [
+              4,
+              -1
+            ],
+            [
+              4,
+              1
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "cor": 1
+        }
+      ],
+      "before": [],
+      "after": [
+        {
+          "id": 1,
+          "grave": true,
+          "t": "V incompatível: articulação incompatível a 0° (equação de fechamento do V). Revise os ângulos de cola e vinco.",
+          "corrige": "cinematica",
+          "angulo": 0
+        }
+      ]
+    },
+    "compatible": {
+      "input": [
+        {
+          "id": 1,
+          "nome": "V simétrico",
+          "pai": null,
+          "y0": 0,
+          "a": 45,
+          "phi": 80,
+          "aE": 45,
+          "aD": 45,
+          "phiE": 80,
+          "phiD": 80,
+          "forma": [
+            [
+              0,
+              -1
+            ],
+            [
+              4,
+              -1
+            ],
+            [
+              4,
+              1
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "cor": 1
+        }
+      ],
+      "after": []
+    }
+  },
+  "auxiliaryExecution": "not executed; external evidence only"
+}

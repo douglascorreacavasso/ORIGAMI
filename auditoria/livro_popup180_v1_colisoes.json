@@ -1,0 +1,344 @@
+{
+  "angles": [
+    0,
+    30,
+    60,
+    90,
+    120,
+    150,
+    180
+  ],
+  "scope": "verificador original, folga padrão, sem espessura, sem colisão entre polígonos do mesmo ID",
+  "checks": [
+    {
+      "id": "heroi",
+      "crossings": [],
+      "below": []
+    },
+    {
+      "id": "globo",
+      "crossings": [],
+      "below": []
+    },
+    {
+      "id": "castelo",
+      "crossings": [],
+      "below": []
+    },
+    {
+      "id": "dragao",
+      "crossings": [],
+      "below": []
+    },
+    {
+      "id": "coracao",
+      "crossings": [],
+      "below": []
+    },
+    {
+      "id": "arvore",
+      "crossings": [],
+      "below": []
+    },
+    {
+      "id": "balao",
+      "crossings": [],
+      "below": []
+    },
+    {
+      "id": "estrela",
+      "crossings": [],
+      "below": []
+    },
+    {
+      "id": "casa",
+      "crossings": [],
+      "below": []
+    },
+    {
+      "id": "castelo_grande",
+      "crossings": [],
+      "below": []
+    },
+    {
+      "id": "cubo_dois_v",
+      "crossings": [],
+      "below": []
+    },
+    {
+      "id": "torre_eiffel_diagonal",
+      "crossings": [],
+      "below": []
+    },
+    {
+      "id": "eiffel_fatias",
+      "crossings": [],
+      "below": []
+    },
+    {
+      "id": "esfera_fatias",
+      "crossings": [],
+      "below": []
+    },
+    {
+      "id": "pera_fatias",
+      "crossings": [],
+      "below": []
+    },
+    {
+      "id": "x_dois_v",
+      "crossings": [],
+      "below": []
+    },
+    {
+      "id": "x_torre",
+      "crossings": [],
+      "below": []
+    },
+    {
+      "id": "alavanca",
+      "crossings": [],
+      "below": []
+    },
+    {
+      "id": "giro_disco",
+      "crossings": [],
+      "below": []
+    },
+    {
+      "id": "giro_caixa",
+      "crossings": [],
+      "below": []
+    },
+    {
+      "id": "flor_rosa_vermelha",
+      "crossings": [],
+      "below": []
+    },
+    {
+      "id": "flor_rosa_branca",
+      "crossings": [],
+      "below": []
+    },
+    {
+      "id": "flor_lirio_rosa",
+      "crossings": [],
+      "below": []
+    },
+    {
+      "id": "flor_lirio_laranja",
+      "crossings": [],
+      "below": []
+    },
+    {
+      "id": "flor_margarida",
+      "crossings": [],
+      "below": []
+    },
+    {
+      "id": "flor_gerbera",
+      "crossings": [],
+      "below": []
+    },
+    {
+      "id": "flor_cravo",
+      "crossings": [],
+      "below": []
+    },
+    {
+      "id": "flor_tulipa",
+      "crossings": [],
+      "below": []
+    },
+    {
+      "id": "flor_narciso",
+      "crossings": [],
+      "below": []
+    },
+    {
+      "id": "flor_orquidea",
+      "crossings": [],
+      "below": []
+    },
+    {
+      "id": "flor_orquidea_roxa",
+      "crossings": [],
+      "below": []
+    },
+    {
+      "id": "flor_fresia",
+      "crossings": [],
+      "below": []
+    },
+    {
+      "id": "castelo_mecanismo",
+      "crossings": [],
+      "below": []
+    },
+    {
+      "id": "castelo_foto",
+      "crossings": [],
+      "below": []
+    },
+    {
+      "id": "sistema_solar",
+      "crossings": [],
+      "below": []
+    },
+    {
+      "id": "galaxia",
+      "crossings": [],
+      "below": []
+    },
+    {
+      "id": "gigante",
+      "crossings": [],
+      "below": []
+    },
+    {
+      "id": "heroina",
+      "crossings": [],
+      "below": []
+    },
+    {
+      "id": "louva_deus",
+      "crossings": [],
+      "below": []
+    },
+    {
+      "id": "oceano",
+      "crossings": [],
+      "below": []
+    },
+    {
+      "id": "natal_arvore",
+      "crossings": [],
+      "below": []
+    },
+    {
+      "id": "natal_presepio",
+      "crossings": [],
+      "below": []
+    },
+    {
+      "id": "natal_treno",
+      "crossings": [],
+      "below": []
+    },
+    {
+      "id": "natal_boneco",
+      "crossings": [],
+      "below": []
+    },
+    {
+      "id": "natal_lareira",
+      "crossings": [],
+      "below": []
+    },
+    {
+      "id": "natal_sinos",
+      "crossings": [],
+      "below": []
+    },
+    {
+      "id": "natal_guirlanda",
+      "crossings": [],
+      "below": []
+    },
+    {
+      "id": "natal_vila",
+      "crossings": [],
+      "below": []
+    },
+    {
+      "id": "natal_anjo",
+      "crossings": [],
+      "below": []
+    },
+    {
+      "id": "natal_renas",
+      "crossings": [],
+      "below": []
+    },
+    {
+      "id": "ano_fogos",
+      "crossings": [],
+      "below": []
+    },
+    {
+      "id": "ano_brinde",
+      "crossings": [],
+      "below": []
+    },
+    {
+      "id": "ano_relogio",
+      "crossings": [],
+      "below": []
+    },
+    {
+      "id": "ano_2027",
+      "crossings": [],
+      "below": []
+    },
+    {
+      "id": "ano_praia",
+      "crossings": [],
+      "below": []
+    },
+    {
+      "id": "ano_champanhe",
+      "crossings": [],
+      "below": []
+    },
+    {
+      "id": "ano_baloes",
+      "crossings": [],
+      "below": []
+    },
+    {
+      "id": "ano_chapeus",
+      "crossings": [],
+      "below": []
+    },
+    {
+      "id": "ano_estrela_cadente",
+      "crossings": [],
+      "below": []
+    },
+    {
+      "id": "ano_calendario",
+      "crossings": [],
+      "below": []
+    },
+    {
+      "id": "dragao_tabuleiro",
+      "crossings": [],
+      "below": []
+    },
+    {
+      "id": "heroi_cidade",
+      "crossings": [],
+      "below": []
+    },
+    {
+      "id": "cidade_grande",
+      "crossings": [],
+      "below": []
+    },
+    {
+      "id": "floresta_grande",
+      "crossings": [],
+      "below": []
+    },
+    {
+      "id": "floresta_explode",
+      "crossings": [],
+      "below": []
+    },
+    {
+      "id": "navio_pirata",
+      "crossings": [],
+      "below": []
+    }
+  ]
+}
