@@ -1,0 +1,40 @@
+{
+  "execution": "V8, complete fetched modules and candidates",
+  "checked": 1920,
+  "failed": 0,
+  "groups": {
+    "local_thickness": {
+      "passed": 240,
+      "failed": 0
+    },
+    "mass": {
+      "passed": 240,
+      "failed": 0
+    },
+    "bending_harmonic": {
+      "passed": 240,
+      "failed": 0
+    },
+    "compression_work": {
+      "passed": 240,
+      "failed": 0
+    },
+    "permanent_thickness": {
+      "passed": 240,
+      "failed": 0
+    },
+    "input_unchanged": {
+      "passed": 240,
+      "failed": 0
+    },
+    "rollback": {
+      "passed": 240,
+      "failed": 0
+    },
+    "membrane_scaling": {
+      "passed": 240,
+      "failed": 0
+    }
+  },
+  "scope": "prescribed pressures, 240 cases; no renderer geometry or automatic pressure coupling"
+}
