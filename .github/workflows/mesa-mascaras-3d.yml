@@ -1,0 +1,26 @@
+name: Mesa de Máscaras 3D - regressão e navegador
+on:
+  push:
+    branches:
+      - mesa-mascaras-3d-v1-20261215
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  focal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node tests/run_mesa_mascaras_3d.cjs
+      - run: npm install --no-save --ignore-scripts --prefix .mesa-ci playwright@1.51.1
+      - run: npx --prefix .mesa-ci playwright install --with-deps chromium
+      - run: node tests/browser_mesa_mascaras_3d.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mesa-mascaras-3d-evidencias
+          path: evidencias-ci/
