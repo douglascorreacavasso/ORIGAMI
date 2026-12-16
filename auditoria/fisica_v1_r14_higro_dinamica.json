@@ -1,0 +1,35 @@
+{
+  "execution": "V8 complete retrieved modules and candidate",
+  "checked": 420,
+  "failed": 0,
+  "groups": {
+    "coupled_interval": {
+      "passed": 60,
+      "failed": 0
+    },
+    "moisture_and_motion": {
+      "passed": 60,
+      "failed": 0
+    },
+    "fixed_nodes": {
+      "passed": 60,
+      "failed": 0
+    },
+    "time_and_residual": {
+      "passed": 60,
+      "failed": 0
+    },
+    "unchanged_input": {
+      "passed": 60,
+      "failed": 0
+    },
+    "continued_history": {
+      "passed": 60,
+      "failed": 0
+    },
+    "mechanical_rollback": {
+      "passed": 60,
+      "failed": 0
+    }
+  }
+}
