@@ -1,0 +1,49 @@
+name: Sincronizar HTML principal com regressao
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/sincronizar-html.yml'
+permissions:
+  contents: write
+concurrency:
+  group: origami-sync-html-main
+  cancel-in-progress: false
+jobs:
+  sync:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Testes e regressao antes da sincronizacao
+        run: |
+          node tests/sincronizar_inline.test.cjs
+          node tests/origami_v02_topologia_integridade.test.cjs
+          node tests/mascaras_obj_integridade_v1.test.cjs
+          node scripts/auditar_enciclopedia.cjs --out=/tmp/origami-regressao.json
+      - name: Sincronizar e verificar
+        run: |
+          node scripts/sincronizar_inline.cjs --write
+          node scripts/sincronizar_inline.cjs --check
+          node tests/sincronizar_inline.test.cjs
+          node scripts/auditar_enciclopedia.cjs --out=/tmp/origami-regressao-pos.json
+      - name: Publicar apenas o HTML validado se main nao mudou
+        shell: bash
+        run: |
+          set -euo pipefail
+          if git diff --quiet -- index.html; then
+            echo "HTML ja sincronizado"
+            exit 0
+          fi
+          git fetch origin main
+          test "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- index.html
+          git commit -m "Sincroniza HTML principal com motores validados"
+          git push origin HEAD:main
