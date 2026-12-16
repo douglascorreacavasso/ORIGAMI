@@ -13,7 +13,7 @@ with sync_playwright() as p:
     page.on("pageerror", lambda error: errors.append(str(error)))
     page.goto((root / "fisica_laboratorio.html").as_uri())
     modes = page.locator("#mode option").evaluate_all("(xs) => xs.map(x => x.value)")
-    assert len(modes) >= 19, modes
+    assert len(modes) >= 29, modes
     for mode in modes:
         page.locator("#mode").select_option(mode)
         page.locator("#run").click()
@@ -27,6 +27,17 @@ with sync_playwright() as p:
         assert not page.locator("#result").inner_text(), mode
         page.locator("#reset").click()
         json.loads(page.locator("#entry").input_value())
+    page.locator("#mode").select_option("espessura_visual")
+    page.locator("#run").click()
+    assert page.locator("#thicknessPreview").is_visible()
+    assert "65.0 µm" in page.locator("#thicknessLegend").inner_text()
+    before = page.locator("#thicknessCanvas").evaluate("(c) => c.toDataURL()")
+    page.locator("#thicknessYaw").evaluate("(e) => { e.value=85; e.dispatchEvent(new Event('input')); }")
+    after = page.locator("#thicknessCanvas").evaluate("(c) => c.toDataURL()")
+    assert before != after, "rotation did not change canvas"
+    page.locator("#thicknessPreview").screenshot(path=str(out / "espessura_visual.png"))
+    page.locator("#reset").click()
+    assert not page.locator("#thicknessPreview").is_visible()
     page.locator("#mode").select_option("implicita")
     page.locator("#run").click()
     page.screenshot(path=str(out / "laboratorio_desktop.png"), full_page=True)
