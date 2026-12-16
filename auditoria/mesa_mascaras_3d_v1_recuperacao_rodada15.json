@@ -1,0 +1,2498 @@
+{
+  "sourceBlob": "ab7046f617d41aa56bc60b2bccd91a12b855108b",
+  "summary": {
+    "models": 36,
+    "errors": 0,
+    "improved": 27,
+    "components": [
+      149,
+      125
+    ],
+    "surface": [
+      1164,
+      694
+    ],
+    "volume": [
+      1086,
+      638
+    ],
+    "topologyReady": [
+      6,
+      9
+    ],
+    "newlyPrintable": 3,
+    "stages": 53,
+    "byStage": {
+      "repair": 24,
+      "bridge": 24,
+      "face": 5
+    }
+  },
+  "config": {
+    "gapCm": 1.5,
+    "bridgeSteps": 5,
+    "faceSteps": 2,
+    "repairTrials": 144,
+    "thicknessMm": 0.1
+  },
+  "rows": [
+    {
+      "id": "v01-gato",
+      "before": {
+        "components": 3,
+        "surface": 4,
+        "volume": 4,
+        "invalid": 0,
+        "topologyReady": false,
+        "topologyError": "componentes separados: declarar costuras de montagem antes de importar"
+      },
+      "after": {
+        "components": 1,
+        "surface": 0,
+        "volume": 0,
+        "invalid": 0,
+        "topologyReady": true,
+        "topologyError": null
+      },
+      "history": [
+        {
+          "type": "repair",
+          "detail": {
+            "steps": [
+              {
+                "type": "rigid",
+                "component": 1,
+                "deltaCm": -0.22499999999999998
+              }
+            ],
+            "trials": 48
+          }
+        },
+        {
+          "type": "bridge",
+          "detail": {
+            "edgeA": [
+              78,
+              77
+            ],
+            "edgeB": [
+              87,
+              86
+            ],
+            "addedFaces": [
+              [
+                77,
+                78,
+                87
+              ],
+              [
+                78,
+                86,
+                87
+              ]
+            ],
+            "gapCm": 0.6761545471604615,
+            "trials": 1
+          }
+        },
+        {
+          "type": "bridge",
+          "detail": {
+            "edgeA": [
+              72,
+              70
+            ],
+            "edgeB": [
+              80,
+              83
+            ],
+            "addedFaces": [
+              [
+                70,
+                72,
+                80
+              ],
+              [
+                72,
+                83,
+                80
+              ]
+            ],
+            "gapCm": 0.9417813251471585,
+            "trials": 1
+          }
+        }
+      ],
+      "attempts": [
+        {
+          "type": "repair",
+          "accepted": true,
+          "reason": null,
+          "trials": 48
+        },
+        {
+          "type": "bridge",
+          "accepted": true,
+          "reason": null,
+          "trials": 1
+        },
+        {
+          "type": "bridge",
+          "accepted": true,
+          "reason": null,
+          "trials": 1
+        }
+      ],
+      "print": {
+        "pages": 2,
+        "pieces": 50,
+        "seams": 89,
+        "audit": {
+          "ok": true,
+          "outside": 0,
+          "overlaps": 0,
+          "placed": 50,
+          "minDistance": 0.17833849519623526,
+          "areas": [
+            345.87496786237864,
+            191.62846324628168
+          ],
+          "utilization": [
+            0.6571821544031515,
+            0.36410500331803475
+          ],
+          "lowerBound": 2
+        }
+      }
+    },
+    {
+      "id": "v01-raposa",
+      "before": {
+        "components": 4,
+        "surface": 22,
+        "volume": 22,
+        "invalid": 0,
+        "topologyReady": false,
+        "topologyError": "componentes separados: declarar costuras de montagem antes de importar"
+      },
+      "after": {
+        "components": 2,
+        "surface": 14,
+        "volume": 14,
+        "invalid": 0,
+        "topologyReady": false,
+        "topologyError": "componentes separados: declarar costuras de montagem antes de importar"
+      },
+      "history": [
+        {
+          "type": "repair",
+          "detail": {
+            "steps": [
+              {
+                "type": "rigid",
+                "component": 1,
+                "deltaCm": 0.22499999999999998
+              }
+            ],
+            "trials": 96
+          }
+        },
+        {
+          "type": "bridge",
+          "detail": {
+            "edgeA": [
+              77,
+              76
+            ],
+            "edgeB": [
+              89,
+              92
+            ],
+            "addedFaces": [
+              [
+                76,
+                77,
+                92
+              ],
+              [
+                76,
+                92,
+                89
+              ]
+            ],
+            "gapCm": 0.9667375222265392,
+            "trials": 1
+          }
+        },
+        {
+          "type": "bridge",
+          "detail": {
+            "edgeA": [
+              72,
+              70
+            ],
+            "edgeB": [
+              85,
+              88
+            ],
+            "addedFaces": [
+              [
+                70,
+                72,
+                88
+              ],
+              [
+                70,
+                88,
+                85
+              ]
+            ],
+            "gapCm": 1.4273260593023167,
+            "trials": 1
+          }
+        }
+      ],
+      "attempts": [
+        {
+          "type": "repair",
+          "accepted": true,
+          "reason": null,
+          "trials": 96
+        },
+        {
+          "type": "bridge",
+          "accepted": true,
+          "reason": null,
+          "trials": 1
+        },
+        {
+          "type": "bridge",
+          "accepted": true,
+          "reason": null,
+          "trials": 1
+        },
+        {
+          "type": "bridge",
+          "accepted": false,
+          "reason": "Nenhuma ponte candidata segura no orçamento",
+          "trials": 0
+        }
+      ]
+    },
+    {
+      "id": "v01-lobo",
+      "before": {
+        "components": 4,
+        "surface": 27,
+        "volume": 26,
+        "invalid": 0,
+        "topologyReady": false,
+        "topologyError": "componentes separados: declarar costuras de montagem antes de importar"
+      },
+      "after": {
+        "components": 2,
+        "surface": 15,
+        "volume": 15,
+        "invalid": 0,
+        "topologyReady": false,
+        "topologyError": "componentes separados: declarar costuras de montagem antes de importar"
+      },
+      "history": [
+        {
+          "type": "repair",
+          "detail": {
+            "steps": [
+              {
+                "type": "rigid",
+                "component": 1,
+                "deltaCm": 0.15
+              }
+            ],
+            "trials": 96
+          }
+        },
+        {
+          "type": "bridge",
+          "detail": {
+            "edgeA": [
+              72,
+              70
+            ],
+            "edgeB": [
+              86,
+              87
+            ],
+            "addedFaces": [
+              [
+                70,
+                72,
+                86
+              ],
+              [
+                72,
+                87,
+                86
+              ]
+            ],
+            "gapCm": 1.234826434669025,
+            "trials": 1
+          }
+        },
+        {
+          "type": "bridge",
+          "detail": {
+            "edgeA": [
+              78,
+              77
+            ],
+            "edgeB": [
+              90,
+              91
+            ],
+            "addedFaces": [
+              [
+                77,
+                78,
+                91
+              ],
+              [
+                77,
+                91,
+                90
+              ]
+            ],
+            "gapCm": 1.2447801020933202,
+            "trials": 1
+          }
+        }
+      ],
+      "attempts": [
+        {
+          "type": "repair",
+          "accepted": true,
+          "reason": null,
+          "trials": 96
+        },
+        {
+          "type": "bridge",
+          "accepted": true,
+          "reason": null,
+          "trials": 1
+        },
+        {
+          "type": "bridge",
+          "accepted": true,
+          "reason": null,
+          "trials": 1
+        },
+        {
+          "type": "bridge",
+          "accepted": false,
+          "reason": "Nenhuma ponte candidata segura no orçamento",
+          "trials": 0
+        }
+      ]
+    },
+    {
+      "id": "v01-anubis",
+      "before": {
+        "components": 4,
+        "surface": 20,
+        "volume": 19,
+        "invalid": 0,
+        "topologyReady": false,
+        "topologyError": "componentes separados: declarar costuras de montagem antes de importar"
+      },
+      "after": {
+        "components": 4,
+        "surface": 15,
+        "volume": 14,
+        "invalid": 0,
+        "topologyReady": false,
+        "topologyError": "componentes separados: declarar costuras de montagem antes de importar"
+      },
+      "history": [
+        {
+          "type": "repair",
+          "detail": {
+            "steps": [
+              {
+                "type": "rigid",
+                "component": 1,
+                "deltaCm": 0.15
+              }
+            ],
+            "trials": 96
+          }
+        }
+      ],
+      "attempts": [
+        {
+          "type": "repair",
+          "accepted": true,
+          "reason": null,
+          "trials": 96
+        },
+        {
+          "type": "bridge",
+          "accepted": false,
+          "reason": "Nenhuma ponte candidata segura no orçamento",
+          "trials": 0
+        }
+      ]
+    },
+    {
+      "id": "v01-vasto_lorde",
+      "before": {
+        "components": 3,
+        "surface": 30,
+        "volume": 28,
+        "invalid": 0,
+        "topologyReady": false,
+        "topologyError": "componentes separados: declarar costuras de montagem antes de importar"
+      },
+      "after": {
+        "components": 3,
+        "surface": 30,
+        "volume": 28,
+        "invalid": 0,
+        "topologyReady": false,
+        "topologyError": "componentes separados: declarar costuras de montagem antes de importar"
+      },
+      "history": [],
+      "attempts": [
+        {
+          "type": "repair",
+          "accepted": false,
+          "reason": "Nenhuma melhora dentro dos limites cumulativos",
+          "trials": 48
+        },
+        {
+          "type": "bridge",
+          "accepted": false,
+          "reason": "Nenhuma ponte candidata segura no orçamento",
+          "trials": 3
+        }
+      ]
+    },
+    {
+      "id": "v01-oni",
+      "before": {
+        "components": 5,
+        "surface": 17,
+        "volume": 17,
+        "invalid": 0,
+        "topologyReady": false,
+        "topologyError": "componentes separados: declarar costuras de montagem antes de importar"
+      },
+      "after": {
+        "components": 5,
+        "surface": 14,
+        "volume": 14,
+        "invalid": 0,
+        "topologyReady": false,
+        "topologyError": "componentes separados: declarar costuras de montagem antes de importar"
+      },
+      "history": [
+        {
+          "type": "repair",
+          "detail": {
+            "steps": [
+              {
+                "type": "rigid",
+                "component": 4,
+                "deltaCm": 0.075
+              }
+            ],
+            "trials": 96
+          }
+        }
+      ],
+      "attempts": [
+        {
+          "type": "repair",
+          "accepted": true,
+          "reason": null,
+          "trials": 96
+        },
+        {
+          "type": "bridge",
+          "accepted": false,
+          "reason": "Nenhuma ponte candidata segura no orçamento",
+          "trials": 3
+        }
+      ]
+    },
+    {
+      "id": "v01-leao",
+      "before": {
+        "components": 14,
+        "surface": 23,
+        "volume": 22,
+        "invalid": 0,
+        "topologyReady": false,
+        "topologyError": "componentes separados: declarar costuras de montagem antes de importar"
+      },
+      "after": {
+        "components": 9,
+        "surface": 12,
+        "volume": 12,
+        "invalid": 0,
+        "topologyReady": false,
+        "topologyError": "componentes separados: declarar costuras de montagem antes de importar"
+      },
+      "history": [
+        {
+          "type": "repair",
+          "detail": {
+            "steps": [
+              {
+                "type": "rigid",
+                "component": 1,
+                "deltaCm": 0.15
+              },
+              {
+                "type": "rigid",
+                "component": 4,
+                "deltaCm": -0.22499999999999998
+              },
+              {
+                "type": "local",
+                "face": 100,
+                "rings": 1,
+                "deltaCm": 0.075
+              }
+            ],
+            "trials": 144
+          }
+        },
+        {
+          "type": "bridge",
+          "detail": {
+            "edgeA": [
+              40,
+              31
+            ],
+            "edgeB": [
+              80,
+              81
+            ],
+            "addedFaces": [
+              [
+                31,
+                40,
+                80
+              ],
+              [
+                40,
+                81,
+                80
+              ]
+            ],
+            "gapCm": 1.0548364088854412,
+            "trials": 1
+          }
+        },
+        {
+          "type": "bridge",
+          "detail": {
+            "edgeA": [
+              39,
+              49
+            ],
+            "edgeB": [
+              124,
+              125
+            ],
+            "addedFaces": [
+              [
+                49,
+                39,
+                125
+              ],
+              [
+                49,
+                125,
+                124
+              ]
+            ],
+            "gapCm": 1.0548364088854412,
+            "trials": 1
+          }
+        },
+        {
+          "type": "bridge",
+          "detail": {
+            "edgeA": [
+              49,
+              57
+            ],
+            "edgeB": [
+              120,
+              121
+            ],
+            "addedFaces": [
+              [
+                57,
+                49,
+                120
+              ],
+              [
+                49,
+                121,
+                120
+              ]
+            ],
+            "gapCm": 1.2817025607059784,
+            "trials": 1
+          }
+        },
+        {
+          "type": "bridge",
+          "detail": {
+            "edgeA": [
+              51,
+              40
+            ],
+            "edgeB": [
+              84,
+              85
+            ],
+            "addedFaces": [
+              [
+                40,
+                51,
+                85
+              ],
+              [
+                40,
+                85,
+                84
+              ]
+            ],
+            "gapCm": 1.2910117611794725,
+            "trials": 1
+          }
+        },
+        {
+          "type": "bridge",
+          "detail": {
+            "edgeA": [
+              73,
+              72
+            ],
+            "edgeB": [
+              96,
+              97
+            ],
+            "addedFaces": [
+              [
+                72,
+                73,
+                97
+              ],
+              [
+                72,
+                97,
+                96
+              ]
+            ],
+            "gapCm": 1.4023785596387757,
+            "trials": 1
+          }
+        }
+      ],
+      "attempts": [
+        {
+          "type": "repair",
+          "accepted": true,
+          "reason": null,
+          "trials": 144
+        },
+        {
+          "type": "bridge",
+          "accepted": true,
+          "reason": null,
+          "trials": 1
+        },
+        {
+          "type": "bridge",
+          "accepted": true,
+          "reason": null,
+          "trials": 1
+        },
+        {
+          "type": "bridge",
+          "accepted": true,
+          "reason": null,
+          "trials": 1
+        },
+        {
+          "type": "bridge",
+          "accepted": true,
+          "reason": null,
+          "trials": 1
+        },
+        {
+          "type": "bridge",
+          "accepted": true,
+          "reason": null,
+          "trials": 1
+        }
+      ]
+    },
+    {
+      "id": "v01-medico_peste",
+      "before": {
+        "components": 2,
+        "surface": 5,
+        "volume": 5,
+        "invalid": 0,
+        "topologyReady": false,
+        "topologyError": "componentes separados: declarar costuras de montagem antes de importar"
+      },
+      "after": {
+        "components": 2,
+        "surface": 0,
+        "volume": 0,
+        "invalid": 0,
+        "topologyReady": false,
+        "topologyError": "componentes separados: declarar costuras de montagem antes de importar"
+      },
+      "history": [
+        {
+          "type": "repair",
+          "detail": {
+            "steps": [
+              {
+                "type": "rigid",
+                "component": 1,
+                "deltaCm": -0.15
+              }
+            ],
+            "trials": 48
+          }
+        }
+      ],
+      "attempts": [
+        {
+          "type": "repair",
+          "accepted": true,
+          "reason": null,
+          "trials": 48
+        },
+        {
+          "type": "bridge",
+          "accepted": false,
+          "reason": "Nenhuma ponte candidata segura no orçamento",
+          "trials": 0
+        }
+      ]
+    },
+    {
+      "id": "v01-abobora",
+      "before": {
+        "components": 2,
+        "surface": 89,
+        "volume": 77,
+        "invalid": 0,
+        "topologyReady": false,
+        "topologyError": "componentes separados: declarar costuras de montagem antes de importar"
+      },
+      "after": {
+        "components": 2,
+        "surface": 43,
+        "volume": 36,
+        "invalid": 0,
+        "topologyReady": false,
+        "topologyError": "componentes separados: declarar costuras de montagem antes de importar"
+      },
+      "history": [
+        {
+          "type": "repair",
+          "detail": {
+            "steps": [
+              {
+                "type": "local",
+                "face": 136,
+                "rings": 1,
+                "deltaCm": 0.075
+              },
+              {
+                "type": "local",
+                "face": 143,
+                "rings": 1,
+                "deltaCm": -0.075
+              },
+              {
+                "type": "rigid",
+                "component": 2,
+                "deltaCm": 0.075
+              }
+            ],
+            "trials": 144
+          }
+        }
+      ],
+      "attempts": [
+        {
+          "type": "repair",
+          "accepted": true,
+          "reason": null,
+          "trials": 144
+        },
+        {
+          "type": "bridge",
+          "accepted": false,
+          "reason": "Nenhuma ponte candidata segura no orçamento",
+          "trials": 0
+        }
+      ]
+    },
+    {
+      "id": "v01-batman",
+      "before": {
+        "components": 3,
+        "surface": 6,
+        "volume": 4,
+        "invalid": 0,
+        "topologyReady": false,
+        "topologyError": "componentes separados: declarar costuras de montagem antes de importar"
+      },
+      "after": {
+        "components": 2,
+        "surface": 3,
+        "volume": 1,
+        "invalid": 0,
+        "topologyReady": false,
+        "topologyError": "componentes separados: declarar costuras de montagem antes de importar"
+      },
+      "history": [
+        {
+          "type": "repair",
+          "detail": {
+            "steps": [
+              {
+                "type": "rigid",
+                "component": 1,
+                "deltaCm": -0.22499999999999998
+              }
+            ],
+            "trials": 80
+          }
+        },
+        {
+          "type": "bridge",
+          "detail": {
+            "edgeA": [
+              82,
+              81
+            ],
+            "edgeB": [
+              90,
+              93
+            ],
+            "addedFaces": [
+              [
+                81,
+                82,
+                90
+              ],
+              [
+                82,
+                93,
+                90
+              ]
+            ],
+            "gapCm": 1.3959484658768875,
+            "trials": 1
+          }
+        }
+      ],
+      "attempts": [
+        {
+          "type": "repair",
+          "accepted": true,
+          "reason": null,
+          "trials": 80
+        },
+        {
+          "type": "bridge",
+          "accepted": true,
+          "reason": null,
+          "trials": 1
+        },
+        {
+          "type": "bridge",
+          "accepted": false,
+          "reason": "Nenhuma ponte candidata segura no orçamento",
+          "trials": 0
+        }
+      ]
+    },
+    {
+      "id": "v01-homem_ferro",
+      "before": {
+        "components": 1,
+        "surface": 0,
+        "volume": 0,
+        "invalid": 0,
+        "topologyReady": true,
+        "topologyError": null
+      },
+      "after": {
+        "components": 1,
+        "surface": 0,
+        "volume": 0,
+        "invalid": 0,
+        "topologyReady": true,
+        "topologyError": null
+      },
+      "history": [],
+      "attempts": []
+    },
+    {
+      "id": "v01-capacete_mercenario",
+      "before": {
+        "components": 1,
+        "surface": 0,
+        "volume": 0,
+        "invalid": 0,
+        "topologyReady": true,
+        "topologyError": null
+      },
+      "after": {
+        "components": 1,
+        "surface": 0,
+        "volume": 0,
+        "invalid": 0,
+        "topologyReady": true,
+        "topologyError": null
+      },
+      "history": [],
+      "attempts": []
+    },
+    {
+      "id": "v01-caveira",
+      "before": {
+        "components": 1,
+        "surface": 0,
+        "volume": 0,
+        "invalid": 0,
+        "topologyReady": false,
+        "topologyError": "superfície inválida ou orientação inconsistente"
+      },
+      "after": {
+        "components": 1,
+        "surface": 0,
+        "volume": 0,
+        "invalid": 0,
+        "topologyReady": false,
+        "topologyError": "superfície inválida ou orientação inconsistente"
+      },
+      "history": [],
+      "attempts": []
+    },
+    {
+      "id": "v01-coelho",
+      "before": {
+        "components": 3,
+        "surface": 0,
+        "volume": 0,
+        "invalid": 0,
+        "topologyReady": false,
+        "topologyError": "componentes separados: declarar costuras de montagem antes de importar"
+      },
+      "after": {
+        "components": 1,
+        "surface": 0,
+        "volume": 0,
+        "invalid": 0,
+        "topologyReady": true,
+        "topologyError": null
+      },
+      "history": [
+        {
+          "type": "bridge",
+          "detail": {
+            "edgeA": [
+              76,
+              75
+            ],
+            "edgeB": [
+              84,
+              87
+            ],
+            "addedFaces": [
+              [
+                75,
+                76,
+                84
+              ],
+              [
+                76,
+                87,
+                84
+              ]
+            ],
+            "gapCm": 0.9223415739092268,
+            "trials": 1
+          }
+        },
+        {
+          "type": "bridge",
+          "detail": {
+            "edgeA": [
+              73,
+              72
+            ],
+            "edgeB": [
+              80,
+              83
+            ],
+            "addedFaces": [
+              [
+                72,
+                73,
+                80
+              ],
+              [
+                73,
+                83,
+                80
+              ]
+            ],
+            "gapCm": 1.1112908178691765,
+            "trials": 1
+          }
+        },
+        {
+          "type": "face",
+          "detail": {
+            "sourceFace": 127,
+            "addedFaces": [
+              [
+                76,
+                86,
+                87
+              ]
+            ]
+          }
+        }
+      ],
+      "attempts": [
+        {
+          "type": "bridge",
+          "accepted": true,
+          "reason": null,
+          "trials": 1
+        },
+        {
+          "type": "bridge",
+          "accepted": true,
+          "reason": null,
+          "trials": 1
+        },
+        {
+          "type": "face",
+          "accepted": true,
+          "reason": null,
+          "trials": null
+        }
+      ],
+      "print": {
+        "pages": 2,
+        "pieces": 51,
+        "seams": 91,
+        "audit": {
+          "ok": true,
+          "outside": 0,
+          "overlaps": 0,
+          "placed": 51,
+          "minDistance": 0.15933078216406393,
+          "areas": [
+            351.5836656557707,
+            161.58580266954942
+          ],
+          "utilization": [
+            0.6680290056161329,
+            0.3070222357392161
+          ],
+          "lowerBound": 1
+        }
+      }
+    },
+    {
+      "id": "v01-porco",
+      "before": {
+        "components": 4,
+        "surface": 36,
+        "volume": 36,
+        "invalid": 0,
+        "topologyReady": false,
+        "topologyError": "componentes separados: declarar costuras de montagem antes de importar"
+      },
+      "after": {
+        "components": 4,
+        "surface": 0,
+        "volume": 0,
+        "invalid": 0,
+        "topologyReady": false,
+        "topologyError": "componentes separados: declarar costuras de montagem antes de importar"
+      },
+      "history": [
+        {
+          "type": "repair",
+          "detail": {
+            "steps": [
+              {
+                "type": "rigid",
+                "component": 1,
+                "deltaCm": -0.22499999999999998
+              }
+            ],
+            "trials": 48
+          }
+        }
+      ],
+      "attempts": [
+        {
+          "type": "repair",
+          "accepted": true,
+          "reason": null,
+          "trials": 48
+        },
+        {
+          "type": "bridge",
+          "accepted": false,
+          "reason": "Nenhuma ponte candidata segura no orçamento",
+          "trials": 0
+        }
+      ]
+    },
+    {
+      "id": "v01-morcego",
+      "before": {
+        "components": 1,
+        "surface": 0,
+        "volume": 0,
+        "invalid": 0,
+        "topologyReady": true,
+        "topologyError": null
+      },
+      "after": {
+        "components": 1,
+        "surface": 0,
+        "volume": 0,
+        "invalid": 0,
+        "topologyReady": true,
+        "topologyError": null
+      },
+      "history": [
+        {
+          "type": "face",
+          "detail": {
+            "sourceFace": 30,
+            "addedFaces": [
+              [
+                21,
+                52,
+                37
+              ]
+            ]
+          }
+        }
+      ],
+      "attempts": [
+        {
+          "type": "face",
+          "accepted": true,
+          "reason": null,
+          "trials": null
+        }
+      ]
+    },
+    {
+      "id": "v01-borboleta",
+      "before": {
+        "components": 1,
+        "surface": 0,
+        "volume": 0,
+        "invalid": 0,
+        "topologyReady": true,
+        "topologyError": null
+      },
+      "after": {
+        "components": 1,
+        "surface": 0,
+        "volume": 0,
+        "invalid": 0,
+        "topologyReady": true,
+        "topologyError": null
+      },
+      "history": [],
+      "attempts": []
+    },
+    {
+      "id": "v01-dragao",
+      "before": {
+        "components": 4,
+        "surface": 18,
+        "volume": 18,
+        "invalid": 0,
+        "topologyReady": false,
+        "topologyError": "componentes separados: declarar costuras de montagem antes de importar"
+      },
+      "after": {
+        "components": 3,
+        "surface": 16,
+        "volume": 16,
+        "invalid": 0,
+        "topologyReady": false,
+        "topologyError": "componentes separados: declarar costuras de montagem antes de importar"
+      },
+      "history": [
+        {
+          "type": "repair",
+          "detail": {
+            "steps": [
+              {
+                "type": "rigid",
+                "component": 2,
+                "deltaCm": -0.22499999999999998
+              }
+            ],
+            "trials": 96
+          }
+        },
+        {
+          "type": "bridge",
+          "detail": {
+            "edgeA": [
+              73,
+              72
+            ],
+            "edgeB": [
+              92,
+              86
+            ],
+            "addedFaces": [
+              [
+                72,
+                73,
+                92
+              ],
+              [
+                73,
+                86,
+                92
+              ]
+            ],
+            "gapCm": 1.227721895704244,
+            "trials": 1
+          }
+        }
+      ],
+      "attempts": [
+        {
+          "type": "repair",
+          "accepted": true,
+          "reason": null,
+          "trials": 96
+        },
+        {
+          "type": "bridge",
+          "accepted": true,
+          "reason": null,
+          "trials": 1
+        },
+        {
+          "type": "bridge",
+          "accepted": false,
+          "reason": "Nenhuma ponte candidata segura no orçamento",
+          "trials": 0
+        }
+      ]
+    },
+    {
+      "id": "v01-bufalo",
+      "before": {
+        "components": 3,
+        "surface": 19,
+        "volume": 19,
+        "invalid": 0,
+        "topologyReady": false,
+        "topologyError": "componentes separados: declarar costuras de montagem antes de importar"
+      },
+      "after": {
+        "components": 3,
+        "surface": 19,
+        "volume": 19,
+        "invalid": 0,
+        "topologyReady": false,
+        "topologyError": "componentes separados: declarar costuras de montagem antes de importar"
+      },
+      "history": [],
+      "attempts": [
+        {
+          "type": "repair",
+          "accepted": false,
+          "reason": "Nenhuma melhora dentro dos limites cumulativos",
+          "trials": 48
+        },
+        {
+          "type": "bridge",
+          "accepted": false,
+          "reason": "Nenhuma ponte candidata segura no orçamento",
+          "trials": 2
+        }
+      ]
+    },
+    {
+      "id": "v01-cervo",
+      "before": {
+        "components": 8,
+        "surface": 67,
+        "volume": 67,
+        "invalid": 0,
+        "topologyReady": false,
+        "topologyError": "componentes separados: declarar costuras de montagem antes de importar"
+      },
+      "after": {
+        "components": 6,
+        "surface": 52,
+        "volume": 52,
+        "invalid": 0,
+        "topologyReady": false,
+        "topologyError": "componentes separados: declarar costuras de montagem antes de importar"
+      },
+      "history": [
+        {
+          "type": "repair",
+          "detail": {
+            "steps": [
+              {
+                "type": "rigid",
+                "component": 1,
+                "deltaCm": -0.075
+              }
+            ],
+            "trials": 96
+          }
+        },
+        {
+          "type": "bridge",
+          "detail": {
+            "edgeA": [
+              73,
+              72
+            ],
+            "edgeB": [
+              97,
+              99
+            ],
+            "addedFaces": [
+              [
+                72,
+                73,
+                97
+              ],
+              [
+                73,
+                99,
+                97
+              ]
+            ],
+            "gapCm": 0.8488261675917691,
+            "trials": 1
+          }
+        },
+        {
+          "type": "bridge",
+          "detail": {
+            "edgeA": [
+              77,
+              76
+            ],
+            "edgeB": [
+              131,
+              132
+            ],
+            "addedFaces": [
+              [
+                76,
+                77,
+                132
+              ],
+              [
+                76,
+                132,
+                131
+              ]
+            ],
+            "gapCm": 0.955256287367635,
+            "trials": 1
+          }
+        },
+        {
+          "type": "face",
+          "detail": {
+            "sourceFace": 257,
+            "addedFaces": [
+              [
+                76,
+                131,
+                137
+              ]
+            ]
+          }
+        }
+      ],
+      "attempts": [
+        {
+          "type": "repair",
+          "accepted": true,
+          "reason": null,
+          "trials": 96
+        },
+        {
+          "type": "bridge",
+          "accepted": true,
+          "reason": null,
+          "trials": 1
+        },
+        {
+          "type": "bridge",
+          "accepted": true,
+          "reason": null,
+          "trials": 1
+        },
+        {
+          "type": "bridge",
+          "accepted": false,
+          "reason": "Nenhuma ponte candidata segura no orçamento",
+          "trials": 0
+        },
+        {
+          "type": "face",
+          "accepted": true,
+          "reason": null,
+          "trials": null
+        }
+      ]
+    },
+    {
+      "id": "v01-urso",
+      "before": {
+        "components": 3,
+        "surface": 30,
+        "volume": 18,
+        "invalid": 0,
+        "topologyReady": false,
+        "topologyError": "componentes separados: declarar costuras de montagem antes de importar"
+      },
+      "after": {
+        "components": 3,
+        "surface": 12,
+        "volume": 6,
+        "invalid": 0,
+        "topologyReady": false,
+        "topologyError": "componentes separados: declarar costuras de montagem antes de importar"
+      },
+      "history": [
+        {
+          "type": "repair",
+          "detail": {
+            "steps": [
+              {
+                "type": "local",
+                "face": 131,
+                "rings": 1,
+                "deltaCm": 0.075
+              },
+              {
+                "type": "local",
+                "face": 149,
+                "rings": 1,
+                "deltaCm": 0.075
+              }
+            ],
+            "trials": 96
+          }
+        }
+      ],
+      "attempts": [
+        {
+          "type": "repair",
+          "accepted": true,
+          "reason": null,
+          "trials": 96
+        },
+        {
+          "type": "bridge",
+          "accepted": false,
+          "reason": "Nenhuma ponte candidata segura no orçamento",
+          "trials": 0
+        }
+      ]
+    },
+    {
+      "id": "v01-panda",
+      "before": {
+        "components": 3,
+        "surface": 30,
+        "volume": 18,
+        "invalid": 0,
+        "topologyReady": false,
+        "topologyError": "componentes separados: declarar costuras de montagem antes de importar"
+      },
+      "after": {
+        "components": 3,
+        "surface": 12,
+        "volume": 6,
+        "invalid": 0,
+        "topologyReady": false,
+        "topologyError": "componentes separados: declarar costuras de montagem antes de importar"
+      },
+      "history": [
+        {
+          "type": "repair",
+          "detail": {
+            "steps": [
+              {
+                "type": "local",
+                "face": 131,
+                "rings": 1,
+                "deltaCm": 0.075
+              },
+              {
+                "type": "local",
+                "face": 149,
+                "rings": 1,
+                "deltaCm": 0.075
+              }
+            ],
+            "trials": 96
+          }
+        }
+      ],
+      "attempts": [
+        {
+          "type": "repair",
+          "accepted": true,
+          "reason": null,
+          "trials": 96
+        },
+        {
+          "type": "bridge",
+          "accepted": false,
+          "reason": "Nenhuma ponte candidata segura no orçamento",
+          "trials": 0
+        }
+      ]
+    },
+    {
+      "id": "v01-coruja",
+      "before": {
+        "components": 4,
+        "surface": 10,
+        "volume": 10,
+        "invalid": 0,
+        "topologyReady": false,
+        "topologyError": "componentes separados: declarar costuras de montagem antes de importar"
+      },
+      "after": {
+        "components": 2,
+        "surface": 5,
+        "volume": 5,
+        "invalid": 0,
+        "topologyReady": false,
+        "topologyError": "componentes separados: declarar costuras de montagem antes de importar"
+      },
+      "history": [
+        {
+          "type": "repair",
+          "detail": {
+            "steps": [
+              {
+                "type": "rigid",
+                "component": 1,
+                "deltaCm": -0.22499999999999998
+              }
+            ],
+            "trials": 96
+          }
+        },
+        {
+          "type": "bridge",
+          "detail": {
+            "edgeA": [
+              76,
+              75
+            ],
+            "edgeB": [
+              86,
+              89
+            ],
+            "addedFaces": [
+              [
+                75,
+                76,
+                89
+              ],
+              [
+                75,
+                89,
+                86
+              ]
+            ],
+            "gapCm": 1.3390561831579466,
+            "trials": 1
+          }
+        },
+        {
+          "type": "bridge",
+          "detail": {
+            "edgeA": [
+              68,
+              69
+            ],
+            "edgeB": [
+              82,
+              85
+            ],
+            "addedFaces": [
+              [
+                69,
+                68,
+                85
+              ],
+              [
+                69,
+                85,
+                82
+              ]
+            ],
+            "gapCm": 1.3603858849687358,
+            "trials": 1
+          }
+        },
+        {
+          "type": "face",
+          "detail": {
+            "sourceFace": 121,
+            "addedFaces": [
+              [
+                77,
+                89,
+                76
+              ]
+            ]
+          }
+        },
+        {
+          "type": "face",
+          "detail": {
+            "sourceFace": 122,
+            "addedFaces": [
+              [
+                77,
+                88,
+                89
+              ]
+            ]
+          }
+        }
+      ],
+      "attempts": [
+        {
+          "type": "repair",
+          "accepted": true,
+          "reason": null,
+          "trials": 96
+        },
+        {
+          "type": "bridge",
+          "accepted": true,
+          "reason": null,
+          "trials": 1
+        },
+        {
+          "type": "bridge",
+          "accepted": true,
+          "reason": null,
+          "trials": 1
+        },
+        {
+          "type": "bridge",
+          "accepted": false,
+          "reason": "Nenhuma ponte candidata segura no orçamento",
+          "trials": 0
+        },
+        {
+          "type": "face",
+          "accepted": true,
+          "reason": null,
+          "trials": null
+        },
+        {
+          "type": "face",
+          "accepted": true,
+          "reason": null,
+          "trials": null
+        }
+      ]
+    },
+    {
+      "id": "v01-unicornio",
+      "before": {
+        "components": 4,
+        "surface": 3,
+        "volume": 3,
+        "invalid": 0,
+        "topologyReady": false,
+        "topologyError": "componentes separados: declarar costuras de montagem antes de importar"
+      },
+      "after": {
+        "components": 2,
+        "surface": 1,
+        "volume": 1,
+        "invalid": 0,
+        "topologyReady": false,
+        "topologyError": "componentes separados: declarar costuras de montagem antes de importar"
+      },
+      "history": [
+        {
+          "type": "repair",
+          "detail": {
+            "steps": [
+              {
+                "type": "rigid",
+                "component": 1,
+                "deltaCm": -0.3
+              }
+            ],
+            "trials": 96
+          }
+        },
+        {
+          "type": "bridge",
+          "detail": {
+            "edgeA": [
+              74,
+              73
+            ],
+            "edgeB": [
+              83,
+              82
+            ],
+            "addedFaces": [
+              [
+                73,
+                74,
+                82
+              ],
+              [
+                73,
+                82,
+                83
+              ]
+            ],
+            "gapCm": 1.1981058185715567,
+            "trials": 2
+          }
+        },
+        {
+          "type": "bridge",
+          "detail": {
+            "edgeA": [
+              96,
+              88
+            ],
+            "edgeB": [
+              74,
+              82
+            ],
+            "addedFaces": [
+              [
+                88,
+                96,
+                82
+              ],
+              [
+                88,
+                82,
+                74
+              ]
+            ],
+            "gapCm": 1.309558077269834,
+            "trials": 2
+          }
+        }
+      ],
+      "attempts": [
+        {
+          "type": "repair",
+          "accepted": true,
+          "reason": null,
+          "trials": 96
+        },
+        {
+          "type": "bridge",
+          "accepted": true,
+          "reason": null,
+          "trials": 2
+        },
+        {
+          "type": "bridge",
+          "accepted": true,
+          "reason": null,
+          "trials": 2
+        },
+        {
+          "type": "bridge",
+          "accepted": false,
+          "reason": "Nenhuma ponte candidata segura no orçamento",
+          "trials": 1
+        }
+      ]
+    },
+    {
+      "id": "v01-tigre",
+      "before": {
+        "components": 3,
+        "surface": 4,
+        "volume": 4,
+        "invalid": 0,
+        "topologyReady": false,
+        "topologyError": "componentes separados: declarar costuras de montagem antes de importar"
+      },
+      "after": {
+        "components": 1,
+        "surface": 0,
+        "volume": 0,
+        "invalid": 0,
+        "topologyReady": true,
+        "topologyError": null
+      },
+      "history": [
+        {
+          "type": "repair",
+          "detail": {
+            "steps": [
+              {
+                "type": "rigid",
+                "component": 1,
+                "deltaCm": -0.22499999999999998
+              }
+            ],
+            "trials": 48
+          }
+        },
+        {
+          "type": "bridge",
+          "detail": {
+            "edgeA": [
+              78,
+              77
+            ],
+            "edgeB": [
+              87,
+              86
+            ],
+            "addedFaces": [
+              [
+                77,
+                78,
+                87
+              ],
+              [
+                78,
+                86,
+                87
+              ]
+            ],
+            "gapCm": 0.6761545471604615,
+            "trials": 1
+          }
+        },
+        {
+          "type": "bridge",
+          "detail": {
+            "edgeA": [
+              72,
+              70
+            ],
+            "edgeB": [
+              80,
+              83
+            ],
+            "addedFaces": [
+              [
+                70,
+                72,
+                80
+              ],
+              [
+                72,
+                83,
+                80
+              ]
+            ],
+            "gapCm": 0.9417813251471585,
+            "trials": 1
+          }
+        }
+      ],
+      "attempts": [
+        {
+          "type": "repair",
+          "accepted": true,
+          "reason": null,
+          "trials": 48
+        },
+        {
+          "type": "bridge",
+          "accepted": true,
+          "reason": null,
+          "trials": 1
+        },
+        {
+          "type": "bridge",
+          "accepted": true,
+          "reason": null,
+          "trials": 1
+        }
+      ],
+      "print": {
+        "pages": 2,
+        "pieces": 50,
+        "seams": 89,
+        "audit": {
+          "ok": true,
+          "outside": 0,
+          "overlaps": 0,
+          "placed": 50,
+          "minDistance": 0.17833849519623526,
+          "areas": [
+            345.87496786237864,
+            191.62846324628168
+          ],
+          "utilization": [
+            0.6571821544031515,
+            0.36410500331803475
+          ],
+          "lowerBound": 2
+        }
+      }
+    },
+    {
+      "id": "v01-cavaleiro",
+      "before": {
+        "components": 1,
+        "surface": 0,
+        "volume": 0,
+        "invalid": 0,
+        "topologyReady": true,
+        "topologyError": null
+      },
+      "after": {
+        "components": 1,
+        "surface": 0,
+        "volume": 0,
+        "invalid": 0,
+        "topologyReady": true,
+        "topologyError": null
+      },
+      "history": [],
+      "attempts": []
+    },
+    {
+      "id": "v01-colombina",
+      "before": {
+        "components": 1,
+        "surface": 0,
+        "volume": 0,
+        "invalid": 0,
+        "topologyReady": true,
+        "topologyError": null
+      },
+      "after": {
+        "components": 1,
+        "surface": 0,
+        "volume": 0,
+        "invalid": 0,
+        "topologyReady": true,
+        "topologyError": null
+      },
+      "history": [],
+      "attempts": []
+    },
+    {
+      "id": "v01-papai_noel",
+      "before": {
+        "components": 11,
+        "surface": 123,
+        "volume": 111,
+        "invalid": 0,
+        "topologyReady": false,
+        "topologyError": "componentes separados: declarar costuras de montagem antes de importar"
+      },
+      "after": {
+        "components": 11,
+        "surface": 123,
+        "volume": 111,
+        "invalid": 0,
+        "topologyReady": false,
+        "topologyError": "componentes separados: declarar costuras de montagem antes de importar"
+      },
+      "history": [],
+      "attempts": [
+        {
+          "type": "repair",
+          "accepted": false,
+          "reason": "Nenhuma melhora dentro dos limites cumulativos",
+          "trials": 48
+        },
+        {
+          "type": "bridge",
+          "accepted": false,
+          "reason": "Nenhuma ponte candidata segura no orçamento",
+          "trials": 9
+        }
+      ]
+    },
+    {
+      "id": "v01-rena_natal",
+      "before": {
+        "components": 11,
+        "surface": 155,
+        "volume": 139,
+        "invalid": 0,
+        "topologyReady": false,
+        "topologyError": "componentes separados: declarar costuras de montagem antes de importar"
+      },
+      "after": {
+        "components": 10,
+        "surface": 155,
+        "volume": 139,
+        "invalid": 0,
+        "topologyReady": false,
+        "topologyError": "componentes separados: declarar costuras de montagem antes de importar"
+      },
+      "history": [
+        {
+          "type": "bridge",
+          "detail": {
+            "edgeA": [
+              77,
+              76
+            ],
+            "edgeB": [
+              194,
+              195
+            ],
+            "addedFaces": [
+              [
+                76,
+                77,
+                194
+              ],
+              [
+                77,
+                195,
+                194
+              ]
+            ],
+            "gapCm": 0.778591887637753,
+            "trials": 2
+          }
+        }
+      ],
+      "attempts": [
+        {
+          "type": "repair",
+          "accepted": false,
+          "reason": "Nenhuma melhora dentro dos limites cumulativos",
+          "trials": 48
+        },
+        {
+          "type": "bridge",
+          "accepted": true,
+          "reason": null,
+          "trials": 2
+        },
+        {
+          "type": "bridge",
+          "accepted": false,
+          "reason": "Nenhuma ponte candidata segura no orçamento",
+          "trials": 4
+        }
+      ]
+    },
+    {
+      "id": "v01-boneco_neve",
+      "before": {
+        "components": 11,
+        "surface": 164,
+        "volume": 163,
+        "invalid": 0,
+        "topologyReady": false,
+        "topologyError": "componentes separados: declarar costuras de montagem antes de importar"
+      },
+      "after": {
+        "components": 11,
+        "surface": 146,
+        "volume": 145,
+        "invalid": 0,
+        "topologyReady": false,
+        "topologyError": "componentes separados: declarar costuras de montagem antes de importar"
+      },
+      "history": [
+        {
+          "type": "repair",
+          "detail": {
+            "steps": [
+              {
+                "type": "local",
+                "face": 188,
+                "rings": 1,
+                "deltaCm": -0.15
+              },
+              {
+                "type": "local",
+                "face": 208,
+                "rings": 1,
+                "deltaCm": 0.15
+              }
+            ],
+            "trials": 144
+          }
+        }
+      ],
+      "attempts": [
+        {
+          "type": "repair",
+          "accepted": true,
+          "reason": null,
+          "trials": 144
+        },
+        {
+          "type": "bridge",
+          "accepted": false,
+          "reason": "Nenhuma ponte candidata segura no orçamento",
+          "trials": 0
+        }
+      ]
+    },
+    {
+      "id": "recuperado-enc003_gordo_v3",
+      "before": {
+        "components": 4,
+        "surface": 35,
+        "volume": 35,
+        "invalid": 0,
+        "topologyReady": false,
+        "topologyError": "componentes separados: declarar costuras de montagem antes de importar"
+      },
+      "after": {
+        "components": 4,
+        "surface": 4,
+        "volume": 4,
+        "invalid": 0,
+        "topologyReady": false,
+        "topologyError": "componentes separados: declarar costuras de montagem antes de importar"
+      },
+      "history": [
+        {
+          "type": "repair",
+          "detail": {
+            "steps": [
+              {
+                "type": "rigid",
+                "component": 1,
+                "deltaCm": -0.3
+              },
+              {
+                "type": "rigid",
+                "component": 4,
+                "deltaCm": 0.3
+              }
+            ],
+            "trials": 144
+          }
+        }
+      ],
+      "attempts": [
+        {
+          "type": "repair",
+          "accepted": true,
+          "reason": null,
+          "trials": 144
+        },
+        {
+          "type": "bridge",
+          "accepted": false,
+          "reason": "Nenhuma ponte candidata segura no orçamento",
+          "trials": 0
+        }
+      ]
+    },
+    {
+      "id": "recuperado-enc003_magro_v3",
+      "before": {
+        "components": 4,
+        "surface": 30,
+        "volume": 28,
+        "invalid": 0,
+        "topologyReady": false,
+        "topologyError": "componentes separados: declarar costuras de montagem antes de importar"
+      },
+      "after": {
+        "components": 4,
+        "surface": 0,
+        "volume": 0,
+        "invalid": 0,
+        "topologyReady": false,
+        "topologyError": "componentes separados: declarar costuras de montagem antes de importar"
+      },
+      "history": [
+        {
+          "type": "repair",
+          "detail": {
+            "steps": [
+              {
+                "type": "rigid",
+                "component": 1,
+                "deltaCm": -0.3
+              }
+            ],
+            "trials": 48
+          }
+        }
+      ],
+      "attempts": [
+        {
+          "type": "repair",
+          "accepted": true,
+          "reason": null,
+          "trials": 48
+        },
+        {
+          "type": "bridge",
+          "accepted": false,
+          "reason": "Nenhuma ponte candidata segura no orçamento",
+          "trials": 0
+        }
+      ]
+    },
+    {
+      "id": "recuperado-enc003_longo_v3",
+      "before": {
+        "components": 4,
+        "surface": 34,
+        "volume": 34,
+        "invalid": 0,
+        "topologyReady": false,
+        "topologyError": "componentes separados: declarar costuras de montagem antes de importar"
+      },
+      "after": {
+        "components": 4,
+        "surface": 0,
+        "volume": 0,
+        "invalid": 0,
+        "topologyReady": false,
+        "topologyError": "componentes separados: declarar costuras de montagem antes de importar"
+      },
+      "history": [
+        {
+          "type": "repair",
+          "detail": {
+            "steps": [
+              {
+                "type": "rigid",
+                "component": 1,
+                "deltaCm": -0.3
+              },
+              {
+                "type": "rigid",
+                "component": 4,
+                "deltaCm": 0.22499999999999998
+              }
+            ],
+            "trials": 96
+          }
+        }
+      ],
+      "attempts": [
+        {
+          "type": "repair",
+          "accepted": true,
+          "reason": null,
+          "trials": 96
+        },
+        {
+          "type": "bridge",
+          "accepted": false,
+          "reason": "Nenhuma ponte candidata segura no orçamento",
+          "trials": 0
+        }
+      ]
+    },
+    {
+      "id": "recuperado-enc003_pedra_v3",
+      "before": {
+        "components": 4,
+        "surface": 35,
+        "volume": 35,
+        "invalid": 0,
+        "topologyReady": false,
+        "topologyError": "componentes separados: declarar costuras de montagem antes de importar"
+      },
+      "after": {
+        "components": 4,
+        "surface": 0,
+        "volume": 0,
+        "invalid": 0,
+        "topologyReady": false,
+        "topologyError": "componentes separados: declarar costuras de montagem antes de importar"
+      },
+      "history": [
+        {
+          "type": "repair",
+          "detail": {
+            "steps": [
+              {
+                "type": "rigid",
+                "component": 1,
+                "deltaCm": -0.22499999999999998
+              },
+              {
+                "type": "rigid",
+                "component": 4,
+                "deltaCm": 0.3
+              }
+            ],
+            "trials": 96
+          }
+        }
+      ],
+      "attempts": [
+        {
+          "type": "repair",
+          "accepted": true,
+          "reason": null,
+          "trials": 96
+        },
+        {
+          "type": "bridge",
+          "accepted": false,
+          "reason": "Nenhuma ponte candidata segura no orçamento",
+          "trials": 0
+        }
+      ]
+    },
+    {
+      "id": "recuperado-enc003_infantil_v1",
+      "before": {
+        "components": 6,
+        "surface": 92,
+        "volume": 88,
+        "invalid": 1,
+        "topologyReady": false,
+        "topologyError": "superfície inválida ou orientação inconsistente; componentes separados: declarar costuras de montagem antes de importar"
+      },
+      "after": {
+        "components": 6,
+        "surface": 3,
+        "volume": 0,
+        "invalid": 1,
+        "topologyReady": false,
+        "topologyError": "superfície inválida ou orientação inconsistente; componentes separados: declarar costuras de montagem antes de importar"
+      },
+      "history": [
+        {
+          "type": "repair",
+          "detail": {
+            "steps": [
+              {
+                "type": "rigid",
+                "component": 6,
+                "deltaCm": 0.075
+              },
+              {
+                "type": "rigid",
+                "component": 5,
+                "deltaCm": 0.075
+              }
+            ],
+            "trials": 128
+          }
+        }
+      ],
+      "attempts": [
+        {
+          "type": "repair",
+          "accepted": true,
+          "reason": null,
+          "trials": 128
+        },
+        {
+          "type": "bridge",
+          "accepted": false,
+          "reason": "Nenhuma ponte candidata segura no orçamento",
+          "trials": 56
+        }
+      ]
+    },
+    {
+      "id": "recuperado-porco_lowpoly_anterior",
+      "before": {
+        "components": 4,
+        "surface": 36,
+        "volume": 36,
+        "invalid": 0,
+        "topologyReady": false,
+        "topologyError": "componentes separados: declarar costuras de montagem antes de importar"
+      },
+      "after": {
+        "components": 4,
+        "surface": 0,
+        "volume": 0,
+        "invalid": 0,
+        "topologyReady": false,
+        "topologyError": "componentes separados: declarar costuras de montagem antes de importar"
+      },
+      "history": [
+        {
+          "type": "repair",
+          "detail": {
+            "steps": [
+              {
+                "type": "rigid",
+                "component": 1,
+                "deltaCm": -0.22499999999999998
+              }
+            ],
+            "trials": 48
+          }
+        }
+      ],
+      "attempts": [
+        {
+          "type": "repair",
+          "accepted": true,
+          "reason": null,
+          "trials": 48
+        },
+        {
+          "type": "bridge",
+          "accepted": false,
+          "reason": "Nenhuma ponte candidata segura no orçamento",
+          "trials": 0
+        }
+      ]
+    }
+  ],
+  "scope": "Cópias experimentais, confirmação técnica hipotética; não aplicar automaticamente. Execução JS com módulos do repositório; V1 reproduzido e V17 com exportação SVG omitida, funções usadas reproduzidas."
+}
