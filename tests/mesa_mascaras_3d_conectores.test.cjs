@@ -10,5 +10,7 @@ test('optimization never widens tabs or mutates input',()=>{let s=JSON.stringify
 test('bend allowance scales with angle',()=>{let a=C.bends({folds:[{angle:90},{angle:180}]});ok(Math.abs(a.rows[1].bendAllowanceMm-2*a.rows[0].bendAllowanceMm)<1e-10);});
 test('thicker material increases strain',()=>ok(C.bends({folds:[{angle:90}]},{thicknessMm:1}).rows[0].outerStrain>C.bends({folds:[{angle:90}]},{thicknessMm:.1}).rows[0].outerStrain));
 test('invalid radius rejected',()=>reject(()=>C.bends(r,{radiusMm:0})));
+test('flat crease has zero strain',()=>{let a=C.bends({folds:[{angle:0}]});ok(a.rows[0].outerStrain===0&&a.rows[0].innerStrain===0&&a.rows[0].bendAllowanceMm===0);});
+test('integrated unfolding reports connector results',()=>{let a=C.unfold(K.base(),{width:22,paper:'A4',margin:1,gap:.15,kind:'mask'});ok(a.connectorAudit&&D.verifyPrint(a,.15).ok&&a.connectorAudit.after.outside<=a.connectorAudit.baseline.outside);});
 return {passed:Object.keys(rows).length,rows,stress:0};})(n=>require('../js/'+n+'.js'));
 console.log(JSON.stringify(result,null,2));
