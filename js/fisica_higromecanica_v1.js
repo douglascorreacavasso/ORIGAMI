@@ -29,7 +29,10 @@ function sample(sheet,grid,field,{origin_m=[0,0]}={}){
 function evaluate(sheet,moisture,histories,p){return K.evaluate({...sheet,faceEigenstrains:eigenstrains(sheet,moisture,histories,p)});}
 function advance({sheet,grid,field,histories,swelling,creepParameters,dt_s,diffusionOptions={},mapping={}}){
  const reject=(reason,extra={})=>({accepted:false,reason,sheet,field,histories,...extra});
- if(sheet.faceEigenstrains!=null)throw RangeError('existing eigenstrain would be overwritten');
+ if(sheet.faceEigenstrains!=null){
+  const expected=eigenstrains(sheet,sample(sheet,grid,field,mapping),histories,swelling);
+  if(!Array.isArray(sheet.faceEigenstrains)||sheet.faceEigenstrains.length!==expected.length||!expected.every((a,i)=>Array.isArray(sheet.faceEigenstrains[i])&&a.every((v,k)=>Math.abs(v-sheet.faceEigenstrains[i][k])<=1e-12)))return reject('history_eigenstrain_mismatch');
+ }
  const diff=D.diffuse(grid,field,{...diffusionOptions,dt_s});if(!diff.accepted)return reject(diff.reason);
  const moisture=sample(sheet,grid,diff.state,mapping),before=evaluate(sheet,moisture,histories,swelling);if(!before.accepted)return reject(before.reason);
  const next=[],updates=[];
