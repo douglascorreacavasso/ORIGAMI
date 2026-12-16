@@ -1,6 +1,6 @@
 {
-  "execution": "V8, complete fetched modules and candidate",
-  "checked": 814,
+  "execution": "V8, retrieved published modules and expanded candidate test",
+  "checked": 828,
   "failed": 0,
   "groups": {
     "persistent_step": {
@@ -42,6 +42,30 @@
     "147_dof": {
       "passed": 1,
       "failed": 0
+    },
+    "deformed_large_mesh": {
+      "passed": 3,
+      "failed": 0
+    },
+    "large_residual": {
+      "passed": 3,
+      "failed": 0
+    },
+    "large_supports": {
+      "passed": 3,
+      "failed": 0
+    },
+    "large_energy": {
+      "passed": 3,
+      "failed": 0
+    },
+    "unilateral_release": {
+      "passed": 1,
+      "failed": 0
+    },
+    "iteration_rollback": {
+      "passed": 1,
+      "failed": 0
     }
   },
   "diagnostics": {
@@ -49,7 +73,33 @@
     "settled": 130,
     "reason": null,
     "largeDOF": 147,
-    "largeAccepted": true
+    "largeAccepted": true,
+    "largeMeshes": [
+      {
+        "nodes": 25,
+        "dof": 60,
+        "iterations": 55,
+        "residual_N": 0.000006954783795880651,
+        "before_J": 0.00001321422454913568,
+        "after_J": 2.5987624712624452e-8
+      },
+      {
+        "nodes": 49,
+        "dof": 126,
+        "iterations": 70,
+        "residual_N": 0.000008156938603924233,
+        "before_J": 0.000029732005235599253,
+        "after_J": 2.571680199045296e-7
+      },
+      {
+        "nodes": 81,
+        "dof": 216,
+        "iterations": 86,
+        "residual_N": 0.000008458807589296902,
+        "before_J": 0.00005285689819656108,
+        "after_J": 0.0000012278965034538867
+      }
+    ]
   },
-  "scope": "frictionless fixed plane, flat benchmark; not arbitrary surface contact"
+  "scope": "fixed frictionless plane, flat rest and in-plane strained benchmarks, no arbitrary self-contact response"
 }
