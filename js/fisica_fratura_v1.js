@@ -17,7 +17,8 @@ function advance(sheet,{fractureEnergy_J_m,bendingStrength_Pa,maxExpansions=2000
  for(const h of before.hinges){
   const [a,b]=h.ids,L=Math.hypot(S.uv[a][0]-S.uv[b][0],S.uv[a][1]-S.uv[b][1]),cost=fractureEnergy_J_m*L;
   // Rectangular cross-section nominal surface bending stress. This is a discrete screen.
-  const stress=6*Math.abs(h.moment_N_m)/(L*thickness*thickness);
+  const localThickness=sheet.faceThickness_m==null?thickness:Math.min(...inc.get(h.key).map(i=>sheet.faceThickness_m[i]));
+  const stress=6*Math.abs(h.moment_N_m)/(L*localThickness*localThickness);
   if(!pos(cost)||!Number.isFinite(stress)||!Number.isFinite(h.energy_J))return reject('numeric_range');
   const e={a,b,key:h.key,length_m:L,cost_J:cost,release_J:h.energy_J,nominalBendingStress_Pa:stress,eligible:stress>=bendingStrength_Pa};
   edges.push(e);if(e.eligible){graph[a].push(e);graph[b].push(e);}
