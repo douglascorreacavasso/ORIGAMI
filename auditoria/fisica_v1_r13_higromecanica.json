@@ -1,7 +1,7 @@
 {
-  "execution": "V8, retrieved published modules and revised candidate",
+  "execution": "V8, retrieved published modules and test candidate",
   "result": {
-    "checked": 2700,
+    "checked": 2703,
     "failed": 0,
     "groups": {
       "restrained_swelling": {
@@ -39,10 +39,22 @@
       "rollback": {
         "passed": 300,
         "failed": 0
+      },
+      "spatial_sampling": {
+        "passed": 1,
+        "failed": 0
+      },
+      "geometry_response": {
+        "passed": 1,
+        "failed": 0
+      },
+      "supports_preserved": {
+        "passed": 1,
+        "failed": 0
       }
     }
   },
   "legacyChecks": 4902,
   "legacyFailures": 0,
-  "scope": "fixed-pose staggered coupling, synthetic coefficients; no full geometry evolution"
+  "scope": "fixed-pose staggered creep plus one quasi-static relaxation iteration, synthetic coefficients; not integrated time evolution"
 }
