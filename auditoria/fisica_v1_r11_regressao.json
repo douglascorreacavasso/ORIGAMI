@@ -1,0 +1,262 @@
+{
+  "date": "2026-12-16",
+  "execution": "V8, módulos recuperados após publicação e teste de ruído executado antes da publicação",
+  "total": 14860,
+  "failed": 0,
+  "metrics": {
+    "membrana": {
+      "checked": 4902,
+      "failed": 0,
+      "groups": {
+        "affine_patch": {
+          "passed": 700,
+          "failed": 0
+        },
+        "rigid_objectivity": {
+          "passed": 700,
+          "failed": 0
+        },
+        "mass": {
+          "passed": 700,
+          "failed": 0
+        },
+        "net_force": {
+          "passed": 700,
+          "failed": 0
+        },
+        "net_torque": {
+          "passed": 700,
+          "failed": 0
+        },
+        "energy_gradient": {
+          "passed": 700,
+          "failed": 0
+        },
+        "rotation_energy": {
+          "passed": 700,
+          "failed": 0
+        },
+        "strain_rejection": {
+          "passed": 1,
+          "failed": 0
+        },
+        "limit_guard": {
+          "passed": 1,
+          "failed": 0
+        }
+      }
+    },
+    "casca": {
+      "checked": 3500,
+      "failed": 0,
+      "groups": {
+        "hinge_angle": {
+          "passed": 500,
+          "failed": 0
+        },
+        "energy": {
+          "passed": 500,
+          "failed": 0
+        },
+        "rigid_rotation": {
+          "passed": 500,
+          "failed": 0
+        },
+        "force_balance": {
+          "passed": 500,
+          "failed": 0
+        },
+        "torque_balance": {
+          "passed": 500,
+          "failed": 0
+        },
+        "energy_gradient": {
+          "passed": 500,
+          "failed": 0
+        },
+        "rest_angle": {
+          "passed": 500,
+          "failed": 0
+        }
+      }
+    },
+    "flexao_ortotropica": {
+      "checked": 2500,
+      "failed": 0,
+      "groups": {
+        "directional_rigidity": {
+          "passed": 500,
+          "failed": 0
+        },
+        "energy": {
+          "passed": 500,
+          "failed": 0
+        },
+        "fiber_periodicity": {
+          "passed": 500,
+          "failed": 0
+        },
+        "heterogeneous_faces": {
+          "passed": 500,
+          "failed": 0
+        },
+        "isotropic_limit": {
+          "passed": 500,
+          "failed": 0
+        }
+      }
+    },
+    "casca_dinamica": {
+      "checked": 1504,
+      "failed": 0,
+      "groups": {
+        "ballistic_position": {
+          "passed": 300,
+          "failed": 0
+        },
+        "ballistic_velocity": {
+          "passed": 300,
+          "failed": 0
+        },
+        "energy_work": {
+          "passed": 300,
+          "failed": 0
+        },
+        "preserve_input": {
+          "passed": 300,
+          "failed": 0
+        },
+        "contact_fixed": {
+          "passed": 300,
+          "failed": 0
+        },
+        "elastic_acceleration": {
+          "passed": 1,
+          "failed": 0
+        },
+        "adaptive_elastic": {
+          "passed": 1,
+          "failed": 0
+        },
+        "rollback": {
+          "passed": 1,
+          "failed": 0
+        },
+        "swept_rejection": {
+          "passed": 1,
+          "failed": 0
+        }
+      },
+      "diagnostics": {
+        "direct": "energy_defect",
+        "adaptive": "accepted_full_interval",
+        "substeps": 8
+      }
+    },
+    "relaxamento": {
+      "checked": 1252,
+      "failed": 0,
+      "groups": {
+        "energy_descent": {
+          "passed": 250,
+          "failed": 0
+        },
+        "fixed_nodes": {
+          "passed": 250,
+          "failed": 0
+        },
+        "swept_gate": {
+          "passed": 250,
+          "failed": 0
+        },
+        "input_unchanged": {
+          "passed": 250,
+          "failed": 0
+        },
+        "rollback": {
+          "passed": 250,
+          "failed": 0
+        },
+        "equilibrium": {
+          "passed": 1,
+          "failed": 0
+        },
+        "external_work": {
+          "passed": 1,
+          "failed": 0
+        }
+      }
+    },
+    "implicita": {
+      "checked": 802,
+      "failed": 0,
+      "groups": {
+        "backward_euler_position": {
+          "passed": 100,
+          "failed": 0
+        },
+        "backward_euler_velocity": {
+          "passed": 100,
+          "failed": 0
+        },
+        "residual": {
+          "passed": 100,
+          "failed": 0
+        },
+        "input_unchanged": {
+          "passed": 100,
+          "failed": 0
+        },
+        "dissipation": {
+          "passed": 100,
+          "failed": 0
+        },
+        "long_run_acceptance": {
+          "passed": 100,
+          "failed": 0
+        },
+        "long_run_energy": {
+          "passed": 100,
+          "failed": 0
+        },
+        "long_run_pins": {
+          "passed": 100,
+          "failed": 0
+        },
+        "stiff_large_step": {
+          "passed": 1,
+          "failed": 0
+        },
+        "rollback": {
+          "passed": 1,
+          "failed": 0
+        }
+      },
+      "diagnostics": {
+        "successful": 100,
+        "largestResidual": 3.891087560606342e-8,
+        "reason": null,
+        "stiffReason": "implicit_converged",
+        "stiffIterations": 15
+      }
+    },
+    "ruido": {
+      "checked": 400,
+      "failed": 0,
+      "maxDrift": 0
+    }
+  },
+  "blobs": {
+    "folha_v08.js": "bfd2363aeee90c3876edf69dc981045d7fd34c81",
+    "folha_v09.js": "56e1e53cc5c2322911da736d417f08cdeb34427a",
+    "fisica_ortotropica_v1.js": "18dd5311174cbf0bf214fd81be017b9a36298183",
+    "fisica_membrana_v1.js": "ad92325eaea75fe93b21645960fc89f91a0d32cc",
+    "fisica_casca_v1.js": "e674e461ae3eaa203aedd55be8abf94103d1974d",
+    "fisica_contato_v1.js": "c9b9bd163367406c4f2a9389371303c1ee59c7b8",
+    "fisica_dinamica_v1.js": "4bd957c3f08a091d7901ad85e189f805f9ffd848",
+    "fisica_casca_dinamica_v1.js": "4563b10509567fc2668420b8359d1fa8ec93b582",
+    "fisica_relaxamento_v1.js": "1faf63d7cbf73367693a6a695e50762fc6a96316",
+    "fisica_implicita_v1.js": "2f2dfc19a9551a7c8008c97ca95afe428b349141"
+  },
+  "scope": "sete baterias numéricas selecionadas; não catálogo completo"
+}

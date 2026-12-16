@@ -1,0 +1,40 @@
+{
+  "execution": "V8, fonte integral e função run",
+  "checked": 6004,
+  "failed": 0,
+  "groups": {
+    "normal": {
+      "passed": 1500,
+      "failed": 0
+    },
+    "friction": {
+      "passed": 1500,
+      "failed": 0
+    },
+    "momentum": {
+      "passed": 1500,
+      "failed": 0
+    },
+    "energy_pressure": {
+      "passed": 1500,
+      "failed": 0
+    },
+    "coupled_stack": {
+      "passed": 1,
+      "failed": 0
+    },
+    "rollback": {
+      "passed": 1,
+      "failed": 0
+    },
+    "distributed": {
+      "passed": 1,
+      "failed": 0
+    },
+    "no_attraction": {
+      "passed": 1,
+      "failed": 0
+    }
+  },
+  "scope": "contatos prescritos sintéticos, não descoberta de contato ou malha completa"
+}

@@ -1,0 +1,55 @@
+{
+  "execution": "V8, candidato integral, 500 conjuntos sintéticos e dois testes adicionais",
+  "checked": 5002,
+  "failed": 0,
+  "groups": {
+    "two_cell_reference": {
+      "passed": 500,
+      "failed": 0
+    },
+    "sealed_mass": {
+      "passed": 500,
+      "failed": 0
+    },
+    "robin_reference": {
+      "passed": 500,
+      "failed": 0
+    },
+    "adaptive_maximum_principle": {
+      "passed": 500,
+      "failed": 0
+    },
+    "uniform_invariant": {
+      "passed": 500,
+      "failed": 0
+    },
+    "creep_reference": {
+      "passed": 500,
+      "failed": 0
+    },
+    "permanent_after_unload": {
+      "passed": 500,
+      "failed": 0
+    },
+    "moisture_acceleration": {
+      "passed": 500,
+      "failed": 0
+    },
+    "reverse_positive_dissipation": {
+      "passed": 500,
+      "failed": 0
+    },
+    "creep_rollback": {
+      "passed": 500,
+      "failed": 0
+    },
+    "no_cross_fiber_diffusion": {
+      "passed": 1,
+      "failed": 0
+    },
+    "budget_rollback": {
+      "passed": 1,
+      "failed": 0
+    }
+  }
+}

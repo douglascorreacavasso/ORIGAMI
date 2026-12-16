@@ -1,0 +1,138 @@
+{
+  "date": "2026-12-15",
+  "round": "R5",
+  "execution": "Python local; routines transcribed from retrieved blobs; NumPy 2.3.5, OpenCV 4.13.0; OTA helper RGB check and bit constants supplied locally; not execution of whole apps",
+  "status": "synthetic_assertions_passed",
+  "training": "labeled synthetic fixture, no neural weight update",
+  "scope": "planted changes in box, scalar series and depth; not actual captures of paper compression",
+  "cases": {
+    "CIS": {
+      "repo": "CIS",
+      "path": "comparar_capturas.py",
+      "blob": "1d8344c5f7b7215f033ea2572470ce4f384c1bad",
+      "routine": "geometria",
+      "input": {
+        "control_xywh": [
+          10,
+          10,
+          50,
+          20
+        ],
+        "fault_xywh": [
+          10,
+          10,
+          50,
+          10
+        ]
+      },
+      "observed": {
+        "control_iou": 1,
+        "fault_iou": 0.5,
+        "height_delta_px": -10
+      }
+    },
+    "MRC": {
+      "repo": "MRC",
+      "path": "programa/motores/MCR_V4/metodos_universais.py",
+      "blob": "2a0c2eb45953add6a01ea004ca66e521740c590a",
+      "routine": "detector_regime",
+      "input": {
+        "control": "300 samples .1",
+        "fault": "150 samples .1 then 150 samples .3",
+        "minimo": 30,
+        "limiar": 3
+      },
+      "observed": {
+        "control": [
+          [
+            0,
+            300
+          ]
+        ],
+        "fault": [
+          [
+            0,
+            150
+          ],
+          [
+            150,
+            300
+          ]
+        ]
+      }
+    },
+    "OTA": {
+      "repo": "OTA",
+      "path": "ota/qualidade3d.py",
+      "blob": "18e2c95ff569f5304a7d42f51db8367ce424e4e9",
+      "routine": "assess",
+      "input": {
+        "shape": [
+          72,
+          72
+        ],
+        "rgb": 100,
+        "reference_m": 0.6,
+        "fault_m": 0.9,
+        "fault_roi": [
+          15,
+          20,
+          45,
+          32
+        ]
+      },
+      "observed": {
+        "control_disagreement": 0,
+        "fault_disagreement": 360,
+        "fault_depth_edge": 168,
+        "usable_fraction": 0.9135802469135802
+      }
+    },
+    "VOTRA": {
+      "repo": "VOTRA-Vis-o-ptica-Tridimensional-em-Rob-s-e-Ambientes",
+      "path": "votra/ocrota_quality.py",
+      "blob": "d8625d2bb536900ae42185fde9197264cf8a1bf3",
+      "routine": "inspect_region",
+      "input": {
+        "roi": [
+          15,
+          20,
+          45,
+          32
+        ],
+        "mask": 255,
+        "reference_m": 0.6,
+        "fault": "NaN after OTA screening"
+      },
+      "observed": {
+        "control_samples": 360,
+        "control_percentiles": [
+          0.6000000238418579,
+          0.6000000238418579,
+          0.6000000238418579
+        ],
+        "fault_samples": 0,
+        "fault_percentiles": null
+      }
+    }
+  },
+  "publication": [
+    {
+      "tool": "CIS",
+      "commit": "187d5d1d9bef5319d9d40081bdf24dc39a0b4275"
+    },
+    {
+      "tool": "MRC",
+      "commit": "9b24f630ff47c44c4ec279dbdfbfcb30aa873cb3"
+    },
+    {
+      "tool": "OTA",
+      "commit": "4922a21aa6b515e23c6207c2a43ee756a881feca"
+    },
+    {
+      "tool": "VOTRA",
+      "commit": "85538ec0266652c71e161aca974a6359e6c253ef"
+    }
+  ],
+  "HIP": "no executable confirmed"
+}

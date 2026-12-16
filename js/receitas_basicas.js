@@ -451,7 +451,15 @@ var tsuru=(function(){var refletir=function(p,a,d){var t=((p[0]-a[0])*d[0]+(p[1]
  {t:"Faça a mesma dobra invertida na perna da direita: vira o rabo.",invertida:"dentro",p:pD,q:Q,mover:[.512,.15]},
  {t:"Dobra invertida por dentro perto da ponta do pescoço: a ponta desce e vira a cabeça.",invertida:"dentro",p:[C[0]+.05*cd[0],C[1]+.05*cd[1]],q:[C[0]-.05*cd[0],C[1]-.05*cd[1]],mover:[C[0]+.03*n[0],C[1]+.03*n[1]]},
  {t:"Abra as asas: segure uma asa em cada mão e abaixe as duas para os lados, uma para a frente e a outra para trás, dobrando na linha de cima do corpo. O pescoço e o rabo ficam em pé. (Forma 3D aproximada: no papel o corpo estufa um pouco quando as asas abrem.)",pose3d:abrir}])};}());
-var RCOLA=(typeof REGRAS_COLA!=="undefined"?REGRAS_COLA:(typeof require!=="undefined"?require("./regras_cola.js"):null));
+// Same optional glue-rule behavior in Node and browser. Do not fabricate missing rules.
+var RCOLA=(typeof REGRAS_COLA!=="undefined"?REGRAS_COLA:null);
+if(!RCOLA&&typeof require!=="undefined"){
+  var colaPath=null;
+  try{colaPath=require.resolve("./regras_cola.js");}
+  catch(e){if(e.code!=="MODULE_NOT_FOUND")throw e;}
+  if(colaPath)RCOLA=require(colaPath);
+  else if(typeof console!=="undefined"&&console.warn)console.warn("ORIGAMI: regras_cola.js ausente; catálogo sem regras opcionais de cola.");
+}
 // Base preliminar feita com DOBRA ESMAGADA (Claude, 25/11/2026): o jeito mais comum de ensinar a base preliminar nos livros.
 var prelim_esmagada={nome:"Base preliminar por esmagamento",w:1,h:1,corParaBaixo:true,passos:[
  {t:"Dobre na diagonal: leve o canto de cima à direita até o canto de baixo à esquerda. Fica um triângulo.",leva:[[1,1],[0,0]]},

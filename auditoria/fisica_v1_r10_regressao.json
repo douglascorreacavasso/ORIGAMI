@@ -1,0 +1,288 @@
+{
+  "date": "2026-12-15",
+  "execution": "V8, módulos e funções run recuperados após publicação",
+  "total": 21123,
+  "failed": 0,
+  "metrics": {
+    "contato": {
+      "checked": 6004,
+      "failed": 0,
+      "groups": {
+        "normal": {
+          "passed": 1500,
+          "failed": 0
+        },
+        "friction": {
+          "passed": 1500,
+          "failed": 0
+        },
+        "momentum": {
+          "passed": 1500,
+          "failed": 0
+        },
+        "energy_pressure": {
+          "passed": 1500,
+          "failed": 0
+        },
+        "coupled_stack": {
+          "passed": 1,
+          "failed": 0
+        },
+        "rollback": {
+          "passed": 1,
+          "failed": 0
+        },
+        "distributed": {
+          "passed": 1,
+          "failed": 0
+        },
+        "no_attraction": {
+          "passed": 1,
+          "failed": 0
+        }
+      }
+    },
+    "apoios_contato": {
+      "checked": 2004,
+      "failed": 0,
+      "groups": {
+        "fixed_node": {
+          "passed": 500,
+          "failed": 0
+        },
+        "normal_impulse": {
+          "passed": 500,
+          "failed": 0
+        },
+        "friction": {
+          "passed": 500,
+          "failed": 0
+        },
+        "energy": {
+          "passed": 500,
+          "failed": 0
+        },
+        "all_fixed_empty": {
+          "passed": 1,
+          "failed": 0
+        },
+        "moving_pin": {
+          "passed": 1,
+          "failed": 0
+        },
+        "invalid_pin": {
+          "passed": 1,
+          "failed": 0
+        },
+        "immovable_contact": {
+          "passed": 1,
+          "failed": 0
+        }
+      }
+    },
+    "dinamica": {
+      "checked": 3209,
+      "failed": 0,
+      "groups": {
+        "parallel_contact": {
+          "passed": 800,
+          "failed": 0
+        },
+        "normal_weights": {
+          "passed": 800,
+          "failed": 0
+        },
+        "far": {
+          "passed": 800,
+          "failed": 0
+        },
+        "penetration": {
+          "passed": 800,
+          "failed": 0
+        },
+        "coupled_contact": {
+          "passed": 1,
+          "failed": 0
+        },
+        "preserved_input": {
+          "passed": 1,
+          "failed": 0
+        },
+        "no_premature_impulse": {
+          "passed": 1,
+          "failed": 0
+        },
+        "metric_tolerance_guard": {
+          "passed": 1,
+          "failed": 0
+        },
+        "tunneling_rollback": {
+          "passed": 1,
+          "failed": 0
+        },
+        "gravity": {
+          "passed": 1,
+          "failed": 0
+        },
+        "stretch_rollback": {
+          "passed": 1,
+          "failed": 0
+        },
+        "edge_edge": {
+          "passed": 1,
+          "failed": 0
+        },
+        "budget": {
+          "passed": 1,
+          "failed": 0
+        }
+      }
+    },
+    "membrana": {
+      "checked": 4902,
+      "failed": 0,
+      "groups": {
+        "affine_patch": {
+          "passed": 700,
+          "failed": 0
+        },
+        "rigid_objectivity": {
+          "passed": 700,
+          "failed": 0
+        },
+        "mass": {
+          "passed": 700,
+          "failed": 0
+        },
+        "net_force": {
+          "passed": 700,
+          "failed": 0
+        },
+        "net_torque": {
+          "passed": 700,
+          "failed": 0
+        },
+        "energy_gradient": {
+          "passed": 700,
+          "failed": 0
+        },
+        "rotation_energy": {
+          "passed": 700,
+          "failed": 0
+        },
+        "strain_rejection": {
+          "passed": 1,
+          "failed": 0
+        },
+        "limit_guard": {
+          "passed": 1,
+          "failed": 0
+        }
+      }
+    },
+    "casca": {
+      "checked": 3500,
+      "failed": 0,
+      "groups": {
+        "hinge_angle": {
+          "passed": 500,
+          "failed": 0
+        },
+        "energy": {
+          "passed": 500,
+          "failed": 0
+        },
+        "rigid_rotation": {
+          "passed": 500,
+          "failed": 0
+        },
+        "force_balance": {
+          "passed": 500,
+          "failed": 0
+        },
+        "torque_balance": {
+          "passed": 500,
+          "failed": 0
+        },
+        "energy_gradient": {
+          "passed": 500,
+          "failed": 0
+        },
+        "rest_angle": {
+          "passed": 500,
+          "failed": 0
+        }
+      }
+    },
+    "casca_dinamica": {
+      "checked": 1504,
+      "failed": 0,
+      "groups": {
+        "ballistic_position": {
+          "passed": 300,
+          "failed": 0
+        },
+        "ballistic_velocity": {
+          "passed": 300,
+          "failed": 0
+        },
+        "energy_work": {
+          "passed": 300,
+          "failed": 0
+        },
+        "preserve_input": {
+          "passed": 300,
+          "failed": 0
+        },
+        "contact_fixed": {
+          "passed": 300,
+          "failed": 0
+        },
+        "elastic_acceleration": {
+          "passed": 1,
+          "failed": 0
+        },
+        "adaptive_elastic": {
+          "passed": 1,
+          "failed": 0
+        },
+        "rollback": {
+          "passed": 1,
+          "failed": 0
+        },
+        "swept_rejection": {
+          "passed": 1,
+          "failed": 0
+        }
+      },
+      "diagnostics": {
+        "direct": "energy_defect",
+        "adaptive": "accepted_full_interval",
+        "substeps": 8
+      }
+    }
+  },
+  "blobs": {
+    "folha_v08.js": "bfd2363aeee90c3876edf69dc981045d7fd34c81",
+    "folha_v09.js": "56e1e53cc5c2322911da736d417f08cdeb34427a",
+    "fisica_ortotropica_v1.js": "18dd5311174cbf0bf214fd81be017b9a36298183",
+    "fisica_membrana_v1.js": "e8d1fb6bd538d5fead0e524483296a434cd06782",
+    "fisica_casca_v1.js": "ca20bc6c55508e9be19d94048d4622f64de0a35e",
+    "fisica_contato_v1.js": "c9b9bd163367406c4f2a9389371303c1ee59c7b8",
+    "fisica_dinamica_v1.js": "4bd957c3f08a091d7901ad85e189f805f9ffd848",
+    "fisica_casca_dinamica_v1.js": "4563b10509567fc2668420b8359d1fa8ec93b582"
+  },
+  "interface": {
+    "commonJS": {
+      "checked": 95,
+      "failed": 0
+    },
+    "browserGlobals": {
+      "checked": 95,
+      "failed": 0
+    },
+    "execution": "19 scripts recuperados na ordem confirmada do HTML, DOM simulado"
+  },
+  "totalRound": 21313,
+  "scope": "seis baterias numéricas e controlador em dois modos; não catálogo completo"
+}

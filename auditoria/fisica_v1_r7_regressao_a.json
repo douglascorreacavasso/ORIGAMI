@@ -1,0 +1,189 @@
+{
+  "date": "2026-12-15",
+  "execution": "V8, fontes recuperadas do GitHub; baseline main V08/V09",
+  "total": 62086,
+  "failed": 0,
+  "metrics": {
+    "tests/folha_v08_integridade.test.cjs": {
+      "assertions": 8219,
+      "rigid": 4096,
+      "deformed": 4096
+    },
+    "tests/folha_v09_auditoria.test.cjs": {
+      "checks": 4114,
+      "trajectories": 2048,
+      "accepted": 2046,
+      "rejected": 2
+    },
+    "tests/fisica_v1_papel.test.cjs": {
+      "checked": 7214,
+      "failures": 0,
+      "failedGroups": [],
+      "groups": {
+        "rotacao_translacao": 3600,
+        "deformacao_rejeitada": 3600,
+        "vertices_invalidos": 4,
+        "arestas_invalidas": 6,
+        "limites_invalidos": 3,
+        "ruptura": 1
+      }
+    },
+    "tests/fisica_v1_atrito.test.cjs": {
+      "count": 8008,
+      "failed": 0,
+      "groups": {
+        "overflow": {
+          "passed": 2,
+          "failed": 0
+        },
+        "legacy_cap": {
+          "passed": 4000,
+          "failed": 0
+        },
+        "contact_law": {
+          "passed": 4000,
+          "failed": 0
+        },
+        "zero_tangent": {
+          "passed": 1,
+          "failed": 0
+        },
+        "invalid_contact": {
+          "passed": 5,
+          "failed": 0
+        }
+      }
+    },
+    "tests/fisica_v1_material.test.cjs": {
+      "checked": 12013,
+      "failed": 0,
+      "groups": {
+        "A4": {
+          "passed": 1,
+          "failed": 0
+        },
+        "massa_e_densidade": {
+          "passed": 3000,
+          "failed": 0
+        },
+        "rigidez_cubica": {
+          "passed": 3000,
+          "failed": 0
+        },
+        "tensao_e_flexao": {
+          "passed": 3000,
+          "failed": 0
+        },
+        "peso": {
+          "passed": 3000,
+          "failed": 0
+        },
+        "elastic_limit": {
+          "passed": 1,
+          "failed": 0
+        },
+        "tensile_limit": {
+          "passed": 1,
+          "failed": 0
+        },
+        "unmeasured": {
+          "passed": 1,
+          "failed": 0
+        },
+        "invalid_material": {
+          "passed": 5,
+          "failed": 0
+        },
+        "invalid_geometry": {
+          "passed": 4,
+          "failed": 0
+        }
+      }
+    },
+    "tests/fisica_v1_ortotropica.test.cjs": {
+      "checked": 12507,
+      "failed": 0,
+      "groups": {
+        "MD": {
+          "passed": 1,
+          "failed": 0
+        },
+        "CD": {
+          "passed": 1,
+          "failed": 0
+        },
+        "isotropic_rotation": {
+          "passed": 2500,
+          "failed": 0
+        },
+        "periodicity": {
+          "passed": 2500,
+          "failed": 0
+        },
+        "positive_energy": {
+          "passed": 2500,
+          "failed": 0
+        },
+        "cubic_bending": {
+          "passed": 2500,
+          "failed": 0
+        },
+        "directional_compliance": {
+          "passed": 2500,
+          "failed": 0
+        },
+        "invalid_material": {
+          "passed": 4,
+          "failed": 0
+        },
+        "sparse_vector": {
+          "passed": 1,
+          "failed": 0
+        }
+      }
+    },
+    "tests/fisica_v1_vinco.test.cjs": {
+      "checked": 10003,
+      "failed": 0,
+      "groups": {
+        "elastic": {
+          "passed": 2000,
+          "failed": 0
+        },
+        "yield_cap": {
+          "passed": 2000,
+          "failed": 0
+        },
+        "springback": {
+          "passed": 2000,
+          "failed": 0
+        },
+        "reverse_yield": {
+          "passed": 2000,
+          "failed": 0
+        },
+        "rollback": {
+          "passed": 2000,
+          "failed": 0
+        },
+        "collision_rollback": {
+          "passed": 1,
+          "failed": 0
+        },
+        "reduced_step": {
+          "passed": 1,
+          "failed": 0
+        },
+        "geometry_preserved": {
+          "passed": 1,
+          "failed": 0
+        }
+      }
+    },
+    "tests/fisica_v1_esparsos.test.cjs": {
+      "checked": 8,
+      "failed": 0
+    }
+  },
+  "scope": "oito baterias selecionadas de R1–R3"
+}

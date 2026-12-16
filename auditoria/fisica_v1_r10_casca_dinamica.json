@@ -1,0 +1,54 @@
+{
+  "execution": "V8, módulos integrais e candidato",
+  "checked": 1504,
+  "failed": 0,
+  "groups": {
+    "ballistic_position": {
+      "passed": 300,
+      "failed": 0
+    },
+    "ballistic_velocity": {
+      "passed": 300,
+      "failed": 0
+    },
+    "energy_work": {
+      "passed": 300,
+      "failed": 0
+    },
+    "preserve_input": {
+      "passed": 300,
+      "failed": 0
+    },
+    "contact_fixed": {
+      "passed": 300,
+      "failed": 0
+    },
+    "elastic_acceleration": {
+      "passed": 1,
+      "failed": 0
+    },
+    "adaptive_elastic": {
+      "passed": 1,
+      "failed": 0
+    },
+    "rollback": {
+      "passed": 1,
+      "failed": 0
+    },
+    "swept_rejection": {
+      "passed": 1,
+      "failed": 0
+    }
+  },
+  "diagnostics": {
+    "direct": "energy_defect",
+    "adaptive": "accepted_full_interval",
+    "substeps": 8
+  },
+  "preliminary": {
+    "checked": 1504,
+    "failed": 2,
+    "reason": "default energy tolerance accepted direct step; scenario corrected to request tighter tolerance, no claim of a code defect"
+  },
+  "scope": "300 cases balísticos e de contato; quatro casos adicionais; sem calibração real"
+}

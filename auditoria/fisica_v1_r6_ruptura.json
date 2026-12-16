@@ -1,0 +1,44 @@
+{
+  "execution": "V8, V08 do GitHub e candidato",
+  "checked": 3603,
+  "failed": 0,
+  "groups": {
+    "topology": {
+      "passed": 600,
+      "failed": 0
+    },
+    "mass_area": {
+      "passed": 600,
+      "failed": 0
+    },
+    "face_partition": {
+      "passed": 600,
+      "failed": 0
+    },
+    "energy": {
+      "passed": 600,
+      "failed": 0
+    },
+    "rollback": {
+      "passed": 600,
+      "failed": 0
+    },
+    "seam_duplicate": {
+      "passed": 600,
+      "failed": 0
+    },
+    "diagonal": {
+      "passed": 1,
+      "failed": 0
+    },
+    "boundary_edge_rejected": {
+      "passed": 1,
+      "failed": 0
+    },
+    "repeat_rejected": {
+      "passed": 1,
+      "failed": 0
+    }
+  },
+  "scope": "600 grades sintéticas; caminho prescrito de borda a borda; sem propagação dinâmica"
+}

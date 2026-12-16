@@ -1,0 +1,60 @@
+{
+  "execution": "V8, retrieved published modules and test candidate",
+  "result": {
+    "checked": 2703,
+    "failed": 0,
+    "groups": {
+      "restrained_swelling": {
+        "passed": 300,
+        "failed": 0
+      },
+      "free_swelling": {
+        "passed": 300,
+        "failed": 0
+      },
+      "creep_relaxes_stress": {
+        "passed": 300,
+        "failed": 0
+      },
+      "coupled_history": {
+        "passed": 300,
+        "failed": 0
+      },
+      "no_mutation": {
+        "passed": 300,
+        "failed": 0
+      },
+      "repeat_history": {
+        "passed": 300,
+        "failed": 0
+      },
+      "stale_history_rejected": {
+        "passed": 300,
+        "failed": 0
+      },
+      "force_gradient": {
+        "passed": 300,
+        "failed": 0
+      },
+      "rollback": {
+        "passed": 300,
+        "failed": 0
+      },
+      "spatial_sampling": {
+        "passed": 1,
+        "failed": 0
+      },
+      "geometry_response": {
+        "passed": 1,
+        "failed": 0
+      },
+      "supports_preserved": {
+        "passed": 1,
+        "failed": 0
+      }
+    }
+  },
+  "legacyChecks": 4902,
+  "legacyFailures": 0,
+  "scope": "fixed-pose staggered creep plus one quasi-static relaxation iteration, synthetic coefficients; not integrated time evolution"
+}

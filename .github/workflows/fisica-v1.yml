@@ -1,0 +1,52 @@
+name: Física V1 - homologação candidata
+on:
+  push:
+    branches: [fisica-v1-20261215]
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  fisica-windows:
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Testes físicos e baseline
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p evidencias_ci_fisica baseline_fisica
+          git show origin/main:js/folha_v08.js > baseline_fisica/folha_v08.js
+          git show origin/main:js/folha_v09.js > baseline_fisica/folha_v09.js
+          for t in tests/fisica_v1_*.test.cjs; do
+            echo "Executando $t"
+            node "$t"
+          done
+          node tests/folha_v08_integridade.test.cjs baseline_fisica/folha_v08.js
+          node tests/folha_v09_auditoria.test.cjs baseline_fisica/folha_v09.js
+          node tests/colisoes_varredura.test.cjs
+      - name: NERAEL e Chromium
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install numpy scipy playwright
+          python -m unittest discover -s tests -p test_fisica_v1_nerael.py -v
+          python -m playwright install chromium
+          python tests/validar_fisica_navegador.py
+          printf 'PASS: testes selecionados de Física JS, NERAEL e navegador. Não é homologação de instalador.\n' > evidencias_ci_fisica/resultado.txt
+      - name: Evidências
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fisica-windows-evidencias
+          path: evidencias_ci_fisica/
+          if-no-files-found: warn

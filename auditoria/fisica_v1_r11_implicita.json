@@ -1,0 +1,54 @@
+{
+  "execution": "V8, fontes integrais recuperadas e candidato",
+  "checked": 802,
+  "failed": 0,
+  "groups": {
+    "backward_euler_position": {
+      "passed": 100,
+      "failed": 0
+    },
+    "backward_euler_velocity": {
+      "passed": 100,
+      "failed": 0
+    },
+    "residual": {
+      "passed": 100,
+      "failed": 0
+    },
+    "input_unchanged": {
+      "passed": 100,
+      "failed": 0
+    },
+    "dissipation": {
+      "passed": 100,
+      "failed": 0
+    },
+    "long_run_acceptance": {
+      "passed": 100,
+      "failed": 0
+    },
+    "long_run_energy": {
+      "passed": 100,
+      "failed": 0
+    },
+    "long_run_pins": {
+      "passed": 100,
+      "failed": 0
+    },
+    "stiff_large_step": {
+      "passed": 1,
+      "failed": 0
+    },
+    "rollback": {
+      "passed": 1,
+      "failed": 0
+    }
+  },
+  "diagnostics": {
+    "successful": 100,
+    "largestResidual": 3.891087560606342e-8,
+    "reason": null,
+    "stiffReason": "implicit_converged",
+    "stiffIterations": 15
+  }
+}

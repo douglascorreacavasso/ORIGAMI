@@ -1,0 +1,40 @@
+{
+  "execution": "V8, fonte integral e função run",
+  "checked": 10802,
+  "failed": 0,
+  "groups": {
+    "elastic": {
+      "passed": 1800,
+      "failed": 0
+    },
+    "plastic": {
+      "passed": 1800,
+      "failed": 0
+    },
+    "unloading": {
+      "passed": 1800,
+      "failed": 0
+    },
+    "reload": {
+      "passed": 1800,
+      "failed": 0
+    },
+    "dissipation": {
+      "passed": 1800,
+      "failed": 0
+    },
+    "rollback": {
+      "passed": 1800,
+      "failed": 0
+    },
+    "negative": {
+      "passed": 1,
+      "failed": 0
+    },
+    "nonfinite": {
+      "passed": 1,
+      "failed": 0
+    }
+  },
+  "scope": "1800 conjuntos sintéticos, sem dados de papel real"
+}

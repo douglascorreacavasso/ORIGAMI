@@ -1,0 +1,169 @@
+{
+  "date": "2026-12-15",
+  "execution": "V8, complete source and test functions fetched after commits",
+  "results": {
+    "contato": {
+      "checked": 6004,
+      "failed": 0,
+      "groups": {
+        "normal": {
+          "passed": 1500,
+          "failed": 0
+        },
+        "friction": {
+          "passed": 1500,
+          "failed": 0
+        },
+        "momentum": {
+          "passed": 1500,
+          "failed": 0
+        },
+        "energy_pressure": {
+          "passed": 1500,
+          "failed": 0
+        },
+        "coupled_stack": {
+          "passed": 1,
+          "failed": 0
+        },
+        "rollback": {
+          "passed": 1,
+          "failed": 0
+        },
+        "distributed": {
+          "passed": 1,
+          "failed": 0
+        },
+        "no_attraction": {
+          "passed": 1,
+          "failed": 0
+        }
+      },
+      "sourceBlob": "67f3c92fa00b9aa6b0dc769c9b5bd625c697fd80",
+      "testBlob": "b14fcbf1a49918c22cbdd63245f779c8d4537d7c"
+    },
+    "calibracao": {
+      "checked": 4003,
+      "failed": 0,
+      "groups": {
+        "bilinear": {
+          "passed": 2000,
+          "failed": 0
+        },
+        "loading_curve": {
+          "passed": 2000,
+          "failed": 0
+        },
+        "outside_environment": {
+          "passed": 1,
+          "failed": 0
+        },
+        "outside_pressure": {
+          "passed": 1,
+          "failed": 0
+        },
+        "incomplete_grid": {
+          "passed": 1,
+          "failed": 0
+        }
+      },
+      "sourceBlob": "3b5a05638889747b9fddc208dcdb88d1ab4de2d9",
+      "testBlob": "6322fd5911c9508edf141f427b4090d597134cdb"
+    },
+    "ruptura": {
+      "checked": 3603,
+      "failed": 0,
+      "groups": {
+        "topology": {
+          "passed": 600,
+          "failed": 0
+        },
+        "mass_area": {
+          "passed": 600,
+          "failed": 0
+        },
+        "face_partition": {
+          "passed": 600,
+          "failed": 0
+        },
+        "energy": {
+          "passed": 600,
+          "failed": 0
+        },
+        "rollback": {
+          "passed": 600,
+          "failed": 0
+        },
+        "seam_duplicate": {
+          "passed": 600,
+          "failed": 0
+        },
+        "diagonal": {
+          "passed": 1,
+          "failed": 0
+        },
+        "boundary_edge_rejected": {
+          "passed": 1,
+          "failed": 0
+        },
+        "repeat_rejected": {
+          "passed": 1,
+          "failed": 0
+        }
+      },
+      "sourceBlob": "e52ab1521fe7ede9e46dd304223f312471026dc7",
+      "testBlob": "f0abfef36fce91cda96a6c5f2e03c727ed70620a"
+    },
+    "esmagamento": {
+      "checked": 10802,
+      "failed": 0,
+      "groups": {
+        "elastic": {
+          "passed": 1800,
+          "failed": 0
+        },
+        "plastic": {
+          "passed": 1800,
+          "failed": 0
+        },
+        "unloading": {
+          "passed": 1800,
+          "failed": 0
+        },
+        "reload": {
+          "passed": 1800,
+          "failed": 0
+        },
+        "dissipation": {
+          "passed": 1800,
+          "failed": 0
+        },
+        "rollback": {
+          "passed": 1800,
+          "failed": 0
+        },
+        "negative": {
+          "passed": 1,
+          "failed": 0
+        },
+        "nonfinite": {
+          "passed": 1,
+          "failed": 0
+        }
+      },
+      "sourceBlob": "fe3798e415938a46f67763eef584c314fc63d6e9",
+      "testBlob": "bbeb0233e213c4d63a8eeddb1ed5a0e0dfd305a9"
+    }
+  },
+  "checked": 24412,
+  "failed": 0,
+  "other": {
+    "laboratorio": {
+      "checked": 52,
+      "failed": 0,
+      "execution": "previous same-round run of candidate with DOM simulated"
+    }
+  },
+  "totalRound": 24464,
+  "scope": "four numeric batteries and one controller; previous R4 batteries not rerun"
+}

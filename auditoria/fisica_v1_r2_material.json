@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-15",
+  "execution": "V8, módulo candidato e função run",
+  "checked": 12013,
+  "failed": 0,
+  "groups": {
+    "A4": {
+      "passed": 1,
+      "failed": 0
+    },
+    "massa_e_densidade": {
+      "passed": 3000,
+      "failed": 0
+    },
+    "rigidez_cubica": {
+      "passed": 3000,
+      "failed": 0
+    },
+    "tensao_e_flexao": {
+      "passed": 3000,
+      "failed": 0
+    },
+    "peso": {
+      "passed": 3000,
+      "failed": 0
+    },
+    "elastic_limit": {
+      "passed": 1,
+      "failed": 0
+    },
+    "tensile_limit": {
+      "passed": 1,
+      "failed": 0
+    },
+    "unmeasured": {
+      "passed": 1,
+      "failed": 0
+    },
+    "invalid_material": {
+      "passed": 5,
+      "failed": 0
+    },
+    "invalid_geometry": {
+      "passed": 4,
+      "failed": 0
+    }
+  },
+  "scope": "3.000 combinações sintéticas, validação contra fórmulas analíticas; não valida propriedades reais ou integração gráfica"
+}

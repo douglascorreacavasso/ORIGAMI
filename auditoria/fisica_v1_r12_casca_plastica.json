@@ -1,0 +1,43 @@
+{
+  "execution": "V8, módulos integrais recuperados, 240 configurações de vinco e três casos adicionais",
+  "checked": 1443,
+  "failed": 0,
+  "groups": {
+    "accepted_fold": {
+      "passed": 240,
+      "failed": 0
+    },
+    "plastic_angle": {
+      "passed": 240,
+      "failed": 0
+    },
+    "dissipation": {
+      "passed": 240,
+      "failed": 0
+    },
+    "rest_angle": {
+      "passed": 240,
+      "failed": 0
+    },
+    "elastic_unload": {
+      "passed": 240,
+      "failed": 0
+    },
+    "initial_unchanged": {
+      "passed": 240,
+      "failed": 0
+    },
+    "collision_rollback": {
+      "passed": 1,
+      "failed": 0
+    },
+    "partial_commit": {
+      "passed": 1,
+      "failed": 0
+    },
+    "material_rollback": {
+      "passed": 1,
+      "failed": 0
+    }
+  }
+}

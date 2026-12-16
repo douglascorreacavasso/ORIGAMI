@@ -1,0 +1,233 @@
+{
+  "date": "2026-12-15",
+  "execution": "V8: módulos e funções run recuperados após publicação",
+  "total": 29125,
+  "failed": 0,
+  "metrics": {
+    "ortotropica": {
+      "checked": 12507,
+      "failed": 0,
+      "groups": {
+        "MD": {
+          "passed": 1,
+          "failed": 0
+        },
+        "CD": {
+          "passed": 1,
+          "failed": 0
+        },
+        "isotropic_rotation": {
+          "passed": 2500,
+          "failed": 0
+        },
+        "periodicity": {
+          "passed": 2500,
+          "failed": 0
+        },
+        "positive_energy": {
+          "passed": 2500,
+          "failed": 0
+        },
+        "cubic_bending": {
+          "passed": 2500,
+          "failed": 0
+        },
+        "directional_compliance": {
+          "passed": 2500,
+          "failed": 0
+        },
+        "invalid_material": {
+          "passed": 4,
+          "failed": 0
+        },
+        "sparse_vector": {
+          "passed": 1,
+          "failed": 0
+        }
+      }
+    },
+    "contato": {
+      "checked": 6004,
+      "failed": 0,
+      "groups": {
+        "normal": {
+          "passed": 1500,
+          "failed": 0
+        },
+        "friction": {
+          "passed": 1500,
+          "failed": 0
+        },
+        "momentum": {
+          "passed": 1500,
+          "failed": 0
+        },
+        "energy_pressure": {
+          "passed": 1500,
+          "failed": 0
+        },
+        "coupled_stack": {
+          "passed": 1,
+          "failed": 0
+        },
+        "rollback": {
+          "passed": 1,
+          "failed": 0
+        },
+        "distributed": {
+          "passed": 1,
+          "failed": 0
+        },
+        "no_attraction": {
+          "passed": 1,
+          "failed": 0
+        }
+      }
+    },
+    "dinamica": {
+      "checked": 3209,
+      "failed": 0,
+      "groups": {
+        "parallel_contact": {
+          "passed": 800,
+          "failed": 0
+        },
+        "normal_weights": {
+          "passed": 800,
+          "failed": 0
+        },
+        "far": {
+          "passed": 800,
+          "failed": 0
+        },
+        "penetration": {
+          "passed": 800,
+          "failed": 0
+        },
+        "coupled_contact": {
+          "passed": 1,
+          "failed": 0
+        },
+        "preserved_input": {
+          "passed": 1,
+          "failed": 0
+        },
+        "no_premature_impulse": {
+          "passed": 1,
+          "failed": 0
+        },
+        "metric_tolerance_guard": {
+          "passed": 1,
+          "failed": 0
+        },
+        "tunneling_rollback": {
+          "passed": 1,
+          "failed": 0
+        },
+        "gravity": {
+          "passed": 1,
+          "failed": 0
+        },
+        "stretch_rollback": {
+          "passed": 1,
+          "failed": 0
+        },
+        "edge_edge": {
+          "passed": 1,
+          "failed": 0
+        },
+        "budget": {
+          "passed": 1,
+          "failed": 0
+        }
+      }
+    },
+    "membrana": {
+      "checked": 4902,
+      "failed": 0,
+      "groups": {
+        "affine_patch": {
+          "passed": 700,
+          "failed": 0
+        },
+        "rigid_objectivity": {
+          "passed": 700,
+          "failed": 0
+        },
+        "mass": {
+          "passed": 700,
+          "failed": 0
+        },
+        "net_force": {
+          "passed": 700,
+          "failed": 0
+        },
+        "net_torque": {
+          "passed": 700,
+          "failed": 0
+        },
+        "energy_gradient": {
+          "passed": 700,
+          "failed": 0
+        },
+        "rotation_energy": {
+          "passed": 700,
+          "failed": 0
+        },
+        "strain_rejection": {
+          "passed": 1,
+          "failed": 0
+        },
+        "limit_guard": {
+          "passed": 1,
+          "failed": 0
+        }
+      }
+    },
+    "adaptativa": {
+      "checked": 2503,
+      "failed": 0,
+      "groups": {
+        "direct_tunnel_rejected": {
+          "passed": 500,
+          "failed": 0
+        },
+        "adaptive_full_time": {
+          "passed": 500,
+          "failed": 0
+        },
+        "clearance": {
+          "passed": 500,
+          "failed": 0
+        },
+        "input_unchanged": {
+          "passed": 500,
+          "failed": 0
+        },
+        "budget_rollback": {
+          "passed": 500,
+          "failed": 0
+        },
+        "partial_rollback": {
+          "passed": 1,
+          "failed": 0
+        },
+        "initial_invalid_no_retry": {
+          "passed": 1,
+          "failed": 0
+        },
+        "direct_accepted": {
+          "passed": 1,
+          "failed": 0
+        }
+      }
+    }
+  },
+  "interface": {
+    "checked": 152,
+    "failed": 0,
+    "execution": "mesma rodada, DOM simulado em dois modos"
+  },
+  "totalRound": 29277,
+  "scope": "cinco baterias numéricas e uma de controlador; não todo catálogo"
+}

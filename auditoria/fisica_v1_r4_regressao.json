@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-15",
+  "execution": "V8; código e funções run recuperados do GitHub; execução dividida em duas chamadas por limite de ferramentas; DOM simulado; comparação main nos testes V08/V09",
+  "total": 75623,
+  "failed": 0,
+  "counts": {
+    "folha_v08_integridade": 8219,
+    "folha_v09_auditoria": 4114,
+    "papel": 7214,
+    "atrito": 8008,
+    "material": 12013,
+    "ortotropia": 12507,
+    "vinco": 10003,
+    "esparsos": 8,
+    "flambagem": 7504,
+    "fadiga": 6008,
+    "laboratorio": 25
+  },
+  "scope": "11 baterias selecionadas, não catálogo completo"
+}

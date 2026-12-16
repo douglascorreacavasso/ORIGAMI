@@ -1,0 +1,79 @@
+{
+  "execution": "V8, candidato integral",
+  "result": {
+    "checked": 2004,
+    "failed": 0,
+    "groups": {
+      "fixed_node": {
+        "passed": 500,
+        "failed": 0
+      },
+      "normal_impulse": {
+        "passed": 500,
+        "failed": 0
+      },
+      "friction": {
+        "passed": 500,
+        "failed": 0
+      },
+      "energy": {
+        "passed": 500,
+        "failed": 0
+      },
+      "all_fixed_empty": {
+        "passed": 1,
+        "failed": 0
+      },
+      "moving_pin": {
+        "passed": 1,
+        "failed": 0
+      },
+      "invalid_pin": {
+        "passed": 1,
+        "failed": 0
+      },
+      "immovable_contact": {
+        "passed": 1,
+        "failed": 0
+      }
+    }
+  },
+  "legacy": {
+    "checked": 6004,
+    "failed": 0,
+    "groups": {
+      "normal": {
+        "passed": 1500,
+        "failed": 0
+      },
+      "friction": {
+        "passed": 1500,
+        "failed": 0
+      },
+      "momentum": {
+        "passed": 1500,
+        "failed": 0
+      },
+      "energy_pressure": {
+        "passed": 1500,
+        "failed": 0
+      },
+      "coupled_stack": {
+        "passed": 1,
+        "failed": 0
+      },
+      "rollback": {
+        "passed": 1,
+        "failed": 0
+      },
+      "distributed": {
+        "passed": 1,
+        "failed": 0
+      },
+      "no_attraction": {
+        "passed": 1,
+        "failed": 0
+      }
+    }
+  }
+}

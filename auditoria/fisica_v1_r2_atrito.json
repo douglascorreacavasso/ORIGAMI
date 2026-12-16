@@ -1,0 +1,50 @@
+{
+  "execution": "V8, código completo folha_v08 e folha_v09 carregado via GitHub; baseline e candidato",
+  "baseline_blob": "157c3e74c445bfe87dc8f82d47b74a2b60654bfe",
+  "before": {
+    "count": 8002,
+    "failed": 4002,
+    "groups": {
+      "overflow": {
+        "passed": 0,
+        "failed": 2
+      },
+      "legacy_cap": {
+        "passed": 4000,
+        "failed": 0
+      },
+      "contact_law": {
+        "passed": 0,
+        "failed": 4000
+      }
+    }
+  },
+  "after": {
+    "count": 8008,
+    "failed": 0,
+    "groups": {
+      "overflow": {
+        "passed": 2,
+        "failed": 0
+      },
+      "legacy_cap": {
+        "passed": 4000,
+        "failed": 0
+      },
+      "contact_law": {
+        "passed": 4000,
+        "failed": 0
+      },
+      "zero_tangent": {
+        "passed": 1,
+        "failed": 0
+      },
+      "invalid_contact": {
+        "passed": 5,
+        "failed": 0
+      }
+    }
+  },
+  "scope": "4.000 estados parametrizados de contato sintético; baseline sem nova API; sem pressão distribuída ou atrito de malha",
+  "date": "2026-12-15"
+}

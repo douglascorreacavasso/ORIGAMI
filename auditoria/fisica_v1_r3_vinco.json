@@ -1,0 +1,41 @@
+{
+  "date": "2026-12-15",
+  "execution": "V8, módulos integrais V08, V09 e candidato",
+  "checked": 10003,
+  "failed": 0,
+  "groups": {
+    "elastic": {
+      "passed": 2000,
+      "failed": 0
+    },
+    "yield_cap": {
+      "passed": 2000,
+      "failed": 0
+    },
+    "springback": {
+      "passed": 2000,
+      "failed": 0
+    },
+    "reverse_yield": {
+      "passed": 2000,
+      "failed": 0
+    },
+    "rollback": {
+      "passed": 2000,
+      "failed": 0
+    },
+    "collision_rollback": {
+      "passed": 1,
+      "failed": 0
+    },
+    "reduced_step": {
+      "passed": 1,
+      "failed": 0
+    },
+    "geometry_preserved": {
+      "passed": 1,
+      "failed": 0
+    }
+  },
+  "scope": "2000 combinações sintéticas e três verificações de dobra; sem calibração ou integração de UI"
+}

@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-15",
+  "baseline": "d21204a068b6a9f16b69a201871003ad82d725dd",
+  "execution": "JavaScript V8; fonte anterior e candidata executadas com a mesma bateria",
+  "before": {
+    "checked": 7214,
+    "failures": 4,
+    "failedGroups": [
+      "vertices_invalidos",
+      "arestas_invalidas",
+      "limites_invalidos"
+    ],
+    "groups": {
+      "rotacao_translacao": 3600,
+      "deformacao_rejeitada": 3600,
+      "vertices_invalidos": 4,
+      "arestas_invalidas": 6,
+      "limites_invalidos": 3,
+      "ruptura": 1
+    }
+  },
+  "after": {
+    "checked": 7214,
+    "failures": 0,
+    "failedGroups": [],
+    "groups": {
+      "rotacao_translacao": 3600,
+      "deformacao_rejeitada": 3600,
+      "vertices_invalidos": 4,
+      "arestas_invalidas": 6,
+      "limites_invalidos": 3,
+      "ruptura": 1
+    }
+  },
+  "scope": "geometria de triângulos, não solver completo nem homologação física"
+}

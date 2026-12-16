@@ -1,0 +1,66 @@
+{
+  "date": "2026-12-15",
+  "execution": "JavaScript V8; funções run dos quatro testes oficiais carregadas da branch, com baseline de main para V08 e V09, sem wrapper Node",
+  "baseline": {
+    "v08": "bfd2363aeee90c3876edf69dc981045d7fd34c81",
+    "v09": "157c3e74c445bfe87dc8f82d47b74a2b60654bfe"
+  },
+  "candidate": {
+    "v08": "bfd2363aeee90c3876edf69dc981045d7fd34c81",
+    "v09": "56e1e53cc5c2322911da736d417f08cdeb34427a",
+    "papel": "3459f9a810f2a4b36d66013e222698d67296f526"
+  },
+  "metrics": {
+    "tests/folha_v08_integridade.test.cjs": {
+      "assertions": 8219,
+      "rigid": 4096,
+      "deformed": 4096
+    },
+    "tests/folha_v09_auditoria.test.cjs": {
+      "checks": 4114,
+      "trajectories": 2048,
+      "accepted": 2046,
+      "rejected": 2
+    },
+    "tests/fisica_v1_papel.test.cjs": {
+      "checked": 7214,
+      "failures": 0,
+      "failedGroups": [],
+      "groups": {
+        "rotacao_translacao": 3600,
+        "deformacao_rejeitada": 3600,
+        "vertices_invalidos": 4,
+        "arestas_invalidas": 6,
+        "limites_invalidos": 3,
+        "ruptura": 1
+      }
+    },
+    "tests/fisica_v1_atrito.test.cjs": {
+      "count": 8008,
+      "failed": 0,
+      "groups": {
+        "overflow": {
+          "passed": 2,
+          "failed": 0
+        },
+        "legacy_cap": {
+          "passed": 4000,
+          "failed": 0
+        },
+        "contact_law": {
+          "passed": 4000,
+          "failed": 0
+        },
+        "zero_tangent": {
+          "passed": 1,
+          "failed": 0
+        },
+        "invalid_contact": {
+          "passed": 5,
+          "failed": 0
+        }
+      }
+    }
+  },
+  "scope": "regressão dos motores selecionados, não catálogo integral"
+}

@@ -1,0 +1,163 @@
+{
+  "date": "2026-12-16",
+  "round": "R11",
+  "execution": "Actual local Python /tmp/origami_r11_aux.py, NumPy 2.3.5 and OpenCV 4.13.0; manually transcribed isolated routines from unchanged source blobs, assertions executed",
+  "status": "synthetic_assertions_passed",
+  "training": "labeled fixture only; no neural weights trained",
+  "scope": "numerical R11 positions and drift used as seeds, synthetic boxes, time series and depth maps with planted faults; not actual renderer captures or whole applications",
+  "cases": {
+    "CIS": {
+      "repo": "CIS",
+      "path": "comparar_capturas.py",
+      "blob": "1d8344c5f7b7215f033ea2572470ce4f384c1bad",
+      "routine": "geometria",
+      "input": {
+        "scale_px_m": 500,
+        "offset_px": 20,
+        "reference_xywh": [
+          20,
+          20,
+          50,
+          50
+        ],
+        "before_xywh": [
+          19.999999998066063,
+          19.999999998925592,
+          50.00000000386788,
+          50.00000000214882
+        ],
+        "planted_fault_xywh": [
+          20,
+          20,
+          55,
+          50
+        ]
+      },
+      "observed": {
+        "before_iou": 1,
+        "after_iou": 1,
+        "planted_fault_iou": 0.90909,
+        "width_delta_px": 5
+      },
+      "conclusion": "A resolução da caixa não distingue a deriva numérica original; falha maior artificial foi detectada."
+    },
+    "MRC": {
+      "repo": "MRC",
+      "path": "programa/motores/MCR_V4/metodos_universais.py",
+      "blob": "2a0c2eb45953add6a01ea004ca66e521740c590a",
+      "routine": "detector_regime",
+      "input": {
+        "count": 400,
+        "control": 0,
+        "fault_start": 200,
+        "fault_value_m_s": 0.00016048031784644617,
+        "minimo": 30,
+        "limiar": 3
+      },
+      "observed": {
+        "control": [
+          [
+            0,
+            400
+          ]
+        ],
+        "planted_fault": [
+          [
+            0,
+            200
+          ],
+          [
+            200,
+            400
+          ]
+        ]
+      }
+    },
+    "OTA": {
+      "repo": "OTA",
+      "path": "ota/qualidade3d.py",
+      "blob": "18e2c95ff569f5304a7d42f51db8367ce424e4e9",
+      "helperBlob": "d11ef5f48809f786858db5e317e92ba3dec92a1b",
+      "routine": "assess",
+      "input": {
+        "shape": [
+          96,
+          96
+        ],
+        "rgb": 100,
+        "reference_m": 0.502038,
+        "fault_m": 0.65,
+        "roi": [
+          28,
+          24,
+          52,
+          44
+        ]
+      },
+      "observed": {
+        "control": {
+          "invalid": 0,
+          "low_texture": 9216,
+          "depth_edge": 0,
+          "highlight": 0,
+          "disagreement": 0,
+          "usable_fraction": 1
+        },
+        "planted_fault": {
+          "invalid": 0,
+          "low_texture": 9216,
+          "depth_edge": 176,
+          "highlight": 0,
+          "disagreement": 480,
+          "usable_fraction": 0.9379340277777778
+        }
+      }
+    },
+    "VOTRA": {
+      "repo": "VOTRA-Vis-o-ptica-Tridimensional-em-Rob-s-e-Ambientes",
+      "path": "votra/ocrota_quality.py",
+      "blob": "d8625d2bb536900ae42185fde9197264cf8a1bf3",
+      "routine": "inspect_region",
+      "input": {
+        "roi": [
+          28,
+          24,
+          52,
+          44
+        ],
+        "mask": 255,
+        "reference_m": 0.502038,
+        "fault": "NaN after OTA screening"
+      },
+      "observed": {
+        "control_samples": 480,
+        "control_percentiles": [
+          0.5020380020141602,
+          0.5020380020141602,
+          0.5020380020141602
+        ],
+        "fault_samples": 0,
+        "fault_percentiles": null
+      }
+    }
+  },
+  "publication": [
+    {
+      "tool": "CIS",
+      "commit": "5decbc015d1f8bdfff391d7e2f95e472d1fbbfc8"
+    },
+    {
+      "tool": "MRC",
+      "commit": "18daeca1da192b6c324e1c4514d2b577a6bc5d71"
+    },
+    {
+      "tool": "OTA",
+      "commit": "4bb900f9abb7fafb1ce7c8b5bcdb38341c813c1b"
+    },
+    {
+      "tool": "VOTRA",
+      "commit": "32e4f3e1c567f8ce2d8309c944bc0526a417b4a3"
+    }
+  ],
+  "HIP": "no confirmed independent executable; not run"
+}

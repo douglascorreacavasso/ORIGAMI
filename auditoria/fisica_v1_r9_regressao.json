@@ -1,0 +1,173 @@
+{
+  "date": "2026-12-15",
+  "execution": "V8, módulos e funções run recuperados após publicação",
+  "total": 22161,
+  "failed": 0,
+  "metrics": {
+    "ortotropica": {
+      "checked": 12507,
+      "failed": 0,
+      "groups": {
+        "MD": {
+          "passed": 1,
+          "failed": 0
+        },
+        "CD": {
+          "passed": 1,
+          "failed": 0
+        },
+        "isotropic_rotation": {
+          "passed": 2500,
+          "failed": 0
+        },
+        "periodicity": {
+          "passed": 2500,
+          "failed": 0
+        },
+        "positive_energy": {
+          "passed": 2500,
+          "failed": 0
+        },
+        "cubic_bending": {
+          "passed": 2500,
+          "failed": 0
+        },
+        "directional_compliance": {
+          "passed": 2500,
+          "failed": 0
+        },
+        "invalid_material": {
+          "passed": 4,
+          "failed": 0
+        },
+        "sparse_vector": {
+          "passed": 1,
+          "failed": 0
+        }
+      }
+    },
+    "membrana": {
+      "checked": 4902,
+      "failed": 0,
+      "groups": {
+        "affine_patch": {
+          "passed": 700,
+          "failed": 0
+        },
+        "rigid_objectivity": {
+          "passed": 700,
+          "failed": 0
+        },
+        "mass": {
+          "passed": 700,
+          "failed": 0
+        },
+        "net_force": {
+          "passed": 700,
+          "failed": 0
+        },
+        "net_torque": {
+          "passed": 700,
+          "failed": 0
+        },
+        "energy_gradient": {
+          "passed": 700,
+          "failed": 0
+        },
+        "rotation_energy": {
+          "passed": 700,
+          "failed": 0
+        },
+        "strain_rejection": {
+          "passed": 1,
+          "failed": 0
+        },
+        "limit_guard": {
+          "passed": 1,
+          "failed": 0
+        }
+      }
+    },
+    "casca": {
+      "checked": 3500,
+      "failed": 0,
+      "groups": {
+        "hinge_angle": {
+          "passed": 500,
+          "failed": 0
+        },
+        "energy": {
+          "passed": 500,
+          "failed": 0
+        },
+        "rigid_rotation": {
+          "passed": 500,
+          "failed": 0
+        },
+        "force_balance": {
+          "passed": 500,
+          "failed": 0
+        },
+        "torque_balance": {
+          "passed": 500,
+          "failed": 0
+        },
+        "energy_gradient": {
+          "passed": 500,
+          "failed": 0
+        },
+        "rest_angle": {
+          "passed": 500,
+          "failed": 0
+        }
+      }
+    },
+    "relaxamento": {
+      "checked": 1252,
+      "failed": 0,
+      "groups": {
+        "energy_descent": {
+          "passed": 250,
+          "failed": 0
+        },
+        "fixed_nodes": {
+          "passed": 250,
+          "failed": 0
+        },
+        "swept_gate": {
+          "passed": 250,
+          "failed": 0
+        },
+        "input_unchanged": {
+          "passed": 250,
+          "failed": 0
+        },
+        "rollback": {
+          "passed": 250,
+          "failed": 0
+        },
+        "equilibrium": {
+          "passed": 1,
+          "failed": 0
+        },
+        "external_work": {
+          "passed": 1,
+          "failed": 0
+        }
+      }
+    }
+  },
+  "interface": {
+    "commonJS": {
+      "checked": 88,
+      "failed": 0
+    },
+    "browserGlobals": {
+      "checked": 88,
+      "failed": 0
+    },
+    "execution": "scripts completos recuperados após publicação, DOM simulado"
+  },
+  "totalRound": 22337,
+  "scope": "quatro baterias numéricas e controlador em dois modos; não catálogo completo"
+}

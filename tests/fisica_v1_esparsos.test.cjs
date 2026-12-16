@@ -1,0 +1,2 @@
+function run(P){let checked=0,failed=0;const ck=x=>{checked++;if(!x)failed++;};const b=[[0,0,0],[1,0,0],[0,1,0]],r=P.triangleRest(b);const bad=[...b,Array(3)];ck(!P.inspect(r,bad).ok);ck(!P.accept(r,b,bad).accepted);for(let i=0;i<3;i++){const q=b.map(x=>x.slice());delete q[2][i];ck(!P.inspect(r,q).ok);let rejected=false;try{P.triangleRest(q)}catch{rejected=true}ck(rejected);}return {checked,failed};}
+const r=run(require('../js/papel_v03.js'));console.log(JSON.stringify(r));if(r.failed)process.exitCode=1;

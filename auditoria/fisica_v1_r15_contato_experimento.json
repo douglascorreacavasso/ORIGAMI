@@ -1,0 +1,16 @@
+{
+  "date": "2026-12-16",
+  "execution": "V8, retrieved complete modules plus unpublished buffered normal floor candidate",
+  "result": {
+    "checked": 253,
+    "failed": 2,
+    "velocityFloorPassed": 120,
+    "nonInjectionPassed": 120,
+    "persistentStepsPassed": 3,
+    "persistentStepsFailed": 1,
+    "reason": "energy_defect",
+    "lastGap_m": 0.000155855
+  },
+  "decision": "Rejected candidate; no changes to production contact or dynamics. Half-kick impulse energy accounting under gravity requires a consistent contact-aware integrator. Do not loosen energy gate to pass.",
+  "scope": "parallel triangles under gravity, not general contact"
+}

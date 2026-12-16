@@ -1,0 +1,44 @@
+{
+  "execution": "V8, módulos integrais carregados do GitHub",
+  "checked": 6008,
+  "failed": 0,
+  "groups": {
+    "loglog": {
+      "passed": 2000,
+      "failed": 0
+    },
+    "damage_additive": {
+      "passed": 2000,
+      "failed": 0
+    },
+    "history_fraction": {
+      "passed": 2000,
+      "failed": 0
+    },
+    "no_extrapolation": {
+      "passed": 1,
+      "failed": 0
+    },
+    "limit": {
+      "passed": 1,
+      "failed": 0
+    },
+    "unknown": {
+      "passed": 1,
+      "failed": 0
+    },
+    "budget_rollback": {
+      "passed": 1,
+      "failed": 0
+    },
+    "budget_accept": {
+      "passed": 1,
+      "failed": 0
+    },
+    "invalid": {
+      "passed": 3,
+      "failed": 0
+    }
+  },
+  "scope": "curva artificial, não vida medida; duas transações reais do motor geométrico"
+}

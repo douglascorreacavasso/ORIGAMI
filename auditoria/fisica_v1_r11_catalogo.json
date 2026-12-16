@@ -1,0 +1,27 @@
+{
+  "execution": "V8, motores e catálogo recuperados após correção do carregamento opcional Node; módulos opcionais ausentes não simulados",
+  "sourceBlobs": {
+    "motor": "56a45afac3ddef37ab678c7d1839ec50e18f3953",
+    "catalogo": "f198fac2b563c65367a718548d1a914095f39cf7"
+  },
+  "frames": 225,
+  "total": 4,
+  "defects": [
+    {
+      "recipe": "barquinho",
+      "step": 7,
+      "progress": 0.5,
+      "crossings": 2,
+      "description": "Nas bordas, dobre para trás o triângulo que sobra da faixa, à esquerda."
+    },
+    {
+      "recipe": "barquinho",
+      "step": 8,
+      "progress": 0.5,
+      "crossings": 2,
+      "description": "E o da direita: um em cada lado."
+    }
+  ],
+  "scope": "primeiros oito passos de sete receitas, cinco instantes por passo; não catálogo completo",
+  "status": "regression_matches_baseline_but_crossings_remain"
+}
