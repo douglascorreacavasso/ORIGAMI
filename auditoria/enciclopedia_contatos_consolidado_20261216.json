@@ -1,0 +1,6291 @@
+{
+  "date": "2026-12-16",
+  "source": {
+    "index": "eed121195a7df39e540f13d9133e1607767a087f",
+    "data": "78e4aa23c97e0360b9efb7db6839c11132e36a41",
+    "topology": "7e607db92c790aefaa8a918f1ecf2fe50cb6f21b",
+    "modules": {
+      "folha_v08": "bfd2363aeee90c3876edf69dc981045d7fd34c81",
+      "folha_v09": "157c3e74c445bfe87dc8f82d47b74a2b60654bfe",
+      "mascaras_contato_v1": "b07c540a7c23b6036495ef750e96d0c2198f2b02"
+    }
+  },
+  "parts": [
+    {
+      "path": "auditoria/enciclopedia_contatos_v1_v2_20261216.json",
+      "blob": "21767782e81de6ce2f814d46c668485a12cad9f5"
+    },
+    {
+      "path": "auditoria/enciclopedia_contatos_v3_20261216.json",
+      "blob": "803cc19e8ea0e5936dd02b582b4b1957aba39e8b"
+    },
+    {
+      "path": "auditoria/enciclopedia_contatos_v4_20261216.json",
+      "blob": "686c451d21a88736fe44c05f7c401295ee1bbf71"
+    },
+    {
+      "path": "auditoria/enciclopedia_contatos_v5_20261216.json",
+      "blob": "da7d6445c8a5a22ca807c62e9a6522124c4ae13e"
+    }
+  ],
+  "summary": {
+    "variants": 1200,
+    "states": {
+      "no_proximity_detected": 167,
+      "contacts_to_review": 327,
+      "inconclusive": 706
+    },
+    "examinedPairs": 7943231,
+    "internalSignals": 116,
+    "completed": 494
+  },
+  "byStyle": [
+    {
+      "v": 1,
+      "variants": 240,
+      "states": {
+        "no_proximity_detected": 141,
+        "contacts_to_review": 99
+      },
+      "pairs": 75710
+    },
+    {
+      "v": 2,
+      "variants": 240,
+      "states": {
+        "contacts_to_review": 215,
+        "no_proximity_detected": 25
+      },
+      "pairs": 737455
+    },
+    {
+      "v": 3,
+      "variants": 240,
+      "states": {
+        "inconclusive": 226,
+        "contacts_to_review": 13,
+        "no_proximity_detected": 1
+      },
+      "pairs": 2330066
+    },
+    {
+      "v": 4,
+      "variants": 240,
+      "states": {
+        "inconclusive": 240
+      },
+      "pairs": 2400000
+    },
+    {
+      "v": 5,
+      "variants": 240,
+      "states": {
+        "inconclusive": 240
+      },
+      "pairs": 2400000
+    }
+  ],
+  "gap": 0.001,
+  "maxPairs": 10000,
+  "queue": [
+    {
+      "id": "150-v4",
+      "status": "inconclusive",
+      "internalSignals": 34,
+      "betweenGroupSignals": 69
+    },
+    {
+      "id": "150-v5",
+      "status": "inconclusive",
+      "internalSignals": 33,
+      "betweenGroupSignals": 21
+    },
+    {
+      "id": "051-v5",
+      "status": "inconclusive",
+      "internalSignals": 32,
+      "betweenGroupSignals": 203
+    },
+    {
+      "id": "166-v4",
+      "status": "inconclusive",
+      "internalSignals": 32,
+      "betweenGroupSignals": 89
+    },
+    {
+      "id": "052-v5",
+      "status": "inconclusive",
+      "internalSignals": 32,
+      "betweenGroupSignals": 53
+    },
+    {
+      "id": "053-v5",
+      "status": "inconclusive",
+      "internalSignals": 32,
+      "betweenGroupSignals": 53
+    },
+    {
+      "id": "045-v5",
+      "status": "inconclusive",
+      "internalSignals": 32,
+      "betweenGroupSignals": 47
+    },
+    {
+      "id": "041-v5",
+      "status": "inconclusive",
+      "internalSignals": 32,
+      "betweenGroupSignals": 36
+    },
+    {
+      "id": "044-v5",
+      "status": "inconclusive",
+      "internalSignals": 32,
+      "betweenGroupSignals": 30
+    },
+    {
+      "id": "055-v5",
+      "status": "inconclusive",
+      "internalSignals": 32,
+      "betweenGroupSignals": 28
+    },
+    {
+      "id": "209-v5",
+      "status": "inconclusive",
+      "internalSignals": 32,
+      "betweenGroupSignals": 28
+    },
+    {
+      "id": "047-v5",
+      "status": "inconclusive",
+      "internalSignals": 32,
+      "betweenGroupSignals": 26
+    },
+    {
+      "id": "048-v5",
+      "status": "inconclusive",
+      "internalSignals": 32,
+      "betweenGroupSignals": 26
+    },
+    {
+      "id": "058-v5",
+      "status": "inconclusive",
+      "internalSignals": 32,
+      "betweenGroupSignals": 26
+    },
+    {
+      "id": "096-v5",
+      "status": "inconclusive",
+      "internalSignals": 32,
+      "betweenGroupSignals": 26
+    },
+    {
+      "id": "043-v5",
+      "status": "inconclusive",
+      "internalSignals": 32,
+      "betweenGroupSignals": 19
+    },
+    {
+      "id": "049-v5",
+      "status": "inconclusive",
+      "internalSignals": 32,
+      "betweenGroupSignals": 11
+    },
+    {
+      "id": "050-v5",
+      "status": "inconclusive",
+      "internalSignals": 32,
+      "betweenGroupSignals": 8
+    },
+    {
+      "id": "127-v5",
+      "status": "inconclusive",
+      "internalSignals": 32,
+      "betweenGroupSignals": 8
+    },
+    {
+      "id": "051-v4",
+      "status": "inconclusive",
+      "internalSignals": 31,
+      "betweenGroupSignals": 273
+    },
+    {
+      "id": "052-v4",
+      "status": "inconclusive",
+      "internalSignals": 31,
+      "betweenGroupSignals": 142
+    },
+    {
+      "id": "053-v4",
+      "status": "inconclusive",
+      "internalSignals": 31,
+      "betweenGroupSignals": 139
+    },
+    {
+      "id": "054-v4",
+      "status": "inconclusive",
+      "internalSignals": 31,
+      "betweenGroupSignals": 114
+    },
+    {
+      "id": "167-v4",
+      "status": "inconclusive",
+      "internalSignals": 31,
+      "betweenGroupSignals": 104
+    },
+    {
+      "id": "097-v4",
+      "status": "inconclusive",
+      "internalSignals": 31,
+      "betweenGroupSignals": 89
+    },
+    {
+      "id": "044-v4",
+      "status": "inconclusive",
+      "internalSignals": 31,
+      "betweenGroupSignals": 88
+    },
+    {
+      "id": "046-v4",
+      "status": "inconclusive",
+      "internalSignals": 31,
+      "betweenGroupSignals": 88
+    },
+    {
+      "id": "041-v4",
+      "status": "inconclusive",
+      "internalSignals": 31,
+      "betweenGroupSignals": 87
+    },
+    {
+      "id": "055-v4",
+      "status": "inconclusive",
+      "internalSignals": 31,
+      "betweenGroupSignals": 87
+    },
+    {
+      "id": "209-v4",
+      "status": "inconclusive",
+      "internalSignals": 31,
+      "betweenGroupSignals": 87
+    },
+    {
+      "id": "042-v4",
+      "status": "inconclusive",
+      "internalSignals": 31,
+      "betweenGroupSignals": 86
+    },
+    {
+      "id": "047-v4",
+      "status": "inconclusive",
+      "internalSignals": 31,
+      "betweenGroupSignals": 85
+    },
+    {
+      "id": "048-v4",
+      "status": "inconclusive",
+      "internalSignals": 31,
+      "betweenGroupSignals": 85
+    },
+    {
+      "id": "096-v4",
+      "status": "inconclusive",
+      "internalSignals": 31,
+      "betweenGroupSignals": 85
+    },
+    {
+      "id": "058-v4",
+      "status": "inconclusive",
+      "internalSignals": 31,
+      "betweenGroupSignals": 84
+    },
+    {
+      "id": "179-v4",
+      "status": "inconclusive",
+      "internalSignals": 31,
+      "betweenGroupSignals": 84
+    },
+    {
+      "id": "167-v5",
+      "status": "inconclusive",
+      "internalSignals": 31,
+      "betweenGroupSignals": 70
+    },
+    {
+      "id": "057-v4",
+      "status": "inconclusive",
+      "internalSignals": 31,
+      "betweenGroupSignals": 67
+    },
+    {
+      "id": "056-v4",
+      "status": "inconclusive",
+      "internalSignals": 31,
+      "betweenGroupSignals": 66
+    },
+    {
+      "id": "050-v4",
+      "status": "inconclusive",
+      "internalSignals": 31,
+      "betweenGroupSignals": 64
+    },
+    {
+      "id": "043-v4",
+      "status": "inconclusive",
+      "internalSignals": 31,
+      "betweenGroupSignals": 63
+    },
+    {
+      "id": "127-v4",
+      "status": "inconclusive",
+      "internalSignals": 31,
+      "betweenGroupSignals": 63
+    },
+    {
+      "id": "045-v4",
+      "status": "inconclusive",
+      "internalSignals": 31,
+      "betweenGroupSignals": 62
+    },
+    {
+      "id": "021-v4",
+      "status": "inconclusive",
+      "internalSignals": 31,
+      "betweenGroupSignals": 56
+    },
+    {
+      "id": "049-v4",
+      "status": "inconclusive",
+      "internalSignals": 31,
+      "betweenGroupSignals": 56
+    },
+    {
+      "id": "054-v5",
+      "status": "inconclusive",
+      "internalSignals": 31,
+      "betweenGroupSignals": 37
+    },
+    {
+      "id": "042-v5",
+      "status": "inconclusive",
+      "internalSignals": 31,
+      "betweenGroupSignals": 30
+    },
+    {
+      "id": "021-v5",
+      "status": "inconclusive",
+      "internalSignals": 31,
+      "betweenGroupSignals": 29
+    },
+    {
+      "id": "046-v5",
+      "status": "inconclusive",
+      "internalSignals": 31,
+      "betweenGroupSignals": 29
+    },
+    {
+      "id": "097-v5",
+      "status": "inconclusive",
+      "internalSignals": 31,
+      "betweenGroupSignals": 29
+    },
+    {
+      "id": "179-v5",
+      "status": "inconclusive",
+      "internalSignals": 31,
+      "betweenGroupSignals": 26
+    },
+    {
+      "id": "115-v5",
+      "status": "inconclusive",
+      "internalSignals": 31,
+      "betweenGroupSignals": 21
+    },
+    {
+      "id": "057-v5",
+      "status": "inconclusive",
+      "internalSignals": 31,
+      "betweenGroupSignals": 11
+    },
+    {
+      "id": "056-v5",
+      "status": "inconclusive",
+      "internalSignals": 31,
+      "betweenGroupSignals": 10
+    },
+    {
+      "id": "115-v4",
+      "status": "inconclusive",
+      "internalSignals": 30,
+      "betweenGroupSignals": 21
+    },
+    {
+      "id": "166-v5",
+      "status": "inconclusive",
+      "internalSignals": 29,
+      "betweenGroupSignals": 30
+    },
+    {
+      "id": "060-v5",
+      "status": "inconclusive",
+      "internalSignals": 27,
+      "betweenGroupSignals": 11
+    },
+    {
+      "id": "038-v5",
+      "status": "inconclusive",
+      "internalSignals": 27,
+      "betweenGroupSignals": 10
+    },
+    {
+      "id": "178-v5",
+      "status": "inconclusive",
+      "internalSignals": 27,
+      "betweenGroupSignals": 5
+    },
+    {
+      "id": "210-v5",
+      "status": "inconclusive",
+      "internalSignals": 27,
+      "betweenGroupSignals": 5
+    },
+    {
+      "id": "001-v4",
+      "status": "inconclusive",
+      "internalSignals": 26,
+      "betweenGroupSignals": 54
+    },
+    {
+      "id": "038-v4",
+      "status": "inconclusive",
+      "internalSignals": 26,
+      "betweenGroupSignals": 44
+    },
+    {
+      "id": "178-v4",
+      "status": "inconclusive",
+      "internalSignals": 26,
+      "betweenGroupSignals": 44
+    },
+    {
+      "id": "210-v4",
+      "status": "inconclusive",
+      "internalSignals": 26,
+      "betweenGroupSignals": 44
+    },
+    {
+      "id": "060-v4",
+      "status": "inconclusive",
+      "internalSignals": 26,
+      "betweenGroupSignals": 43
+    },
+    {
+      "id": "150-v3",
+      "status": "inconclusive",
+      "internalSignals": 24,
+      "betweenGroupSignals": 90
+    },
+    {
+      "id": "001-v5",
+      "status": "inconclusive",
+      "internalSignals": 24,
+      "betweenGroupSignals": 25
+    },
+    {
+      "id": "001-v3",
+      "status": "inconclusive",
+      "internalSignals": 20,
+      "betweenGroupSignals": 105
+    },
+    {
+      "id": "178-v3",
+      "status": "inconclusive",
+      "internalSignals": 20,
+      "betweenGroupSignals": 91
+    },
+    {
+      "id": "038-v3",
+      "status": "inconclusive",
+      "internalSignals": 20,
+      "betweenGroupSignals": 89
+    },
+    {
+      "id": "210-v3",
+      "status": "inconclusive",
+      "internalSignals": 20,
+      "betweenGroupSignals": 88
+    },
+    {
+      "id": "060-v3",
+      "status": "inconclusive",
+      "internalSignals": 20,
+      "betweenGroupSignals": 82
+    },
+    {
+      "id": "052-v3",
+      "status": "inconclusive",
+      "internalSignals": 18,
+      "betweenGroupSignals": 180
+    },
+    {
+      "id": "053-v3",
+      "status": "inconclusive",
+      "internalSignals": 18,
+      "betweenGroupSignals": 180
+    },
+    {
+      "id": "051-v3",
+      "status": "inconclusive",
+      "internalSignals": 18,
+      "betweenGroupSignals": 168
+    },
+    {
+      "id": "055-v3",
+      "status": "inconclusive",
+      "internalSignals": 18,
+      "betweenGroupSignals": 92
+    },
+    {
+      "id": "209-v3",
+      "status": "inconclusive",
+      "internalSignals": 18,
+      "betweenGroupSignals": 92
+    },
+    {
+      "id": "046-v3",
+      "status": "inconclusive",
+      "internalSignals": 18,
+      "betweenGroupSignals": 88
+    },
+    {
+      "id": "047-v3",
+      "status": "inconclusive",
+      "internalSignals": 18,
+      "betweenGroupSignals": 88
+    },
+    {
+      "id": "048-v3",
+      "status": "inconclusive",
+      "internalSignals": 18,
+      "betweenGroupSignals": 88
+    },
+    {
+      "id": "058-v3",
+      "status": "inconclusive",
+      "internalSignals": 18,
+      "betweenGroupSignals": 88
+    },
+    {
+      "id": "096-v3",
+      "status": "inconclusive",
+      "internalSignals": 18,
+      "betweenGroupSignals": 88
+    },
+    {
+      "id": "097-v3",
+      "status": "inconclusive",
+      "internalSignals": 18,
+      "betweenGroupSignals": 88
+    },
+    {
+      "id": "179-v3",
+      "status": "inconclusive",
+      "internalSignals": 18,
+      "betweenGroupSignals": 88
+    },
+    {
+      "id": "050-v3",
+      "status": "inconclusive",
+      "internalSignals": 18,
+      "betweenGroupSignals": 72
+    },
+    {
+      "id": "056-v3",
+      "status": "inconclusive",
+      "internalSignals": 18,
+      "betweenGroupSignals": 72
+    },
+    {
+      "id": "057-v3",
+      "status": "inconclusive",
+      "internalSignals": 18,
+      "betweenGroupSignals": 72
+    },
+    {
+      "id": "127-v3",
+      "status": "inconclusive",
+      "internalSignals": 18,
+      "betweenGroupSignals": 72
+    },
+    {
+      "id": "049-v3",
+      "status": "inconclusive",
+      "internalSignals": 18,
+      "betweenGroupSignals": 54
+    },
+    {
+      "id": "167-v3",
+      "status": "inconclusive",
+      "internalSignals": 16,
+      "betweenGroupSignals": 198
+    },
+    {
+      "id": "054-v3",
+      "status": "inconclusive",
+      "internalSignals": 16,
+      "betweenGroupSignals": 168
+    },
+    {
+      "id": "045-v3",
+      "status": "inconclusive",
+      "internalSignals": 16,
+      "betweenGroupSignals": 116
+    },
+    {
+      "id": "166-v3",
+      "status": "inconclusive",
+      "internalSignals": 16,
+      "betweenGroupSignals": 104
+    },
+    {
+      "id": "021-v3",
+      "status": "inconclusive",
+      "internalSignals": 16,
+      "betweenGroupSignals": 101
+    },
+    {
+      "id": "041-v3",
+      "status": "inconclusive",
+      "internalSignals": 16,
+      "betweenGroupSignals": 99
+    },
+    {
+      "id": "044-v3",
+      "status": "inconclusive",
+      "internalSignals": 16,
+      "betweenGroupSignals": 98
+    },
+    {
+      "id": "042-v3",
+      "status": "inconclusive",
+      "internalSignals": 16,
+      "betweenGroupSignals": 96
+    },
+    {
+      "id": "043-v3",
+      "status": "inconclusive",
+      "internalSignals": 16,
+      "betweenGroupSignals": 88
+    },
+    {
+      "id": "115-v3",
+      "status": "inconclusive",
+      "internalSignals": 14,
+      "betweenGroupSignals": 42
+    },
+    {
+      "id": "019-v3",
+      "status": "inconclusive",
+      "internalSignals": 7,
+      "betweenGroupSignals": 150
+    },
+    {
+      "id": "012-v1",
+      "status": "contacts_to_review",
+      "internalSignals": 6,
+      "betweenGroupSignals": 0
+    },
+    {
+      "id": "001-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 4,
+      "betweenGroupSignals": 66
+    },
+    {
+      "id": "060-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 4,
+      "betweenGroupSignals": 55
+    },
+    {
+      "id": "210-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 4,
+      "betweenGroupSignals": 55
+    },
+    {
+      "id": "038-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 4,
+      "betweenGroupSignals": 54
+    },
+    {
+      "id": "150-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 4,
+      "betweenGroupSignals": 54
+    },
+    {
+      "id": "178-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 4,
+      "betweenGroupSignals": 54
+    },
+    {
+      "id": "062-v3",
+      "status": "inconclusive",
+      "internalSignals": 2,
+      "betweenGroupSignals": 100
+    },
+    {
+      "id": "032-v3",
+      "status": "inconclusive",
+      "internalSignals": 2,
+      "betweenGroupSignals": 88
+    },
+    {
+      "id": "019-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 2,
+      "betweenGroupSignals": 81
+    },
+    {
+      "id": "062-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 2,
+      "betweenGroupSignals": 58
+    },
+    {
+      "id": "032-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 2,
+      "betweenGroupSignals": 56
+    },
+    {
+      "id": "197-v5",
+      "status": "inconclusive",
+      "internalSignals": 2,
+      "betweenGroupSignals": 5
+    },
+    {
+      "id": "019-v4",
+      "status": "inconclusive",
+      "internalSignals": 1,
+      "betweenGroupSignals": 106
+    },
+    {
+      "id": "062-v4",
+      "status": "inconclusive",
+      "internalSignals": 1,
+      "betweenGroupSignals": 53
+    },
+    {
+      "id": "032-v4",
+      "status": "inconclusive",
+      "internalSignals": 1,
+      "betweenGroupSignals": 45
+    },
+    {
+      "id": "193-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 519
+    },
+    {
+      "id": "193-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 486
+    },
+    {
+      "id": "172-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 453
+    },
+    {
+      "id": "172-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 424
+    },
+    {
+      "id": "172-v3",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 334
+    },
+    {
+      "id": "196-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 309
+    },
+    {
+      "id": "196-v3",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 298
+    },
+    {
+      "id": "189-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 287
+    },
+    {
+      "id": "068-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 285
+    },
+    {
+      "id": "196-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 283
+    },
+    {
+      "id": "189-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 282
+    },
+    {
+      "id": "172-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 262
+    },
+    {
+      "id": "165-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 262
+    },
+    {
+      "id": "220-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 261
+    },
+    {
+      "id": "095-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 260
+    },
+    {
+      "id": "010-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 257
+    },
+    {
+      "id": "018-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 257
+    },
+    {
+      "id": "034-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 257
+    },
+    {
+      "id": "169-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 257
+    },
+    {
+      "id": "165-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 257
+    },
+    {
+      "id": "193-v3",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 255
+    },
+    {
+      "id": "024-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 253
+    },
+    {
+      "id": "068-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 253
+    },
+    {
+      "id": "196-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 250
+    },
+    {
+      "id": "118-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 248
+    },
+    {
+      "id": "118-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 237
+    },
+    {
+      "id": "079-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 235
+    },
+    {
+      "id": "068-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 234
+    },
+    {
+      "id": "080-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 234
+    },
+    {
+      "id": "157-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 234
+    },
+    {
+      "id": "084-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 232
+    },
+    {
+      "id": "161-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 231
+    },
+    {
+      "id": "163-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 231
+    },
+    {
+      "id": "080-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 229
+    },
+    {
+      "id": "157-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 229
+    },
+    {
+      "id": "162-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 228
+    },
+    {
+      "id": "079-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 227
+    },
+    {
+      "id": "095-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 227
+    },
+    {
+      "id": "219-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 226
+    },
+    {
+      "id": "220-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 226
+    },
+    {
+      "id": "010-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 222
+    },
+    {
+      "id": "018-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 222
+    },
+    {
+      "id": "034-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 222
+    },
+    {
+      "id": "169-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 222
+    },
+    {
+      "id": "068-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 220
+    },
+    {
+      "id": "165-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 219
+    },
+    {
+      "id": "145-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 215
+    },
+    {
+      "id": "161-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 214
+    },
+    {
+      "id": "163-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 214
+    },
+    {
+      "id": "162-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 213
+    },
+    {
+      "id": "169-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 211
+    },
+    {
+      "id": "220-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 211
+    },
+    {
+      "id": "010-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 210
+    },
+    {
+      "id": "018-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 210
+    },
+    {
+      "id": "034-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 210
+    },
+    {
+      "id": "095-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 210
+    },
+    {
+      "id": "116-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 209
+    },
+    {
+      "id": "117-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 209
+    },
+    {
+      "id": "064-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 208
+    },
+    {
+      "id": "024-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 206
+    },
+    {
+      "id": "024-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 203
+    },
+    {
+      "id": "145-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 203
+    },
+    {
+      "id": "089-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 202
+    },
+    {
+      "id": "116-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 202
+    },
+    {
+      "id": "117-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 202
+    },
+    {
+      "id": "074-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 195
+    },
+    {
+      "id": "095-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 194
+    },
+    {
+      "id": "220-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 194
+    },
+    {
+      "id": "051-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 192
+    },
+    {
+      "id": "079-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 192
+    },
+    {
+      "id": "061-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 192
+    },
+    {
+      "id": "086-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 192
+    },
+    {
+      "id": "082-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 190
+    },
+    {
+      "id": "010-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 187
+    },
+    {
+      "id": "034-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 187
+    },
+    {
+      "id": "169-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 186
+    },
+    {
+      "id": "146-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 185
+    },
+    {
+      "id": "118-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 183
+    },
+    {
+      "id": "018-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 180
+    },
+    {
+      "id": "024-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 180
+    },
+    {
+      "id": "080-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 176
+    },
+    {
+      "id": "157-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 176
+    },
+    {
+      "id": "028-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 174
+    },
+    {
+      "id": "145-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 172
+    },
+    {
+      "id": "219-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 172
+    },
+    {
+      "id": "216-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 166
+    },
+    {
+      "id": "099-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 162
+    },
+    {
+      "id": "191-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 162
+    },
+    {
+      "id": "084-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 160
+    },
+    {
+      "id": "181-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 159
+    },
+    {
+      "id": "191-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 158
+    },
+    {
+      "id": "192-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 158
+    },
+    {
+      "id": "188-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 156
+    },
+    {
+      "id": "086-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 156
+    },
+    {
+      "id": "089-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 156
+    },
+    {
+      "id": "183-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 156
+    },
+    {
+      "id": "190-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 156
+    },
+    {
+      "id": "129-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 155
+    },
+    {
+      "id": "236-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 154
+    },
+    {
+      "id": "192-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 154
+    },
+    {
+      "id": "028-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 153
+    },
+    {
+      "id": "116-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 152
+    },
+    {
+      "id": "117-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 152
+    },
+    {
+      "id": "146-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 152
+    },
+    {
+      "id": "161-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 152
+    },
+    {
+      "id": "162-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 152
+    },
+    {
+      "id": "163-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 152
+    },
+    {
+      "id": "030-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 152
+    },
+    {
+      "id": "027-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 149
+    },
+    {
+      "id": "128-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 148
+    },
+    {
+      "id": "029-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 146
+    },
+    {
+      "id": "129-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 146
+    },
+    {
+      "id": "027-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 145
+    },
+    {
+      "id": "074-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 144
+    },
+    {
+      "id": "011-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 143
+    },
+    {
+      "id": "083-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 143
+    },
+    {
+      "id": "189-v3",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 142
+    },
+    {
+      "id": "029-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 140
+    },
+    {
+      "id": "164-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 140
+    },
+    {
+      "id": "165-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 140
+    },
+    {
+      "id": "061-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 140
+    },
+    {
+      "id": "083-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 137
+    },
+    {
+      "id": "087-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 137
+    },
+    {
+      "id": "084-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 136
+    },
+    {
+      "id": "033-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 136
+    },
+    {
+      "id": "088-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 136
+    },
+    {
+      "id": "193-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 133
+    },
+    {
+      "id": "067-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 133
+    },
+    {
+      "id": "079-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 131
+    },
+    {
+      "id": "080-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 131
+    },
+    {
+      "id": "157-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 130
+    },
+    {
+      "id": "064-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 130
+    },
+    {
+      "id": "004-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 129
+    },
+    {
+      "id": "081-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 129
+    },
+    {
+      "id": "090-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 128
+    },
+    {
+      "id": "083-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 128
+    },
+    {
+      "id": "011-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 127
+    },
+    {
+      "id": "074-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 127
+    },
+    {
+      "id": "061-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 126
+    },
+    {
+      "id": "086-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 126
+    },
+    {
+      "id": "114-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 126
+    },
+    {
+      "id": "101-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 126
+    },
+    {
+      "id": "102-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 126
+    },
+    {
+      "id": "082-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 125
+    },
+    {
+      "id": "118-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 124
+    },
+    {
+      "id": "087-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 124
+    },
+    {
+      "id": "092-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 124
+    },
+    {
+      "id": "219-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 124
+    },
+    {
+      "id": "033-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 122
+    },
+    {
+      "id": "065-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 122
+    },
+    {
+      "id": "168-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 122
+    },
+    {
+      "id": "119-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 121
+    },
+    {
+      "id": "091-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 121
+    },
+    {
+      "id": "101-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 120
+    },
+    {
+      "id": "102-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 120
+    },
+    {
+      "id": "181-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 120
+    },
+    {
+      "id": "183-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 120
+    },
+    {
+      "id": "190-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 120
+    },
+    {
+      "id": "219-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 120
+    },
+    {
+      "id": "236-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 120
+    },
+    {
+      "id": "076-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 119
+    },
+    {
+      "id": "145-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 119
+    },
+    {
+      "id": "128-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 118
+    },
+    {
+      "id": "085-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 118
+    },
+    {
+      "id": "082-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 118
+    },
+    {
+      "id": "155-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 116
+    },
+    {
+      "id": "075-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 116
+    },
+    {
+      "id": "164-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 116
+    },
+    {
+      "id": "031-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 115
+    },
+    {
+      "id": "063-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 115
+    },
+    {
+      "id": "093-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 114
+    },
+    {
+      "id": "016-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 112
+    },
+    {
+      "id": "148-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 112
+    },
+    {
+      "id": "015-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 110
+    },
+    {
+      "id": "022-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 110
+    },
+    {
+      "id": "026-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 110
+    },
+    {
+      "id": "230-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 110
+    },
+    {
+      "id": "119-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 109
+    },
+    {
+      "id": "129-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 109
+    },
+    {
+      "id": "099-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 108
+    },
+    {
+      "id": "012-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 108
+    },
+    {
+      "id": "161-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 108
+    },
+    {
+      "id": "162-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 108
+    },
+    {
+      "id": "163-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 108
+    },
+    {
+      "id": "003-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 107
+    },
+    {
+      "id": "155-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 107
+    },
+    {
+      "id": "002-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 106
+    },
+    {
+      "id": "017-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 106
+    },
+    {
+      "id": "020-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 106
+    },
+    {
+      "id": "101-v3",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 106
+    },
+    {
+      "id": "102-v3",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 106
+    },
+    {
+      "id": "181-v3",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 106
+    },
+    {
+      "id": "183-v3",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 106
+    },
+    {
+      "id": "190-v3",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 106
+    },
+    {
+      "id": "236-v3",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 106
+    },
+    {
+      "id": "146-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 106
+    },
+    {
+      "id": "030-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 104
+    },
+    {
+      "id": "009-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 104
+    },
+    {
+      "id": "037-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 104
+    },
+    {
+      "id": "066-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 104
+    },
+    {
+      "id": "088-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 103
+    },
+    {
+      "id": "216-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 103
+    },
+    {
+      "id": "064-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 102
+    },
+    {
+      "id": "168-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 101
+    },
+    {
+      "id": "073-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 100
+    },
+    {
+      "id": "170-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 100
+    },
+    {
+      "id": "063-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 99
+    },
+    {
+      "id": "094-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 97
+    },
+    {
+      "id": "088-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 97
+    },
+    {
+      "id": "188-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 96
+    },
+    {
+      "id": "091-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 96
+    },
+    {
+      "id": "092-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 96
+    },
+    {
+      "id": "099-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 96
+    },
+    {
+      "id": "168-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 96
+    },
+    {
+      "id": "180-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 95
+    },
+    {
+      "id": "075-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 95
+    },
+    {
+      "id": "075-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 95
+    },
+    {
+      "id": "054-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 94
+    },
+    {
+      "id": "189-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 94
+    },
+    {
+      "id": "212-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 94
+    },
+    {
+      "id": "093-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 94
+    },
+    {
+      "id": "230-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 94
+    },
+    {
+      "id": "092-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 93
+    },
+    {
+      "id": "093-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 93
+    },
+    {
+      "id": "116-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 92
+    },
+    {
+      "id": "117-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 92
+    },
+    {
+      "id": "114-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 91
+    },
+    {
+      "id": "008-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 91
+    },
+    {
+      "id": "085-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 91
+    },
+    {
+      "id": "004-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 90
+    },
+    {
+      "id": "201-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 90
+    },
+    {
+      "id": "084-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 90
+    },
+    {
+      "id": "091-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 90
+    },
+    {
+      "id": "131-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 89
+    },
+    {
+      "id": "170-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 89
+    },
+    {
+      "id": "083-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 88
+    },
+    {
+      "id": "006-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 88
+    },
+    {
+      "id": "023-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 88
+    },
+    {
+      "id": "025-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 88
+    },
+    {
+      "id": "035-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 88
+    },
+    {
+      "id": "100-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 88
+    },
+    {
+      "id": "176-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 88
+    },
+    {
+      "id": "028-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 88
+    },
+    {
+      "id": "090-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 88
+    },
+    {
+      "id": "128-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 88
+    },
+    {
+      "id": "012-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 87
+    },
+    {
+      "id": "015-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 87
+    },
+    {
+      "id": "170-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 87
+    },
+    {
+      "id": "011-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 86
+    },
+    {
+      "id": "207-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 86
+    },
+    {
+      "id": "207-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 86
+    },
+    {
+      "id": "064-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 85
+    },
+    {
+      "id": "085-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 85
+    },
+    {
+      "id": "164-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 85
+    },
+    {
+      "id": "170-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 85
+    },
+    {
+      "id": "195-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 85
+    },
+    {
+      "id": "089-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 85
+    },
+    {
+      "id": "014-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 84
+    },
+    {
+      "id": "030-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 84
+    },
+    {
+      "id": "012-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 83
+    },
+    {
+      "id": "027-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 83
+    },
+    {
+      "id": "015-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 82
+    },
+    {
+      "id": "101-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 82
+    },
+    {
+      "id": "102-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 82
+    },
+    {
+      "id": "148-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 82
+    },
+    {
+      "id": "181-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 82
+    },
+    {
+      "id": "183-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 82
+    },
+    {
+      "id": "190-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 82
+    },
+    {
+      "id": "236-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 82
+    },
+    {
+      "id": "059-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 82
+    },
+    {
+      "id": "156-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 82
+    },
+    {
+      "id": "129-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 82
+    },
+    {
+      "id": "089-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 81
+    },
+    {
+      "id": "156-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 81
+    },
+    {
+      "id": "076-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 80
+    },
+    {
+      "id": "013-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 80
+    },
+    {
+      "id": "020-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 80
+    },
+    {
+      "id": "029-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 79
+    },
+    {
+      "id": "119-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 79
+    },
+    {
+      "id": "020-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 78
+    },
+    {
+      "id": "031-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 78
+    },
+    {
+      "id": "208-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 78
+    },
+    {
+      "id": "002-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 77
+    },
+    {
+      "id": "167-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 77
+    },
+    {
+      "id": "067-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 76
+    },
+    {
+      "id": "081-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 76
+    },
+    {
+      "id": "087-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 76
+    },
+    {
+      "id": "126-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 76
+    },
+    {
+      "id": "135-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 76
+    },
+    {
+      "id": "149-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 76
+    },
+    {
+      "id": "195-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 76
+    },
+    {
+      "id": "206-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 76
+    },
+    {
+      "id": "033-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 76
+    },
+    {
+      "id": "067-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 76
+    },
+    {
+      "id": "133-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 74
+    },
+    {
+      "id": "004-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 74
+    },
+    {
+      "id": "081-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 74
+    },
+    {
+      "id": "114-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 74
+    },
+    {
+      "id": "065-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 73
+    },
+    {
+      "id": "072-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 73
+    },
+    {
+      "id": "022-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 70
+    },
+    {
+      "id": "005-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 70
+    },
+    {
+      "id": "013-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 70
+    },
+    {
+      "id": "173-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 70
+    },
+    {
+      "id": "017-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 70
+    },
+    {
+      "id": "076-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 70
+    },
+    {
+      "id": "154-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 69
+    },
+    {
+      "id": "045-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 68
+    },
+    {
+      "id": "052-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 68
+    },
+    {
+      "id": "172-v1",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 68
+    },
+    {
+      "id": "007-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 68
+    },
+    {
+      "id": "202-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 68
+    },
+    {
+      "id": "028-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 68
+    },
+    {
+      "id": "013-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 67
+    },
+    {
+      "id": "053-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 67
+    },
+    {
+      "id": "016-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 67
+    },
+    {
+      "id": "037-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 67
+    },
+    {
+      "id": "133-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 67
+    },
+    {
+      "id": "013-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 67
+    },
+    {
+      "id": "087-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 67
+    },
+    {
+      "id": "093-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 66
+    },
+    {
+      "id": "176-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 66
+    },
+    {
+      "id": "180-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 66
+    },
+    {
+      "id": "212-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 66
+    },
+    {
+      "id": "113-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 66
+    },
+    {
+      "id": "134-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 66
+    },
+    {
+      "id": "139-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 66
+    },
+    {
+      "id": "011-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 66
+    },
+    {
+      "id": "090-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 66
+    },
+    {
+      "id": "027-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 65
+    },
+    {
+      "id": "088-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 65
+    },
+    {
+      "id": "021-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 64
+    },
+    {
+      "id": "026-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 64
+    },
+    {
+      "id": "196-v1",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 64
+    },
+    {
+      "id": "201-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 64
+    },
+    {
+      "id": "022-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 64
+    },
+    {
+      "id": "148-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 63
+    },
+    {
+      "id": "075-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 62
+    },
+    {
+      "id": "136-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 62
+    },
+    {
+      "id": "002-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 62
+    },
+    {
+      "id": "232-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 62
+    },
+    {
+      "id": "164-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 62
+    },
+    {
+      "id": "009-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 61
+    },
+    {
+      "id": "143-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 61
+    },
+    {
+      "id": "176-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 61
+    },
+    {
+      "id": "019-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 61
+    },
+    {
+      "id": "232-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 61
+    },
+    {
+      "id": "006-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 60
+    },
+    {
+      "id": "017-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 60
+    },
+    {
+      "id": "100-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 60
+    },
+    {
+      "id": "202-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 60
+    },
+    {
+      "id": "036-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 60
+    },
+    {
+      "id": "069-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 60
+    },
+    {
+      "id": "113-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 60
+    },
+    {
+      "id": "137-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 60
+    },
+    {
+      "id": "174-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 60
+    },
+    {
+      "id": "207-v3",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 60
+    },
+    {
+      "id": "211-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 60
+    },
+    {
+      "id": "226-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 60
+    },
+    {
+      "id": "235-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 60
+    },
+    {
+      "id": "037-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 59
+    },
+    {
+      "id": "073-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 59
+    },
+    {
+      "id": "090-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 59
+    },
+    {
+      "id": "131-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 59
+    },
+    {
+      "id": "216-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 59
+    },
+    {
+      "id": "003-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 58
+    },
+    {
+      "id": "023-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 58
+    },
+    {
+      "id": "025-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 58
+    },
+    {
+      "id": "035-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 58
+    },
+    {
+      "id": "065-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 58
+    },
+    {
+      "id": "066-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 58
+    },
+    {
+      "id": "151-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 58
+    },
+    {
+      "id": "186-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 58
+    },
+    {
+      "id": "205-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 58
+    },
+    {
+      "id": "234-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 58
+    },
+    {
+      "id": "155-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 58
+    },
+    {
+      "id": "033-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 58
+    },
+    {
+      "id": "155-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 58
+    },
+    {
+      "id": "232-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 57
+    },
+    {
+      "id": "009-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 57
+    },
+    {
+      "id": "130-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 57
+    },
+    {
+      "id": "131-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 57
+    },
+    {
+      "id": "029-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 57
+    },
+    {
+      "id": "114-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 57
+    },
+    {
+      "id": "130-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 57
+    },
+    {
+      "id": "063-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 56
+    },
+    {
+      "id": "109-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 56
+    },
+    {
+      "id": "204-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 56
+    },
+    {
+      "id": "003-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 56
+    },
+    {
+      "id": "026-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 56
+    },
+    {
+      "id": "066-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 56
+    },
+    {
+      "id": "144-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 56
+    },
+    {
+      "id": "149-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 56
+    },
+    {
+      "id": "202-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 56
+    },
+    {
+      "id": "203-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 56
+    },
+    {
+      "id": "208-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 56
+    },
+    {
+      "id": "146-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 56
+    },
+    {
+      "id": "203-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 56
+    },
+    {
+      "id": "014-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 55
+    },
+    {
+      "id": "230-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 55
+    },
+    {
+      "id": "059-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 55
+    },
+    {
+      "id": "144-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 55
+    },
+    {
+      "id": "008-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 54
+    },
+    {
+      "id": "016-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 54
+    },
+    {
+      "id": "094-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 54
+    },
+    {
+      "id": "149-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 54
+    },
+    {
+      "id": "208-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 54
+    },
+    {
+      "id": "219-v1",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 54
+    },
+    {
+      "id": "039-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 54
+    },
+    {
+      "id": "104-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 54
+    },
+    {
+      "id": "106-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 54
+    },
+    {
+      "id": "122-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 54
+    },
+    {
+      "id": "175-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 54
+    },
+    {
+      "id": "073-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 54
+    },
+    {
+      "id": "105-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 53
+    },
+    {
+      "id": "111-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 53
+    },
+    {
+      "id": "112-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 53
+    },
+    {
+      "id": "188-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 53
+    },
+    {
+      "id": "059-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 52
+    },
+    {
+      "id": "105-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 52
+    },
+    {
+      "id": "111-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 52
+    },
+    {
+      "id": "112-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 52
+    },
+    {
+      "id": "069-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 52
+    },
+    {
+      "id": "168-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 52
+    },
+    {
+      "id": "130-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 51
+    },
+    {
+      "id": "031-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 51
+    },
+    {
+      "id": "140-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 51
+    },
+    {
+      "id": "158-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 51
+    },
+    {
+      "id": "184-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 51
+    },
+    {
+      "id": "217-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 51
+    },
+    {
+      "id": "229-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 51
+    },
+    {
+      "id": "233-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 51
+    },
+    {
+      "id": "240-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 51
+    },
+    {
+      "id": "042-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 50
+    },
+    {
+      "id": "044-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 50
+    },
+    {
+      "id": "104-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 50
+    },
+    {
+      "id": "126-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 50
+    },
+    {
+      "id": "135-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 50
+    },
+    {
+      "id": "166-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 50
+    },
+    {
+      "id": "206-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 50
+    },
+    {
+      "id": "109-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 50
+    },
+    {
+      "id": "143-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 50
+    },
+    {
+      "id": "180-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 50
+    },
+    {
+      "id": "015-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 50
+    },
+    {
+      "id": "113-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 50
+    },
+    {
+      "id": "203-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 49
+    },
+    {
+      "id": "072-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 49
+    },
+    {
+      "id": "108-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 49
+    },
+    {
+      "id": "211-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 49
+    },
+    {
+      "id": "212-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 49
+    },
+    {
+      "id": "225-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 49
+    },
+    {
+      "id": "069-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 49
+    },
+    {
+      "id": "041-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 48
+    },
+    {
+      "id": "106-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 48
+    },
+    {
+      "id": "094-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 48
+    },
+    {
+      "id": "194-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 48
+    },
+    {
+      "id": "201-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 48
+    },
+    {
+      "id": "238-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 48
+    },
+    {
+      "id": "108-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 47
+    },
+    {
+      "id": "143-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 47
+    },
+    {
+      "id": "144-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 47
+    },
+    {
+      "id": "165-v1",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 47
+    },
+    {
+      "id": "170-v1",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 47
+    },
+    {
+      "id": "005-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 47
+    },
+    {
+      "id": "007-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 47
+    },
+    {
+      "id": "067-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 47
+    },
+    {
+      "id": "076-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 47
+    },
+    {
+      "id": "131-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 47
+    },
+    {
+      "id": "013-v1",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 46
+    },
+    {
+      "id": "043-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 46
+    },
+    {
+      "id": "193-v1",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 46
+    },
+    {
+      "id": "203-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 46
+    },
+    {
+      "id": "065-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 46
+    },
+    {
+      "id": "081-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 46
+    },
+    {
+      "id": "086-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 46
+    },
+    {
+      "id": "119-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 46
+    },
+    {
+      "id": "211-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 46
+    },
+    {
+      "id": "232-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 45
+    },
+    {
+      "id": "107-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 45
+    },
+    {
+      "id": "144-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 45
+    },
+    {
+      "id": "014-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 45
+    },
+    {
+      "id": "023-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 45
+    },
+    {
+      "id": "025-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 45
+    },
+    {
+      "id": "035-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 45
+    },
+    {
+      "id": "213-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 45
+    },
+    {
+      "id": "061-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 45
+    },
+    {
+      "id": "074-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 45
+    },
+    {
+      "id": "091-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 44
+    },
+    {
+      "id": "092-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 44
+    },
+    {
+      "id": "130-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 44
+    },
+    {
+      "id": "120-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 44
+    },
+    {
+      "id": "006-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 44
+    },
+    {
+      "id": "008-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 44
+    },
+    {
+      "id": "100-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 44
+    },
+    {
+      "id": "072-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 44
+    },
+    {
+      "id": "115-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 43
+    },
+    {
+      "id": "159-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 43
+    },
+    {
+      "id": "173-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 43
+    },
+    {
+      "id": "159-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 43
+    },
+    {
+      "id": "202-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 43
+    },
+    {
+      "id": "142-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 42
+    },
+    {
+      "id": "159-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 42
+    },
+    {
+      "id": "173-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 42
+    },
+    {
+      "id": "207-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 42
+    },
+    {
+      "id": "109-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 42
+    },
+    {
+      "id": "142-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 42
+    },
+    {
+      "id": "205-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 42
+    },
+    {
+      "id": "020-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 42
+    },
+    {
+      "id": "030-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 42
+    },
+    {
+      "id": "085-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 42
+    },
+    {
+      "id": "142-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 42
+    },
+    {
+      "id": "078-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 41
+    },
+    {
+      "id": "103-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 41
+    },
+    {
+      "id": "110-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 41
+    },
+    {
+      "id": "228-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 41
+    },
+    {
+      "id": "231-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 41
+    },
+    {
+      "id": "036-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 41
+    },
+    {
+      "id": "005-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 40
+    },
+    {
+      "id": "007-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 40
+    },
+    {
+      "id": "046-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 40
+    },
+    {
+      "id": "047-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 40
+    },
+    {
+      "id": "048-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 40
+    },
+    {
+      "id": "050-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 40
+    },
+    {
+      "id": "055-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 40
+    },
+    {
+      "id": "056-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 40
+    },
+    {
+      "id": "057-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 40
+    },
+    {
+      "id": "058-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 40
+    },
+    {
+      "id": "078-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 40
+    },
+    {
+      "id": "096-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 40
+    },
+    {
+      "id": "097-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 40
+    },
+    {
+      "id": "120-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 40
+    },
+    {
+      "id": "127-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 40
+    },
+    {
+      "id": "179-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 40
+    },
+    {
+      "id": "209-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 40
+    },
+    {
+      "id": "231-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 40
+    },
+    {
+      "id": "234-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 40
+    },
+    {
+      "id": "039-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 40
+    },
+    {
+      "id": "104-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 40
+    },
+    {
+      "id": "105-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 40
+    },
+    {
+      "id": "106-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 40
+    },
+    {
+      "id": "111-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 40
+    },
+    {
+      "id": "112-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 40
+    },
+    {
+      "id": "174-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 40
+    },
+    {
+      "id": "104-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 40
+    },
+    {
+      "id": "105-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 40
+    },
+    {
+      "id": "106-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 40
+    },
+    {
+      "id": "111-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 40
+    },
+    {
+      "id": "112-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 40
+    },
+    {
+      "id": "012-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 39
+    },
+    {
+      "id": "109-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 39
+    },
+    {
+      "id": "036-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 38
+    },
+    {
+      "id": "107-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 38
+    },
+    {
+      "id": "137-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 38
+    },
+    {
+      "id": "177-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 38
+    },
+    {
+      "id": "226-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 38
+    },
+    {
+      "id": "235-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 38
+    },
+    {
+      "id": "177-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 38
+    },
+    {
+      "id": "151-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 37
+    },
+    {
+      "id": "234-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 37
+    },
+    {
+      "id": "134-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 37
+    },
+    {
+      "id": "139-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 37
+    },
+    {
+      "id": "143-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 37
+    },
+    {
+      "id": "052-v1",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 36
+    },
+    {
+      "id": "053-v1",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 36
+    },
+    {
+      "id": "064-v1",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 36
+    },
+    {
+      "id": "089-v1",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 36
+    },
+    {
+      "id": "137-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 36
+    },
+    {
+      "id": "151-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 36
+    },
+    {
+      "id": "167-v1",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 36
+    },
+    {
+      "id": "174-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 36
+    },
+    {
+      "id": "175-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 36
+    },
+    {
+      "id": "186-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 36
+    },
+    {
+      "id": "195-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 36
+    },
+    {
+      "id": "226-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 36
+    },
+    {
+      "id": "235-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 36
+    },
+    {
+      "id": "191-v3",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 36
+    },
+    {
+      "id": "192-v3",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 36
+    },
+    {
+      "id": "175-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 36
+    },
+    {
+      "id": "204-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 36
+    },
+    {
+      "id": "135-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 35
+    },
+    {
+      "id": "186-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 35
+    },
+    {
+      "id": "002-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 35
+    },
+    {
+      "id": "022-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 35
+    },
+    {
+      "id": "039-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 34
+    },
+    {
+      "id": "049-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 34
+    },
+    {
+      "id": "069-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 34
+    },
+    {
+      "id": "113-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 34
+    },
+    {
+      "id": "098-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 34
+    },
+    {
+      "id": "134-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 34
+    },
+    {
+      "id": "139-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 34
+    },
+    {
+      "id": "142-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 34
+    },
+    {
+      "id": "147-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 34
+    },
+    {
+      "id": "154-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 34
+    },
+    {
+      "id": "159-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 34
+    },
+    {
+      "id": "126-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 34
+    },
+    {
+      "id": "206-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 34
+    },
+    {
+      "id": "003-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 34
+    },
+    {
+      "id": "017-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 33
+    },
+    {
+      "id": "099-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 33
+    },
+    {
+      "id": "156-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 33
+    },
+    {
+      "id": "230-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 33
+    },
+    {
+      "id": "122-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 32
+    },
+    {
+      "id": "133-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 32
+    },
+    {
+      "id": "136-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 32
+    },
+    {
+      "id": "156-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 32
+    },
+    {
+      "id": "204-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 32
+    },
+    {
+      "id": "205-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 32
+    },
+    {
+      "id": "228-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 32
+    },
+    {
+      "id": "070-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 32
+    },
+    {
+      "id": "071-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 32
+    },
+    {
+      "id": "177-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 31
+    },
+    {
+      "id": "103-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 30
+    },
+    {
+      "id": "110-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 30
+    },
+    {
+      "id": "211-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 30
+    },
+    {
+      "id": "077-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 30
+    },
+    {
+      "id": "108-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 30
+    },
+    {
+      "id": "154-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 30
+    },
+    {
+      "id": "090-v1",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 29
+    },
+    {
+      "id": "155-v1",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 29
+    },
+    {
+      "id": "164-v1",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 29
+    },
+    {
+      "id": "177-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 29
+    },
+    {
+      "id": "082-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 29
+    },
+    {
+      "id": "016-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 28
+    },
+    {
+      "id": "037-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 28
+    },
+    {
+      "id": "066-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 28
+    },
+    {
+      "id": "073-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 28
+    },
+    {
+      "id": "108-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 28
+    },
+    {
+      "id": "033-v1",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 27
+    },
+    {
+      "id": "004-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 27
+    },
+    {
+      "id": "026-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 27
+    },
+    {
+      "id": "011-v1",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 26
+    },
+    {
+      "id": "153-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 26
+    },
+    {
+      "id": "218-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 26
+    },
+    {
+      "id": "227-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 26
+    },
+    {
+      "id": "078-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 26
+    },
+    {
+      "id": "120-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 26
+    },
+    {
+      "id": "228-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 26
+    },
+    {
+      "id": "231-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 26
+    },
+    {
+      "id": "063-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 26
+    },
+    {
+      "id": "078-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 26
+    },
+    {
+      "id": "120-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 26
+    },
+    {
+      "id": "028-v1",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 25
+    },
+    {
+      "id": "107-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 25
+    },
+    {
+      "id": "009-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 25
+    },
+    {
+      "id": "062-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 25
+    },
+    {
+      "id": "176-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 25
+    },
+    {
+      "id": "188-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 25
+    },
+    {
+      "id": "201-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 25
+    },
+    {
+      "id": "216-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 25
+    },
+    {
+      "id": "228-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 25
+    },
+    {
+      "id": "231-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 25
+    },
+    {
+      "id": "037-v1",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 24
+    },
+    {
+      "id": "161-v1",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 24
+    },
+    {
+      "id": "162-v1",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 24
+    },
+    {
+      "id": "163-v1",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 24
+    },
+    {
+      "id": "121-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 24
+    },
+    {
+      "id": "103-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 24
+    },
+    {
+      "id": "110-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 24
+    },
+    {
+      "id": "094-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 24
+    },
+    {
+      "id": "103-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 24
+    },
+    {
+      "id": "110-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 24
+    },
+    {
+      "id": "128-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 24
+    },
+    {
+      "id": "133-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 24
+    },
+    {
+      "id": "180-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 24
+    },
+    {
+      "id": "212-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 24
+    },
+    {
+      "id": "135-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 23
+    },
+    {
+      "id": "077-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 22
+    },
+    {
+      "id": "098-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 22
+    },
+    {
+      "id": "070-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 22
+    },
+    {
+      "id": "071-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 22
+    },
+    {
+      "id": "077-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 22
+    },
+    {
+      "id": "006-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 22
+    },
+    {
+      "id": "070-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 22
+    },
+    {
+      "id": "071-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 22
+    },
+    {
+      "id": "140-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 22
+    },
+    {
+      "id": "158-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 22
+    },
+    {
+      "id": "184-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 22
+    },
+    {
+      "id": "217-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 22
+    },
+    {
+      "id": "229-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 22
+    },
+    {
+      "id": "233-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 22
+    },
+    {
+      "id": "240-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 22
+    },
+    {
+      "id": "147-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 21
+    },
+    {
+      "id": "153-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 21
+    },
+    {
+      "id": "227-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 21
+    },
+    {
+      "id": "014-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 21
+    },
+    {
+      "id": "153-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 21
+    },
+    {
+      "id": "227-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 21
+    },
+    {
+      "id": "010-v1",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 20
+    },
+    {
+      "id": "018-v1",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 20
+    },
+    {
+      "id": "024-v1",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 20
+    },
+    {
+      "id": "034-v1",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 20
+    },
+    {
+      "id": "051-v1",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 20
+    },
+    {
+      "id": "068-v1",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 20
+    },
+    {
+      "id": "079-v1",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 20
+    },
+    {
+      "id": "080-v1",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 20
+    },
+    {
+      "id": "095-v1",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 20
+    },
+    {
+      "id": "116-v1",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 20
+    },
+    {
+      "id": "117-v1",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 20
+    },
+    {
+      "id": "118-v1",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 20
+    },
+    {
+      "id": "145-v1",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 20
+    },
+    {
+      "id": "157-v1",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 20
+    },
+    {
+      "id": "169-v1",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 20
+    },
+    {
+      "id": "220-v1",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 20
+    },
+    {
+      "id": "077-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 20
+    },
+    {
+      "id": "100-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 20
+    },
+    {
+      "id": "126-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 20
+    },
+    {
+      "id": "148-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 20
+    },
+    {
+      "id": "206-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 20
+    },
+    {
+      "id": "225-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 20
+    },
+    {
+      "id": "238-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 20
+    },
+    {
+      "id": "035-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 19
+    },
+    {
+      "id": "174-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 19
+    },
+    {
+      "id": "194-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 19
+    },
+    {
+      "id": "195-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 19
+    },
+    {
+      "id": "070-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 18
+    },
+    {
+      "id": "071-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 18
+    },
+    {
+      "id": "072-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 18
+    },
+    {
+      "id": "121-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 18
+    },
+    {
+      "id": "123-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 18
+    },
+    {
+      "id": "125-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 18
+    },
+    {
+      "id": "132-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 18
+    },
+    {
+      "id": "134-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 18
+    },
+    {
+      "id": "138-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 18
+    },
+    {
+      "id": "139-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 18
+    },
+    {
+      "id": "141-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 18
+    },
+    {
+      "id": "147-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 18
+    },
+    {
+      "id": "152-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 18
+    },
+    {
+      "id": "153-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 18
+    },
+    {
+      "id": "154-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 18
+    },
+    {
+      "id": "214-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 18
+    },
+    {
+      "id": "215-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 18
+    },
+    {
+      "id": "218-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 18
+    },
+    {
+      "id": "221-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 18
+    },
+    {
+      "id": "227-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 18
+    },
+    {
+      "id": "123-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 18
+    },
+    {
+      "id": "125-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 18
+    },
+    {
+      "id": "132-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 18
+    },
+    {
+      "id": "138-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 18
+    },
+    {
+      "id": "141-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 18
+    },
+    {
+      "id": "152-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 18
+    },
+    {
+      "id": "214-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 18
+    },
+    {
+      "id": "215-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 18
+    },
+    {
+      "id": "221-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 18
+    },
+    {
+      "id": "123-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 18
+    },
+    {
+      "id": "125-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 18
+    },
+    {
+      "id": "132-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 18
+    },
+    {
+      "id": "136-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 18
+    },
+    {
+      "id": "138-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 18
+    },
+    {
+      "id": "152-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 18
+    },
+    {
+      "id": "214-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 18
+    },
+    {
+      "id": "215-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 18
+    },
+    {
+      "id": "221-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 18
+    },
+    {
+      "id": "023-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 18
+    },
+    {
+      "id": "031-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 18
+    },
+    {
+      "id": "123-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 18
+    },
+    {
+      "id": "125-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 18
+    },
+    {
+      "id": "132-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 18
+    },
+    {
+      "id": "138-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 18
+    },
+    {
+      "id": "149-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 18
+    },
+    {
+      "id": "152-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 18
+    },
+    {
+      "id": "208-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 18
+    },
+    {
+      "id": "214-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 18
+    },
+    {
+      "id": "215-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 18
+    },
+    {
+      "id": "221-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 18
+    },
+    {
+      "id": "025-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 17
+    },
+    {
+      "id": "032-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 17
+    },
+    {
+      "id": "213-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 17
+    },
+    {
+      "id": "140-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 16
+    },
+    {
+      "id": "158-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 16
+    },
+    {
+      "id": "184-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 16
+    },
+    {
+      "id": "194-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 16
+    },
+    {
+      "id": "217-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 16
+    },
+    {
+      "id": "225-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 16
+    },
+    {
+      "id": "229-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 16
+    },
+    {
+      "id": "233-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 16
+    },
+    {
+      "id": "238-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 16
+    },
+    {
+      "id": "240-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 16
+    },
+    {
+      "id": "122-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 16
+    },
+    {
+      "id": "107-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 16
+    },
+    {
+      "id": "027-v1",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 15
+    },
+    {
+      "id": "029-v1",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 15
+    },
+    {
+      "id": "098-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 15
+    },
+    {
+      "id": "218-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 15
+    },
+    {
+      "id": "098-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 15
+    },
+    {
+      "id": "189-v1",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 14
+    },
+    {
+      "id": "141-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 14
+    },
+    {
+      "id": "141-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 14
+    },
+    {
+      "id": "016-v1",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 12
+    },
+    {
+      "id": "191-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 12
+    },
+    {
+      "id": "192-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 12
+    },
+    {
+      "id": "213-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 12
+    },
+    {
+      "id": "121-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 12
+    },
+    {
+      "id": "059-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 11
+    },
+    {
+      "id": "218-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 11
+    },
+    {
+      "id": "083-v1",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 10
+    },
+    {
+      "id": "101-v1",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 10
+    },
+    {
+      "id": "102-v1",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 10
+    },
+    {
+      "id": "181-v1",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 10
+    },
+    {
+      "id": "183-v1",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 10
+    },
+    {
+      "id": "190-v1",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 10
+    },
+    {
+      "id": "236-v1",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 10
+    },
+    {
+      "id": "197-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 10
+    },
+    {
+      "id": "199-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 10
+    },
+    {
+      "id": "197-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 6
+    },
+    {
+      "id": "199-v2",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 6
+    },
+    {
+      "id": "121-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 6
+    },
+    {
+      "id": "084-v1",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 5
+    },
+    {
+      "id": "197-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 5
+    },
+    {
+      "id": "199-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 5
+    },
+    {
+      "id": "008-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 5
+    },
+    {
+      "id": "122-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 5
+    },
+    {
+      "id": "136-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 5
+    },
+    {
+      "id": "173-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 5
+    },
+    {
+      "id": "199-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 5
+    },
+    {
+      "id": "017-v1",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 4
+    },
+    {
+      "id": "019-v1",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 4
+    },
+    {
+      "id": "041-v1",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 4
+    },
+    {
+      "id": "042-v1",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 4
+    },
+    {
+      "id": "044-v1",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 4
+    },
+    {
+      "id": "045-v1",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 4
+    },
+    {
+      "id": "046-v1",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 4
+    },
+    {
+      "id": "047-v1",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 4
+    },
+    {
+      "id": "048-v1",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 4
+    },
+    {
+      "id": "054-v1",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 4
+    },
+    {
+      "id": "055-v1",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 4
+    },
+    {
+      "id": "058-v1",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 4
+    },
+    {
+      "id": "061-v1",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 4
+    },
+    {
+      "id": "063-v1",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 4
+    },
+    {
+      "id": "065-v1",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 4
+    },
+    {
+      "id": "072-v1",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 4
+    },
+    {
+      "id": "082-v1",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 4
+    },
+    {
+      "id": "086-v1",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 4
+    },
+    {
+      "id": "087-v1",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 4
+    },
+    {
+      "id": "091-v1",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 4
+    },
+    {
+      "id": "092-v1",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 4
+    },
+    {
+      "id": "096-v1",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 4
+    },
+    {
+      "id": "097-v1",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 4
+    },
+    {
+      "id": "133-v1",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 4
+    },
+    {
+      "id": "134-v1",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 4
+    },
+    {
+      "id": "139-v1",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 4
+    },
+    {
+      "id": "140-v1",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 4
+    },
+    {
+      "id": "154-v1",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 4
+    },
+    {
+      "id": "156-v1",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 4
+    },
+    {
+      "id": "158-v1",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 4
+    },
+    {
+      "id": "166-v1",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 4
+    },
+    {
+      "id": "179-v1",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 4
+    },
+    {
+      "id": "184-v1",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 4
+    },
+    {
+      "id": "191-v1",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 4
+    },
+    {
+      "id": "192-v1",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 4
+    },
+    {
+      "id": "194-v1",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 4
+    },
+    {
+      "id": "195-v1",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 4
+    },
+    {
+      "id": "209-v1",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 4
+    },
+    {
+      "id": "213-v1",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 4
+    },
+    {
+      "id": "217-v1",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 4
+    },
+    {
+      "id": "225-v1",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 4
+    },
+    {
+      "id": "229-v1",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 4
+    },
+    {
+      "id": "230-v1",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 4
+    },
+    {
+      "id": "233-v1",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 4
+    },
+    {
+      "id": "238-v1",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 4
+    },
+    {
+      "id": "240-v1",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 4
+    },
+    {
+      "id": "188-v1",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 3
+    },
+    {
+      "id": "216-v1",
+      "status": "contacts_to_review",
+      "internalSignals": 0,
+      "betweenGroupSignals": 3
+    },
+    {
+      "id": "040-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 0
+    },
+    {
+      "id": "124-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 0
+    },
+    {
+      "id": "160-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 0
+    },
+    {
+      "id": "171-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 0
+    },
+    {
+      "id": "185-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 0
+    },
+    {
+      "id": "187-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 0
+    },
+    {
+      "id": "198-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 0
+    },
+    {
+      "id": "200-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 0
+    },
+    {
+      "id": "222-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 0
+    },
+    {
+      "id": "223-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 0
+    },
+    {
+      "id": "224-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 0
+    },
+    {
+      "id": "237-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 0
+    },
+    {
+      "id": "239-v3",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 0
+    },
+    {
+      "id": "040-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 0
+    },
+    {
+      "id": "124-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 0
+    },
+    {
+      "id": "160-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 0
+    },
+    {
+      "id": "171-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 0
+    },
+    {
+      "id": "182-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 0
+    },
+    {
+      "id": "185-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 0
+    },
+    {
+      "id": "187-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 0
+    },
+    {
+      "id": "198-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 0
+    },
+    {
+      "id": "200-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 0
+    },
+    {
+      "id": "222-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 0
+    },
+    {
+      "id": "223-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 0
+    },
+    {
+      "id": "224-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 0
+    },
+    {
+      "id": "237-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 0
+    },
+    {
+      "id": "239-v4",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 0
+    },
+    {
+      "id": "005-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 0
+    },
+    {
+      "id": "007-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 0
+    },
+    {
+      "id": "036-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 0
+    },
+    {
+      "id": "039-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 0
+    },
+    {
+      "id": "040-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 0
+    },
+    {
+      "id": "124-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 0
+    },
+    {
+      "id": "137-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 0
+    },
+    {
+      "id": "147-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 0
+    },
+    {
+      "id": "151-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 0
+    },
+    {
+      "id": "160-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 0
+    },
+    {
+      "id": "171-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 0
+    },
+    {
+      "id": "175-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 0
+    },
+    {
+      "id": "182-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 0
+    },
+    {
+      "id": "185-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 0
+    },
+    {
+      "id": "186-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 0
+    },
+    {
+      "id": "187-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 0
+    },
+    {
+      "id": "198-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 0
+    },
+    {
+      "id": "200-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 0
+    },
+    {
+      "id": "204-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 0
+    },
+    {
+      "id": "205-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 0
+    },
+    {
+      "id": "222-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 0
+    },
+    {
+      "id": "223-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 0
+    },
+    {
+      "id": "224-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 0
+    },
+    {
+      "id": "226-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 0
+    },
+    {
+      "id": "234-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 0
+    },
+    {
+      "id": "235-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 0
+    },
+    {
+      "id": "237-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 0
+    },
+    {
+      "id": "239-v5",
+      "status": "inconclusive",
+      "internalSignals": 0,
+      "betweenGroupSignals": 0
+    }
+  ],
+  "scope": "100% das variantes submetidas à triagem; conclusão da triagem em 494 variantes, 706 inconclusivas. Contatos não implicam colisão confirmada. Não é homologação física."
+}
