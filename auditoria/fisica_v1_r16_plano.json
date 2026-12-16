@@ -1,0 +1,55 @@
+{
+  "execution": "V8, complete fetched modules and candidate",
+  "checked": 814,
+  "failed": 0,
+  "groups": {
+    "persistent_step": {
+      "passed": 150,
+      "failed": 0
+    },
+    "no_penetration": {
+      "passed": 150,
+      "failed": 0
+    },
+    "energy_gate": {
+      "passed": 150,
+      "failed": 0
+    },
+    "resting": {
+      "passed": 130,
+      "failed": 0
+    },
+    "reaction": {
+      "passed": 130,
+      "failed": 0
+    },
+    "long_sequence": {
+      "passed": 1,
+      "failed": 0
+    },
+    "input_preserved": {
+      "passed": 1,
+      "failed": 0
+    },
+    "ballistic_reference": {
+      "passed": 100,
+      "failed": 0
+    },
+    "penetration_rollback": {
+      "passed": 1,
+      "failed": 0
+    },
+    "147_dof": {
+      "passed": 1,
+      "failed": 0
+    }
+  },
+  "diagnostics": {
+    "completed": 150,
+    "settled": 130,
+    "reason": null,
+    "largeDOF": 147,
+    "largeAccepted": true
+  },
+  "scope": "frictionless fixed plane, flat benchmark; not arbitrary surface contact"
+}
