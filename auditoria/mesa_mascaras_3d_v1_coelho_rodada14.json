@@ -62,16 +62,126 @@
   "rows": [
     {
       "paper": "A4",
-      "error": "Costura sem painel correspondente"
+      "pages": 2,
+      "pieces": 51,
+      "seams": 90,
+      "metricErrorCm": 9.769962616701378e-15,
+      "audit": {
+        "ok": true,
+        "outside": 0,
+        "overlaps": 0,
+        "placed": 51,
+        "minDistance": 0.15933078216406393,
+        "areas": [
+          350.67839878588916,
+          161.58580266954942
+        ],
+        "utilization": [
+          0.6663089469615983,
+          0.3070222357392161
+        ],
+        "lowerBound": 1
+      },
+      "samePieceSeams": 2,
+      "connectorsBefore": {
+        "seams": 90,
+        "fits": 34,
+        "adequate": 90,
+        "outside": 56,
+        "overlaps": 10,
+        "ok": false
+      },
+      "connectorsAfter": {
+        "seams": 90,
+        "fits": 74,
+        "adequate": 90,
+        "outside": 16,
+        "overlaps": 9,
+        "ok": false
+      },
+      "changes": 40
     },
     {
       "paper": "A3",
-      "error": "Costura sem painel correspondente"
+      "pages": 1,
+      "pieces": 51,
+      "seams": 90,
+      "metricErrorCm": 9.769962616701378e-15,
+      "audit": {
+        "ok": true,
+        "outside": 0,
+        "overlaps": 0,
+        "placed": 51,
+        "minDistance": 0.1660923861064487,
+        "areas": [
+          512.2642014554391
+        ],
+        "utilization": [
+          0.46233231178288725
+        ],
+        "lowerBound": 1
+      },
+      "samePieceSeams": 2,
+      "connectorsBefore": {
+        "seams": 90,
+        "fits": 34,
+        "adequate": 90,
+        "outside": 56,
+        "overlaps": 10,
+        "ok": false
+      },
+      "connectorsAfter": {
+        "seams": 90,
+        "fits": 74,
+        "adequate": 90,
+        "outside": 16,
+        "overlaps": 9,
+        "ok": false
+      },
+      "changes": 40
     },
     {
       "paper": "Carta",
-      "error": "Costura sem painel correspondente"
+      "pages": 2,
+      "pieces": 51,
+      "seams": 90,
+      "metricErrorCm": 9.769962616701378e-15,
+      "audit": {
+        "ok": true,
+        "outside": 0,
+        "overlaps": 0,
+        "placed": 51,
+        "minDistance": 0.16349437676304793,
+        "areas": [
+          334.8485327362404,
+          177.41566871919815
+        ],
+        "utilization": [
+          0.6589371489793668,
+          0.3491303186392719
+        ],
+        "lowerBound": 2
+      },
+      "samePieceSeams": 2,
+      "connectorsBefore": {
+        "seams": 90,
+        "fits": 34,
+        "adequate": 90,
+        "outside": 56,
+        "overlaps": 10,
+        "ok": false
+      },
+      "connectorsAfter": {
+        "seams": 90,
+        "fits": 74,
+        "adequate": 90,
+        "outside": 16,
+        "overlaps": 9,
+        "ok": false
+      },
+      "changes": 40
     }
   ],
+  "fix": "Rodada 14 corrigiu a localização da face receptora quando os dois lados da costura pertencem à mesma peça.",
   "scope": "Candidata experimental, não homologação de anatomia ou fabricação. Originais preservados."
 }
