@@ -15,14 +15,15 @@ function cholesky(A,b){
  for(let i=n-1;i>=0;i--){let s=y[i];for(let j=i+1;j<n;j++)s-=L[j][i]*x[j];x[i]=s/L[i][i];}
  return x.every(Number.isFinite)?x:null;
 }
-function step({sheet,dt_s,gravity_m_s2=[0,0,0],thickness_m,forceTolerance_N=1e-7,maxIterations=32,energyTolerance_J=1e-10,ccd={}}){
+function stepWithModel({sheet,dt_s,gravity_m_s2=[0,0,0],thickness_m,forceTolerance_N=1e-7,maxIterations=32,energyTolerance_J=1e-10,ccd={}},model=K.evaluate){
  if(!sheet||!pos(dt_s)||!pos(thickness_m)||!vec(gravity_m_s2)||!pos(forceTolerance_N)||!Number.isFinite(energyTolerance_J)||energyTolerance_J<0||!Number.isSafeInteger(maxIterations)||maxIterations<1||maxIterations>64)throw RangeError('invalid implicit options');
  const P=sheet.positions,V=sheet.velocities,pins=sheet.fixed??[];
  if(!Array.isArray(P)||!Array.from(P).every(vec)||!Array.isArray(V)||V.length!==P.length||!Array.from(V).every(vec)||!Array.isArray(pins)||!Array.from(pins).every(i=>Number.isInteger(i)&&i>=0&&i<P.length)||new Set(pins).size!==pins.length||pins.some(i=>V[i].some(x=>x!==0)))throw RangeError('invalid state or pins');
  const reject=(reason,extra={})=>({accepted:false,reason,sheet,advancedTime_s:0,...extra});
  const pin=new Set(pins),dof=[];for(let i=0;i<P.length;i++)if(!pin.has(i))for(let k=0;k<3;k++)dof.push([i,k]);
  if(dof.length>48)return reject('dof_budget');
- const S=F.create(sheet.uv,sheet.faces),initial=K.evaluate(sheet);if(!initial.accepted)return reject('initial_'+initial.reason);
+ const S=F.create(sheet.uv,sheet.faces),initial=model(sheet);if(!initial.accepted)return reject('initial_'+initial.reason);
+ if((initial.incrementalDissipation_J??0)!==0)return reject('initial_history_dissipation');
  const opts={...ccd,thickness:thickness_m,stopFirst:true};if(!C.staticContact(S,P,opts).ok)return reject('initial_contact');
  const m=initial.nodalMasses_kg,loads=sheet.loads_N??P.map(()=>[0,0,0]);
  if(!Array.isArray(loads)||loads.length!==P.length||!Array.from(loads).every(vec))throw RangeError('invalid loads');
@@ -33,9 +34,9 @@ function step({sheet,dt_s,gravity_m_s2=[0,0,0],thickness_m,forceTolerance_N=1e-7
  function evaluate(d){
   const Q=P.map(p=>p.slice());for(let j=0;j<dof.length;j++){const [i,k]=dof[j];Q[i][k]+=d[j];}
   if(!Q.every(vec))return null;
-  const r=K.evaluate({...sheet,positions:Q});if(!r.accepted)return null;
+  const r=model({...sheet,positions:Q});if(!r.accepted||!Number.isFinite(r.incrementalDissipation_J??0)||(r.incrementalDissipation_J??0)<0)return null;
   const g=dof.map(([i,k],j)=>diag[j]*(d[j]-target[j])-r.nodalInternalForces_N[i][k]);
-  const phi=r.totalEnergy_J+.5*d.reduce((s,x,j)=>s+diag[j]*(x-target[j])**2,0);
+  const phi=r.totalEnergy_J+(r.incrementalDissipation_J??0)+.5*d.reduce((s,x,j)=>s+diag[j]*(x-target[j])**2,0);
   return Number.isFinite(phi)&&g.every(Number.isFinite)?{Q,r,g,phi}:null;
  }
  let d=target.slice(),cur=evaluate(d);if(!cur){d=target.map(()=>0);cur=evaluate(d);}
@@ -76,9 +77,10 @@ function step({sheet,dt_s,gravity_m_s2=[0,0,0],thickness_m,forceTolerance_N=1e-7
  const actualResidual=dof.map(([i,k],j)=>diag[j]*(motion[i][k]-target[j])-cur.r.nodalInternalForces_N[i][k]);
  if(!W.every(vec)||peak(actualResidual)>forceTolerance_N)return reject('representable_residual',{peakResidual_N:peak(actualResidual)});
  const audit=C.auditPath(S,t=>P.map((p,i)=>add(p,mul(motion[i],t))),motion.map(norm),opts);if(!audit.ok)return reject('swept_contact',{audit});
- const kinetic=v=>v.reduce((s,p,i)=>s+.5*m[i]*dot(p,p),0),before=initial.totalEnergy_J+kinetic(V),after=cur.r.totalEnergy_J+kinetic(W),work=external.reduce((s,f,i)=>s+dot(f,motion[i]),0),defect=after-before-work;
+ const kinetic=v=>v.reduce((s,p,i)=>s+.5*m[i]*dot(p,p),0),before=initial.totalEnergy_J+kinetic(V),after=cur.r.totalEnergy_J+kinetic(W),work=external.reduce((s,f,i)=>s+dot(f,motion[i]),0),plastic=cur.r.incrementalDissipation_J??0,defect=after-before-work+plastic;
  if(![before,after,work,defect].every(Number.isFinite)||defect>energyTolerance_J)return reject('energy_increase',{before,after,work,defect});
- return {accepted:true,reason:'implicit_converged',sheet:{...sheet,positions:Q,velocities:W},advancedTime_s:dt_s,iterations,peakResidual_N:peak(actualResidual),energy:{before_J:before,after_J:after,externalWork_J:work,numericalDissipation_J:-defect},trace,audit,scope:'backward Euler, one small elastic sheet, stationary pins; numerical damping; swept contact rejection only'};
+ return {accepted:true,reason:'implicit_converged',sheet:{...sheet,positions:Q,velocities:W},advancedTime_s:dt_s,iterations,peakResidual_N:peak(actualResidual),energy:{before_J:before,after_J:after,externalWork_J:work,plasticDissipation_J:plastic,numericalDissipation_J:-defect},trace,audit,modelResult:cur.r,scope:'backward Euler, one small elastic sheet, stationary pins; numerical damping; swept contact rejection only'};
 }
-const api={step};if(N)module.exports=api;else root.fisicaImplicitaV1=api;
+function step(input){const r=stepWithModel(input);if(r.accepted){delete r.modelResult;delete r.energy.plasticDissipation_J;}return r;}
+const api={step,stepWithModel};if(N)module.exports=api;else root.fisicaImplicitaV1=api;
 })(typeof window!=='undefined'?window:this);
