@@ -1,0 +1,77 @@
+{
+  "sourceBlob": "ab7046f617d41aa56bc60b2bccd91a12b855108b",
+  "id": "v01-coelho",
+  "widthCm": 19,
+  "steps": [
+    {
+      "edgeA": [
+        76,
+        75
+      ],
+      "edgeB": [
+        84,
+        87
+      ],
+      "added": [
+        [
+          75,
+          76,
+          84
+        ],
+        [
+          76,
+          87,
+          84
+        ]
+      ]
+    },
+    {
+      "edgeA": [
+        73,
+        72
+      ],
+      "edgeB": [
+        80,
+        83
+      ],
+      "added": [
+        [
+          72,
+          73,
+          80
+        ],
+        [
+          73,
+          83,
+          80
+        ]
+      ]
+    }
+  ],
+  "staticContact": {
+    "ok": true,
+    "blocked": 0,
+    "uncertain": 0,
+    "budgetExceeded": false,
+    "tested": 721,
+    "adjacent": 677,
+    "evaluations": 1442,
+    "examples": [],
+    "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+  },
+  "rows": [
+    {
+      "paper": "A4",
+      "error": "Costura sem painel correspondente"
+    },
+    {
+      "paper": "A3",
+      "error": "Costura sem painel correspondente"
+    },
+    {
+      "paper": "Carta",
+      "error": "Costura sem painel correspondente"
+    }
+  ],
+  "scope": "Candidata experimental, não homologação de anatomia ou fabricação. Originais preservados."
+}
