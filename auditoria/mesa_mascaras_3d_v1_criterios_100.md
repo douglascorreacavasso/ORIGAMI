@@ -1,0 +1,24 @@
+# Mesa de Máscaras 3D — critérios de conclusão 100%
+Meta: concluir o escopo original sem substituir o acervo aprovado nem confundir implementação, ensaio numérico e homologação. A porcentagem não é calculada por commits ou quantidade de testes. Todos os critérios abaixo precisam de evidências atuais.
+
+| Área | Estado após rodada 11 | Critério de aceite restante |
+|---|---|---|
+| Edição de nós, faces, arestas e polígonos | Implementada em parte; suítes focais verdes | Exercitar todos os comandos em navegador real, importação/exportação, desfazer/refazer, malhas degeneradas e regressão das demais mesas. |
+| Continuidade, conectores e costuras | Parcial | Demonstrar conexões contínuas sem travessias, montagem acessível e tolerância física em protótipos; não aceitar apenas ausência de contato numérico. |
+| Profundidade, colisões e reparo | Parcial | Resolver ou justificar todos os bloqueios de cada candidata; testar trajetórias e espessura real de papel, inclusive vincos. |
+| Focinho, olhos, boca, orelhas e proporções | Parcial | Validar por referências fotográficas identificadas, anotadas e comparadas; detectar estruturas duplicadas e preservar aberturas funcionais. |
+| Espelhamento e reconstrução ausente | Parcial | Reconstruir além de uma face com nós existentes, validar superfícies novas em vários ângulos e confirmar anatomia; rejeitar hipóteses ambíguas. |
+| Marcações anatômicas | Importação/exportação implementada e ensaiada | Validar persistência em navegador; transferência segura entre revisões de topologia exige mapeamento explícito. |
+| Planificação, escala e impressão | Parcial | Executar A4/A3/Carta em modelos representativos válidos, verificar metragem, margens, abas, desperdício, montagem e régua física; provar melhoria A4 versus baseline. |
+| Física e materiais | Parcial | Calibrar gramatura, espessura, rigidez, atrito e colisões contra papel real; validar modelo volumétrico das dobras. |
+| CIS, MRC, HIP, OTA/CROTA e VOTRA | Parcial | Identificar HIP e executar integrações completas com entradas/saídas verificadas, rastreio de versão e auditoria 360° do acervo. Rodada 4 executou módulos de quatro auxiliares, não as integrações completas. |
+| Aprendizado | Pendente | Treinar mecanismos compatíveis com exemplos rotulados, separar treino/teste, comparar baseline em dados reservados e persistir apenas ganhos comprovados nos respectivos repositórios. |
+| Navegador | Pendente | CI Chromium real verde, desktop e celular, capturas efetivas e revisão visual de cada ferramenta. Smoke test não substitui essa revisão. |
+| Homologação física e publicação | Pendente | Montar exemplares, conferir escala/encaixe, preservar modelos aprovados, regressão de toda a aplicação, CI verde e revisão do PR antes do merge. |
+
+## Evidências atuais
+- 176 testes em 18 suítes focais, 4.500 ensaios sintéticos ao longo das suítes; todos executados nesta rodada em grupos no ambiente JS.
+- Reconstrução: uma hipótese geométrica encontrada e aceita no morcego em cópia; não é homologação anatômica.
+- Marcações: restauradas somente para geometria e escala idênticas; proteção recalculada sem confiar em relatório importado.
+- Runner Node, smoke test Chromium e workflow publicados. Resultado de CI não confirmado.
+- Acervo original intacto. Não publicar como versão homologada enquanto qualquer critério acima estiver pendente.
