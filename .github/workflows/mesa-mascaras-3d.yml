@@ -16,6 +16,7 @@ jobs:
         with:
           node-version: '22'
       - run: node tests/run_mesa_mascaras_3d.cjs
+      - run: node tests/audit_mesa_mascaras_3d_recuperacao.cjs
       - run: npm install --no-save --ignore-scripts --prefix .mesa-ci playwright@1.51.1
       - run: npx --prefix .mesa-ci playwright install --with-deps chromium
       - run: node tests/browser_mesa_mascaras_3d.cjs
