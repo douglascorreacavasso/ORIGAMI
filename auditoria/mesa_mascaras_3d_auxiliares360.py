@@ -13,7 +13,7 @@ SOURCES={
  'ota_rgb':('OTA','ota.visao3d','d11ef5f48809f786858db5e317e92ba3dec92a1b'),
  'ota':('OTA','ota.qualidade3d','18e2c95ff569f5304a7d42f51db8367ce424e4e9'),
  'votra':('VOTRA-Vis-o-ptica-Tridimensional-em-Rob-s-e-Ambientes','votra.ocrota_quality','d8625d2bb536900ae42185fde9197264cf8a1bf3'),
- 'mrc':('MRC','perfis_recorrentes','2c868a6c46703f47aea6a34b506345d1e8b68095'),
+ 'mrc':('MRC','perfis_recorrentes','2c868a6a46703f47aea6a34b506345d1e8b68095'),
  'mrc_nn':('MRC','aprendizado_local','4b774c07f6b365eec48d045f709113a90ba03b87')
 }
 def fetch_sources(folder):
