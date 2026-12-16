@@ -14,7 +14,7 @@ js/fisica_casca_plastica_v1.js conecta o motor de vinco R3, a casca R9/R11 e a d
 - 1.443 verificações de memória plástica (240 configurações de vinco e três casos adicionais), todas aprovadas.
 - Total: 6.445 verificações novas aprovadas em V8; não somar novamente quando a regressão de CI as executar.
 - Bancada independente: 22 operações, três novas; exemplos testados em V8.
-- CI Windows existente acionado pela atualização. O status deve ser confirmado nos logs da execução 49915806699; não pressupor aprovação do navegador ou NERAEL nesta rodada sem confirmação.
+- CI Windows 49915806699 confirmado SUCCESS no commit 758ed9808c81ec1530a9fb28b0ca0cdec9b89ca0: 138.755 verificações JavaScript em 28 baterias, seis testes Python e 22 operações Chromium sem erros. Artefato 17054470790 com capturas automatizadas, não inspecionadas manualmente. Relatório auditoria/fisica_v1_r12_ci.json.
 - Quatro atravessamentos conhecidos do barquinho (passos 7 e 8) permanecem pendentes; não houve alteração do motor de dobraduras nem do instalador nesta rodada.
 
 ## Auxiliares
