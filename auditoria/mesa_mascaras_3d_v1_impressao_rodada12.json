@@ -1,0 +1,502 @@
+{
+  "sourceBlob": "ab7046f617d41aa56bc60b2bccd91a12b855108b",
+  "summary": {
+    "models": 37,
+    "validLayouts": 7,
+    "topologyRejected": 30,
+    "layoutRejected": 0,
+    "baselinePages": 18,
+    "finalPages": 18,
+    "reducedPages": 0,
+    "improvedHeight": 3,
+    "allInvariant": true,
+    "attempts": 12
+  },
+  "rows": [
+    {
+      "id": "base_editor",
+      "stage": "audited",
+      "pieces": 9,
+      "seams": 22,
+      "baseline": 3,
+      "optimized": 3,
+      "invariant": true,
+      "audit": {
+        "ok": true,
+        "outside": 0,
+        "overlaps": 0,
+        "placed": 9,
+        "minDistance": 0.2527219203280926,
+        "areas": [
+          250.60220889036964,
+          294.3454743682989,
+          157.07049054905696
+        ],
+        "utilization": [
+          0.47615848164615177,
+          0.5592731794951528,
+          0.29844288532976815
+        ],
+        "lowerBound": 2
+      },
+      "optimization": {
+        "baselinePages": 3,
+        "finalPages": 3,
+        "lowerBound": 2,
+        "baselineUsedHeightCm": 66.62953212785598,
+        "finalUsedHeightCm": 65.42605891682133,
+        "attempts": [
+          {
+            "step": 0.15,
+            "rotations": 36,
+            "accepted": true,
+            "pages": 3,
+            "score": 65.42605891682133
+          },
+          {
+            "step": 0.2,
+            "rotations": 36,
+            "accepted": false,
+            "pages": 3,
+            "score": 65.87605891682134
+          },
+          {
+            "step": 0.25,
+            "rotations": 48,
+            "accepted": false,
+            "pages": 3,
+            "score": 66.6665566119849
+          }
+        ],
+        "scope": "Mantém geometria métrica, peças, abas, rótulos e costuras; reduz páginas ou altura ocupada. Não garante ótimo global."
+      }
+    },
+    {
+      "id": "v01-gato",
+      "stage": "topology",
+      "reason": "componentes separados: declarar costuras de montagem antes de importar"
+    },
+    {
+      "id": "v01-raposa",
+      "stage": "topology",
+      "reason": "componentes separados: declarar costuras de montagem antes de importar"
+    },
+    {
+      "id": "v01-lobo",
+      "stage": "topology",
+      "reason": "componentes separados: declarar costuras de montagem antes de importar"
+    },
+    {
+      "id": "v01-anubis",
+      "stage": "topology",
+      "reason": "componentes separados: declarar costuras de montagem antes de importar"
+    },
+    {
+      "id": "v01-vasto_lorde",
+      "stage": "topology",
+      "reason": "componentes separados: declarar costuras de montagem antes de importar"
+    },
+    {
+      "id": "v01-oni",
+      "stage": "topology",
+      "reason": "componentes separados: declarar costuras de montagem antes de importar"
+    },
+    {
+      "id": "v01-leao",
+      "stage": "topology",
+      "reason": "componentes separados: declarar costuras de montagem antes de importar"
+    },
+    {
+      "id": "v01-medico_peste",
+      "stage": "topology",
+      "reason": "componentes separados: declarar costuras de montagem antes de importar"
+    },
+    {
+      "id": "v01-abobora",
+      "stage": "topology",
+      "reason": "componentes separados: declarar costuras de montagem antes de importar"
+    },
+    {
+      "id": "v01-batman",
+      "stage": "topology",
+      "reason": "componentes separados: declarar costuras de montagem antes de importar"
+    },
+    {
+      "id": "v01-homem_ferro",
+      "stage": "audited",
+      "pieces": 71,
+      "seams": 136,
+      "baseline": 4,
+      "optimized": 4,
+      "invariant": true,
+      "audit": {
+        "ok": true,
+        "outside": 0,
+        "overlaps": 0,
+        "placed": 71,
+        "minDistance": 0.1584146222186149,
+        "areas": [
+          335.9115059707682,
+          338.79981737233095,
+          337.0780040090856,
+          78.131802851804
+        ],
+        "utilization": [
+          0.6382510088747259,
+          0.6437389651763842,
+          0.6404674216399119,
+          0.14845487906479954
+        ],
+        "lowerBound": 3
+      },
+      "optimization": {
+        "baselinePages": 4,
+        "finalPages": 4,
+        "lowerBound": 3,
+        "baselineUsedHeightCm": 90.80114620659387,
+        "finalUsedHeightCm": 88.70937017577575,
+        "attempts": [
+          {
+            "step": 0.15,
+            "rotations": 36,
+            "accepted": true,
+            "pages": 4,
+            "score": 88.70937017577575
+          },
+          {
+            "step": 0.2,
+            "rotations": 36,
+            "accepted": false,
+            "pages": 4,
+            "score": 93.02702843835817
+          },
+          {
+            "step": 0.25,
+            "rotations": 48,
+            "accepted": false,
+            "pages": 4,
+            "score": 92.93133068031581
+          }
+        ],
+        "scope": "Mantém geometria métrica, peças, abas, rótulos e costuras; reduz páginas ou altura ocupada. Não garante ótimo global."
+      }
+    },
+    {
+      "id": "v01-capacete_mercenario",
+      "stage": "audited",
+      "pieces": 70,
+      "seams": 138,
+      "baseline": 4,
+      "optimized": 4,
+      "invariant": true,
+      "audit": {
+        "ok": true,
+        "outside": 0,
+        "overlaps": 0,
+        "placed": 70,
+        "minDistance": 0.1821549659241975,
+        "areas": [
+          349.25299596998707,
+          344.2774427047876,
+          336.30534351529013,
+          42.93422084429315
+        ],
+        "utilization": [
+          0.6636006003609863,
+          0.6541467655420627,
+          0.638999322658731,
+          0.08157746692816484
+        ],
+        "lowerBound": 3
+      },
+      "optimization": {
+        "baselinePages": 4,
+        "finalPages": 4,
+        "lowerBound": 3,
+        "baselineUsedHeightCm": 86.31911267736956,
+        "finalUsedHeightCm": 86.31911267736956,
+        "attempts": [
+          {
+            "step": 0.15,
+            "rotations": 36,
+            "accepted": false,
+            "pages": 4,
+            "score": 86.87988523336165
+          },
+          {
+            "step": 0.2,
+            "rotations": 36,
+            "accepted": false,
+            "pages": 4,
+            "score": 89.81942034874045
+          },
+          {
+            "step": 0.25,
+            "rotations": 48,
+            "accepted": false,
+            "pages": 4,
+            "score": 90.23888240216944
+          }
+        ],
+        "scope": "Mantém geometria métrica, peças, abas, rótulos e costuras; reduz páginas ou altura ocupada. Não garante ótimo global."
+      }
+    },
+    {
+      "id": "v01-caveira",
+      "stage": "topology",
+      "reason": "superfície inválida ou orientação inconsistente"
+    },
+    {
+      "id": "v01-coelho",
+      "stage": "topology",
+      "reason": "componentes separados: declarar costuras de montagem antes de importar"
+    },
+    {
+      "id": "v01-porco",
+      "stage": "topology",
+      "reason": "componentes separados: declarar costuras de montagem antes de importar"
+    },
+    {
+      "id": "v01-morcego",
+      "stage": "audited",
+      "pieces": 29,
+      "seams": 41,
+      "baseline": 1,
+      "optimized": 1,
+      "invariant": true,
+      "audit": {
+        "ok": true,
+        "outside": 0,
+        "overlaps": 0,
+        "placed": 29,
+        "minDistance": 0.16162318718963103,
+        "areas": [
+          134.78918522928
+        ],
+        "utilization": [
+          0.2561071351496865
+        ],
+        "lowerBound": 1
+      },
+      "optimization": {
+        "baselinePages": 1,
+        "finalPages": 1,
+        "lowerBound": 1,
+        "baselineUsedHeightCm": 13.328679071141007,
+        "finalUsedHeightCm": 13.328679071141007,
+        "attempts": [],
+        "scope": "Mantém geometria métrica, peças, abas, rótulos e costuras; reduz páginas ou altura ocupada. Não garante ótimo global."
+      }
+    },
+    {
+      "id": "v01-borboleta",
+      "stage": "audited",
+      "pieces": 65,
+      "seams": 113,
+      "baseline": 1,
+      "optimized": 1,
+      "invariant": true,
+      "audit": {
+        "ok": true,
+        "outside": 0,
+        "overlaps": 0,
+        "placed": 65,
+        "minDistance": 0.15483200368895922,
+        "areas": [
+          268.1569536344167
+        ],
+        "utilization": [
+          0.5095134973103111
+        ],
+        "lowerBound": 1
+      },
+      "optimization": {
+        "baselinePages": 1,
+        "finalPages": 1,
+        "lowerBound": 1,
+        "baselineUsedHeightCm": 23.974177153907036,
+        "finalUsedHeightCm": 23.974177153907036,
+        "attempts": [],
+        "scope": "Mantém geometria métrica, peças, abas, rótulos e costuras; reduz páginas ou altura ocupada. Não garante ótimo global."
+      }
+    },
+    {
+      "id": "v01-dragao",
+      "stage": "topology",
+      "reason": "componentes separados: declarar costuras de montagem antes de importar"
+    },
+    {
+      "id": "v01-bufalo",
+      "stage": "topology",
+      "reason": "componentes separados: declarar costuras de montagem antes de importar"
+    },
+    {
+      "id": "v01-cervo",
+      "stage": "topology",
+      "reason": "componentes separados: declarar costuras de montagem antes de importar"
+    },
+    {
+      "id": "v01-urso",
+      "stage": "topology",
+      "reason": "componentes separados: declarar costuras de montagem antes de importar"
+    },
+    {
+      "id": "v01-panda",
+      "stage": "topology",
+      "reason": "componentes separados: declarar costuras de montagem antes de importar"
+    },
+    {
+      "id": "v01-coruja",
+      "stage": "topology",
+      "reason": "componentes separados: declarar costuras de montagem antes de importar"
+    },
+    {
+      "id": "v01-unicornio",
+      "stage": "topology",
+      "reason": "componentes separados: declarar costuras de montagem antes de importar"
+    },
+    {
+      "id": "v01-tigre",
+      "stage": "topology",
+      "reason": "componentes separados: declarar costuras de montagem antes de importar"
+    },
+    {
+      "id": "v01-cavaleiro",
+      "stage": "audited",
+      "pieces": 71,
+      "seams": 136,
+      "baseline": 4,
+      "optimized": 4,
+      "invariant": true,
+      "audit": {
+        "ok": true,
+        "outside": 0,
+        "overlaps": 0,
+        "placed": 71,
+        "minDistance": 0.17223124248046498,
+        "areas": [
+          352.2998388032135,
+          324.36532945309943,
+          337.8925088155525,
+          139.1243427246977
+        ],
+        "utilization": [
+          0.6693897754193683,
+          0.6163126153393491,
+          0.6420150272003659,
+          0.2643441815023707
+        ],
+        "lowerBound": 3
+      },
+      "optimization": {
+        "baselinePages": 4,
+        "finalPages": 4,
+        "lowerBound": 3,
+        "baselineUsedHeightCm": 95.76168164191509,
+        "finalUsedHeightCm": 94.93116389842984,
+        "attempts": [
+          {
+            "step": 0.15,
+            "rotations": 36,
+            "accepted": true,
+            "pages": 4,
+            "score": 94.93116389842984
+          },
+          {
+            "step": 0.2,
+            "rotations": 36,
+            "accepted": false,
+            "pages": 4,
+            "score": 95.059753606562
+          },
+          {
+            "step": 0.25,
+            "rotations": 48,
+            "accepted": false,
+            "pages": 4,
+            "score": 95.66516994967648
+          }
+        ],
+        "scope": "Mantém geometria métrica, peças, abas, rótulos e costuras; reduz páginas ou altura ocupada. Não garante ótimo global."
+      }
+    },
+    {
+      "id": "v01-colombina",
+      "stage": "audited",
+      "pieces": 28,
+      "seams": 38,
+      "baseline": 1,
+      "optimized": 1,
+      "invariant": true,
+      "audit": {
+        "ok": true,
+        "outside": 0,
+        "overlaps": 0,
+        "placed": 28,
+        "minDistance": 0.18208874918612916,
+        "areas": [
+          88.29634074321237
+        ],
+        "utilization": [
+          0.16776808045451716
+        ],
+        "lowerBound": 1
+      },
+      "optimization": {
+        "baselinePages": 1,
+        "finalPages": 1,
+        "lowerBound": 1,
+        "baselineUsedHeightCm": 8.366559022864656,
+        "finalUsedHeightCm": 8.366559022864656,
+        "attempts": [],
+        "scope": "Mantém geometria métrica, peças, abas, rótulos e costuras; reduz páginas ou altura ocupada. Não garante ótimo global."
+      }
+    },
+    {
+      "id": "v01-papai_noel",
+      "stage": "topology",
+      "reason": "componentes separados: declarar costuras de montagem antes de importar"
+    },
+    {
+      "id": "v01-rena_natal",
+      "stage": "topology",
+      "reason": "componentes separados: declarar costuras de montagem antes de importar"
+    },
+    {
+      "id": "v01-boneco_neve",
+      "stage": "topology",
+      "reason": "componentes separados: declarar costuras de montagem antes de importar"
+    },
+    {
+      "id": "recuperado-enc003_gordo_v3",
+      "stage": "topology",
+      "reason": "componentes separados: declarar costuras de montagem antes de importar"
+    },
+    {
+      "id": "recuperado-enc003_magro_v3",
+      "stage": "topology",
+      "reason": "componentes separados: declarar costuras de montagem antes de importar"
+    },
+    {
+      "id": "recuperado-enc003_longo_v3",
+      "stage": "topology",
+      "reason": "componentes separados: declarar costuras de montagem antes de importar"
+    },
+    {
+      "id": "recuperado-enc003_pedra_v3",
+      "stage": "topology",
+      "reason": "componentes separados: declarar costuras de montagem antes de importar"
+    },
+    {
+      "id": "recuperado-enc003_infantil_v1",
+      "stage": "topology",
+      "reason": "superfície inválida ou orientação inconsistente; componentes separados: declarar costuras de montagem antes de importar"
+    },
+    {
+      "id": "recuperado-porco_lowpoly_anterior",
+      "stage": "topology",
+      "reason": "componentes separados: declarar costuras de montagem antes de importar"
+    }
+  ],
+  "scope": "Base do editor e 36 modelos históricos. A4, largura original, margem 1 cm, folga .15 cm. Baseline V17 pages, somente layouts aprovados; sem impressão física."
+}
