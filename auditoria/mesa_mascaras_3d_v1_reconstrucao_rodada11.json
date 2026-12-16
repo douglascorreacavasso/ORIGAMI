@@ -1,0 +1,285 @@
+{
+  "sourceBlob": "ab7046f617d41aa56bc60b2bccd91a12b855108b",
+  "summary": {
+    "models": 36,
+    "errors": 0,
+    "matchedPairs": 1443,
+    "vertexComparisons": 134806,
+    "candidates": 1,
+    "accepted": 1,
+    "modelsWithCandidates": 1,
+    "modelsWithAccepted": 1,
+    "budget": 0
+  },
+  "rows": [
+    {
+      "id": "v01-gato",
+      "tested": 1936,
+      "matchedPairs": 31,
+      "budgetExceeded": false,
+      "trials": []
+    },
+    {
+      "id": "v01-raposa",
+      "tested": 2116,
+      "matchedPairs": 34,
+      "budgetExceeded": false,
+      "trials": []
+    },
+    {
+      "id": "v01-lobo",
+      "tested": 2162,
+      "matchedPairs": 26,
+      "budgetExceeded": false,
+      "trials": []
+    },
+    {
+      "id": "v01-anubis",
+      "tested": 2500,
+      "matchedPairs": 28,
+      "budgetExceeded": false,
+      "trials": []
+    },
+    {
+      "id": "v01-vasto_lorde",
+      "tested": 5624,
+      "matchedPairs": 28,
+      "budgetExceeded": false,
+      "trials": []
+    },
+    {
+      "id": "v01-oni",
+      "tested": 5329,
+      "matchedPairs": 51,
+      "budgetExceeded": false,
+      "trials": []
+    },
+    {
+      "id": "v01-leao",
+      "tested": 4096,
+      "matchedPairs": 53,
+      "budgetExceeded": false,
+      "trials": []
+    },
+    {
+      "id": "v01-medico_peste",
+      "tested": 2209,
+      "matchedPairs": 34,
+      "budgetExceeded": false,
+      "trials": []
+    },
+    {
+      "id": "v01-abobora",
+      "tested": 1599,
+      "matchedPairs": 35,
+      "budgetExceeded": false,
+      "trials": []
+    },
+    {
+      "id": "v01-batman",
+      "tested": 2303,
+      "matchedPairs": 28,
+      "budgetExceeded": false,
+      "trials": []
+    },
+    {
+      "id": "v01-homem_ferro",
+      "tested": 2808,
+      "matchedPairs": 22,
+      "budgetExceeded": false,
+      "trials": []
+    },
+    {
+      "id": "v01-capacete_mercenario",
+      "tested": 2808,
+      "matchedPairs": 11,
+      "budgetExceeded": false,
+      "trials": []
+    },
+    {
+      "id": "v01-caveira",
+      "tested": 1764,
+      "matchedPairs": 27,
+      "budgetExceeded": false,
+      "trials": []
+    },
+    {
+      "id": "v01-coelho",
+      "tested": 1936,
+      "matchedPairs": 32,
+      "budgetExceeded": false,
+      "trials": []
+    },
+    {
+      "id": "v01-porco",
+      "tested": 2500,
+      "matchedPairs": 37,
+      "budgetExceeded": false,
+      "trials": []
+    },
+    {
+      "id": "v01-morcego",
+      "tested": 812,
+      "matchedPairs": 21,
+      "budgetExceeded": false,
+      "trials": [
+        {
+          "sourceFace": 30,
+          "targetFace": [
+            21,
+            52,
+            37
+          ],
+          "side": "left",
+          "borders": 2,
+          "quality": 0.5373059236885465,
+          "maxErrorCm": 6.676342716700266e-16,
+          "accepted": true,
+          "reason": null,
+          "newPairs": 0
+        }
+      ]
+    },
+    {
+      "id": "v01-borboleta",
+      "tested": 3136,
+      "matchedPairs": 56,
+      "budgetExceeded": false,
+      "trials": []
+    },
+    {
+      "id": "v01-dragao",
+      "tested": 4556,
+      "matchedPairs": 47,
+      "budgetExceeded": false,
+      "trials": []
+    },
+    {
+      "id": "v01-bufalo",
+      "tested": 5041,
+      "matchedPairs": 31,
+      "budgetExceeded": false,
+      "trials": []
+    },
+    {
+      "id": "v01-cervo",
+      "tested": 7056,
+      "matchedPairs": 73,
+      "budgetExceeded": false,
+      "trials": []
+    },
+    {
+      "id": "v01-urso",
+      "tested": 3364,
+      "matchedPairs": 38,
+      "budgetExceeded": false,
+      "trials": []
+    },
+    {
+      "id": "v01-panda",
+      "tested": 3364,
+      "matchedPairs": 38,
+      "budgetExceeded": false,
+      "trials": []
+    },
+    {
+      "id": "v01-coruja",
+      "tested": 1980,
+      "matchedPairs": 31,
+      "budgetExceeded": false,
+      "trials": []
+    },
+    {
+      "id": "v01-unicornio",
+      "tested": 3186,
+      "matchedPairs": 31,
+      "budgetExceeded": false,
+      "trials": []
+    },
+    {
+      "id": "v01-tigre",
+      "tested": 1936,
+      "matchedPairs": 31,
+      "budgetExceeded": false,
+      "trials": []
+    },
+    {
+      "id": "v01-cavaleiro",
+      "tested": 2808,
+      "matchedPairs": 22,
+      "budgetExceeded": false,
+      "trials": []
+    },
+    {
+      "id": "v01-colombina",
+      "tested": 1024,
+      "matchedPairs": 32,
+      "budgetExceeded": false,
+      "trials": []
+    },
+    {
+      "id": "v01-papai_noel",
+      "tested": 12126,
+      "matchedPairs": 2,
+      "budgetExceeded": false,
+      "trials": []
+    },
+    {
+      "id": "v01-rena_natal",
+      "tested": 12100,
+      "matchedPairs": 97,
+      "budgetExceeded": false,
+      "trials": []
+    },
+    {
+      "id": "v01-boneco_neve",
+      "tested": 10706,
+      "matchedPairs": 84,
+      "budgetExceeded": false,
+      "trials": []
+    },
+    {
+      "id": "recuperado-enc003_gordo_v3",
+      "tested": 3844,
+      "matchedPairs": 62,
+      "budgetExceeded": false,
+      "trials": []
+    },
+    {
+      "id": "recuperado-enc003_magro_v3",
+      "tested": 3364,
+      "matchedPairs": 58,
+      "budgetExceeded": false,
+      "trials": []
+    },
+    {
+      "id": "recuperado-enc003_longo_v3",
+      "tested": 3249,
+      "matchedPairs": 57,
+      "budgetExceeded": false,
+      "trials": []
+    },
+    {
+      "id": "recuperado-enc003_pedra_v3",
+      "tested": 3600,
+      "matchedPairs": 60,
+      "budgetExceeded": false,
+      "trials": []
+    },
+    {
+      "id": "recuperado-enc003_infantil_v1",
+      "tested": 3364,
+      "matchedPairs": 58,
+      "budgetExceeded": false,
+      "trials": []
+    },
+    {
+      "id": "recuperado-porco_lowpoly_anterior",
+      "tested": 2500,
+      "matchedPairs": 37,
+      "budgetExceeded": false,
+      "trials": []
+    }
+  ],
+  "scope": "Ensaios contrafactuais em cópias independentes; confirmação técnica hipotética apenas para o teste, não classificação de anatomia. Nenhum original alterado. Tolerância .15 cm, centro .1 cm, folga .1 mm."
+}
