@@ -1,0 +1,59 @@
+{
+  "execution": "V8, complete retrieved source modules and candidate",
+  "checked": 2403,
+  "failed": 0,
+  "groups": {
+    "automatic_path": {
+      "passed": 300,
+      "failed": 0
+    },
+    "verified_release": {
+      "passed": 300,
+      "failed": 0
+    },
+    "mass_conservation": {
+      "passed": 300,
+      "failed": 0
+    },
+    "unchanged_geometry": {
+      "passed": 300,
+      "failed": 0
+    },
+    "energy_gate": {
+      "passed": 300,
+      "failed": 0
+    },
+    "strength_gate": {
+      "passed": 300,
+      "failed": 0
+    },
+    "no_unloaded_fracture": {
+      "passed": 300,
+      "failed": 0
+    },
+    "no_mutation": {
+      "passed": 300,
+      "failed": 0
+    },
+    "two_edge_propagation": {
+      "passed": 1,
+      "failed": 0
+    },
+    "search_budget": {
+      "passed": 1,
+      "failed": 0
+    },
+    "strained_rejected": {
+      "passed": 1,
+      "failed": 0
+    }
+  },
+  "diagnostic": {
+    "multiEdge": [
+      1,
+      4,
+      7
+    ]
+  },
+  "scope": "300 synthetic hinges, multi-edge path and rejection cases; no crack tip or strained fracture"
+}
