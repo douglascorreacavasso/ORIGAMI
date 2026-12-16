@@ -1,0 +1,13 @@
+const result=(function(load){const P=load('mesa_mascaras_3d_anotacoes'),G=load('mesa_mascaras_3d_regioes'),m={V:[[-3,0,0],[-1,0,0],[-1,2,0],[1,0,0],[3,0,0],[1,2,0]],F:[[0,1,2],[3,5,4]]};let rows={};function ok(x){if(!x)throw Error('assertion');}function reject(f){let b=false;try{f();}catch(e){b=true;}ok(b);}function test(n,f){try{f();rows[n]='pass';}catch(e){throw Error(n+': '+e.message);}}const pack=()=>P.pack(m,6,G.match(m,6),[{id:1,role:'olho'}]);
+test('JSON round trip restores protection',()=>{let a=P.restore(m,6,JSON.parse(JSON.stringify(pack())));ok(a.labels[0].role==='olho'&&a.annotations.protectedNodes.length===3);});
+test('reject different geometry',()=>reject(()=>P.restore({V:m.V.map((v,i)=>i===0?[-3,0,.01]:v),F:m.F},6,pack())));
+test('reject different scale',()=>reject(()=>P.restore(m,7,pack())));
+test('reject changed face ordering',()=>reject(()=>P.restore({V:m.V,F:m.F.slice().reverse()},6,pack())));
+test('untrusted derived protection recomputed',()=>{let p=pack();p.annotations.protectedNodes=[];p.annotations.labels[0].protected=false;p.report.regions=[];ok(P.restore(m,6,p).annotations.protectedNodes.length===3);});
+test('invalid contour signature rejected',()=>{let p=pack();p.annotations.labels[0].nodes=[0,1,3];reject(()=>P.restore(m,6,p));});
+test('duplicates rejected',()=>{let p=pack();p.annotations.labels.push(p.annotations.labels[0]);reject(()=>P.restore(m,6,p));});
+test('legacy export supported',()=>{let p=pack();delete p.schema;ok(P.restore(m,6,p).labels.length===1);});
+test('reject non-manual label',()=>{let p=pack();p.annotations.labels[0].origin='automatic';reject(()=>P.restore(m,6,p));});
+test('recompute under changed tolerance',()=>ok(P.restore(m,6,pack(),{toleranceCm:.2}).labels.length===1));
+return {passed:Object.keys(rows).length,rows,stress:0};})(n=>require('../js/'+n+'.js'));
+console.log(JSON.stringify(result,null,2));
