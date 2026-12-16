@@ -24,6 +24,7 @@ function stepWithModel({sheet,dt_s,gravity_m_s2=[0,0,0],thickness_m,forceToleran
  if(dof.length>48)return reject('dof_budget');
  const S=F.create(sheet.uv,sheet.faces),initial=model(sheet);if(!initial.accepted)return reject('initial_'+initial.reason);
  if((initial.incrementalDissipation_J??0)!==0)return reject('initial_history_dissipation');
+ if(sheet.faceThickness_m!=null&&sheet.faceThickness_m.some(t=>t>thickness_m))return reject('clearance_below_local_thickness');
  const opts={...ccd,thickness:thickness_m,stopFirst:true};if(!C.staticContact(S,P,opts).ok)return reject('initial_contact');
  const m=initial.nodalMasses_kg,loads=sheet.loads_N??P.map(()=>[0,0,0]);
  if(!Array.isArray(loads)||loads.length!==P.length||!Array.from(loads).every(vec))throw RangeError('invalid loads');
