@@ -14,7 +14,9 @@ function evaluate({uv,faces,positions,material,angle_rad=0,faceAngles_rad=null,m
   const f=faces[k],[a,b,c]=f.map(i=>uv[i]),u=sub(b,a),v=sub(c,a),det=u[0]*v[1]-u[1]*v[0],area=Math.abs(det)/2;
   const gradients=[null,[v[1]/det,-v[0]/det],[-u[1]/det,u[0]/det]];gradients[0]=mul(add(gradients[1],gradients[2]),-1);
   const [p,q,r]=f.map(i=>positions[i]),d=sub(q,p),e=sub(r,p),A=add(mul(d,gradients[1][0]),mul(e,gradients[2][0])),B=add(mul(d,gradients[1][1]),mul(e,gradients[2][1]));
-  const strain=[.5*(dot(A,A)-1),.5*(dot(B,B)-1),dot(A,B)];
+  // Suppress cancellation at the exact rigid metric at machine precision only.
+  // Physical strain above 8 epsilon is retained; this is not a user-adjustable tolerance.
+  const strain=[.5*(dot(A,A)-1),.5*(dot(B,B)-1),dot(A,B)].map(x=>Math.abs(x)<=8*Number.EPSILON?0:x);
   const mean=(strain[0]+strain[1])/2,rad=Math.hypot((strain[0]-strain[1])/2,strain[2]/2),principal=[mean+rad,mean-rad],peak=Math.max(...principal.map(Math.abs));
   if(!Number.isFinite(peak)||peak>maxPrincipalStrain)return {accepted:false,reason:'outside_strain_range',face:k,principalStrains:principal};
   const result=O.response(material,{angle_rad:faceAngles_rad?.[k]??angle_rad,strain});
