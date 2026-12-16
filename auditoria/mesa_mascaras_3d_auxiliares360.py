@@ -41,6 +41,7 @@ def evaluate_neural(rows,nn):
     for r in rows:
         target=test if group(r['id']) in held else train
         for v in r['views']:
+            if v['usableFraction'] is None:continue
             a=math.radians(v['angle'])
             x=[math.sin(a),math.cos(a),min(r['faces']/1500,1),min(r['vertices']/6000,1),r['widthCm']/150,min(r['depthToWidth'],2)/2]
             y=2*v['usableFraction']-1
@@ -65,7 +66,7 @@ def main():
             views=[];points=np.asarray(a['V']);ratio=float(np.ptp(points[:,2])/np.ptp(points[:,0]));images=[]
             for deg in range(0,360,30):
                 rgb,z=render(a,deg);mask=np.isfinite(z)
-                if not mask.any():raise ValueError(a['id']+': vista vazia')
+                # A vista tangencial pode ser vazia; registrar como sem amostras, não inventar profundidade.
                 clean,meta=m['cis'].melhorar(rgb,1,proteger=mask,modo='classico')
                 assert np.array_equal(clean[mask],rgb[mask])
                 q=m['ota'].assess(rgb,z);region=m['votra'].inspect_region(mask.astype(np.uint8)*255,[0,0,128,128],z)
@@ -78,17 +79,19 @@ def main():
                     fixed,meta=m['cis'].melhorar(damaged,1,proteger=mask,modo='classico')
                     corrected=bool(np.array_equal(fixed,rgb))
                     assert np.array_equal(fixed[mask],rgb[mask])
-                fraction=float(q['usable'].sum()/mask.sum())
+                fraction=float(q['usable'].sum()/mask.sum()) if mask.any() else None
                 views.append(dict(angle=deg,foreground=int(mask.sum()),usable=int(q['usable'].sum()),usableFraction=fraction,cisInjectedCorrected=corrected,metricSamples=region['metric_samples'],distance=region['distance_m_p10_median_p90']))
                 images.append(cv2.cvtColor(rgb,cv2.COLOR_RGB2BGR))
             # Capturas do render numérico efetivamente executado, não screenshots da UI.
             sheet=np.vstack([np.hstack(images[i:i+4]) for i in range(0,12,4)])
             assert cv2.imwrite(str(OUT/(a['id']+'.png')),sheet)
-            X=np.array([[v['foreground'],v['usableFraction']] for v in views]);angles=np.arange(0,180,30)
-            pred=np.stack([m['mrc'].combinar_perfis(X[:6],np.abs(angles-t)) for t in angles])
-            rows.append(dict(id=a['id'],vertices=len(a['V']),faces=len(a['F']),widthCm=a['width'],depthToWidth=ratio,views=views,mrcMAE=np.mean(abs(pred-X[6:]),axis=0).tolist(),mrcBaselineMAE=np.mean(abs(X[:6].mean(axis=0)-X[6:]),axis=0).tolist()))
+            first=[v for v in views[:6] if v['usableFraction'] is not None];last=[v for v in views[6:] if v['usableFraction'] is not None]
+            mae=baseline=None
+            if first and last:
+                X=np.array([[v['foreground'],v['usableFraction']] for v in first]);Y=np.array([[v['foreground'],v['usableFraction']] for v in last]);angles=np.array([v['angle'] for v in first]);pred=np.stack([m['mrc'].combinar_perfis(X,np.abs(angles-(v['angle']-180))) for v in last]);mae=np.mean(abs(pred-Y),axis=0).tolist();baseline=np.mean(abs(X.mean(axis=0)-Y),axis=0).tolist()
+            rows.append(dict(id=a['id'],vertices=len(a['V']),faces=len(a['F']),widthCm=a['width'],depthToWidth=ratio,views=views,mrcMAE=mae,mrcBaselineMAE=baseline))
         nn=evaluate_neural(rows,m['mrc_nn']);views=[v for r in rows for v in r['views']]
-        summary=dict(models=len(rows),views=len(views),cisInjectedTests=sum(v['cisInjectedCorrected'] is not None for v in views),cisCorrected=sum(v['cisInjectedCorrected'] is True for v in views),otaUsable=sum(v['usable'] for v in views),votraMetricSamples=sum(v['metricSamples'] for v in views),mrcBetterModels=sum(r['mrcMAE'][1]<r['mrcBaselineMAE'][1] for r in rows),neural={k:v for k,v in nn.items() if k!='experimentalState'})
+        summary=dict(models=len(rows),views=len(views),cisInjectedTests=sum(v['cisInjectedCorrected'] is not None for v in views),cisCorrected=sum(v['cisInjectedCorrected'] is True for v in views),otaUsable=sum(v['usable'] for v in views),votraMetricSamples=sum(v['metricSamples'] for v in views),emptyViews=sum(v['usableFraction'] is None for v in views),mrcEvaluatedModels=sum(r['mrcMAE'] is not None for r in rows),mrcBetterModels=sum(r['mrcMAE'] is not None and r['mrcMAE'][1]<r['mrcBaselineMAE'][1] for r in rows),neural={k:v for k,v in nn.items() if k!='experimentalState'})
         report=dict(sourceBlob=blob(ROOT/'dados/mascaras_fixadas_v15.js'),sources=SOURCES,summary=summary,rows=rows,neural=nn,scope='Malhas históricas renderizadas sinteticamente; profundidade de referência fornecida pelo render, não inferência monocular ou câmera. HIP não localizado. Sem homologação anatômica.')
         (OUT/'report.json').write_text(json.dumps(report,indent=2,ensure_ascii=False,allow_nan=False),encoding='utf8')
         print(json.dumps({'aux360':summary},ensure_ascii=False))
