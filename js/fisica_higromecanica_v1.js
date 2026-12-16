@@ -45,7 +45,7 @@ function advance({sheet,grid,field,histories,swelling,creepParameters,dt_s,diffu
  let after;try{after=evaluate(sheet,moisture,next,swelling);}catch(e){if(e instanceof RangeError)return reject('eigenstrain_limit');throw e;}
  if(!after.accepted)return reject(after.reason);
  // At fixed geometry and moisture, creep must not increase stored elastic energy.
- const dissipated_J=updates.reduce((s,r,i)=>s+r.dissipation_J_m3*before.elements[i].area_m2*sheet.material.espessura_m,0);
+ const dissipated_J=updates.reduce((s,r,i)=>s+r.dissipation_J_m3*before.elements[i].area_m2*before.elements[i].thickness_m,0);
  const decrease=before.totalEnergy_J-after.totalEnergy_J;
  if(!finite(dissipated_J)||decrease< -1e-12||dissipated_J>2*Math.max(0,decrease)+1e-12)return reject('creep_energy_check',{decrease_J:decrease,trialDissipation_J:dissipated_J});
  return {accepted:true,sheet:{...sheet,faceEigenstrains:eigenstrains(sheet,moisture,next,swelling)},field:diff.state,histories:next,moisture,elasticBeforeCreep_J:before.totalEnergy_J,elasticAfterCreep_J:after.totalEnergy_J,trialDissipation_J:dissipated_J,shell:after,diffusion:diff,scope:'staggered fixed-pose creep using old stress; trial work estimate not exact energy balance; moisture work and changing mass excluded'};
