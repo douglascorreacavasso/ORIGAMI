@@ -1,0 +1,64 @@
+{
+  "execution": "V8, código recuperado e candidato",
+  "result": {
+    "checked": 2500,
+    "failed": 0,
+    "groups": {
+      "directional_rigidity": {
+        "passed": 500,
+        "failed": 0
+      },
+      "energy": {
+        "passed": 500,
+        "failed": 0
+      },
+      "fiber_periodicity": {
+        "passed": 500,
+        "failed": 0
+      },
+      "heterogeneous_faces": {
+        "passed": 500,
+        "failed": 0
+      },
+      "isotropic_limit": {
+        "passed": 500,
+        "failed": 0
+      }
+    }
+  },
+  "legacy": {
+    "checked": 3500,
+    "failed": 0,
+    "groups": {
+      "hinge_angle": {
+        "passed": 500,
+        "failed": 0
+      },
+      "energy": {
+        "passed": 500,
+        "failed": 0
+      },
+      "rigid_rotation": {
+        "passed": 500,
+        "failed": 0
+      },
+      "force_balance": {
+        "passed": 500,
+        "failed": 0
+      },
+      "torque_balance": {
+        "passed": 500,
+        "failed": 0
+      },
+      "energy_gradient": {
+        "passed": 500,
+        "failed": 0
+      },
+      "rest_angle": {
+        "passed": 500,
+        "failed": 0
+      }
+    }
+  },
+  "scope": "modelo de curvatura cilíndrica por aresta, não casca ortotrópica completa"
+}
