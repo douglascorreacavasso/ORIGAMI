@@ -1,0 +1,18 @@
+# ORIGAMI Física V1 — R16 (16/12/2026)
+
+## Contato persistente e escalabilidade
+O módulo js/fisica_plano_implicito_v1.js resolve Euler para trás com restrição unilateral z >= plano + espessura/2, por L-BFGS projetado com 12 pares de memória. Apoios estacionários, gravidade e cargas constantes; as reações normais são resíduos discretos no limite ativo, não força de impacto instantânea. A geometria permanece acima do plano ao longo da trajetória linear proposta, e a auditoria V09 verifica autocolisão; rejeição preserva estado e tempo. O balanço de energia não foi relaxado para aprovar a experiência R15. Contato sem atrito com plano horizontal imóvel, sem resposta a autocontato ou superfícies arbitrárias. Não substitui os integradores anteriores.
+
+150 passos consecutivos de uma folha sob gravidade aprovados, 130 em repouso com reação total igual ao peso e sem penetração, dissipação discreta não negativa dentro da tolerância. Desprendimento sem força atrativa verificado. Malhas com 60, 126 e 216 graus livres, estiramento inicial de 0,01%, apoio lateral e contato, convergiram em 55, 70 e 86 iterações. A de 216 graus livres reduziu energia elástica de 5,285689819656108e-5 J para 1,2278965034538867e-6 J, resíduo 8,458807589296902e-6 N. Limite experimental de 384 graus livres; não comprovado para malhas arbitrariamente grandes.
+
+## Espessura visual
+js/fisica_espessura_visual_v1.js constrói prismas triangulares por face, deslocando as superfícies em ± espessura/2 na normal local, com opção explícita de ampliação entre 1 e 100. Preserva plano médio e reporta volume individual da espessura física. js/fisica_espessura_preview_v1.js apresenta esses prismas em canvas ortográfico rotativo, com cores e legenda. São prismas individuais, não uma casca soldada: podem ter lacunas ou sobreposição entre faces nas dobras; não usar como colisão ou prova de integridade do papel. A bancada inclui exemplo de 65 e 100 µm, ampliação 50x. Não altera o renderizador principal.
+
+## Evidências
+828 verificações de contato/plano e escalabilidade e 1.200 de geometria visual aprovadas em V8 (2.028 novas). Os exemplos das duas operações foram calculados; bancada com 29 operações. O teste Chromium foi ampliado para verificar visibilidade, legenda, mudança real dos pixels na rotação e reset, e gerar uma captura adicional. CI R16 deve ser confirmado antes de declarar aprovação. CI R15 confirmado SUCCESS, 146.882 verificações JS em 34 baterias, seis testes Python, 27 operações Chromium, quatro atravessamentos antigos em 225 quadros. Ver auditoria/fisica_v1_r15_ci.json.
+
+## Auxiliares
+Rotinas transcritas de CIS, MRC, OTA e VOTRA foram executadas isoladamente no Python local (NumPy 2.3.5, OpenCV 4.13.0) com hashes conferidos. CIS: caixas ampliadas de espessura 100 e 65 µm, IoU 0,65; MRC: transição artificial de reação no índice 200 de 400; OTA: 680 pixels discordantes e 216 de borda; VOTRA: 680 amostras excluídas. Dados publicados nas branches auxiliares. Não são imagens do simulador ou aprendizado neural de pesos. HIP não confirmado.
+
+## Pendências
+Contato entre superfícies arbitrárias com atrito persistente; escalabilidade além do limite testado; casca visual contínua e acoplamento pressão-esmagamento; fratura deformável e dinâmica após ruptura; calibração física; eliminação simultânea das costuras abertas e atravessamentos; integração ao simulador principal, catálogo integral, instalador, redes auxiliares e HIP. A página principal de 8,65 MB gerada e o simulador de 3,18 MB não foram reescritos nesta rodada para não introduzir regressão no empacotamento. Main preservada, PR draft.
