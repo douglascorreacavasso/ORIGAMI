@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-16",
+  "run": 49919119927,
+  "job": 153852690140,
+  "commit": "888e91cf48819a4d7507b3364bd8b86699c9af5c",
+  "conclusion": "success",
+  "js": {
+    "batteries": 31,
+    "checks": 144300,
+    "failures": 0
+  },
+  "newNumericChecks": 2823,
+  "python": {
+    "tests": 6,
+    "failures": 0
+  },
+  "browser": {
+    "modes": 25,
+    "pageErrors": 0,
+    "mobileWidth": "passed"
+  },
+  "catalog": {
+    "frames": 225,
+    "knownCrossings": 4
+  },
+  "artifact": {
+    "id": 17055082201,
+    "sha256": "79e887acc1f86fa988ae7b97d1f91f660e75f560d15740fab25edef89f5bb8f3",
+    "url": "https://github.com/douglascorreacavasso/ORIGAMI/actions/runs/49919119927/artifacts/17055082201"
+  },
+  "scope": "Windows CI actual logs; screenshots generated, not manually inspected; known crossings remain; no installer or physical calibration; subsequent documentation-only commits not included"
+}
