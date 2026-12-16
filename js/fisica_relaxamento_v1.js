@@ -9,6 +9,7 @@ function step(input,{fixed=[],loads_N=null,thickness_m,maxDisplacement_m=1e-4,fo
  if(!Array.isArray(loads)||loads.length!==P.length||!Array.from(loads).every(vec))throw RangeError('invalid loads');
  const reject=(reason,extra={})=>({accepted:false,reason,positions:P,...extra});
  const initial=K.evaluate(input);if(!initial.accepted)return reject(initial.reason,{initial});
+ if(input.faceThickness_m!=null&&input.faceThickness_m.some(t=>t>thickness_m))return reject('clearance_below_local_thickness');
  const S=F.create(input.uv,input.faces),options={...ccd,thickness:thickness_m,stopFirst:true};
  const contact=C.staticContact(S,P,options);if(!contact.ok)return reject('initial_contact',{contact});
  const residual=initial.nodalInternalForces_N.map((f,i)=>locked.has(i)?[0,0,0]:add(f,loads[i])),peak=Math.max(...residual.map(norm)),reactions=initial.nodalInternalForces_N.map((f,i)=>locked.has(i)?mul(add(f,loads[i]),-1):[0,0,0]);
