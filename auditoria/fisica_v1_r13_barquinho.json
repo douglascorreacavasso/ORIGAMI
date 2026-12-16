@@ -1,0 +1,56 @@
+{
+  "date": "2026-12-16",
+  "execution": "V8, source from GitHub branch; actual motor and recipe, no modified production code",
+  "candidate": "folgaArco:2 on boat steps 7 and 8",
+  "framesPerStepPerMaterial": 101,
+  "materials": [
+    "seda",
+    "kami",
+    "sulfite",
+    "kraft",
+    "cartolina"
+  ],
+  "crossingsPerMaterial": {
+    "step7": {
+      "before": 25,
+      "after": 0
+    },
+    "step8": {
+      "before": 18,
+      "after": 0
+    }
+  },
+  "totalFramesPerVariant": 1010,
+  "totalCrossings": {
+    "before": 215,
+    "after": 0
+  },
+  "seamSulfite": {
+    "step7": {
+      "before": {
+        "max": 0.024,
+        "openSum": 797,
+        "mid": 0.016
+      },
+      "after": {
+        "max": 0.02449993868651197,
+        "openSum": 799,
+        "mid": 0.020000000000000025
+      }
+    },
+    "step8": {
+      "before": {
+        "max": 0.030485115255004636,
+        "openSum": 899,
+        "mid": 0.028
+      },
+      "after": {
+        "max": 0.024499938686511923,
+        "openSum": 900,
+        "mid": 0.024
+      }
+    }
+  },
+  "decision": "REJECTED: candidate removes sampled crossings but worsens continuity on step 7; seam openings persist in both. Preserve catalog unchanged.",
+  "scope": "sampled geometry diagnostics, not continuous certification; seam coordinates normalized in model units"
+}
