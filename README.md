@@ -1,8 +1,8 @@
 # Origami Studio: versão site para a sala de aula
 
-## Laboratório de Física V1 (candidato R11)
+## Laboratório de Física V1 (candidato R12)
 
-[Abrir bancada independente](fisica_laboratorio.html) · [Manual, evidências e limitações](documentos/fisica_v1_r11.md). Dezenove operações experimentais, com exemplos hipotéticos. Não altera o simulador ou instalador distribuído.
+[Abrir bancada independente](fisica_laboratorio.html) · [Manual, evidências e limitações](documentos/fisica_v1_r12.md). Vinte e duas operações experimentais, com exemplos hipotéticos. Não altera o simulador ou instalador distribuído.
 
 **Desenvolvido por Douglas Corrêa Cavasso** · contato: douglas.cavasso@gmail.com
 
