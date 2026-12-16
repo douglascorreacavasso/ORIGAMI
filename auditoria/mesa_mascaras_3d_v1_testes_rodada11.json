@@ -1,0 +1,117 @@
+{
+  "suites": [
+    {
+      "suite": "mesa_mascaras_3d_v1",
+      "passed": 13,
+      "stress": 1000,
+      "mode": "JS real"
+    },
+    {
+      "suite": "mesa_mascaras_3d_topologia",
+      "passed": 11,
+      "stress": 1000,
+      "mode": "JS real"
+    },
+    {
+      "suite": "mesa_mascaras_3d_costuras",
+      "passed": 7,
+      "stress": 500,
+      "mode": "JS real"
+    },
+    {
+      "suite": "mesa_mascaras_3d_componentes",
+      "passed": 10,
+      "stress": 500,
+      "mode": "JS real"
+    },
+    {
+      "suite": "mesa_mascaras_3d_export_component",
+      "passed": 4,
+      "stress": 0,
+      "mode": "JS real"
+    },
+    {
+      "suite": "mesa_mascaras_3d_revisao",
+      "passed": 12,
+      "stress": 500,
+      "mode": "JS real"
+    },
+    {
+      "suite": "mesa_mascaras_3d_reparo",
+      "passed": 12,
+      "stress": 300,
+      "mode": "JS real"
+    },
+    {
+      "suite": "mesa_mascaras_3d_local",
+      "passed": 12,
+      "stress": 200,
+      "mode": "JS real"
+    },
+    {
+      "suite": "mesa_mascaras_3d_hibrido",
+      "passed": 11,
+      "stress": 100,
+      "mode": "JS real"
+    },
+    {
+      "suite": "mesa_mascaras_3d_fechamento",
+      "passed": 11,
+      "stress": 100,
+      "mode": "JS real"
+    },
+    {
+      "suite": "mesa_mascaras_3d_fechamento_ui",
+      "passed": 8,
+      "stress": 0,
+      "mode": "DOM/Canvas simulados"
+    },
+    {
+      "suite": "mesa_mascaras_3d_espelho",
+      "passed": 12,
+      "stress": 100,
+      "mode": "JS real"
+    },
+    {
+      "suite": "mesa_mascaras_3d_espelho_ui",
+      "passed": 6,
+      "stress": 0,
+      "mode": "DOM/Canvas simulados"
+    },
+    {
+      "suite": "mesa_mascaras_3d_regioes",
+      "passed": 12,
+      "stress": 100,
+      "mode": "JS real"
+    },
+    {
+      "suite": "mesa_mascaras_3d_regioes_ui",
+      "passed": 8,
+      "stress": 0,
+      "mode": "DOM/Canvas simulados"
+    },
+    {
+      "suite": "mesa_mascaras_3d_reconstrucao",
+      "passed": 11,
+      "stress": 100,
+      "mode": "JS real"
+    },
+    {
+      "suite": "mesa_mascaras_3d_anotacoes",
+      "passed": 10,
+      "stress": 0,
+      "mode": "JS real"
+    },
+    {
+      "suite": "mesa_mascaras_3d_reconstrucao_ui",
+      "passed": 6,
+      "stress": 0,
+      "mode": "DOM/Canvas simulados"
+    }
+  ],
+  "total": 176,
+  "stress": 4500,
+  "newTests": 27,
+  "previousReexecuted": 149,
+  "scope": "Todas as 18 suítes focais executadas nesta rodada em ambiente JS, em grupos; novas suítes unitárias antes da publicação, UI com código publicado. Não equivale à regressão integral do ORIGAMI. Runner Node e teste Chromium publicados, execução CI ainda não observada."
+}
