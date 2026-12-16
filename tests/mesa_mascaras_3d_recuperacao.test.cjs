@@ -1,0 +1,14 @@
+const result=(function(load){const P=load('mesa_mascaras_3d_recuperacao');const rows={};function ok(x){if(!x)throw Error('assertion');}function reject(f){let b=false;try{f();}catch(e){b=true;}ok(b);}function test(n,f){try{f();rows[n]='pass';}catch(e){throw Error(n+': '+e.message);}}const m={V:[[0,0,0],[1,0,0],[0,-1,0],[0,.2,0],[1,.2,0],[1,1,0]],F:[[0,2,1],[3,4,5]]},opts={kind:'object',gapCm:.5,confirmTechnical:true,faceSteps:0};
+test('bridge workflow connects two components',()=>{let a=P.search(m,1,opts);ok(a.mesh&&a.summaryBefore.components===2&&a.summaryAfter.components===1&&a.history[0].type==='bridge');});
+test('preserves original vertices and faces',()=>{let a=P.search(m,1,opts);ok(JSON.stringify(a.mesh.V)===JSON.stringify(m.V)&&JSON.stringify(a.mesh.F.slice(0,2))===JSON.stringify(m.F));});
+test('both contact audits clear',()=>{let a=P.search(m,1,opts);ok(a.after.surface.ok&&a.after.volume.ok&&a.after.topologyReady);});
+test('protected nodes exclude bridge',()=>ok(!P.search(m,1,{...opts,locked:[0,1,2]}).mesh));
+test('explicit confirmation mandatory',()=>reject(()=>P.search(m,1)));
+test('invalid stage limit rejected',()=>reject(()=>P.search(m,1,{...opts,bridgeSteps:9})));
+test('no stage does not fabricate a result',()=>ok(!P.search(m,1,{...opts,bridgeSteps:0}).mesh));
+test('no mutation',()=>{let s=JSON.stringify(m);P.search(m,1,opts);ok(s===JSON.stringify(m));});
+test('volume and surface never increase in accepted history',()=>{let a=P.search(m,1,opts);ok(a.history.every(h=>h.after.surface<=h.before.surface&&h.after.volume<=h.before.volume));});
+const f={V:[[-1,0,0],[-2,1,0],[-3,0,0],[1,0,0],[2,1,0],[3,0,0],[2,2,0]],F:[[0,1,2],[3,4,6],[4,5,6]]};
+test('reflection stage repairs missing face',()=>{let a=P.search(f,6,{...opts,bridgeSteps:0,faceSteps:1});ok(a.mesh&&a.history[0].type==='face'&&a.mesh.F.length===4);});
+let stress=0;test('50 scaled recovery trials',()=>{for(let i=1;i<=50;i++){let p={V:m.V.map(v=>v.map(x=>x*i/10)),F:m.F};ok(P.search(p,1,opts).mesh);stress++;}});return {passed:Object.keys(rows).length,rows,stress};})(n=>require('../js/'+n+'.js'));
+console.log(JSON.stringify(result,null,2));
