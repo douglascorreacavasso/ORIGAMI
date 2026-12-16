@@ -1,6 +1,6 @@
 """Auditoria de 360 graus por render sintético e experimento MRC com holdout por modelo.
-Obtém apenas blobs públicos fixados, verifica SHA Git antes de executar. Sem pesos externos."""
-import base64, json, hashlib, math, random, subprocess, sys, tempfile, types, urllib.request
+Usa snapshots dos blobs públicos fixados, verifica SHA Git antes de executar. Sem pesos externos."""
+import json, hashlib, math, random, subprocess, sys, tempfile, types
 from pathlib import Path
 import numpy as np
 import cv2
@@ -21,10 +21,8 @@ def fetch_sources(folder):
     for pkg in ('ota','votra'):
         m=types.ModuleType(pkg);m.__path__=[];sys.modules[pkg]=m
     for key,(repo,name,sha) in SOURCES.items():
-        req=urllib.request.Request(f'https://api.github.com/repos/douglascorreacavasso/{repo}/git/blobs/{sha}',headers={'Accept':'application/vnd.github+json','User-Agent':'ORIGAMI-audit'})
-        with urllib.request.urlopen(req,timeout=40) as response:data=json.load(response)
-        if data['sha']!=sha or data['encoding']!='base64':raise ValueError('Resposta de blob inválida')
-        path=folder/(key+'.py');path.write_bytes(base64.b64decode(data['content']))
+        path=ROOT/'auditoria'/'auxiliares360_snapshot'/(key+'.py')
+        if not path.is_file():raise ValueError('Snapshot ausente: '+key)
         modules[key]=load(name,path,sha)
     return modules
 def models():
