@@ -21,8 +21,12 @@ def fetch_sources(folder):
     for pkg in ('ota','votra'):
         m=types.ModuleType(pkg);m.__path__=[];sys.modules[pkg]=m
     for key,(repo,name,sha) in SOURCES.items():
-        path=ROOT/'auditoria'/'auxiliares360_snapshot'/(key+'.py')
-        if not path.is_file():raise ValueError('Snapshot ausente: '+key)
+        relative='auditoria/auxiliares360_snapshot/'+key+'.py'
+        # Read committed bytes instead of platform-dependent checkout text conversions.
+        data=subprocess.check_output(['git','show','HEAD:'+relative],cwd=ROOT)
+        path=folder/(key+'.py');path.write_bytes(data)
+        actual=blob(path)
+        if actual!=sha:raise ValueError(f'Snapshot {key} divergente: esperado {sha}, obtido {actual}')
         modules[key]=load(name,path,sha)
     return modules
 def models():
