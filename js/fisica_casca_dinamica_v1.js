@@ -11,6 +11,7 @@ function step({sheets,dt_s,gravity_m_s2=[0,0,0],proximity,ccd={},solverIteration
   const n=s.positions?.length,off=P.length,pins=s.fixed??[],loads=s.loads_N??Array.from({length:n??0},()=>[0,0,0]);
   if(!Array.isArray(s.velocities)||s.velocities.length!==n||!Array.from(s.velocities).every(vec)||!Array.isArray(pins)||!Array.from(pins).every(i=>Number.isInteger(i)&&i>=0&&i<n)||new Set(pins).size!==pins.length||pins.some(i=>s.velocities[i].some(x=>x!==0))||!Array.isArray(loads)||loads.length!==n||!Array.from(loads).every(vec))throw RangeError('invalid shell velocities, supports or loads');
   const r=K.evaluate(s);if(!r.accepted)return reject('initial_'+r.reason,{sheet:parts.length});
+  if(s.faceThickness_m!=null&&s.faceThickness_m.some(t=>t>proximity.thickness_m))return reject('clearance_below_local_thickness',{sheet:parts.length});
   const locked=new Set(pins),m=r.nodalMasses_kg,external=loads.map((f,i)=>add(f,mul(gravity_m_s2,m[i])));
   parts.push({off,n,locked,external});elasticBefore+=r.totalEnergy_J;
   for(let i=0;i<n;i++){
