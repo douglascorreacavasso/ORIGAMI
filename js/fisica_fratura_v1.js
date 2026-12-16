@@ -44,7 +44,7 @@ function advance(sheet,{fractureEnergy_J_m,bendingStrength_Pa,maxExpansions=2000
   for(const p of cut.pieces){
    const index=new Map(p.originalVertices.map((v,i)=>[v,i])),inside=new Set(p.originalFaces),rest={};
    for(const h of before.hinges){const adjacent=inc.get(h.key);if(adjacent.every(i=>inside.has(i)))rest[key(index.get(h.ids[0]),index.get(h.ids[1]))]=h.restAngle_rad;}
-   const input={uv:p.sheet.uv,faces:p.sheet.F,positions:p.P,material:sheet.material,bendingModel:sheet.bendingModel,bendingRigidity_N_m:sheet.bendingRigidity_N_m,angle_rad:sheet.angle_rad,maxPrincipalStrain:sheet.maxPrincipalStrain,restAngles_rad:rest,faceAngles_rad:sheet.faceAngles_rad==null?null:p.originalFaces.map(i=>sheet.faceAngles_rad[i]),faceEigenstrains:sheet.faceEigenstrains==null?null:p.originalFaces.map(i=>sheet.faceEigenstrains[i])};
+   const input={uv:p.sheet.uv,faces:p.sheet.F,positions:p.P,material:sheet.material,bendingModel:sheet.bendingModel,bendingRigidity_N_m:sheet.bendingRigidity_N_m,angle_rad:sheet.angle_rad,maxPrincipalStrain:sheet.maxPrincipalStrain,restAngles_rad:rest,faceAngles_rad:sheet.faceAngles_rad==null?null:p.originalFaces.map(i=>sheet.faceAngles_rad[i]),faceEigenstrains:sheet.faceEigenstrains==null?null:p.originalFaces.map(i=>sheet.faceEigenstrains[i]),faceThickness_m:sheet.faceThickness_m==null?null:p.originalFaces.map(i=>sheet.faceThickness_m[i])};
    // No dynamic state, load or plastic history is transferred implicitly.
    const r=K.evaluate(input);if(!r.accepted){valid=false;break;}
    afterEnergy+=r.totalEnergy_J;pieces.push({sheet:input,originalVertices:p.originalVertices,originalFaces:p.originalFaces,mass_kg:p.mass_kg,energy_J:r.totalEnergy_J});
