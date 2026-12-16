@@ -13,7 +13,7 @@ js/fisica_higro_dinamica_v1.js avança difusão, atualização de fluência e de
 - Dinâmica higromecânica: 420 verificações aprovadas em 60 cenários, absorção, movimento, apoios, histórico e rollback.
 - Total novo: 2.823 verificações em V8, sem falhas. Exemplos das duas operações adicionais executados em V8. Bancada agora contém 25 operações.
 - CI R13 confirmado: 141.465 verificações JS, 29 baterias, seis testes Python e 23 operações Chromium sem erros; quatro atravessamentos antigos do catálogo. Relatório auditoria/fisica_v1_r13_ci.json.
-- CI R14 run 49919119927 iniciado; resultado a confirmar.
+- CI R14 run 49919119927 confirmado SUCCESS no commit 888e91cf48819a4d7507b3364bd8b86699c9af5c: 144.300 verificações JS em 31 baterias, seis testes Python, 25 operações Chromium sem erros e largura mobile aprovada. Catálogo: 225 quadros e quatro atravessamentos conhecidos ainda presentes. Capturas automatizadas no artefato 17055082201, não inspecionadas manualmente. Relatório auditoria/fisica_v1_r14_ci.json.
 
 ## Auxiliares
 Rotinas isoladas de CIS, MRC, OTA e VOTRA executadas em Python local sobre dados sintéticos. CIS distinguiu deslocamento artificial de 3 pixels (IoU 0,88679); MRC distinguiu transição energética no índice 200 de 400; OTA marcou 600 pixels discordantes e 200 de borda; VOTRA excluiu as 600 amostras inválidas. Dados publicados nos quatro branches de experiência. Não são imagens reais do simulador nem treinamento neural. HIP não confirmado.
