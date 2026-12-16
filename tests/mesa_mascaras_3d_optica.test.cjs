@@ -8,5 +8,8 @@ test('reject metric mismatch',()=>{let a=fixture();a.rows[0].views[0].metricSamp
 test('reject missing angle',()=>{let a=fixture();a.rows[0].views.pop();reject(()=>O.read(a));});
 test('ignore imported aggregate',()=>{let a=fixture();a.summary={views:999};ok(O.read(a).summary.views===12);});
 test('reject duplicate model',()=>{let a=fixture();a.rows.push(a.rows[0]);reject(()=>O.read(a));});
+test('empty view is recorded without invented ratio',()=>{let a=fixture();Object.assign(a.rows[0].views[3],{foreground:0,usable:0,usableFraction:null,metricSamples:0});let b=O.read(a);ok(b.summary.emptyViews===1&&b.rows[0].worstAngle===0&&b.rows[0].usableFraction===.8);});
+test('empty view with invented ratio rejected',()=>{let a=fixture();Object.assign(a.rows[0].views[3],{foreground:0,usable:0,usableFraction:0,metricSamples:0});reject(()=>O.read(a));});
+test('all empty views remain explicitly unknown',()=>{let a=fixture();for(const v of a.rows[0].views)Object.assign(v,{foreground:0,usable:0,usableFraction:null,metricSamples:0});let b=O.read(a);ok(b.rows[0].usableFraction===null&&b.rows[0].worstAngle===null&&b.summary.emptyViews===12);});
 return {passed:Object.keys(rows).length,rows,stress:0};})(require('../js/mesa_mascaras_3d_optica.js'));
 console.log(JSON.stringify(result,null,2));
