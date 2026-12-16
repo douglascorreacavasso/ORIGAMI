@@ -1,0 +1,11 @@
+const result=(function(load){const P=load('mesa_mascaras_3d_impressao'),K=load('mesa_papel_v17'),D=load('mesa_mascaras_3d_v1'),N=load('mesa_nesting_v17');const rows={};function ok(x){if(!x)throw Error('assertion');}function test(n,f){try{f();rows[n]='pass';}catch(e){throw Error(n+': '+e.message);}}const m=K.base(),r=K.unfold(m,{width:16,paper:'A4',margin:1,gap:.15,kind:'mask',priority:'pages'}),copy=x=>JSON.parse(JSON.stringify(x));
+test('unchanged layout accepted',()=>ok(P.invariant(r,copy(r))));
+test('rescaling rejected',()=>{let p=copy(r);p.pieces[0].polys[0][0][0]+=.01;ok(!P.invariant(r,p));});
+test('label tampering rejected',()=>{let p=copy(r);p.pieces[0].labels.push({text:'bad',p:[0,0]});ok(!P.invariant(r,p));});
+test('metric mesh change rejected',()=>{let p=copy(r);p.mesh.V[0][0]+=.01;ok(!P.invariant(r,p));});
+test('rigid nesting preserved',()=>{let p=N.pack(r,{gap:.15,step:.15,rotations:12});ok(p&&P.invariant(r,p));});
+test('never increases pages and keeps physical metric',()=>{let s=JSON.stringify(r),p=P.improve(r,.15,{configs:[{step:.2,rotations:12}]});ok(p.pages.length<=r.pages.length&&P.invariant(r,p)&&D.verifyPrint(p,.15).ok&&s===JSON.stringify(r));});
+test('A4 dimensions unchanged',()=>ok(r.W===21&&r.H===29.7));
+test('invalid gap rejected',()=>{let b=false;try{P.improve(r,0);}catch(e){b=true;}ok(b);});
+return {passed:Object.keys(rows).length,rows,stress:0};})(n=>require('../js/'+n+'.js'));
+console.log(JSON.stringify(result,null,2));
