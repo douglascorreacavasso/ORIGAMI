@@ -1,0 +1,32 @@
+{
+  "execution": "V8, retrieved modules and candidate",
+  "checked": 1200,
+  "failed": 0,
+  "groups": {
+    "geometry": {
+      "passed": 200,
+      "failed": 0
+    },
+    "offset_distance": {
+      "passed": 200,
+      "failed": 0
+    },
+    "midplane_preserved": {
+      "passed": 200,
+      "failed": 0
+    },
+    "volume": {
+      "passed": 200,
+      "failed": 0
+    },
+    "input_unchanged": {
+      "passed": 200,
+      "failed": 0
+    },
+    "closed_individual_prisms": {
+      "passed": 200,
+      "failed": 0
+    }
+  },
+  "scope": "individual diagnostic prisms, not welded or collision certified"
+}
