@@ -1,0 +1,12 @@
+const result=(function(O){const rows={};function test(n,f){f();rows[n]='pass';}function ok(x){if(!x)throw Error('assertion');}function reject(f){let b=false;try{f();}catch(e){b=true;}ok(b);}const sha='a'.repeat(40),fixture=()=>({sourceBlob:sha,sources:Object.fromEntries(['cis','ota','ota_rgb','votra','mrc','mrc_nn'].map(k=>[k,[k,k,sha]])),rows:[{id:'a',vertices:4,faces:2,widthCm:20,views:Array.from({length:12},(_,i)=>({angle:i*30,foreground:100,usable:i===3?50:80,usableFraction:i===3?.5:.8,metricSamples:100,cisInjectedCorrected:true}))}]});
+test('recompute totals and worst view',()=>{const a=O.read(fixture());ok(a.summary.views===12&&a.rows[0].worstAngle===90&&a.summary.cisCorrected===12&&a.rows[0].usable===930);});
+test('reject missing provenance',()=>{let a=fixture();delete a.sources.ota;reject(()=>O.read(a));});
+test('reject duplicate angles',()=>{let a=fixture();a.rows[0].views[1].angle=0;reject(()=>O.read(a));});
+test('reject inconsistent usable count',()=>{let a=fixture();a.rows[0].views[0].usable=101;reject(()=>O.read(a));});
+test('reject fabricated ratio',()=>{let a=fixture();a.rows[0].views[0].usableFraction=.2;reject(()=>O.read(a));});
+test('reject metric mismatch',()=>{let a=fixture();a.rows[0].views[0].metricSamples=99;reject(()=>O.read(a));});
+test('reject missing angle',()=>{let a=fixture();a.rows[0].views.pop();reject(()=>O.read(a));});
+test('ignore imported aggregate',()=>{let a=fixture();a.summary={views:999};ok(O.read(a).summary.views===12);});
+test('reject duplicate model',()=>{let a=fixture();a.rows.push(a.rows[0]);reject(()=>O.read(a));});
+return {passed:Object.keys(rows).length,rows,stress:0};})(require('../js/mesa_mascaras_3d_optica.js'));
+console.log(JSON.stringify(result,null,2));
