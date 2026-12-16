@@ -1,0 +1,20 @@
+# ORIGAMI Física V1 — R13 (16/12/2026)
+
+## Acoplamento higromecânico
+A membrana aceita um campo opcional de deformação própria de Green por face. A tensão usa deformação elástica = deformação geométrica menos deformação própria, no referencial UV. A força continua sendo o gradiente negativo da energia para um campo fixo. Sem campo fornecido, o comportamento anterior permanece; a regressão de 4.902 verificações de membrana passou.
+
+O módulo js/fisica_higromecanica_v1.js conecta difusão R12, fluência permanente R12 e casca R9/R11. Amostra um campo retangular de umidade no centróide material de cada triângulo; calcula fatores de comprimento livre MD/CD por expansão higroscópica mais deformação permanente, converte para deformação própria de Green e roda ao referencial UV. Calcula tensões, atualiza história de fluência com as tensões anteriores no referencial das fibras e recalcula forças. Passo rejeitado preserva a folha, o campo e as histórias originais. Passos sucessivos exigem histórico consistente com o campo e com a deformação própria já aplicada.
+
+O avanço é escalonado explícito, a posição é mantida durante a atualização constitutiva. A estimativa do trabalho dissipado usa as tensões do início do subpasso; o teste de redução energética é uma proteção aproximada, não uma prova de balanço termodinâmico. Um ensaio separado mostrou que a folha resultante pode ser passada ao relaxamento R9, deslocando o nó livre, preservando apoios, reduzindo energia e aprovando a auditoria de trajetória. Não há evolução temporal higromecânica totalmente acoplada, média espacial exata por área, atualização da massa por água, flexão por gradiente através da espessura, ou calibração experimental.
+
+## Testes
+2.703 novas verificações aprovadas em V8, zero falhas: 300 conjuntos sintéticos (nove verificações por conjunto) e três provas adicionais de amostragem espacial, resposta geométrica e apoios. 4.902 verificações de regressão de membrana também aprovadas. Exemplo da bancada: energia armazenada antes e depois da atualização de fluência 0,006468140322580648 J e 0,0064294078452783775 J. A bancada independente passou a 23 operações, novo exemplo executado em V8. CI Windows acionado, run 49917682931; não declarar resultado sem confirmação.
+
+## Barquinho — não mascarar um defeito com outro
+Testado o parâmetro existente folgaArco=2 nos passos 7 e 8, sem publicar a alteração no catálogo. Foram avaliados 101 instantes por etapa, cinco materiais, 1.010 quadros por variante. O contador de atravessamentos caiu de 215 para 0 na amostragem. Entretanto, no sulfite, abertura máxima de costura do passo 7 subiu de 0,024 para 0,02449993868651197 unidades normalizadas; no meio da dobra passou de 0,016 para 0,020. Os segmentos abertos persistiram. A solução candidata foi rejeitada para não introduzir uma regressão de continuidade. O catálogo permaneceu intacto. Não se trata de certificação contínua. Relatório auditoria/fisica_v1_r13_barquinho.json.
+
+## Auxiliares
+Rotinas isoladas de CIS, MRC, OTA e VOTRA transcritas na R12 foram reutilizadas no Python local após conferir os hashes atuais. CIS: caixas sintéticas derivadas da abertura de costura, IoU 0,8 e diferença de 4 px; MRC: mudança plantada na série das duas energias calculadas, índice 200 de 400; OTA: 560 pixels discordantes e 192 de borda em mapa sintético; VOTRA: exclusão das 560 amostras após filtro. Asserções executadas, registros publicados nas quatro branches. Sem captura real do simulador, execução integral dos aplicativos ou treinamento de pesos. HIP não confirmado.
+
+## Pendências de conclusão
+Corrigir costuras e atravessamentos simultaneamente; propagar fissuras com energia e tensões; esmagamento localizado acoplado; integração temporal elastoplástica e higromecânica; contato persistente e integração implícita escalável; calibração real; integrar as ferramentas ao simulador principal e testar todo catálogo; ampliar validação NERAEL; treinamento efetivo dos auxiliares; reconstruir e homologar o instalador com atualização e rollback. Main preservada, PR draft.
