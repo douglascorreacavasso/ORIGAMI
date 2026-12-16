@@ -1,0 +1,138 @@
+{
+  "execution": "V8 com fontes integrais recuperadas; comparação de mesmo passo R10",
+  "before": {
+    "accepted": true,
+    "maxInPlaneSpeed": 0.00016048031784644617,
+    "energy": {
+      "before_J": 0.000008000000000000003,
+      "after_J": 2.891009469694838e-9,
+      "externalWork_J": -0.00000799711199999994,
+      "contactDissipation_J": 0,
+      "integrationDefect_J": 3.009469631709712e-12,
+      "budget_J": 8.001000000000003e-9
+    },
+    "positions": [
+      [
+        -3.867873763210222e-12,
+        -2.148818757339012e-12,
+        0.502038
+      ],
+      [
+        0.10000000000386788,
+        0,
+        0.502038
+      ],
+      [
+        0,
+        0.10000000000214883,
+        0.502038
+      ]
+    ],
+    "velocities": [
+      [
+        0.00014614715890600365,
+        0.00006629434636377146,
+        0.003799999999999998
+      ],
+      [
+        -0.00012809708133991893,
+        -0.000018050077566350666,
+        0.003799999999999998
+      ],
+      [
+        -0.000018050077566084704,
+        -0.000048244268797420785,
+        0.003799999999999998
+      ]
+    ]
+  },
+  "after": {
+    "accepted": true,
+    "maxInPlaneSpeed": 0,
+    "energy": {
+      "before_J": 0.000008000000000000003,
+      "after_J": 2.8879999999999975e-9,
+      "externalWork_J": -0.00000799711199999994,
+      "contactDissipation_J": 0,
+      "integrationDefect_J": -6.268043809681823e-20,
+      "budget_J": 8.001000000000003e-9
+    },
+    "positions": [
+      [
+        0,
+        0,
+        0.502038
+      ],
+      [
+        0.1,
+        0,
+        0.502038
+      ],
+      [
+        0,
+        0.1,
+        0.502038
+      ]
+    ],
+    "velocities": [
+      [
+        0,
+        0,
+        0.003799999999999998
+      ],
+      [
+        0,
+        0,
+        0.003799999999999998
+      ],
+      [
+        0,
+        0,
+        0.003799999999999998
+      ]
+    ]
+  },
+  "regression": {
+    "checked": 4902,
+    "failed": 0,
+    "groups": {
+      "affine_patch": {
+        "passed": 700,
+        "failed": 0
+      },
+      "rigid_objectivity": {
+        "passed": 700,
+        "failed": 0
+      },
+      "mass": {
+        "passed": 700,
+        "failed": 0
+      },
+      "net_force": {
+        "passed": 700,
+        "failed": 0
+      },
+      "net_torque": {
+        "passed": 700,
+        "failed": 0
+      },
+      "energy_gradient": {
+        "passed": 700,
+        "failed": 0
+      },
+      "rotation_energy": {
+        "passed": 700,
+        "failed": 0
+      },
+      "strain_rejection": {
+        "passed": 1,
+        "failed": 0
+      },
+      "limit_guard": {
+        "passed": 1,
+        "failed": 0
+      }
+    }
+  },
+  "limit": "8 epsilon; não é estabilidade geral de integração explícita"
+}
