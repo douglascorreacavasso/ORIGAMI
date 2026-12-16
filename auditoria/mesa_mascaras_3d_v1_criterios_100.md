@@ -22,3 +22,9 @@ Meta: concluir o escopo original sem substituir o acervo aprovado nem confundir 
 - Marcações: restauradas somente para geometria e escala idênticas; proteção recalculada sem confiar em relatório importado.
 - Runner Node, smoke test Chromium e workflow publicados. Resultado de CI não confirmado.
 - Acervo original intacto. Não publicar como versão homologada enquanto qualquer critério acima estiver pendente.
+
+## Rodada 12 — atualização de evidências
+- CI anterior falhou na instalação por incompatibilidade Ubuntu 26.04 / Playwright 1.51.1, não nos 176 testes. Fixado Ubuntu 24.04; execução 49917374060 passou as 18 suítes e o fluxo de reconstrução Chromium real em 1440×1000 e 390×844, com capturas no artefato 17054261968. Essa execução antecede os novos motores da rodada 12.
+- Física: prismas rígidos de espessura nominal, auditoria SAT estática de faces sem nó comum; 36 modelos × quatro espessuras, 144 auditorias. Persistem bloqueios e faces incidentes excluídas. Vincos, materiais, abas, trajetória e montagem física continuam pendentes.
+- Impressão: busca multirresolução com verificação de transformação rígida de todas as peças, abas, linhas e rótulos. Sete layouts A4 válidos (base + seis históricos), 30 rejeitados por topologia. 18 folhas antes/depois; três layouts reduziram altura ocupada, nenhum reduziu quantidade de folhas. Ainda não há prova de maximização A4 nem impressão física.
+- 21 testes novos, 200 ensaios sintéticos adicionais; total acumulado 197 testes e 4700 ensaios. Smoke test real ampliado para novos controles; resultado da revisão mais recente ainda não confirmado. Demais critérios mantidos.
