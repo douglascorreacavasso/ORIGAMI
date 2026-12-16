@@ -5,7 +5,7 @@ const N=typeof module==='object'&&module.exports,F=N?require('./folha_v08.js'):r
 const add=(a,b)=>a.map((x,i)=>x+b[i]),sub=(a,b)=>a.map((x,i)=>x-b[i]),mul=(a,k)=>a.map(x=>x*k),dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],norm=a=>Math.hypot(...a);
 const key=(a,b)=>a<b?a+':'+b:b+':'+a,positive=x=>Number.isFinite(x)&&x>0;
 function hinges(S,input){
- const {bendingModel='scalar',bendingRigidity_N_m:rigidity,restAngles_rad:restAngles={},angle_rad=0,faceAngles_rad=null}=input;
+ const {bendingModel='scalar',bendingRigidity_N_m:rigidity,restAngles_rad:restAngles={},angle_rad=0,faceAngles_rad=null,faceThickness_m=null}=input;
  if(!S.report.ok||!['scalar','orthotropic'].includes(bendingModel)||(bendingModel==='scalar'&&!positive(rigidity))||!restAngles||typeof restAngles!=='object'||Array.isArray(restAngles))throw RangeError('invalid bending data');
  const map=new Map(),D=bendingModel==='orthotropic'?O.material(input.material).D:null;
  for(const [face,f] of S.F.entries())for(let j=0;j<3;j++){const a=f[j],b=f[(j+1)%3],c=f[(j+2)%3],k=key(a,b);if(!map.has(k))map.set(k,[]);map.get(k).push({a,b,c,face});}
@@ -13,11 +13,12 @@ function hinges(S,input){
  for(const [k,v] of map)if(v.length===2){
   const {a,b,c}=v[0],d=v[1].c,L=norm(sub(S.uv[b],S.uv[a])),u=sub(S.uv[b],S.uv[a]),height=i=>{const p=sub(S.uv[i],S.uv[a]);return Math.abs(u[0]*p[1]-u[1]*p[0])/L;},dual=(height(c)+height(d))/3;
   let effectiveRigidity=rigidity;
-  if(D){
+  const thicknessScale=face=>((faceThickness_m?.[face]??input.material.espessura_m)/input.material.espessura_m)**3;
+  if(D||faceThickness_m!==null){
    // Pure cylindrical curvature normal to the crease in the reference material.
    const theta=Math.atan2(u[0],-u[1]),directional=face=>{
     const a=theta-(faceAngles_rad?.[face]??angle_rad),c=Math.cos(a),s=Math.sin(a),cc=c*c,ss=s*s;
-    return D[0]*cc*cc+2*(D[1]+2*D[3])*cc*ss+D[2]*ss*ss;
+    return thicknessScale(face)*(D?D[0]*cc*cc+2*(D[1]+2*D[3])*cc*ss+D[2]*ss*ss:rigidity);
    };
    const d1=directional(v[0].face),d2=directional(v[1].face),h1=height(c),h2=height(d);
    if(!positive(d1)||!positive(d2))throw RangeError('invalid directional rigidity');
