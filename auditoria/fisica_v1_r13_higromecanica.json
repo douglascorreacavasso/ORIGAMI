@@ -1,0 +1,80 @@
+{
+  "execution": "V8, retrieved complete modules and candidate",
+  "result": {
+    "checked": 2100,
+    "failed": 0,
+    "groups": {
+      "restrained_swelling": {
+        "passed": 300,
+        "failed": 0
+      },
+      "free_swelling": {
+        "passed": 300,
+        "failed": 0
+      },
+      "creep_relaxes_stress": {
+        "passed": 300,
+        "failed": 0
+      },
+      "coupled_history": {
+        "passed": 300,
+        "failed": 0
+      },
+      "no_mutation": {
+        "passed": 300,
+        "failed": 0
+      },
+      "force_gradient": {
+        "passed": 300,
+        "failed": 0
+      },
+      "rollback": {
+        "passed": 300,
+        "failed": 0
+      }
+    }
+  },
+  "legacy": {
+    "checked": 4902,
+    "failed": 0,
+    "groups": {
+      "affine_patch": {
+        "passed": 700,
+        "failed": 0
+      },
+      "rigid_objectivity": {
+        "passed": 700,
+        "failed": 0
+      },
+      "mass": {
+        "passed": 700,
+        "failed": 0
+      },
+      "net_force": {
+        "passed": 700,
+        "failed": 0
+      },
+      "net_torque": {
+        "passed": 700,
+        "failed": 0
+      },
+      "energy_gradient": {
+        "passed": 700,
+        "failed": 0
+      },
+      "rotation_energy": {
+        "passed": 700,
+        "failed": 0
+      },
+      "strain_rejection": {
+        "passed": 1,
+        "failed": 0
+      },
+      "limit_guard": {
+        "passed": 1,
+        "failed": 0
+      }
+    }
+  },
+  "scope": "fixed-pose staggered small-strain coupling; synthetic coefficients"
+}
