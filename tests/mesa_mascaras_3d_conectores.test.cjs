@@ -1,0 +1,14 @@
+const result=(function(load){const C=load('mesa_mascaras_3d_conectores'),K=load('mesa_papel_v17'),D=load('mesa_mascaras_3d_v1');const rows={};function ok(x){if(!x)throw Error('assertion');}function reject(f){let b=false;try{f();}catch(e){b=true;}ok(b);}function test(n,f){try{f();rows[n]='pass';}catch(e){throw Error(n+': '+e.message);}}const r=K.unfold(K.base(),{width:22,paper:'A4',margin:1,gap:.15,kind:'mask'}),copy=x=>JSON.parse(JSON.stringify(x));
+test('every seam has a mapped receiving footprint',()=>{let a=C.inspect(r);ok(a.rows.length===r.joints.length&&a.rows.every(x=>x.coverage>=0&&x.coverage<=1));});
+test('identical polygon clips to itself',()=>{let p=[[0,0],[2,0],[0,2]],q=C.clip(p,p);ok(q.length===3);});
+test('disjoint footprint clipped away',()=>ok(C.clip([[3,3],[4,3],[3,4]],[[0,0],[2,0],[0,2]]).length===0));
+test('source and receiving lengths match',()=>{let o=C.locate(r,r.joints[0]);ok(Math.abs(o.a.len-o.b.len)<1e-6);});
+test('missing tab rejected',()=>{let p=copy(r);p.pieces[p.joints[0].tabPiece].tabs=p.pieces[p.joints[0].tabPiece].tabs.filter(t=>t.num!==p.joints[0].num);reject(()=>C.inspect(p));});
+test('optimization preserves mesh faces and page count',()=>{let p=C.optimize(r).layout;ok(JSON.stringify(p.mesh)===JSON.stringify(r.mesh)&&p.pages.length===r.pages.length&&p.pieces.every((x,i)=>JSON.stringify(x.polys)===JSON.stringify(r.pieces[i].polys)));});
+test('optimization improves or preserves baseline',()=>{let a=C.optimize(r);ok(a.after.summary.outside+a.after.summary.overlaps<=a.baseline.summary.outside+a.baseline.summary.overlaps&&D.verifyPrint(a.layout,.15).ok);});
+test('optimization never widens tabs or mutates input',()=>{let s=JSON.stringify(r),a=C.optimize(r);ok(s===JSON.stringify(r)&&a.layout.joints.every((j,i)=>j.width<=r.joints[i].width+1e-9));});
+test('bend allowance scales with angle',()=>{let a=C.bends({folds:[{angle:90},{angle:180}]});ok(Math.abs(a.rows[1].bendAllowanceMm-2*a.rows[0].bendAllowanceMm)<1e-10);});
+test('thicker material increases strain',()=>ok(C.bends({folds:[{angle:90}]},{thicknessMm:1}).rows[0].outerStrain>C.bends({folds:[{angle:90}]},{thicknessMm:.1}).rows[0].outerStrain));
+test('invalid radius rejected',()=>reject(()=>C.bends(r,{radiusMm:0})));
+return {passed:Object.keys(rows).length,rows,stress:0};})(n=>require('../js/'+n+'.js'));
+console.log(JSON.stringify(result,null,2));
