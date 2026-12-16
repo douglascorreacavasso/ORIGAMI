@@ -11,6 +11,8 @@ for(let i=1;i<=300;i++){
  ck('creep_relaxes_stress',r.accepted&&r.elasticAfterCreep_J<r.elasticBeforeCreep_J&&r.histories[0].permanentStrain.every(x=>x<0));
  ck('coupled_history',r.accepted&&r.sheet.faceEigenstrains.length===1&&r.histories[0].dissipated_J_m3>0&&r.shell.accepted);
  ck('no_mutation',JSON.stringify(args)===snap);
+ const r2=H.advance({...args,sheet:r.sheet,field:r.field,histories:r.histories});ck('repeat_history',r2.accepted&&r2.histories[0].time_s===2&&r2.elasticAfterCreep_J<r.elasticAfterCreep_J);
+ const mismatch=H.advance({...args,sheet:r.sheet});ck('stale_history_rejected',!mismatch.accepted&&mismatch.reason==='history_eigenstrain_mismatch');
  const input={...sheet,faceEigenstrains:H.eigenstrains(sheet,[u],histories,swelling)},res=M.evaluate(input),eps=1e-7,shift=v=>input.positions.map((p,j)=>j===1?[p[0]+v*eps,p[1],p[2]]:p),ep=M.evaluate({...input,positions:shift(1)}),em=M.evaluate({...input,positions:shift(-1)});
  ck('force_gradient',Math.abs(res.nodalInternalForces_N[1][0]+(ep.totalEnergy_J-em.totalEnergy_J)/(2*eps))<1e-5);
  const q=H.advance({...args,dt_s:1e9});ck('rollback',!q.accepted&&q.sheet===sheet&&q.field===field&&q.histories===histories);
