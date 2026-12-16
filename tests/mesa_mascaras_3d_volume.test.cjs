@@ -1,0 +1,15 @@
+const result=(function(load){const V=load('mesa_mascaras_3d_volume');const rows={};function ok(x){if(!x)throw Error('assertion');}function reject(f){let b=false;try{f();}catch(e){b=true;}ok(b);}function test(n,f){try{f();rows[n]='pass';}catch(e){throw Error(n+': '+e.message);}}const p=[[0,0,0],[2,0,0],[0,2,0]],z=h=>p.map(v=>[v[0],v[1],h]),mesh=h=>({V:p.concat(z(h)),F:[[0,1,2],[3,4,5]]});
+test('prism volume area times thickness',()=>ok(Math.abs(V.prism(p,1).volumeCm3-.2)<1e-12));
+test('parallel solid penetration',()=>ok(V.sat(V.prism(p,1),V.prism(z(.05),1)).state==='penetration'));
+test('parallel solid touch',()=>ok(V.sat(V.prism(p,1),V.prism(z(.1),1)).state==='touching'));
+test('parallel clearance',()=>ok(V.sat(V.prism(p,1),V.prism(z(.11),1)).state==='separate'));
+test('transverse solid intersection',()=>ok(V.sat(V.prism(p,1),V.prism([[.5,.5,-1],[.5,.5,1],[.5,1.5,0]],1)).state==='penetration'));
+test('coplanar but disjoint triangles',()=>ok(V.sat(V.prism(p,1),V.prism([[2,2,0],[4,2,0],[2,4,0]],1)).state==='separate'));
+test('actual thickness changes result',()=>ok(V.audit(mesh(.05),2,1).penetration.length===1&&V.audit(mesh(.05),2,.1).ok));
+test('shared vertex excluded explicitly',()=>{let r=V.audit({V:[[0,0,0],[2,0,0],[0,2,0],[2,2,0]],F:[[0,1,2],[1,3,2]]},2,1);ok(r.incidentExcluded===1&&r.tested===0);});
+test('degenerate face invalidates',()=>ok(!V.audit({V:[[0,0,0],[1,0,0],[2,0,0]],F:[[0,1,2]]},2,1).ok));
+test('budget fails closed',()=>{let r=V.audit({V:[...p,...p,...p],F:[[0,1,2],[3,4,5],[6,7,8]]},2,1,{maxPairs:1});ok(r.budgetExceeded&&!r.ok);});
+test('invalid thickness rejected',()=>reject(()=>V.audit(mesh(.05),2,0)));
+test('input unchanged',()=>{let m=mesh(.05),s=JSON.stringify(m);V.audit(m,2,1);ok(s===JSON.stringify(m));});
+let stress=0;test('200 scaled prism audits',()=>{for(let i=1;i<=200;i++){let m=mesh(.05);m.V=m.V.map(v=>v.map(x=>x*i/10));ok(V.audit(m,2,1).penetration.length===1&&V.audit(m,2,.1).ok);stress++;}});return {passed:Object.keys(rows).length,rows,stress};})(n=>require('../js/'+n+'.js'));
+console.log(JSON.stringify(result,null,2));
