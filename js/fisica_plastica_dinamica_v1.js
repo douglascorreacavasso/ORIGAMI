@@ -29,7 +29,8 @@ function step(state,options){
  }
  const r=I.stepWithModel({...options,sheet},model);if(!r.accepted)return reject(r.reason,{solver:r});
  const {modelResult:m,...solver}=r;
- return {...solver,state:{sheet:{...r.sheet,restAngles_rad:m.restAngles_rad},histories:m.histories},updates:m.updates,scope:'implicit incremental plastic crease return mapping, monotone trial increment, small system, no plastic membrane or persistent contact'};
+ const nextSheet={...r.sheet,restAngles_rad:m.restAngles_rad};
+ return {...solver,sheet:nextSheet,state:{sheet:nextSheet,histories:m.histories},updates:m.updates,scope:'implicit incremental plastic crease return mapping, monotone trial increment, small system, no plastic membrane or persistent contact'};
 }
 const api={initial:P.initial,step};if(N)module.exports=api;else root.fisicaPlasticaDinamicaV1=api;
 })(typeof window!=='undefined'?window:this);
