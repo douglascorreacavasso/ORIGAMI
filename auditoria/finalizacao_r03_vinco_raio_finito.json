@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-17",
+  "tests": 3424,
+  "execution": "V8: actual function crease and deterministic tests",
+  "scope": "Analytic isolated cylindrical crease. Exact neutral-surface arc-length parametrization, local thickness and plate separation at 180 degrees; no global contact, crease network, meshing, or real boat trajectory.",
+  "example": {
+    "width_m": 0.002,
+    "thickness_m": 0.0001,
+    "radius_m": 0.0006366197723675814,
+    "neutralSeparation_m": 0.0012732395447351628
+  }
+}
