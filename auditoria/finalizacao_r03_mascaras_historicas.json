@@ -1,0 +1,491 @@
+{
+  "date": "2026-12-17",
+  "source": "finalizacao/r02-auditoria-mascaras",
+  "sourceBlobs": {
+    "js/origami_v02.js": "7e607db92c790aefaa8a918f1ecf2fe50cb6f21b",
+    "js/folha_v08.js": "bfd2363aeee90c3876edf69dc981045d7fd34c81",
+    "js/folha_v09.js": "157c3e74c445bfe87dc8f82d47b74a2b60654bfe",
+    "js/mascaras_contato_v1.js": "b07c540a7c23b6036495ef750e96d0c2198f2b02",
+    "dados/mascaras_fixadas_v15.js": "ab7046f617d41aa56bc60b2bccd91a12b855108b",
+    "desenvolvimento/finalizacao/contato_incremental.cjs": "7214c7bdb19fc01f2774dbcbc0168bb1d4636f0f"
+  },
+  "scope": "Real historical meshes, real topology and feature distance engines, original vs incremental full scan in V8; JSON clone and deterministic noncryptographic hash adapter substituted for Node APIs. Does not test SHA-256 or filesystem, physical assembly or 1200 variants.",
+  "summary": {
+    "models": 36,
+    "same": 36,
+    "unchanged": 36,
+    "checkpoints": 272,
+    "pairs": 39124,
+    "states": {
+      "contacts_to_review": 27,
+      "no_proximity_detected": 7,
+      "topology_blocked": 1,
+      "invalid_mesh": 1
+    }
+  },
+  "rows": [
+    {
+      "id": "v01-gato",
+      "status": "contacts_to_review",
+      "pairs": 694,
+      "counts": {
+        "sameGroupNonincident": 0,
+        "sameGroupIncident": 0,
+        "betweenGroups": 3,
+        "unknownGroup": 0
+      },
+      "same": true,
+      "unchanged": true
+    },
+    {
+      "id": "v01-raposa",
+      "status": "contacts_to_review",
+      "pairs": 748,
+      "counts": {
+        "sameGroupNonincident": 0,
+        "sameGroupIncident": 0,
+        "betweenGroups": 22,
+        "unknownGroup": 0
+      },
+      "same": true,
+      "unchanged": true
+    },
+    {
+      "id": "v01-lobo",
+      "status": "contacts_to_review",
+      "pairs": 757,
+      "counts": {
+        "sameGroupNonincident": 0,
+        "sameGroupIncident": 0,
+        "betweenGroups": 26,
+        "unknownGroup": 0
+      },
+      "same": true,
+      "unchanged": true
+    },
+    {
+      "id": "v01-anubis",
+      "status": "contacts_to_review",
+      "pairs": 890,
+      "counts": {
+        "sameGroupNonincident": 0,
+        "sameGroupIncident": 1,
+        "betweenGroups": 17,
+        "unknownGroup": 0
+      },
+      "same": true,
+      "unchanged": true
+    },
+    {
+      "id": "v01-vasto_lorde",
+      "status": "contacts_to_review",
+      "pairs": 1671,
+      "counts": {
+        "sameGroupNonincident": 0,
+        "sameGroupIncident": 0,
+        "betweenGroups": 27,
+        "unknownGroup": 0
+      },
+      "same": true,
+      "unchanged": true
+    },
+    {
+      "id": "v01-oni",
+      "status": "contacts_to_review",
+      "pairs": 1472,
+      "counts": {
+        "sameGroupNonincident": 0,
+        "sameGroupIncident": 0,
+        "betweenGroups": 16,
+        "unknownGroup": 0
+      },
+      "same": true,
+      "unchanged": true
+    },
+    {
+      "id": "v01-leao",
+      "status": "contacts_to_review",
+      "pairs": 850,
+      "counts": {
+        "sameGroupNonincident": 0,
+        "sameGroupIncident": 0,
+        "betweenGroups": 22,
+        "unknownGroup": 0
+      },
+      "same": true,
+      "unchanged": true
+    },
+    {
+      "id": "v01-medico_peste",
+      "status": "contacts_to_review",
+      "pairs": 1128,
+      "counts": {
+        "sameGroupNonincident": 0,
+        "sameGroupIncident": 0,
+        "betweenGroups": 5,
+        "unknownGroup": 0
+      },
+      "same": true,
+      "unchanged": true
+    },
+    {
+      "id": "v01-abobora",
+      "status": "contacts_to_review",
+      "pairs": 1139,
+      "counts": {
+        "sameGroupNonincident": 54,
+        "sameGroupIncident": 12,
+        "betweenGroups": 23,
+        "unknownGroup": 0
+      },
+      "same": true,
+      "unchanged": true
+    },
+    {
+      "id": "v01-batman",
+      "status": "contacts_to_review",
+      "pairs": 722,
+      "counts": {
+        "sameGroupNonincident": 1,
+        "sameGroupIncident": 2,
+        "betweenGroups": 3,
+        "unknownGroup": 0
+      },
+      "same": true,
+      "unchanged": true
+    },
+    {
+      "id": "v01-homem_ferro",
+      "status": "no_proximity_detected",
+      "pairs": 1097,
+      "counts": {
+        "sameGroupNonincident": 0,
+        "sameGroupIncident": 0,
+        "betweenGroups": 0,
+        "unknownGroup": 0
+      },
+      "same": true,
+      "unchanged": true
+    },
+    {
+      "id": "v01-capacete_mercenario",
+      "status": "no_proximity_detected",
+      "pairs": 1120,
+      "counts": {
+        "sameGroupNonincident": 0,
+        "sameGroupIncident": 0,
+        "betweenGroups": 0,
+        "unknownGroup": 0
+      },
+      "same": true,
+      "unchanged": true
+    },
+    {
+      "id": "v01-caveira",
+      "status": "topology_blocked",
+      "pairs": 707,
+      "counts": {
+        "sameGroupNonincident": 0,
+        "sameGroupIncident": 0,
+        "betweenGroups": 0,
+        "unknownGroup": 0
+      },
+      "same": true,
+      "unchanged": true
+    },
+    {
+      "id": "v01-coelho",
+      "status": "no_proximity_detected",
+      "pairs": 691,
+      "counts": {
+        "sameGroupNonincident": 0,
+        "sameGroupIncident": 0,
+        "betweenGroups": 0,
+        "unknownGroup": 0
+      },
+      "same": true,
+      "unchanged": true
+    },
+    {
+      "id": "v01-porco",
+      "status": "contacts_to_review",
+      "pairs": 881,
+      "counts": {
+        "sameGroupNonincident": 0,
+        "sameGroupIncident": 0,
+        "betweenGroups": 17,
+        "unknownGroup": 0
+      },
+      "same": true,
+      "unchanged": true
+    },
+    {
+      "id": "v01-morcego",
+      "status": "no_proximity_detected",
+      "pairs": 372,
+      "counts": {
+        "sameGroupNonincident": 0,
+        "sameGroupIncident": 0,
+        "betweenGroups": 0,
+        "unknownGroup": 0
+      },
+      "same": true,
+      "unchanged": true
+    },
+    {
+      "id": "v01-borboleta",
+      "status": "no_proximity_detected",
+      "pairs": 896,
+      "counts": {
+        "sameGroupNonincident": 0,
+        "sameGroupIncident": 0,
+        "betweenGroups": 0,
+        "unknownGroup": 0
+      },
+      "same": true,
+      "unchanged": true
+    },
+    {
+      "id": "v01-dragao",
+      "status": "contacts_to_review",
+      "pairs": 1325,
+      "counts": {
+        "sameGroupNonincident": 0,
+        "sameGroupIncident": 0,
+        "betweenGroups": 18,
+        "unknownGroup": 0
+      },
+      "same": true,
+      "unchanged": true
+    },
+    {
+      "id": "v01-bufalo",
+      "status": "contacts_to_review",
+      "pairs": 1445,
+      "counts": {
+        "sameGroupNonincident": 0,
+        "sameGroupIncident": 0,
+        "betweenGroups": 18,
+        "unknownGroup": 0
+      },
+      "same": true,
+      "unchanged": true
+    },
+    {
+      "id": "v01-cervo",
+      "status": "contacts_to_review",
+      "pairs": 1745,
+      "counts": {
+        "sameGroupNonincident": 0,
+        "sameGroupIncident": 0,
+        "betweenGroups": 60,
+        "unknownGroup": 0
+      },
+      "same": true,
+      "unchanged": true
+    },
+    {
+      "id": "v01-urso",
+      "status": "contacts_to_review",
+      "pairs": 852,
+      "counts": {
+        "sameGroupNonincident": 18,
+        "sameGroupIncident": 12,
+        "betweenGroups": 0,
+        "unknownGroup": 0
+      },
+      "same": true,
+      "unchanged": true
+    },
+    {
+      "id": "v01-panda",
+      "status": "contacts_to_review",
+      "pairs": 852,
+      "counts": {
+        "sameGroupNonincident": 18,
+        "sameGroupIncident": 12,
+        "betweenGroups": 0,
+        "unknownGroup": 0
+      },
+      "same": true,
+      "unchanged": true
+    },
+    {
+      "id": "v01-coruja",
+      "status": "contacts_to_review",
+      "pairs": 645,
+      "counts": {
+        "sameGroupNonincident": 0,
+        "sameGroupIncident": 0,
+        "betweenGroups": 9,
+        "unknownGroup": 0
+      },
+      "same": true,
+      "unchanged": true
+    },
+    {
+      "id": "v01-unicornio",
+      "status": "contacts_to_review",
+      "pairs": 999,
+      "counts": {
+        "sameGroupNonincident": 0,
+        "sameGroupIncident": 0,
+        "betweenGroups": 3,
+        "unknownGroup": 0
+      },
+      "same": true,
+      "unchanged": true
+    },
+    {
+      "id": "v01-tigre",
+      "status": "contacts_to_review",
+      "pairs": 694,
+      "counts": {
+        "sameGroupNonincident": 0,
+        "sameGroupIncident": 0,
+        "betweenGroups": 3,
+        "unknownGroup": 0
+      },
+      "same": true,
+      "unchanged": true
+    },
+    {
+      "id": "v01-cavaleiro",
+      "status": "no_proximity_detected",
+      "pairs": 1098,
+      "counts": {
+        "sameGroupNonincident": 0,
+        "sameGroupIncident": 0,
+        "betweenGroups": 0,
+        "unknownGroup": 0
+      },
+      "same": true,
+      "unchanged": true
+    },
+    {
+      "id": "v01-colombina",
+      "status": "no_proximity_detected",
+      "pairs": 334,
+      "counts": {
+        "sameGroupNonincident": 0,
+        "sameGroupIncident": 0,
+        "betweenGroups": 0,
+        "unknownGroup": 0
+      },
+      "same": true,
+      "unchanged": true
+    },
+    {
+      "id": "v01-papai_noel",
+      "status": "contacts_to_review",
+      "pairs": 2392,
+      "counts": {
+        "sameGroupNonincident": 18,
+        "sameGroupIncident": 12,
+        "betweenGroups": 91,
+        "unknownGroup": 0
+      },
+      "same": true,
+      "unchanged": true
+    },
+    {
+      "id": "v01-rena_natal",
+      "status": "contacts_to_review",
+      "pairs": 2671,
+      "counts": {
+        "sameGroupNonincident": 40,
+        "sameGroupIncident": 16,
+        "betweenGroups": 91,
+        "unknownGroup": 0
+      },
+      "same": true,
+      "unchanged": true
+    },
+    {
+      "id": "v01-boneco_neve",
+      "status": "contacts_to_review",
+      "pairs": 2587,
+      "counts": {
+        "sameGroupNonincident": 0,
+        "sameGroupIncident": 0,
+        "betweenGroups": 157,
+        "unknownGroup": 0
+      },
+      "same": true,
+      "unchanged": true
+    },
+    {
+      "id": "recuperado-enc003_gordo_v3",
+      "status": "contacts_to_review",
+      "pairs": 1233,
+      "counts": {
+        "sameGroupNonincident": 0,
+        "sameGroupIncident": 0,
+        "betweenGroups": 32,
+        "unknownGroup": 0
+      },
+      "same": true,
+      "unchanged": true
+    },
+    {
+      "id": "recuperado-enc003_magro_v3",
+      "status": "contacts_to_review",
+      "pairs": 1174,
+      "counts": {
+        "sameGroupNonincident": 0,
+        "sameGroupIncident": 0,
+        "betweenGroups": 16,
+        "unknownGroup": 0
+      },
+      "same": true,
+      "unchanged": true
+    },
+    {
+      "id": "recuperado-enc003_longo_v3",
+      "status": "contacts_to_review",
+      "pairs": 1167,
+      "counts": {
+        "sameGroupNonincident": 0,
+        "sameGroupIncident": 0,
+        "betweenGroups": 30,
+        "unknownGroup": 0
+      },
+      "same": true,
+      "unchanged": true
+    },
+    {
+      "id": "recuperado-enc003_pedra_v3",
+      "status": "contacts_to_review",
+      "pairs": 1195,
+      "counts": {
+        "sameGroupNonincident": 0,
+        "sameGroupIncident": 0,
+        "betweenGroups": 32,
+        "unknownGroup": 0
+      },
+      "same": true,
+      "unchanged": true
+    },
+    {
+      "id": "recuperado-enc003_infantil_v1",
+      "status": "invalid_mesh",
+      "pairs": 0,
+      "counts": null,
+      "same": true,
+      "unchanged": true
+    },
+    {
+      "id": "recuperado-porco_lowpoly_anterior",
+      "status": "contacts_to_review",
+      "pairs": 881,
+      "counts": {
+        "sameGroupNonincident": 0,
+        "sameGroupIncident": 0,
+        "betweenGroups": 17,
+        "unknownGroup": 0
+      },
+      "same": true,
+      "unchanged": true
+    }
+  ]
+}

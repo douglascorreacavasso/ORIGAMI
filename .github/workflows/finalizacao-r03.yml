@@ -1,0 +1,31 @@
+name: ORIGAMI finalizacao - regressao focal
+on:
+  push:
+    branches: ['finalizacao/r02-auditoria-mascaras']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Testes focais do auditor
+        run: |
+          node desenvolvimento/finalizacao/test_fila_mascaras.cjs
+          node desenvolvimento/finalizacao/test_contato_incremental.cjs
+          node desenvolvimento/finalizacao/test_mascaras_historicas.cjs
+      - name: Ensaio real limitado com retomada da fila V3
+        run: |
+          node desenvolvimento/finalizacao/auditar_mascaras_local.cjs --repo=. --state=/tmp/origami-r03.json --style=3 --chunk=10000 --batches=2
+          node desenvolvimento/finalizacao/auditar_mascaras_local.cjs --repo=. --state=/tmp/origami-r03.json --style=3 --chunk=10000 --batches=2
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: checkpoint-r03-v3
+          path: /tmp/origami-r03.json
+          if-no-files-found: warn

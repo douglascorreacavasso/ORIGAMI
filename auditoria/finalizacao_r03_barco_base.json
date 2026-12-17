@@ -1,0 +1,821 @@
+{
+  "date": "2026-12-17",
+  "sourceBlobs": {
+    "js/dobra_motor.js": "56a45afac3ddef37ab678c7d1839ec50e18f3953",
+    "js/receitas_basicas.js": "4ae584bca8bf3e1948fb59e8a6d49739243e1d98",
+    "js/folha_v08.js": "bfd2363aeee90c3876edf69dc981045d7fd34c81",
+    "js/folha_v09.js": "157c3e74c445bfe87dc8f82d47b74a2b60654bfe",
+    "js/folha_v10.js": "391467f3056d94894e670b8b470ea6f2a95736dc",
+    "js/folha_v11.js": "561ae268c48e570781c0b2644c888ebe3e3cd44f",
+    "js/folha_v12.js": "bce4e831377ea2668b65154b9f17fbeee2778423",
+    "js/barco_folha_v18.js": "c999cf1966583da5cac50303e943c3fd3befd008",
+    "js/barco_camadas_v19.js": "d4a90d8c63ef54c3fe49a03a5a7811336986c51a",
+    "js/barco_camadas_certificado_v19.js": "581c37e639f82163aed2fe08232a64faa8d23c3a",
+    "desenvolvimento/js/regras_cola.js": "1489b8e937ab3bf4181f21c41e67ccdd58750bd4"
+  },
+  "scope": "Executed standalone source modules in V8 with desenvolvimento/js/regras_cola.js; no embedded legacy 3D assets available. Step 19 only; no claim about full deployed 20/21 trajectory.",
+  "summary": {
+    "steps": 20,
+    "vertices": 55,
+    "faces": 88,
+    "pairs": 812,
+    "rows": 3080,
+    "pinch": 248,
+    "witness": true,
+    "witnessResidual": 1.6653345369377348e-16,
+    "frames": 21,
+    "metricPass": 21,
+    "contactPass": 0,
+    "violations": 881,
+    "candidateAccepted": false
+  },
+  "trace": [
+    {
+      "t": 0,
+      "identity": true,
+      "topology": true,
+      "seam": 8.076669806572992e-16,
+      "metric": {
+        "max": 1.9984014443252818e-15,
+        "maxStretch": 1.5543122344752192e-15,
+        "maxCompression": 1.9984014443252818e-15,
+        "bad": 0,
+        "invalid": 0,
+        "rms": 5.877702407741138e-16,
+        "rupture": false,
+        "ok": true
+      },
+      "contact": {
+        "ok": false,
+        "blocked": 1,
+        "uncertain": 0,
+        "budgetExceeded": false,
+        "tested": 2,
+        "adjacent": 2,
+        "evaluations": 4,
+        "examples": [
+          {
+            "faces": [
+              1,
+              9
+            ],
+            "shared": 1,
+            "status": "blocked"
+          }
+        ],
+        "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+      }
+    },
+    {
+      "t": 0.05,
+      "identity": true,
+      "topology": true,
+      "seam": 8.082364114522148e-16,
+      "metric": {
+        "max": 1.887379141862766e-15,
+        "maxStretch": 1.3322676295501878e-15,
+        "maxCompression": 1.887379141862766e-15,
+        "bad": 0,
+        "invalid": 0,
+        "rms": 6.062356678197134e-16,
+        "rupture": false,
+        "ok": true
+      },
+      "contact": {
+        "ok": false,
+        "blocked": 1,
+        "uncertain": 0,
+        "budgetExceeded": false,
+        "tested": 2,
+        "adjacent": 2,
+        "evaluations": 4,
+        "examples": [
+          {
+            "faces": [
+              1,
+              9
+            ],
+            "shared": 1,
+            "status": "blocked"
+          }
+        ],
+        "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+      }
+    },
+    {
+      "t": 0.1,
+      "identity": true,
+      "topology": true,
+      "seam": 8.04150522115019e-16,
+      "metric": {
+        "max": 1.9984014443252818e-15,
+        "maxStretch": 1.7763568394002505e-15,
+        "maxCompression": 1.9984014443252818e-15,
+        "bad": 0,
+        "invalid": 0,
+        "rms": 6.41032700507695e-16,
+        "rupture": false,
+        "ok": true
+      },
+      "contact": {
+        "ok": false,
+        "blocked": 1,
+        "uncertain": 0,
+        "budgetExceeded": false,
+        "tested": 2,
+        "adjacent": 2,
+        "evaluations": 4,
+        "examples": [
+          {
+            "faces": [
+              1,
+              9
+            ],
+            "shared": 1,
+            "status": "blocked"
+          }
+        ],
+        "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+      }
+    },
+    {
+      "t": 0.15,
+      "identity": true,
+      "topology": true,
+      "seam": 8.027853434390658e-16,
+      "metric": {
+        "max": 2.6645352591003757e-15,
+        "maxStretch": 2.6645352591003757e-15,
+        "maxCompression": 2.3314683517128287e-15,
+        "bad": 0,
+        "invalid": 0,
+        "rms": 6.841337241866599e-16,
+        "rupture": false,
+        "ok": true
+      },
+      "contact": {
+        "ok": false,
+        "blocked": 1,
+        "uncertain": 0,
+        "budgetExceeded": false,
+        "tested": 2,
+        "adjacent": 2,
+        "evaluations": 4,
+        "examples": [
+          {
+            "faces": [
+              1,
+              9
+            ],
+            "shared": 1,
+            "status": "blocked"
+          }
+        ],
+        "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+      }
+    },
+    {
+      "t": 0.2,
+      "identity": true,
+      "topology": true,
+      "seam": 7.960093917180882e-16,
+      "metric": {
+        "max": 3.552713678800501e-15,
+        "maxStretch": 3.552713678800501e-15,
+        "maxCompression": 1.887379141862766e-15,
+        "bad": 0,
+        "invalid": 0,
+        "rms": 6.970798108545814e-16,
+        "rupture": false,
+        "ok": true
+      },
+      "contact": {
+        "ok": false,
+        "blocked": 1,
+        "uncertain": 0,
+        "budgetExceeded": false,
+        "tested": 2,
+        "adjacent": 2,
+        "evaluations": 4,
+        "examples": [
+          {
+            "faces": [
+              1,
+              9
+            ],
+            "shared": 1,
+            "status": "blocked"
+          }
+        ],
+        "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+      }
+    },
+    {
+      "t": 0.25,
+      "identity": true,
+      "topology": true,
+      "seam": 7.958884084524424e-16,
+      "metric": {
+        "max": 3.9968028886505635e-15,
+        "maxStretch": 3.9968028886505635e-15,
+        "maxCompression": 2.3314683517128287e-15,
+        "bad": 0,
+        "invalid": 0,
+        "rms": 7.833305211955846e-16,
+        "rupture": false,
+        "ok": true
+      },
+      "contact": {
+        "ok": false,
+        "blocked": 1,
+        "uncertain": 0,
+        "budgetExceeded": false,
+        "tested": 2,
+        "adjacent": 2,
+        "evaluations": 4,
+        "examples": [
+          {
+            "faces": [
+              1,
+              9
+            ],
+            "shared": 1,
+            "status": "blocked"
+          }
+        ],
+        "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+      }
+    },
+    {
+      "t": 0.3,
+      "identity": true,
+      "topology": true,
+      "seam": 7.850462293418876e-16,
+      "metric": {
+        "max": 3.1086244689504383e-15,
+        "maxStretch": 3.1086244689504383e-15,
+        "maxCompression": 2.4424906541753444e-15,
+        "bad": 0,
+        "invalid": 0,
+        "rms": 8.057268276202011e-16,
+        "rupture": false,
+        "ok": true
+      },
+      "contact": {
+        "ok": false,
+        "blocked": 1,
+        "uncertain": 0,
+        "budgetExceeded": false,
+        "tested": 2,
+        "adjacent": 2,
+        "evaluations": 4,
+        "examples": [
+          {
+            "faces": [
+              1,
+              9
+            ],
+            "shared": 1,
+            "status": "blocked"
+          }
+        ],
+        "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+      }
+    },
+    {
+      "t": 0.35,
+      "identity": true,
+      "topology": true,
+      "seam": 7.757919228897727e-16,
+      "metric": {
+        "max": 4.440892098500626e-15,
+        "maxStretch": 4.440892098500626e-15,
+        "maxCompression": 1.9984014443252818e-15,
+        "bad": 0,
+        "invalid": 0,
+        "rms": 9.154185418946852e-16,
+        "rupture": false,
+        "ok": true
+      },
+      "contact": {
+        "ok": false,
+        "blocked": 1,
+        "uncertain": 0,
+        "budgetExceeded": false,
+        "tested": 2,
+        "adjacent": 2,
+        "evaluations": 4,
+        "examples": [
+          {
+            "faces": [
+              1,
+              9
+            ],
+            "shared": 1,
+            "status": "blocked"
+          }
+        ],
+        "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+      }
+    },
+    {
+      "t": 0.4,
+      "identity": true,
+      "topology": true,
+      "seam": 7.899375304297576e-16,
+      "metric": {
+        "max": 5.329070518200751e-15,
+        "maxStretch": 5.329070518200751e-15,
+        "maxCompression": 2.55351295663786e-15,
+        "bad": 0,
+        "invalid": 0,
+        "rms": 1.0275108369495497e-15,
+        "rupture": false,
+        "ok": true
+      },
+      "contact": {
+        "ok": false,
+        "blocked": 1,
+        "uncertain": 0,
+        "budgetExceeded": false,
+        "tested": 2,
+        "adjacent": 2,
+        "evaluations": 4,
+        "examples": [
+          {
+            "faces": [
+              1,
+              9
+            ],
+            "shared": 1,
+            "status": "blocked"
+          }
+        ],
+        "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+      }
+    },
+    {
+      "t": 0.45,
+      "identity": true,
+      "topology": true,
+      "seam": 7.660505968515527e-16,
+      "metric": {
+        "max": 6.439293542825908e-15,
+        "maxStretch": 6.439293542825908e-15,
+        "maxCompression": 2.4424906541753444e-15,
+        "bad": 0,
+        "invalid": 0,
+        "rms": 1.1407260509052684e-15,
+        "rupture": false,
+        "ok": true
+      },
+      "contact": {
+        "ok": false,
+        "blocked": 1,
+        "uncertain": 0,
+        "budgetExceeded": false,
+        "tested": 2,
+        "adjacent": 2,
+        "evaluations": 4,
+        "examples": [
+          {
+            "faces": [
+              3,
+              6
+            ],
+            "shared": 1,
+            "status": "blocked"
+          }
+        ],
+        "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+      }
+    },
+    {
+      "t": 0.5,
+      "identity": true,
+      "topology": true,
+      "seam": 8.823606269325667e-16,
+      "metric": {
+        "max": 7.105427357601002e-15,
+        "maxStretch": 7.105427357601002e-15,
+        "maxCompression": 2.3314683517128287e-15,
+        "bad": 0,
+        "invalid": 0,
+        "rms": 1.2547256727523035e-15,
+        "rupture": false,
+        "ok": true
+      },
+      "contact": {
+        "ok": false,
+        "blocked": 1,
+        "uncertain": 0,
+        "budgetExceeded": false,
+        "tested": 2,
+        "adjacent": 2,
+        "evaluations": 4,
+        "examples": [
+          {
+            "faces": [
+              3,
+              6
+            ],
+            "shared": 1,
+            "status": "blocked"
+          }
+        ],
+        "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+      }
+    },
+    {
+      "t": 0.55,
+      "identity": true,
+      "topology": true,
+      "seam": 9.939732461555064e-16,
+      "metric": {
+        "max": 8.659739592076221e-15,
+        "maxStretch": 8.659739592076221e-15,
+        "maxCompression": 2.55351295663786e-15,
+        "bad": 0,
+        "invalid": 0,
+        "rms": 1.3959018552465549e-15,
+        "rupture": false,
+        "ok": true
+      },
+      "contact": {
+        "ok": false,
+        "blocked": 1,
+        "uncertain": 0,
+        "budgetExceeded": false,
+        "tested": 2,
+        "adjacent": 2,
+        "evaluations": 4,
+        "examples": [
+          {
+            "faces": [
+              3,
+              6
+            ],
+            "shared": 1,
+            "status": "blocked"
+          }
+        ],
+        "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+      }
+    },
+    {
+      "t": 0.6,
+      "identity": true,
+      "topology": true,
+      "seam": 1.084202567400322e-15,
+      "metric": {
+        "max": 8.881784197001252e-15,
+        "maxStretch": 8.881784197001252e-15,
+        "maxCompression": 2.6645352591003757e-15,
+        "bad": 0,
+        "invalid": 0,
+        "rms": 1.4865162766913521e-15,
+        "rupture": false,
+        "ok": true
+      },
+      "contact": {
+        "ok": false,
+        "blocked": 1,
+        "uncertain": 0,
+        "budgetExceeded": false,
+        "tested": 2,
+        "adjacent": 2,
+        "evaluations": 4,
+        "examples": [
+          {
+            "faces": [
+              3,
+              6
+            ],
+            "shared": 1,
+            "status": "blocked"
+          }
+        ],
+        "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+      }
+    },
+    {
+      "t": 0.65,
+      "identity": true,
+      "topology": true,
+      "seam": 1.1725481759301106e-15,
+      "metric": {
+        "max": 9.547918011776346e-15,
+        "maxStretch": 9.547918011776346e-15,
+        "maxCompression": 2.886579864025407e-15,
+        "bad": 0,
+        "invalid": 0,
+        "rms": 1.5602207046533832e-15,
+        "rupture": false,
+        "ok": true
+      },
+      "contact": {
+        "ok": false,
+        "blocked": 1,
+        "uncertain": 0,
+        "budgetExceeded": false,
+        "tested": 2,
+        "adjacent": 2,
+        "evaluations": 4,
+        "examples": [
+          {
+            "faces": [
+              3,
+              15
+            ],
+            "shared": 1,
+            "status": "blocked"
+          }
+        ],
+        "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+      }
+    },
+    {
+      "t": 0.7,
+      "identity": true,
+      "topology": true,
+      "seam": 1.2506169478931396e-15,
+      "metric": {
+        "max": 8.215650382226158e-15,
+        "maxStretch": 8.215650382226158e-15,
+        "maxCompression": 2.886579864025407e-15,
+        "bad": 0,
+        "invalid": 0,
+        "rms": 1.4676523604181163e-15,
+        "rupture": false,
+        "ok": true
+      },
+      "contact": {
+        "ok": false,
+        "blocked": 1,
+        "uncertain": 0,
+        "budgetExceeded": false,
+        "tested": 2,
+        "adjacent": 2,
+        "evaluations": 4,
+        "examples": [
+          {
+            "faces": [
+              3,
+              15
+            ],
+            "shared": 1,
+            "status": "blocked"
+          }
+        ],
+        "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+      }
+    },
+    {
+      "t": 0.75,
+      "identity": true,
+      "topology": true,
+      "seam": 1.2949233937629974e-15,
+      "metric": {
+        "max": 7.327471962526033e-15,
+        "maxStretch": 7.327471962526033e-15,
+        "maxCompression": 3.219646771412954e-15,
+        "bad": 0,
+        "invalid": 0,
+        "rms": 1.3390589062128398e-15,
+        "rupture": false,
+        "ok": true
+      },
+      "contact": {
+        "ok": false,
+        "blocked": 1,
+        "uncertain": 0,
+        "budgetExceeded": false,
+        "tested": 2,
+        "adjacent": 2,
+        "evaluations": 4,
+        "examples": [
+          {
+            "faces": [
+              3,
+              15
+            ],
+            "shared": 1,
+            "status": "blocked"
+          }
+        ],
+        "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+      }
+    },
+    {
+      "t": 0.8,
+      "identity": true,
+      "topology": true,
+      "seam": 1.3420362221826272e-15,
+      "metric": {
+        "max": 5.551115123125783e-15,
+        "maxStretch": 5.551115123125783e-15,
+        "maxCompression": 3.219646771412954e-15,
+        "bad": 0,
+        "invalid": 0,
+        "rms": 1.1977051909534701e-15,
+        "rupture": false,
+        "ok": true
+      },
+      "contact": {
+        "ok": false,
+        "blocked": 1,
+        "uncertain": 0,
+        "budgetExceeded": false,
+        "tested": 2,
+        "adjacent": 2,
+        "evaluations": 4,
+        "examples": [
+          {
+            "faces": [
+              3,
+              15
+            ],
+            "shared": 1,
+            "status": "blocked"
+          }
+        ],
+        "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+      }
+    },
+    {
+      "t": 0.85,
+      "identity": true,
+      "topology": true,
+      "seam": 1.373020097834437e-15,
+      "metric": {
+        "max": 4.440892098500626e-15,
+        "maxStretch": 4.440892098500626e-15,
+        "maxCompression": 2.7755575615628914e-15,
+        "bad": 0,
+        "invalid": 0,
+        "rms": 9.910011188759548e-16,
+        "rupture": false,
+        "ok": true
+      },
+      "contact": {
+        "ok": false,
+        "blocked": 1,
+        "uncertain": 0,
+        "budgetExceeded": false,
+        "tested": 2,
+        "adjacent": 1,
+        "evaluations": 4,
+        "examples": [
+          {
+            "faces": [
+              0,
+              3
+            ],
+            "shared": 0,
+            "status": "blocked"
+          }
+        ],
+        "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+      }
+    },
+    {
+      "t": 0.9,
+      "identity": true,
+      "topology": true,
+      "seam": 1.391612816560306e-15,
+      "metric": {
+        "max": 3.3306690738754696e-15,
+        "maxStretch": 3.3306690738754696e-15,
+        "maxCompression": 2.6645352591003757e-15,
+        "bad": 0,
+        "invalid": 0,
+        "rms": 8.523712378944319e-16,
+        "rupture": false,
+        "ok": true
+      },
+      "contact": {
+        "ok": false,
+        "blocked": 1,
+        "uncertain": 0,
+        "budgetExceeded": false,
+        "tested": 2,
+        "adjacent": 1,
+        "evaluations": 4,
+        "examples": [
+          {
+            "faces": [
+              0,
+              3
+            ],
+            "shared": 0,
+            "status": "blocked"
+          }
+        ],
+        "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+      }
+    },
+    {
+      "t": 0.95,
+      "identity": true,
+      "topology": true,
+      "seam": 1.4045558129894934e-15,
+      "metric": {
+        "max": 2.9976021664879227e-15,
+        "maxStretch": 2.4424906541753444e-15,
+        "maxCompression": 2.9976021664879227e-15,
+        "bad": 0,
+        "invalid": 0,
+        "rms": 8.118977802218019e-16,
+        "rupture": false,
+        "ok": true
+      },
+      "contact": {
+        "ok": false,
+        "blocked": 1,
+        "uncertain": 0,
+        "budgetExceeded": false,
+        "tested": 2,
+        "adjacent": 1,
+        "evaluations": 4,
+        "examples": [
+          {
+            "faces": [
+              0,
+              3
+            ],
+            "shared": 0,
+            "status": "blocked"
+          }
+        ],
+        "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+      }
+    },
+    {
+      "t": 1,
+      "identity": true,
+      "topology": true,
+      "seam": 1.4142345430809042e-15,
+      "metric": {
+        "max": 2.7755575615628914e-15,
+        "maxStretch": 1.7763568394002505e-15,
+        "maxCompression": 2.7755575615628914e-15,
+        "bad": 0,
+        "invalid": 0,
+        "rms": 7.467389826304727e-16,
+        "rupture": false,
+        "ok": true
+      },
+      "contact": {
+        "ok": false,
+        "blocked": 1,
+        "uncertain": 0,
+        "budgetExceeded": false,
+        "tested": 2,
+        "adjacent": 1,
+        "evaluations": 4,
+        "examples": [
+          {
+            "faces": [
+              0,
+              3
+            ],
+            "shared": 0,
+            "status": "blocked"
+          }
+        ],
+        "scope": "nonincident vertex-face and edge-edge features, including adjacent triangles; excludes crease neighborhood thickness; conservative numeric bounds, no exact predicates"
+      }
+    }
+  ],
+  "witness": {
+    "ok": true,
+    "weight": 1.0000000000000009,
+    "residual": 1.6653345369377348e-16,
+    "faces": [
+      [
+        9,
+        3
+      ],
+      [
+        18,
+        10
+      ],
+      [
+        21,
+        15
+      ],
+      [
+        34,
+        2
+      ],
+      [
+        48,
+        45
+      ],
+      [
+        53,
+        48
+      ]
+    ]
+  }
+}
