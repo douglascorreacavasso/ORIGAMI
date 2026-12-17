@@ -1,0 +1,35 @@
+name: ORIGAMI finalizacao - fila integral 706 mascaras
+on:
+  push:
+    branches: ['finalizacao/r02-auditoria-mascaras']
+    paths: ['.github/workflows/finalizacao-fila-integral.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        style: [3, 4, 5]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Regressao de vinco e auditor
+        run: |
+          node desenvolvimento/finalizacao/test_vinco_raio_finito.cjs
+          node desenvolvimento/finalizacao/test_mascaras_historicas.cjs
+      - name: Processar fila completa da variante
+        run: |
+          node desenvolvimento/finalizacao/auditar_mascaras_local.cjs --repo=. --state=/tmp/origami-v${{ matrix.style }}.json --style=${{ matrix.style }} --chunk=100000 --batches=10000
+          node -e "const s=JSON.parse(require('node:fs').readFileSync('/tmp/origami-v${{ matrix.style }}.json'));const expected={3:226,4:240,5:240}[${{ matrix.style }}];if(s.index!==expected||s.active!==null)throw Error('fila incompleta');console.log('Fila processada: '+s.index+'/'+expected+'; sem homologacao fisica');"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: auditoria-fila-v${{ matrix.style }}
+          path: /tmp/origami-v${{ matrix.style }}.json
+          if-no-files-found: warn
