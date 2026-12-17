@@ -1,0 +1,3 @@
+# Finalização R02 — fila real de máscaras
+
+Branch de trabalho, sem alterar a interface ou os modelos. A função foi executada no runtime V8 sobre o relatório real consolidado de 16/12: 11 verificações aprovadas, 706 inconclusivas, 327 a revisar, sem IDs duplicados. A prioridade é por sinais internos e entre grupos, não por colisão confirmada. O JSON contém as duas filas completas. Reproduzir: `node desenvolvimento/finalizacao/test_fila_mascaras.cjs` e `node desenvolvimento/finalizacao/fila_mascaras.cjs`. Próximo portão: rodar auditor incremental sobre as geometrias reais, registrar estado por lote e comparar com auditor original. O barco 20/21 ainda não foi corrigido. A documentação integral está em documentos/FINALIZACAO_ORIGAMI_2026-12-17.md.
