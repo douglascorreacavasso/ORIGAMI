@@ -1,0 +1,30 @@
+{
+  "entrada": "servidor_v04.py",
+  "janela": true,
+  "pacotes": [
+    "numpy",
+    "scipy"
+  ],
+  "incluir": [
+    "."
+  ],
+  "excluir": [
+    "feedback",
+    "desenvolvimento",
+    "tests",
+    "auditoria",
+    "documentos",
+    "download",
+    "_mapa_codigo",
+    "scripts",
+    "ferramentas_instalador",
+    "instalador",
+    ".github"
+  ],
+  "importar": [
+    "numpy",
+    "scipy"
+  ],
+  "icone": "favicon.ico",
+  "nome_dados": "OrigamiStudio"
+}
