@@ -1,0 +1,184 @@
+[
+  {
+    "name": "separados-2",
+    "schema": "origami-popup-auditoria/1",
+    "status": "sem_falha_nas_amostras",
+    "amostras": 182,
+    "avaliados": 182,
+    "esperadas": 182,
+    "passoGraus": 2,
+    "achados": [],
+    "metrica": {
+      "maiorErro": 2.220446049250313e-16,
+      "maiorDesvio": 2.886579864025407e-15,
+      "pares": 1092
+    },
+    "escopo": "Amostragem de 0,6° a 180° e retorno; cruzamentos entre IDs distintos. Não prova ausência contínua, contato coplanar, espessura, atrito ou encaixes internos do mesmo ID."
+  },
+  {
+    "name": "separados-4",
+    "schema": "origami-popup-auditoria/1",
+    "status": "sem_falha_nas_amostras",
+    "amostras": 182,
+    "avaliados": 182,
+    "esperadas": 182,
+    "passoGraus": 2,
+    "achados": [],
+    "metrica": {
+      "maiorErro": 2.220446049250313e-16,
+      "maiorDesvio": 2.886579864025407e-15,
+      "pares": 5096
+    },
+    "escopo": "Amostragem de 0,6° a 180° e retorno; cruzamentos entre IDs distintos. Não prova ausência contínua, contato coplanar, espessura, atrito ou encaixes internos do mesmo ID."
+  },
+  {
+    "name": "separados-8",
+    "schema": "origami-popup-auditoria/1",
+    "status": "sem_falha_nas_amostras",
+    "amostras": 182,
+    "avaliados": 182,
+    "esperadas": 182,
+    "passoGraus": 2,
+    "achados": [],
+    "metrica": {
+      "maiorErro": 2.220446049250313e-16,
+      "maiorDesvio": 2.886579864025407e-15,
+      "pares": 21840
+    },
+    "escopo": "Amostragem de 0,6° a 180° e retorno; cruzamentos entre IDs distintos. Não prova ausência contínua, contato coplanar, espessura, atrito ou encaixes internos do mesmo ID."
+  },
+  {
+    "name": "separados-16",
+    "schema": "origami-popup-auditoria/1",
+    "status": "sem_falha_nas_amostras",
+    "amostras": 182,
+    "avaliados": 182,
+    "esperadas": 182,
+    "passoGraus": 2,
+    "achados": [],
+    "metrica": {
+      "maiorErro": 2.220446049250313e-16,
+      "maiorDesvio": 2.886579864025407e-15,
+      "pares": 90272
+    },
+    "escopo": "Amostragem de 0,6° a 180° e retorno; cruzamentos entre IDs distintos. Não prova ausência contínua, contato coplanar, espessura, atrito ou encaixes internos do mesmo ID."
+  },
+  {
+    "name": "cruzamento",
+    "schema": "origami-popup-auditoria/1",
+    "status": "falha",
+    "amostras": 182,
+    "avaliados": 182,
+    "esperadas": 182,
+    "passoGraus": 2,
+    "achados": [
+      {
+        "tipo": "restricao_existente",
+        "id": 1,
+        "angulo": 175,
+        "texto": "V1 atravessa V2 com o livro a 175°. Peça não pode passar por dentro de peça em nenhum ângulo.",
+        "outro": 2
+      },
+      {
+        "tipo": "atravessamento",
+        "id": 1,
+        "angulo": 172,
+        "outro": 2,
+        "ponto": [
+          -0.02000193361388458,
+          0.3592210225943743,
+          1.888244986761796
+        ]
+      }
+    ],
+    "metrica": {
+      "maiorErro": 2.220446049250313e-16,
+      "maiorDesvio": 6.661338147750939e-16,
+      "pares": 1092
+    },
+    "escopo": "Amostragem de 0,6° a 180° e retorno; cruzamentos entre IDs distintos. Não prova ausência contínua, contato coplanar, espessura, atrito ou encaixes internos do mesmo ID."
+  },
+  {
+    "name": "articulacao-inviavel",
+    "schema": "origami-popup-auditoria/1",
+    "status": "falha",
+    "amostras": 182,
+    "avaliados": 182,
+    "esperadas": 182,
+    "passoGraus": 2,
+    "achados": [
+      {
+        "tipo": "restricao_existente",
+        "id": 1,
+        "angulo": null,
+        "texto": "V1: com o livro a 5° ela passa 1.9 cm por baixo da página.",
+        "outro": null
+      },
+      {
+        "tipo": "articulacao_inviavel",
+        "id": 1,
+        "angulo": 0.6
+      }
+    ],
+    "metrica": {
+      "maiorErro": 3.3306690738754696e-16,
+      "maiorDesvio": 6.661338147750939e-16,
+      "pares": 182
+    },
+    "escopo": "Amostragem de 0,6° a 180° e retorno; cruzamentos entre IDs distintos. Não prova ausência contínua, contato coplanar, espessura, atrito ou encaixes internos do mesmo ID."
+  },
+  {
+    "name": "pai-ausente",
+    "schema": "origami-popup-auditoria/1",
+    "status": "falha",
+    "amostras": 182,
+    "avaliados": 182,
+    "esperadas": 182,
+    "passoGraus": 2,
+    "achados": [
+      {
+        "tipo": "restricao_existente",
+        "id": 1,
+        "angulo": null,
+        "texto": "V1: pai ausente: 9",
+        "outro": null
+      },
+      {
+        "tipo": "hierarquia",
+        "id": 1,
+        "angulo": 0.6,
+        "texto": "pai ausente: 9"
+      },
+      {
+        "tipo": "mecanismo_sem_superficie",
+        "id": 1,
+        "angulo": 0.6
+      }
+    ],
+    "metrica": {
+      "maiorErro": 0,
+      "maiorDesvio": 0,
+      "pares": 0
+    },
+    "escopo": "Amostragem de 0,6° a 180° e retorno; cruzamentos entre IDs distintos. Não prova ausência contínua, contato coplanar, espessura, atrito ou encaixes internos do mesmo ID."
+  },
+  {
+    "name": "duplicado",
+    "schema": "origami-popup-auditoria/1",
+    "status": "falha",
+    "amostras": 0,
+    "achados": [
+      {
+        "tipo": "identificador_invalido",
+        "id": 1,
+        "angulo": null
+      }
+    ],
+    "metrica": {
+      "maiorErro": 0,
+      "maiorDesvio": 0,
+      "pares": 0
+    },
+    "escopo": "cena inválida"
+  }
+]

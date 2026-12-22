@@ -40,14 +40,20 @@ function cortaCola(meia,phi,lado){var d=[Math.cos(phi*RAD),Math.sin(phi*RAD)*lad
 // cena: lista de peças {id, nome, pai (id ou null = páginas), lado:"E"/"D" (só para V sobre V: em qual painel do pai fica o vínculo; padrão = cume do pai), y0, a, phi, dir, forma:[[x,y]...] (cm), cor}
 // Auditoria 09/12: pais resolvidos por dependência, independentemente da ordem de entrada.
 // Hierarquias inválidas são marcadas e omitidas da geometria, nunca ancoradas silenciosamente no livro.
-function resolverCena(pecas,theta){var pg=paginas(theta),res=Object.create(null),livro={E:pg.E,D:pg.D},porId=Object.create(null),estado=Object.create(null),erros=[],invalidos=Object.create(null);
+function resolverCena(pecas,theta){if(!Number.isFinite(theta)||theta<0||theta>180)throw new RangeError("Abertura deve ser um número entre 0 e 180 graus");if(!Array.isArray(pecas))throw new TypeError("Lista de peças inválida");var pg=paginas(theta),res=Object.create(null),livro={E:pg.E,D:pg.D},porId=Object.create(null),estado=Object.create(null),erros=[],invalidos=Object.create(null);
     function erro(p,m){if(!invalidos[p.id])erros.push({id:p.id,nome:p.nome,motivo:m});invalidos[p.id]=true;return null;}
-    pecas.forEach(function(p){if(p.id==null){erro(p,"identificador ausente");return;}if(porId[p.id])erro(p,"identificador duplicado");else porId[p.id]=p;});
+    pecas.forEach(function(p){if(!p||p.id==null){erro(p||{},"identificador ausente");return;}if(porId[p.id]){erro(p,"identificador duplicado");return;}porId[p.id]=p;
+        var ang=[p.aE!=null?p.aE:p.a,p.aD!=null?p.aD:p.a,p.phiE!=null?p.phiE:p.phi,p.phiD!=null?p.phiD:p.phi];
+        if(!Number.isFinite(p.y0)||ang.some(function(a){return !Number.isFinite(a)||a<=0||a>=180;})){erro(p,"ângulos ou posição de cola inválidos");return;}
+        if(!Array.isArray(p.forma)||p.forma.length<3||p.forma.some(function(q){return !Array.isArray(q)||q.length!==2||!q.every(Number.isFinite);})){erro(p,"contorno inválido");return;}
+        var area=0;p.forma.forEach(function(q,i){var r=p.forma[(i+1)%p.forma.length];area+=q[0]*r[1]-q[1]*r[0];});
+        if(Math.abs(area)<1e-9){erro(p,"contorno sem área material");return;}
+    });
     function resolve(p){var id=p.id;if(invalidos[id])return null;if(estado[id]===2)return res[id];if(estado[id]===1)return erro(p,"ciclo na hierarquia");estado[id]=1;var pai=livro;
         if(p.pai!=null){var base=porId[p.pai];if(!base)return erro(p,"pai ausente: "+p.pai);var V=resolve(base);if(!V)return erro(p,"dependência inválida: "+p.pai);pai={E:V.E,D:V.D};}
         estado[id]=2;return res[id]=resolverV(pai,p);}
-    pecas.forEach(resolve);return {pg:pg,V:res,erros:erros};}
-function poligonos3D(pecas,theta){var c=resolverCena(pecas,theta),out=[];pecas.forEach(function(p){var V=c.V[p.id];if(!V)return;var m=metades(p.forma);["E","D"].forEach(function(l){var meia=m[l];if(!meia)return;var vis=cortaCola(meia,l==="E"?(p.phiE!=null?p.phiE:p.phi):(p.phiD!=null?p.phiD:p.phi),l==="E"?1:-1);if(!vis)return;out.push({id:p.id,cor:p.cor,pts:vis.map(function(q){return ponto(V,q);})});});
+    pecas.filter(Boolean).forEach(resolve);return {pg:pg,V:res,erros:erros};}
+function poligonos3D(pecas,theta){var c=resolverCena(pecas,theta),out=[];pecas.forEach(function(p){var V=p&&c.V[p.id];if(!V)return;var m=metades(p.forma);["E","D"].forEach(function(l){var meia=m[l];if(!meia)return;var vis=cortaCola(meia,l==="E"?(p.phiE!=null?p.phiE:p.phi):(p.phiD!=null?p.phiD:p.phi),l==="E"?1:-1);if(!vis)return;out.push({id:p.id,cor:p.cor,pts:vis.map(function(q){return ponto(V,q);})});});
         if(p.fatias)fatiasPolis(V,p).forEach(function(q){out.push(q);});});return {polis:out,cena:c};}
 // ---------------------------------------------------------------- fatias de encaixe guiadas por um V (pedido do Douglas, 09/11)
 // "A base dela é um quadrado: em diagonal no meio do livro ela fecha junto e se monta de novo." Medido: funciona quando as fatias

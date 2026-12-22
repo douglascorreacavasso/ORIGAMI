@@ -1,5 +1,12 @@
 # Histórico de versões
 
+## 2026-12-22 — Mesa Pop-up V1 (candidata)
+
+- Editor de fabricação de V em 180°, controles de colagem e vinco, superfícies, recortes de contorno e decoração.
+- Auditoria de ida e volta por amostras, rejeição de entradas geométricas inválidas e regressão de modelos.
+- Evidências dos motores auxiliares e limites em documentos/MESA-POPUP-V1.md.
+
+
 ## 2026-12-11 — integração seletiva da versão do E
 
 - Mantida a geometria e toda a validação da versão aprovada no Git.

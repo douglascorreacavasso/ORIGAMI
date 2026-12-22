@@ -1,0 +1,279 @@
+diff --git a/index.html b/index.html
+index 691d8ea..07ab750 100644
+--- a/index.html
++++ b/index.html
+@@ -7585,5 +7585,4 @@ TP.pagina("fisica",{
+ </script>
+ <script>/* js/popup180.js */
+-
+ // Pop-up no meio do livro, abrindo até 180° (Claude, 08/11). Sem modelo externo: geometria exata da dobra em V.
+ // Livro: lombada no eixo y (de baixo para cima da página), página esquerda x<0, direita x>0, z para cima quando aberto a 180°.
+@@ -7627,12 +7626,18 @@ function cortaCola(meia,phi,lado){var d=[Math.cos(phi*RAD),Math.sin(phi*RAD)*lad
+ // Auditoria 09/12: pais resolvidos por dependência, independentemente da ordem de entrada.
+ // Hierarquias inválidas são marcadas e omitidas da geometria, nunca ancoradas silenciosamente no livro.
+-function resolverCena(pecas,theta){var pg=paginas(theta),res=Object.create(null),livro={E:pg.E,D:pg.D},porId=Object.create(null),estado=Object.create(null),erros=[],invalidos=Object.create(null);
++function resolverCena(pecas,theta){if(!Number.isFinite(theta)||theta<0||theta>180)throw new RangeError("Abertura deve ser um número entre 0 e 180 graus");if(!Array.isArray(pecas))throw new TypeError("Lista de peças inválida");var pg=paginas(theta),res=Object.create(null),livro={E:pg.E,D:pg.D},porId=Object.create(null),estado=Object.create(null),erros=[],invalidos=Object.create(null);
+     function erro(p,m){if(!invalidos[p.id])erros.push({id:p.id,nome:p.nome,motivo:m});invalidos[p.id]=true;return null;}
+-    pecas.forEach(function(p){if(p.id==null){erro(p,"identificador ausente");return;}if(porId[p.id])erro(p,"identificador duplicado");else porId[p.id]=p;});
++    pecas.forEach(function(p){if(!p||p.id==null){erro(p||{},"identificador ausente");return;}if(porId[p.id]){erro(p,"identificador duplicado");return;}porId[p.id]=p;
++        var ang=[p.aE!=null?p.aE:p.a,p.aD!=null?p.aD:p.a,p.phiE!=null?p.phiE:p.phi,p.phiD!=null?p.phiD:p.phi];
++        if(!Number.isFinite(p.y0)||ang.some(function(a){return !Number.isFinite(a)||a<=0||a>=180;})){erro(p,"ângulos ou posição de cola inválidos");return;}
++        if(!Array.isArray(p.forma)||p.forma.length<3||p.forma.some(function(q){return !Array.isArray(q)||q.length!==2||!q.every(Number.isFinite);})){erro(p,"contorno inválido");return;}
++        var area=0;p.forma.forEach(function(q,i){var r=p.forma[(i+1)%p.forma.length];area+=q[0]*r[1]-q[1]*r[0];});
++        if(Math.abs(area)<1e-9){erro(p,"contorno sem área material");return;}
++    });
+     function resolve(p){var id=p.id;if(invalidos[id])return null;if(estado[id]===2)return res[id];if(estado[id]===1)return erro(p,"ciclo na hierarquia");estado[id]=1;var pai=livro;
+         if(p.pai!=null){var base=porId[p.pai];if(!base)return erro(p,"pai ausente: "+p.pai);var V=resolve(base);if(!V)return erro(p,"dependência inválida: "+p.pai);pai={E:V.E,D:V.D};}
+         estado[id]=2;return res[id]=resolverV(pai,p);}
+-    pecas.forEach(resolve);return {pg:pg,V:res,erros:erros};}
+-function poligonos3D(pecas,theta){var c=resolverCena(pecas,theta),out=[];pecas.forEach(function(p){var V=c.V[p.id];if(!V)return;var m=metades(p.forma);["E","D"].forEach(function(l){var meia=m[l];if(!meia)return;var vis=cortaCola(meia,l==="E"?(p.phiE!=null?p.phiE:p.phi):(p.phiD!=null?p.phiD:p.phi),l==="E"?1:-1);if(!vis)return;out.push({id:p.id,cor:p.cor,pts:vis.map(function(q){return ponto(V,q);})});});
++    pecas.filter(Boolean).forEach(resolve);return {pg:pg,V:res,erros:erros};}
++function poligonos3D(pecas,theta){var c=resolverCena(pecas,theta),out=[];pecas.forEach(function(p){var V=p&&c.V[p.id];if(!V)return;var m=metades(p.forma);["E","D"].forEach(function(l){var meia=m[l];if(!meia)return;var vis=cortaCola(meia,l==="E"?(p.phiE!=null?p.phiE:p.phi):(p.phiD!=null?p.phiD:p.phi),l==="E"?1:-1);if(!vis)return;out.push({id:p.id,cor:p.cor,pts:vis.map(function(q){return ponto(V,q);})});});
+         if(p.fatias)fatiasPolis(V,p).forEach(function(q){out.push(q);});});return {polis:out,cena:c};}
+ // ---------------------------------------------------------------- fatias de encaixe guiadas por um V (pedido do Douglas, 09/11)
+@@ -8259,6 +8264,4 @@ var API={enfeitesPolis:enfeitesPolis,espalhar:espalhar,enfeite2D:enfeite2D,pagin
+ if(typeof module!=="undefined"&&module.exports)module.exports=API;else raiz.popup180=API;
+ }(typeof window!=="undefined"?window:this));
+-
+-
+ </script>
+ <script>/* js/popup_motores.js */
+@@ -8438,4 +8441,100 @@ if(typeof module!=="undefined"&&module.exports)module.exports=API;else raiz.popu
+ 
+ </script>
++<script>/* js/popup_auditoria_v1.js */
++/* Mesa Pop-up V1: auditoria amostrada, sem alterar o projeto, em ambos os sentidos. */
++(function(root){
++'use strict';
++const sub=(a,b)=>a.map((v,i)=>v-b[i]), dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0);
++const dist=(a,b)=>Math.hypot(...sub(a,b));
++const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
++const area=q=>Math.hypot(...q.reduce((s,p,i)=>s.map((v,k)=>v+cross(p,q[(i+1)%q.length])[k]),[0,0,0]))/2;
++const finite=q=>Array.isArray(q)&&q.length===3&&q.every(Number.isFinite);
++const canon=(polis)=>JSON.stringify(polis.map(q=>[q.id,q.pts]));
++function auditar(pecas,livro,op={}){
++ const P=op.motorV||root.popup180,M=op.motor||root.popupMotores;
++ if(!P||!M)throw Error('Motores Pop-up indisponíveis');
++ if(!Array.isArray(pecas)||!livro||!(livro.largura>0&&livro.altura>0))throw Error('Cena ou dimensões inválidas');
++ const passo=op.passo===undefined?2:Number(op.passo);
++ if(!Number.isFinite(passo)||passo<.5||passo>30)throw Error('Passo de 0,5° a 30°');
++ const limite=op.maxPoligonos||1200, maxComparacoes=op.maxComparacoes||2e6;
++ const achados=[], chaves=new Set(), vertices=new Map(), assinaturas=new Map();
++ let amostras=0, avaliados=0, pares=0, maiorErro=0, maiorDesvio=0, incompleto=false;
++ function add(tipo,id,angulo,extra={}){
++  const key=JSON.stringify([tipo,id,extra.outro??null]);
++  if(chaves.has(key))return;chaves.add(key);achados.push({tipo,id,angulo,...extra});
++ }
++ const ids=new Set();
++ for(const p of pecas){
++  if(!p||p.id==null||ids.has(p.id))add('identificador_invalido',p?.id??null,null);
++  if(p)ids.add(p.id);
++ }
++ if(!pecas.length)add('cena_vazia',null,null);
++ // Clonagem conserva funções de seção dos modelos de fatias; elimina caches para comparar os sentidos.
++ const clone=(x)=>Array.isArray(x)?x.map(clone):x&&typeof x==='object'?Object.fromEntries(Object.entries(x).filter(([k])=>k!=='_tab').map(([k,v])=>[k,clone(v)])):x;
++ if(achados.length)return {schema:'origami-popup-auditoria/1',status:'falha',amostras,achados,metrica:{maiorErro,maiorDesvio,pares},escopo:'cena inválida'};
++ const angs=[.6];for(let a=passo;a<180;a+=passo){if(a>.6)angs.push(+a.toFixed(6));}angs.push(180);
++ const vps=pecas.filter(p=>!p.tipo||p.tipo==='V');
++ const geom=clone(pecas);
++ // Validadores existentes também verificam cola, fechamento dentro do livro e restrições do mecanismo.
++ try{for(const aviso of M.conferir(clone(pecas),livro))if(aviso.grave)add('restricao_existente',aviso.id,aviso.angulo??null,{texto:aviso.t,outro:aviso.outro??null});}catch(e){add('erro_validador',null,null,{texto:String(e)});incompleto=true;}
++ for(const [sentido,seq] of [['abrindo',angs],['fechando',[...angs].reverse()]]){
++  const cena=clone(geom), vs=cena.filter(p=>!p.tipo||p.tipo==='V');
++  for(let th of seq){
++   let polys;
++   try{
++    const r=P.resolverCena(vs,th);
++    for(const e of r.erros)add('hierarquia',e.id,th,{texto:e.motivo});
++    for(const p of vs){
++     const v=r.V[p.id]; if(!v)continue;
++     if(!v.ok||![v.O,v.R,v.eE,v.eD].every(finite))add('articulacao_inviavel',p.id,th);
++     else for(const [g,f] of [[v.gE,p.phiE??p.phi],[v.gD,p.phiD??p.phi]]){
++      const e=Math.abs(dot(v.R,g)-Math.cos(f*Math.PI/180));maiorErro=Math.max(maiorErro,e);
++      if(e>1e-5)add('angulo_de_cola_incompativel',p.id,th,{erro:e});
++     }
++    }
++    polys=M.poligonos3D(cena,th).polis;
++   }catch(e){add('erro_geometria',null,th,{texto:String(e)});incompleto=true;break;}
++   amostras++;
++   if(polys.length>limite||pares+polys.length*(polys.length-1)/2>maxComparacoes){
++    add('orcamento_excedido',null,th);incompleto=true;break;
++   }
++   const cont=new Map();
++   for(const q of polys){
++    const n=cont.get(q.id)||0;cont.set(q.id,n+1);
++    if(!Array.isArray(q.pts)||q.pts.length<3||!q.pts.every(finite)){add('superficie_invalida',q.id,th);continue;}
++    if(area(q.pts)<1e-9)add('superficie_degenerada',q.id,th);
++    const key=q.id+':'+n,edges=q.pts.map((p,i)=>dist(p,q.pts[(i+1)%q.pts.length]));
++    const ref=vertices.get(key);
++    if(sentido==='abrindo'&&!ref)vertices.set(key,edges);
++    else if(ref){
++     if(ref.length!==edges.length)add('topologia_variou',q.id,th);
++     else for(let i=0;i<edges.length;i++){
++      const d=Math.abs(edges[i]-ref[i]);maiorDesvio=Math.max(maiorDesvio,d);
++      if(d>1e-4*Math.max(1,ref[i]))add('comprimento_variou',q.id,th,{desvioCm:d});
++     }
++    }
++   }
++   for(const p of cena)if(!cont.has(p.id))add('mecanismo_sem_superficie',p.id,th);
++   const assinatura=canon(polys);
++   if(sentido==='abrindo')assinaturas.set(th,assinatura);
++   else if(assinaturas.get(th)!==assinatura)add('retorno_divergente',null,th);
++   // Cruza os polígonos do motor misto real, não uma segunda representação simplificada.
++   const validos=polys.filter(q=>Array.isArray(q.pts)&&q.pts.length>=3&&q.pts.every(finite));
++   pares+=validos.length*(validos.length-1)/2;
++   for(const c of P.cruzamentos(cena,{angulos:[th],folga:.005,zonaCola:0,poligonos:()=>({polis:validos})}))
++    add('atravessamento',c.id,th,{outro:c.outro,ponto:c.ponto});
++   avaliados++;
++  }
++  if(incompleto)break;
++ }
++ const status=incompleto?'inconclusivo':achados.length?'falha':'sem_falha_nas_amostras';
++ return {schema:'origami-popup-auditoria/1',status,amostras,avaliados,esperadas:2*angs.length,passoGraus:passo,achados,
++ metrica:{maiorErro,maiorDesvio,pares},escopo:'Amostragem de 0,6° a 180° e retorno; cruzamentos entre IDs distintos. Não prova ausência contínua, contato coplanar, espessura, atrito ou encaixes internos do mesmo ID.'};
++}
++const api={auditar};
++if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.popupAuditoriaV1=api;
++})(typeof window!=='undefined'?window:globalThis);
++</script>
++
+ <script>/* js/camera_livro.js */
+ // Câmera e abertura do livro a partir de uma foto (Claude, 08/11).
+@@ -8820,5 +8919,5 @@ function definir(pecas,livro,nome){if(st.anim2){clearTimeout(st.anim2);st.anim2=
+     var m=$("p8Modo");if(m)Array.prototype.forEach.call(m.querySelectorAll("button"),function(x){x.classList.toggle("on",x.getAttribute("data-l")==="180");});var era=st.on;st.on=true;document.body.classList.add("pp180");if(!era&&window.popup3d.anim.on)$("popPlay").click();lista();desenhar();if(!era)camera();titulos();}
+ function modo90(){var m=$("p8Modo");if(m)Array.prototype.forEach.call(m.querySelectorAll("button"),function(x){x.classList.toggle("on",x.getAttribute("data-l")==="90");});if(st.on)ligar(false);}
+-window.pop180={lerVarias:lerVarias,acharSozinho:acharSozinho,fotos:function(){return fotos;},irFoto:irFoto,novaFoto:function(){fotos.push(novaFoto());irFoto(fotos.length-1);return foto;},analisar:analisar,st:st,definir:definir,modo90:modo90,ligar:ligar,lerFoto:lerFoto,acharLivro:acharLivro,desenharFoto:desenharFoto,foto:foto,desenhar:desenhar,abrirModelo:abrirModelo,abertura:abertura,camera:camera};
++window.pop180={atualizarEditor:function(sel){if(st.anim2){clearTimeout(st.anim2);st.anim2=null;}if(st.anim)tocar();st.sel=sel;lista();desenhar();},lerVarias:lerVarias,acharSozinho:acharSozinho,fotos:function(){return fotos;},irFoto:irFoto,novaFoto:function(){fotos.push(novaFoto());irFoto(fotos.length-1);return foto;},analisar:analisar,st:st,definir:definir,modo90:modo90,ligar:ligar,lerFoto:lerFoto,acharLivro:acharLivro,desenharFoto:desenharFoto,foto:foto,desenhar:desenhar,abrirModelo:abrirModelo,abertura:abertura,camera:camera};
+ /* no modo 180° os botões Cima/Lado/Perspectiva e a abertura da página usavam a câmera do pop-up de 90° (olhando de trás do livro) */
+ (function(){var P3=window.popup3d;if(!P3)return;var v0=P3.ver,a0=P3.abrir;P3.ver=function(v){if(st.on)return camera(v);return v0.apply(this,arguments);};
+@@ -10991,4 +11090,130 @@ window.GiroscopioVista=function(o){
+ <script src="js/barco_reparo_v18.js"></script>
+ <script>(function(){function add(){var nav=document.getElementById("abas");if(!nav||document.getElementById("mesaMascarasV15"))return;var b=document.createElement("button");b.id="mesaMascarasV15";b.textContent="Mesa de máscaras";b.title="Acervo original e fatiamento para impressão";b.addEventListener("click",function(){location.href="mesa_mascaras.html";});nav.appendChild(b);}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",add);else add();})();</script>
++<script>/* js/popup_editor_v1.js */
++/* ORIGAMI · Editor de fabricação da Mesa de Pop-up 180° */
++(function(root){
++'use strict';
++const presets={retangulo:[[0,-1.5],[0,1.5],[5,1.5],[5,-1.5]],ponta:[[0,-1.5],[0,1.5],[5,0]],degrau:[[0,-1.5],[0,1.5],[2.5,1.5],[2.5,.8],[5,.8],[5,-.8],[2.5,-.8],[2.5,-1.5]]};
++const clone=(s)=>s.map(p=>({...p,forma:p.forma?.map(q=>q.slice()),pintas:p.pintas?.map(e=>({...e}))}));
++const cross=(a,b,c)=>(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]);
++function toca(a,b,c,d){
++ const eps=1e-8, on=(p,q,r)=>Math.abs(cross(p,q,r))<eps&&r.every((x,i)=>x>=Math.min(p[i],q[i])-eps&&x<=Math.max(p[i],q[i])+eps);
++ return cross(a,b,c)*cross(a,b,d)<0&&cross(c,d,a)*cross(c,d,b)<0||on(a,b,c)||on(a,b,d)||on(c,d,a)||on(c,d,b);
++}
++function contorno(s){
++ const p=s.trim().split(/\n/).map(l=>l.trim().split(/\s*;\s*|\s+/).map(n=>n===''?NaN:Number(n.replace(',','.'))));
++ if(p.length<3||p.length>200||p.some(q=>q.length!==2||q.some(n=>!Number.isFinite(n)||Math.abs(n)>100)||q[0]<0))throw Error('Use 3 a 200 linhas x; y em cm, com x entre 0 e 100.');
++ if(!p.some(q=>q[1]<0)||!p.some(q=>q[1]>0))throw Error('O contorno precisa ocupar os dois lados do vinco y = 0.');
++ let area=0;
++ for(let i=0;i<p.length;i++){
++  const a=p[i],b=p[(i+1)%p.length];
++  if(Math.hypot(a[0]-b[0],a[1]-b[1])<1e-7)throw Error('Remova pontos consecutivos repetidos.');
++  area+=a[0]*b[1]-a[1]*b[0];
++  for(let j=i+2;j<p.length;j++)if(!(i===0&&j===p.length-1)&&toca(a,b,p[j],p[(j+1)%p.length]))throw Error('O corte se cruza ou se toca fora de uma união consecutiva.');
++ }
++ if(Math.abs(area)<1e-6)throw Error('O corte não delimita área.');
++ return p;
++}
++function pais(cena,id){
++ const ids=new Map(cena.map(p=>[p.id,p]));
++ return cena.filter(p=>{let q=p,seen=new Set();while(q){if(q.id===id||seen.has(q.id))return false;seen.add(q.id);q=ids.get(q.pai);}return true;});
++}
++if(typeof module!=='undefined'&&module.exports){module.exports={contorno,pais,presets};return;}
++function montar(){
++ const host=document.querySelector('.pag[data-a="popup"] .dirTopo'), P=root.pop180;
++ if(!host||!P||!P.atualizarEditor)return false;
++ const ui=document.createElement('details'), $=id=>ui.querySelector('[data-e="'+id+'"]');
++ ui.id='popupEditorV1';ui.className='ppEditorV1'; ui.style.cssText='margin:8px 0;padding:8px;border:1px solid #64748b;border-radius:8px';
++ ui.innerHTML='<summary>Editor de fabricação · 180°</summary><p>Selecione uma peça para editar seu mecanismo e molde.</p><label>Peça <select data-e="peca"></select></label> <button data-e="nova">Adicionar V</button> <button data-e="ler">Reler cena</button><section data-e="form"><p><label>Nome <input data-e="nome" maxlength="80"></label> <label>Cor <input type="color" data-e="cor"></label></p><p><label>Vínculo <select data-e="pai"></select></label> <label>Ponto de colagem (cm) <input type="number" step=".1" data-e="y0"></label> <label>Direção <select data-e="dir"><option value="1">Fundo</option><option value="-1">Frente</option></select></label></p><p><label>Cola E° <input type="number" step=".1" data-e="aE"></label> <label>Cola D° <input type="number" step=".1" data-e="aD"></label> <label>Vinco E° <input type="number" step=".1" data-e="phiE"></label> <label>Vinco D° <input type="number" step=".1" data-e="phiD"></label></p><p><label>Superfície <select data-e="modelo"><option value="">Contorno editável</option><option value="retangulo">Retângulo</option><option value="ponta">Ponta</option><option value="degrau">Degrau</option></select></label></p><label>Corte exterior (x; y em cm, um ponto por linha)<br><textarea data-e="corte" rows="5" spellcheck="false"></textarea></label><p><label>Desenho <select data-e="pinta"><option value="">Sem alteração</option><option>circulo</option><option>quadrado</option><option>estrela</option></select></label> <label>x <input type="number" data-e="px" step=".1" value="2"></label> <label>y <input type="number" data-e="py" step=".1" value=".5"></label></p><button data-e="aplica">Aplicar à peça</button> <button data-e="desfaz">Desfazer última edição</button></section><p><button data-e="auditar">Auditar abertura e fechamento</button> <button data-e="relatorio" disabled>Exportar relatório JSON</button></p><p data-e="res"></p><p role="status" aria-live="polite" data-e="msg"></p>';
++ host.after(ui);
++ ui.querySelectorAll('input[type=number]').forEach(e=>e.style.width='4.5em');
++ function entrada(k,v){$(k).value=String(v);}
++ function opt(el,value,label){const o=document.createElement('option');o.value=value;o.textContent=label;el.append(o);}
++ function msg(s){$('msg').textContent=s;}
++ const estado=()=>P.st, id=()=>Number($('peca').value), atual=()=>estado().pecas.find(p=>p.id===id());
++ const vs=arr=>arr.filter(p=>!p.tipo||p.tipo==="V");
++ const assinatura=e=>JSON.stringify([e.pecas,e.livro],(k,v)=>k==="_tab"||k==="alturaAberto"?undefined:v);
++ let undo=null, leitura=null;
++ function carregar(sel){
++  const e=estado();leitura=assinatura(e);$('peca').replaceChildren();e.pecas.forEach(p=>opt($('peca'),p.id,p.nome));
++  if(e.pecas.some(p=>p.id===sel))entrada('peca',sel);
++  preencher();
++ }
++ function preencher(){
++  const p=atual();
++  $('aplica').disabled=!p||!!p.fatias||!!p.tipo;
++  $('desfaz').disabled=!undo;
++  if(!p)return;
++  $('pai').replaceChildren(); opt($('pai'),'','Lombada do livro');
++  pais(vs(estado().pecas),p.id).forEach(q=>opt($('pai'),q.id,q.nome));
++  entrada('pai',p.pai??'');entrada('nome',p.nome);entrada('cor','#'+(p.cor??0x2563eb).toString(16).padStart(6,'0').slice(-6)); entrada('dir',p.dir||1);entrada('y0',p.y0??0);
++  for(const k of ['aE','aD','phiE','phiD'])entrada(k,p[k]??p[k.slice(0,-1)]);
++  entrada('corte',(p.forma||[]).map(q=>q.join('; ')).join('\n'));entrada('modelo','');entrada('pinta','');
++  msg(p.fatias||p.tipo?'Peça especial: preserve o mecanismo no editor original.':'Peça '+p.id+' · cortes exteriores e vincos do V. Não abre furos internos.');
++ }
++ function confirma(next,sel){
++  const e=estado();const r=root.popup180.resolverCena(vs(next),e.theta);
++  if(r.erros.length)throw Error('Hierarquia inválida: '+r.erros[0].motivo);
++  undo={anterior:clone(e.pecas),cena:null,nome:e.nomeModelo,sel:e.sel};
++  e.pecas=next;P.atualizarEditor(sel);undo.cena=assinatura(e);carregar(sel);
++  let avisos=[];
++  try{avisos=root.popup180.conferir(vs(next),e.livro,{semCruzamento:true}).filter(a=>a.id===sel);}catch(_){}
++  msg(avisos.length?'Aplicado; há '+avisos.length+' avisos de montagem para revisar.':'Aplicado. Confira a abertura completa antes de fabricar.');
++ }
++ function executar(fn){try{if(!estado().on)throw Error('Ative primeiro a Mesa de 180°.');fn();}catch(e){msg(e.message);}}
++ function num(k,min,max){const v=$(k).valueAsNumber;if(!Number.isFinite(v)||v<min||v>max)throw Error('Valor fora do intervalo: '+$(k).parentElement.textContent.trim()+'.');return v;}
++ $('ler').onclick=()=>carregar(estado().sel);$('peca').onchange=preencher;
++ ui.addEventListener('toggle',()=>{if(ui.open)carregar(estado().sel);});
++ $('modelo').onchange=()=>{if(presets[$('modelo').value])entrada('corte',presets[$('modelo').value].map(p=>p.join('; ')).join('\n'));};
++ $('nova').onclick=()=>executar(()=>{const e=estado(),n=Math.max(0,e.id||0,...e.pecas.map(p=>p.id))+1;confirma([...clone(e.pecas),{id:n,nome:'V '+n,pai:null,y0:0,a:45,phi:88,dir:1,forma:presets.retangulo.map(q=>q.slice()),cor:0x2563eb}],n);e.id=n;});
++ $('aplica').onclick=()=>executar(()=>{
++  if(leitura!==assinatura(estado()))throw Error('A cena mudou. Clique em Reler cena antes de aplicar.');
++  const next=clone(estado().pecas), p=next.find(x=>x.id===id());
++  if(!p||p.fatias||p.tipo)throw Error('Peça indisponível.');
++  const nome=$('nome').value.trim();if(!nome)throw Error('Digite um nome.');
++  const forma=contorno($('corte').value),y0=num('y0',-100,100),aE=num('aE',1,89),aD=num('aD',1,89),phiE=num('phiE',2,90),phiD=num('phiD',2,90);
++  if(phiE<=aE||phiD<=aD)throw Error('O ângulo do vinco de cada lado deve superar o ângulo de colagem neste editor.');
++  Object.assign(p,{nome,forma,y0,pai:$('pai').value?+$('pai').value:null,dir:+$('dir').value,cor:parseInt($('cor').value.slice(1),16),a:(aE+aD)/2,phi:(phiE+phiD)/2,aE,aD,phiE,phiD});
++  if($('pinta').value){
++   const h=num('px',0,100),s=num('py',-100,100), r=.25, sg=Math.sign(s)||1;
++   const vis=root.popup180.cortaCola(root.popup180.metades(p.forma)[sg>0?'E':'D']||[],sg>0?p.phiE:p.phiD,sg);
++   const cabe=(x,y)=>vis?.reduce((d,a,i)=>{const b=vis[(i+1)%vis.length];return ((a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])?!d:d;},false);
++   if(Math.abs(s)<=r||![-r,r].every(dx=>[-r,r].every(dy=>cabe(h+dx,s+dy))))throw Error('O desenho deve caber no painel visível, sem cruzar o vinco/cola.');
++   p.pintas=[...(p.pintas||[]),{forma:$('pinta').value,h,s,r,cor:0x1e293b}];
++  }
++  confirma(next,p.id);
++ });
++ $('desfaz').onclick=()=>executar(()=>{
++  const e=estado();if(!undo||assinatura(e)!==undo.cena||e.nomeModelo!==undo.nome)throw Error('A cena mudou; nada foi desfeito.');
++  const anterior=undo;undo=null;e.pecas=anterior.anterior;P.atualizarEditor(anterior.sel);carregar(anterior.sel);msg('Edição desfeita.');
++ });
++ let rel=null, fonteRel=null;
++ $('auditar').onclick=()=>executar(()=>{
++  if(!root.popupAuditoriaV1)throw Error('Motor de auditoria indisponível.');
++  $('auditar').disabled=true; $('relatorio').disabled=true;
++  $('res').textContent='Calculando a varredura da cena…';
++  setTimeout(()=>{
++   try{
++    const e=estado();fonteRel=assinatura(e);
++    rel=root.popupAuditoriaV1.auditar(e.pecas,e.livro,{passo:2});
++    if(!rel)throw Error('Auditoria não devolveu resultado.');
++    const n=Array.isArray(rel.achados)?rel.achados.length:Number(rel.achados)||0;
++    $('res').textContent='Resultado: '+rel.status+' · '+n+' achado(s). Verifique o relatório; a varredura não é certificação física.';
++    $('relatorio').disabled=false;
++   }catch(e){$('res').textContent=e.message;}finally{$('auditar').disabled=false;}
++  },30);
++ });
++ $('relatorio').onclick=()=>executar(()=>{
++  if(!rel||fonteRel!==assinatura(estado()))throw Error('A cena mudou; rode a auditoria novamente.');
++  const u=URL.createObjectURL(new Blob([JSON.stringify(rel,null,2)],{type:'application/json'})), a=document.createElement('a');
++  a.href=u;a.download='ORIGAMI-popup-auditoria-v1.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);
++ });
++ const modo=()=>{ui.hidden=!estado().on;};modo();new MutationObserver(modo).observe(document.body,{attributes:true,attributeFilter:['class']});
++ return true;
++}
++if(!montar()){const t=setInterval(()=>{if(montar())clearInterval(t);},500);}
++})(typeof window==='undefined'?globalThis:window);
++
++</script>
+ </body>
+ </html>

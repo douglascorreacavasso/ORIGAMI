@@ -1,0 +1,5 @@
+canvas 12
+{'x': 339, 'y': 67, 'width': 732, 'height': 824}
+UI AUDIT Resultado: sem_falha_nas_amostras · 0 achado(s). Verifique o relatório; a varredura não é certificação física.
+ERRORS []
+{"audit": "Resultado: sem_falha_nas_amostras \u00b7 0 achado(s). Verifique o relat\u00f3rio; a varredura n\u00e3o \u00e9 certifica\u00e7\u00e3o f\u00edsica.", "errors": []}

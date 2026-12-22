@@ -1,0 +1,106 @@
+{
+  "cis_revisao": "07e3182",
+  "escopo": "WebGL candidato, dois V separados, pares mesma pose",
+  "pares": [
+    {
+      "angulo": 0,
+      "metricas": {
+        "largura": 732,
+        "altura": 824,
+        "mae_rgb_0_255": 0.0,
+        "mae_por_canal_rgb_0_255": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pixels_diferentes_pct": 0.0,
+        "pixels_desvio_maior_que_20_pct": 0.0,
+        "grade": [
+          8,
+          8
+        ],
+        "natureza": "comparacao_pixel_a_pixel_sem_limiar_de_aprovacao"
+      }
+    },
+    {
+      "angulo": 45,
+      "metricas": {
+        "largura": 732,
+        "altura": 824,
+        "mae_rgb_0_255": 0.0,
+        "mae_por_canal_rgb_0_255": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pixels_diferentes_pct": 0.0,
+        "pixels_desvio_maior_que_20_pct": 0.0,
+        "grade": [
+          8,
+          8
+        ],
+        "natureza": "comparacao_pixel_a_pixel_sem_limiar_de_aprovacao"
+      }
+    },
+    {
+      "angulo": 90,
+      "metricas": {
+        "largura": 732,
+        "altura": 824,
+        "mae_rgb_0_255": 0.0,
+        "mae_por_canal_rgb_0_255": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pixels_diferentes_pct": 0.0,
+        "pixels_desvio_maior_que_20_pct": 0.0,
+        "grade": [
+          8,
+          8
+        ],
+        "natureza": "comparacao_pixel_a_pixel_sem_limiar_de_aprovacao"
+      }
+    },
+    {
+      "angulo": 135,
+      "metricas": {
+        "largura": 732,
+        "altura": 824,
+        "mae_rgb_0_255": 0.0,
+        "mae_por_canal_rgb_0_255": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pixels_diferentes_pct": 0.0,
+        "pixels_desvio_maior_que_20_pct": 0.0,
+        "grade": [
+          8,
+          8
+        ],
+        "natureza": "comparacao_pixel_a_pixel_sem_limiar_de_aprovacao"
+      }
+    },
+    {
+      "angulo": 180,
+      "metricas": {
+        "largura": 732,
+        "altura": 824,
+        "mae_rgb_0_255": 0.0,
+        "mae_por_canal_rgb_0_255": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "pixels_diferentes_pct": 0.0,
+        "pixels_desvio_maior_que_20_pct": 0.0,
+        "grade": [
+          8,
+          8
+        ],
+        "natureza": "comparacao_pixel_a_pixel_sem_limiar_de_aprovacao"
+      }
+    }
+  ]
+}
