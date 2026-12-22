@@ -34,7 +34,7 @@ function enfiar(k){return [
  {t:"Enfie a pontinha da direita no outro bolso.",leva:[[.5,.375],[.625,.25]],de:k,xmin:.5,bolso:true}];}
 var balao={nome:"Balão quadrado (bomba d'água)",w:1,h:1,passos:[].concat(VINCOS_BOMBA,[BOMBA],ladoBalao(1.5,3.5,""),enfiar(10),
  [{t:"Vire o modelo.",virar:true}],ladoBalao(-1.5,.5," (agora deste lado)"),enfiar(18),
- [{t:"Assopre no furinho da ponta de baixo: o balão enche. (Forma 3D aproximada, ainda não homologada: o ar abre as dobras; o papel não deve se alongar.)",inflar:{h:.125,borda:.2,encolhe:.42}}])};
+ [{t:"Assopre no furinho da ponta de baixo: o balão enche. (Forma 3D aproximada, ainda não homologada: o ar abre as dobras; o papel não deve se alongar.)",inflar:{h:.125,borda:.3,encolhe:.1}}])};
 // balão junino de dobradura (plano, com dois vincos de gomo que dão volume): forma tradicional de festa junina
 function poseJunino(u){var a=u*55*Math.PI/180,t=1/3,c=Math.cos(a)*t,z=-Math.sin(a)*t;return {regioes:[
  {poli:[[-1,-1],[t,-1],[t,2],[-1,2]],de:[[t,0],[t,1],[0,0]],para:[[t,0,0],[t,1,0],[t-c,0,z]]},
@@ -56,7 +56,7 @@ function poseComeCome(u){var th=(90-u*76)*Math.PI/180,a=.25*Math.sin(th),b=.25*M
     var M=function(i){return [.5+a*e[i][0],.5+a*e[i][1],b];},K=function(i){var j=(i+1)%4;return [.5+k*(e[i][0]+e[j][0]),.5+k*(e[i][1]+e[j][1]),z];};
     for(var i=0;i<4;i++){var j=(i+1)%4,m1=[.5+.25*e[i][0],.5+.25*e[i][1]],m2=[.5+.25*e[j][0],.5+.25*e[j][1]],kk=[.5+.25*(e[i][0]+e[j][0]),.5+.25*(e[i][1]+e[j][1])];
         reg.push({de:[C,m1,kk],para:[C3,M(i),K(i)]},{de:[C,kk,m2],para:[C3,K(i),M(j)]});}
-    return {regioes:reg,alturaLocal:true,escalaGap:.6};} // 30/11: espessura pela altura local e 60% da folga: no fim do passo o papel atravessava até 66 vezes, agora até 20
+    return {regioes:reg,alturaLocal:true,escalaGap:.5};} // 30/11: espessura pela altura local e 60% da folga: no fim do passo o papel atravessava até 66 vezes, agora até 20
 var comecome={nome:"Come-come (quem-quem)",w:1,h:1,corParaBaixo:true,passos:[
  {t:"Dobre na diagonal e desdobre.",leva:[[1,1],[0,0]],vinco:true},{t:"Dobre na outra diagonal e desdobre: o centro fica marcado.",leva:[[0,1],[1,0]],vinco:true},
  {t:"Leve o canto de baixo à esquerda até o centro.",leva:[[0,0],[.5,.5]]},{t:"Leve o canto de baixo à direita até o centro.",leva:[[1,0],[.5,.5]]},
@@ -296,26 +296,27 @@ function poseTigelaLegado(u0){var ua=Math.min(1,u0/.35),a=ua*ua*(3-2*ua),ub=Math
 
 // V06: thin-sheet candidate. All adjacent strips share one transverse direction;
 // corner tips are reflected across the plane of their three shared anchors.
+var TIG_SEP=-.0015,TIG_ABRE=.1; // separacao das duas metades; ate onde a altura da pilha some
 function poseTigelaV06(u){
     var add=(a,b)=>a.map((x,i)=>x+b[i]),sub=(a,b)=>a.map((x,i)=>x-b[i]),mul=(a,t)=>a.map(x=>x*t),dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],norm=a=>Math.hypot(...a),unit=a=>mul(a,1/(norm(a)||1)),smooth=t=>{t=Math.max(0,Math.min(1,t));return t*t*(3-2*t);};
     var Q=[],E=[],V,reg=[],a=smooth(u/.35),b=smooth((u-.35)/.20),c=smooth((u-.55)/.45),ra=.10,rb=ra*Math.cos(2*Math.PI/NT)+Math.sqrt(WT*WT-ra*ra*Math.pow(Math.sin(2*Math.PI/NT),2)),B=k=>{var r=k%2?rb:ra,t=k*2*Math.PI/NT;return [r*Math.cos(t),r*Math.sin(t),0];};
     if(u<=.35){Q[NT]=[1,HM,0];V=[0,-1,0];for(var k=NT-1;k>=0;k--){var f=(NT-1-k)%2?Math.PI*(1-a):0;E[k]=[Math.cos(f),0,-Math.sin(f)];Q[k]=sub(Q[k+1],mul(E[k],WT));}}
     else{V=[0,-Math.cos(b*Math.PI/2),Math.sin(b*Math.PI/2)];Q[0]=add(mul([0,HM,0],1-c),mul(add(B(0),[.5,HM/2,0]),c));var th=0;for(var k=0;k<NT;k++){var d=sub(B(k+1),B(k)),t=Math.atan2(d[1],d[0]);if(k){while(t-th>Math.PI)t-=2*Math.PI;while(t-th< -Math.PI)t+=2*Math.PI;}th=t;E[k]=[Math.cos(t*c),Math.sin(t*c),0];Q[k+1]=add(Q[k],mul(E[k],WT));}}
     var tips=Q.map((q,k)=>{if(k===0||k===NT||c===0)return q;var A=add(q,mul(V,CT)),L=sub(q,mul(E[k-1],CT)),R=add(q,mul(E[k],CT)),n=cross(sub(L,A),sub(R,A));if(norm(n)<1e-12)return q;n=unit(n);return sub(q,mul(n,2*dot(sub(q,A),n)));});
-    for(var k=0;k<NT;k++){var x0=k*WT,x1=(k+1)*WT,q0=Q[k],q1=Q[k+1],top=add(q0,mul(V,HM));
+    for(var k=0;k<NT;k++){var x0=k*WT,x1=(k+1)*WT,q0=Q[k],q1=Q[k+1],top=add(q0,mul(V,HM));var sep=mul(unit(cross(E[k],V)),TIG_SEP*a);
         reg.push({poli:[[x0,0],[x1,0],[x1,HM-CT],[x1-CT,HM],[x0+CT,HM],[x0,HM-CT]],de:[[x0,HM],[x1,HM],[x0,0]],para:[q0,q1,top]});
-        reg.push({poli:[[x0,HT],[x0,HM+CT],[x0+CT,HM],[x1-CT,HM],[x1,HM+CT],[x1,HT]],de:[[x0,HM],[x1,HM],[x0,HT]],para:[q0,q1,top]});
-        for(var j of [0,1])for(var s of [-1,1]){var x=j?x1:x0,q=j?q1:q0,tip=tips[k+j],A=add(q,mul(V,CT)),C=add(q,mul(E[k],j?-CT:CT)),p=[[x,HM+s*CT],[x+(j?-CT:CT),HM],[x,HM]];reg.push({poli:p,de:p,para:[A,C,tip]});}
-    }return {em:'uv',regioes:reg,meio:0,escalaGap:0};
+        reg.push({poli:[[x0,HT],[x0,HM+CT],[x0+CT,HM],[x1-CT,HM],[x1,HM+CT],[x1,HT]],de:[[x0,HM],[x1,HM],[x0,HT]],para:[q0,q1,top].map(function(p){return add(p,sep);})});
+        for(var j of [0,1])for(var s of [-1,1]){var x=j?x1:x0,q=j?q1:q0,tip=tips[k+j],A=add(q,mul(V,CT)),C=add(q,mul(E[k],j?-CT:CT)),p=[[x,HM+s*CT],[x+(j?-CT:CT),HM],[x,HM]];reg.push({poli:p,de:p,para:s>0?[add(A,sep),add(C,sep),add(tip,sep)]:[A,C,tip]});}
+    }return {em:'uv',regioes:reg,escalaGap:1-smooth(u/TIG_ABRE),zMundo:1};
 }
 
-function poseTigela(u){if(typeof window!=="undefined"&&window.TIGELA_V06_EXPERIMENTAL===true)return poseTigelaV06(u);return (typeof window!=="undefined"&&window.TIGELA_V05_EXPERIMENTAL===true?poseTigelaV05:poseTigelaLegado)(u);}
+function poseTigela(u){if(typeof window==="undefined"||window.TIGELA_V06_EXPERIMENTAL!==false)return poseTigelaV06(u);return (typeof window!=="undefined"&&window.TIGELA_V05_EXPERIMENTAL===true?poseTigelaV05:poseTigelaLegado)(u);}
 var tigela={nome:"Tigela de pregas",w:1,h:HT,passos:[]};
 for(var it=1;it<NT;it++)tigela.passos.push({t:(it===1?"Dobre a primeira faixa da esquerda para cima.":it%2?"Dobre a pilha para cima (vale) na próxima linha.":"Dobre a pilha para trás (montanha) na próxima linha."),p:[it*WT,0],q:[it*WT,HT],mover:[it*WT-.01,HT/2],tipo:it%2?"vale":"montanha"});
 tigela.passos.push({t:"Dobre a pilha de pregas ao meio, de cima para baixo.",p:[0,HM],q:[1,HM],mover:[.5,HT*.9]});
 tigela.passos.push({t:"Dobre o canto esquerdo da dobra do meio em 45°, atravessando todas as camadas.",leva:[[7*WT,HM],[7*WT+CT,HM-CT]]});
 tigela.passos.push({t:"Dobre o canto direito da dobra do meio em 45°, também atravessando todas as camadas.",leva:[[1,HM],[1-CT,HM-CT]]});
-tigela.passos.push({t:"Abra as pregas em roda com a dobra do meio para baixo: os cantinhos fecham o fundo e as bordas livres viram a boca. (Forma 3D aproximada: o papel de verdade se curva.)",pose3d:poseTigela});
+tigela.passos.push({t:"Abra as pregas em roda com a dobra do meio para baixo: os cantinhos fecham o fundo e as bordas livres viram a boca.",pose3d:poseTigela});
 // Caixa de torção (padrão Kresling, a caixa da foto do Douglas: gira o tampo e ela sobe um nível). Tira de 4 paredes quadradas com
 // uma diagonal em cada parede. Medido: com arestas rígidas só existem DOIS estados exatos, a caixa em pé (giro 0°, altura 1) e a
 // caixa achatada (giro 90°, altura 0); no meio do caminho o papel se curva um pouco (é o "estalo" da caixa de torção). A animação
@@ -346,7 +347,7 @@ var caixa_torcao={nome:"Caixa de torção (gira e sobe)",w:4.25,h:1,cmUnidade:4,
  {t:"Dobre a pilha sobre a segunda parede.",p:[2,0],q:[2,1],mover:[2.5,.5]},
  {t:"Dobre a pilha sobre a primeira parede: a tira vira um quadrado achatado.",p:[1,0],q:[1,1],mover:[1.5,.5]},
  {t:"Passe cola na aba e cole por dentro da primeira parede, com a borda da aba encostada no vinco: o anel fecha."},
- {t:"Gire o tampo: a caixa sobe um nível e trava em pé. (Forma 3D aproximada: entre o achatado e o em pé o papel se curva um pouco.)",pose3d:poseTorcao}]};
+ {t:"Segure a base e gire o tampo: a caixa desce e fica achatada; gire de volta e ela sobe e trava em pé. No meio do giro as paredes se curvam.",pose3d:poseTorcao}]};
 // Torre de torção (a torre da foto do Douglas: caixas de torção uma sobre a outra). Aqui sai de UMA tira de 4 paredes × 5 andares:
 // a tira é dobrada em sanfona pelos andares, as 4 diagonais são marcadas atravessando a pilha (por isso cada andar fica com a
 // diagonal no sentido contrário do vizinho, como na foto) e a tira é achatada num quadrado. Girando, todos os andares sobem
@@ -396,7 +397,7 @@ torre_torcao.passos.push({t:"Marque as 4 linhas entre os andares (montanha).",li
 for(var ka=0;ka<NAND;ka++)torre_torcao.passos.push({t:"Andar "+(ka+1)+": marque a diagonal de cada uma das 4 paredes, "+(ka%2?"de baixo à esquerda para cima à direita":"de baixo à direita para cima à esquerda")+(ka?" — sentido contrário ao do andar "+ka+" (zigue-zague).":"."),linhas:diagTorre(ka),tipo:"vale"});
 torre_torcao.passos.push({t:"Passe cola em bastão (ou cola branca bem fina) na aba da direita. Evite fita dupla-face aqui: ela deixa a primeira parede mais grossa e a torre gira torta. Ainda não feche."});
 torre_torcao.passos.push({t:"Dobre as paredes nas 3 linhas verticais até fechar um tubo quadrado e cole a aba POR DENTRO da primeira parede, com a borda da aba encostada no vinco (a aba é a folga de papel que fica colada). Segure até a cola pegar: sem colar não forma o túnel.",pose3d:poseTubo});
-torre_torcao.passos.push({t:"Segure a base e gire o tampo: os andares descem e a torre fica achatada; gire de volta e ela sobe de novo. (Forma 3D aproximada: no meio do giro o papel se curva um pouco.)",pose3d:poseTorre});
+torre_torcao.passos.push({t:"Segure a base e gire o tampo: os andares descem e a torre fica achatada; gire de volta e ela sobe de novo. No meio do giro as paredes se curvam.",pose3d:poseTorre});
 // regra da cola (10/11): preparo da aba e "espere secar" em toda receita que cola
 // base pássaro (Claude, 19/11): base preliminar + dobra pétala na frente e atrás. A pétala é feita pelo motor (pipa nas duas camadas
 // de cima, a ponta sobe só com o papel da camada da frente); conferida sem rasgo e com camadas possíveis (camadasOk e Rabbit Ear).
@@ -450,7 +451,7 @@ var tsuru=(function(){var refletir=function(p,a,d){var t=((p[0]-a[0])*d[0]+(p[1]
  {t:"Dobra invertida por dentro: abra um pouco a perna da esquerda e empurre a ponta para cima, entre as asas. Vira o pescoço.",invertida:"dentro",p:pE,q:Q,mover:[.488,.15]},
  {t:"Faça a mesma dobra invertida na perna da direita: vira o rabo.",invertida:"dentro",p:pD,q:Q,mover:[.512,.15]},
  {t:"Dobra invertida por dentro perto da ponta do pescoço: a ponta desce e vira a cabeça.",invertida:"dentro",p:[C[0]+.05*cd[0],C[1]+.05*cd[1]],q:[C[0]-.05*cd[0],C[1]-.05*cd[1]],mover:[C[0]+.03*n[0],C[1]+.03*n[1]]},
- {t:"Abra as asas: segure uma asa em cada mão e abaixe as duas para os lados, uma para a frente e a outra para trás, dobrando na linha de cima do corpo. O pescoço e o rabo ficam em pé. (Forma 3D aproximada: no papel o corpo estufa um pouco quando as asas abrem.)",pose3d:abrir}])};}());
+ {t:"Abra as asas: segure uma asa em cada mão e abaixe as duas para os lados, uma para a frente e a outra para trás, dobrando na linha de cima do corpo. O pescoço e o rabo ficam em pé.",pose3d:abrir}])};}());
 var RCOLA=(typeof REGRAS_COLA!=="undefined"?REGRAS_COLA:(typeof require!=="undefined"?require("./regras_cola.js"):null));
 // Base preliminar feita com DOBRA ESMAGADA (Claude, 25/11/2026): o jeito mais comum de ensinar a base preliminar nos livros.
 var prelim_esmagada={nome:"Base preliminar por esmagamento",w:1,h:1,corParaBaixo:true,passos:[
@@ -606,11 +607,13 @@ var COMPLEMENTOS_V04={
  v04_carteira:{nome:"Carteira de três faixas",w:1,h:.6,passos:[{t:"Marque as três faixas horizontais: primeiro vinco.",p:[0,.2],q:[1,.2],mover:[.5,.1],vinco:true},{t:"Dobre a faixa inferior sobre a central.",p:[0,.2],q:[1,.2],mover:[.5,.1]},{t:"Dobre a faixa superior sobre a central.",p:[0,.4],q:[1,.4],mover:[.5,.55]}]}
 };Object.keys(COMPLEMENTOS_V04).forEach(function(k){LISTA[k]=COMPLEMENTOS_V04[k];});
 if(RCOLA)Object.keys(LISTA).forEach(function(k){LISTA[k].passos=RCOLA.aplicarPassos(LISTA[k].passos);});
-var META=[{id:"torre_torcao",n:"Torre de torção (5 andares)",cat:"Tradicionais",dif:"Avançado",recursos:"Passo a passo · Giro 3D aproximado"},{id:"caixa_torcao",n:"Caixa de torção (gira e sobe)",cat:"Tradicionais",dif:"Intermediário",recursos:"Passo a passo · Giro 3D aproximado"},{id:"tigela",n:"Tigela de pregas (Playing with Pop-Ups)",cat:"Tradicionais",dif:"Intermediário",recursos:"Passo a passo · 3D aproximado"},{id:"sonobe_listrado",n:"Sonobe listrado (do livro Sonobe Variations)",cat:"Modulares",dif:"Intermediário",recursos:"Passo a passo · do disco D"},{id:"veleiro",n:"Veleiro simples",cat:"Tradicionais",dif:"Iniciante",recursos:"Passo a passo"},{id:"junino",n:"Balão junino",cat:"Tradicionais",dif:"Iniciante",recursos:"Passo a passo · 3D"},{id:"balao",n:"Balão quadrado (bomba d'água)",cat:"Tradicionais",dif:"Intermediário",recursos:"Passo a passo · 3D"},{id:"barquinho",n:"Barquinho de papel",cat:"Tradicionais",dif:"Iniciante",recursos:"Passo a passo · 3D"},
+var META=[{id:"torre_torcao",n:"Torre de torção (5 andares)",cat:"Tradicionais",dif:"Avançado",recursos:"Passo a passo · Giro 3D com papel que curva"},{id:"caixa_torcao",n:"Caixa de torção (gira e sobe)",cat:"Tradicionais",dif:"Intermediário",recursos:"Passo a passo · Giro 3D com papel que curva"},{id:"tigela",n:"Tigela de pregas (Playing with Pop-Ups)",cat:"Tradicionais",dif:"Intermediário",recursos:"Passo a passo · 3D aproximado"},{id:"sonobe_listrado",n:"Sonobe listrado (do livro Sonobe Variations)",cat:"Modulares",dif:"Intermediário",recursos:"Passo a passo · do disco D"},{id:"veleiro",n:"Veleiro simples",cat:"Tradicionais",dif:"Iniciante",recursos:"Passo a passo"},{id:"junino",n:"Balão junino",cat:"Tradicionais",dif:"Iniciante",recursos:"Passo a passo · 3D"},{id:"balao",n:"Balão quadrado (bomba d'água)",cat:"Tradicionais",dif:"Intermediário",recursos:"Passo a passo · 3D"},{id:"barquinho",n:"Barquinho de papel",cat:"Tradicionais",dif:"Iniciante",recursos:"Passo a passo · 3D"},
  {id:"comecome",n:"Come-come (quem-quem)",cat:"Tradicionais",dif:"Iniciante",recursos:"Passo a passo · 3D"},{id:"sanfona",n:"Sanfona (base do leque)",cat:"Tradicionais",dif:"Iniciante",recursos:"Passo a passo · 3D"},
  {id:"bomba",n:"Base bomba d'água",cat:"Bases",dif:"Iniciante",recursos:"Passo a passo"},{id:"prelim",n:"Base preliminar",cat:"Bases",dif:"Iniciante",recursos:"Passo a passo"},{id:"pipa",n:"Base pipa",cat:"Bases",dif:"Iniciante",recursos:"Passo a passo"},{id:"passaro",n:"Base pássaro (do tsuru)",cat:"Bases",dif:"Intermediário",recursos:"Passo a passo · dobra pétala"},
  {id:"tsuru",n:"Tsuru (garça)",cat:"Tradicionais",dif:"Intermediário",recursos:"Passo a passo · asas abrem em 3D aproximado"}];
 META=META.concat(FESTAS_DOBRAS.meta,Object.keys(COMPLEMENTOS_V04).map(function(k){return {id:k,n:LISTA[k].nome,cat:"Bases",dif:"Iniciante",recursos:"V04 · exercício de dobragem"};}));
+// 22/12: passos que usam os motores exatos (js/motores_exatos.js)
+(function(){var X=typeof motoresExatos!=="undefined"?motoresExatos:(typeof require!=="undefined"?(function(){try{return require("./motores_exatos.js");}catch(e){return null;}})():null);if(X){if(typeof window==="undefined"&&typeof globalThis!=="undefined")globalThis.motoresExatos=X;X.receita(LISTA);}})();
 var API={receitas:LISTA,meta:META};
 API.BARCO=BARCO;if(typeof module!=="undefined"&&module.exports)module.exports=API;else raiz.RECEITAS_BASICAS=API;
 }(typeof window!=="undefined"?window:this));

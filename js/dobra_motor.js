@@ -502,7 +502,11 @@ function quadroEsmagar(faces,s,idx,u,gap){var P=esmPartes(faces,s),G=P.G;if(!P.f
             [[G.ladoS>0?pr[1]:pr[0],Tperto],[G.ladoS>0?pr[0]:pr[1],Tlonge]].forEach(function(q){if(!q[0]||area(q[0])<1e-12)return;
                 out.push({pts:q[0].map(function(v){var r=q[1](v[0],v[1],off);return [r[0],r[1],r[2],v[2],v[3]];}),virada:f.virada});});});});
     return out;}
+// MOTORES EXATOS (22/12): os passos marcados com "exato" usam js/motores_exatos.js; se ele faltar ou nao servir, segue o motor daqui.
+function motorExato(s){if(!s||!s.exato||s.exato._falhou)return null;return typeof motoresExatos!=="undefined"?motoresExatos:(raiz&&raiz.motoresExatos)||null;}
+function semExato(s,e){Object.defineProperty(s.exato,"_falhou",{enumerable:false,configurable:true,value:true});if(typeof console!=="undefined")console.warn("motor exato fora deste passo:",e.message);}
 function passo(faces,s,idx,gap){var t=tipoPasso(s);gap=gap||.004;
+    var MX=motorExato(s);if(MX&&(s.exato.novo||s.exato.d3))try{return MX.estado(faces,s.exato,idx,gap,alturas);}catch(e){semExato(s,e);}
     if(t==="esmagar")return aplicarEsmagar(faces,s,idx);
     if(t==="virar")return virar(faces,idx,gap);
     if(t==="invertida")return aplicarInvertida(dobrar(faces,s),s,idx);
@@ -530,7 +534,7 @@ function areaP(p){var s=0;for(var i=0;i<p.length;i++){var q=p[(i+1)%p.length];s+
 function vincoLinhas(faces,s,u,gap){var ps=poligonos(faces,gap),n=s.linhas.length;if(u<=0||u>=1||!n)return ps;
     var j=Math.min(n-1,Math.floor(u*n)),t=u*n-j,th=Math.PI*.94*(1-Math.cos(2*Math.PI*Math.min(1,Math.max(0,t))))/2,l=s.linhas[j],a=l[0],d=[l[1][0]-l[0][0],l[1][1]-l[0][1]],sg=s.tipo==="montanha"?-1:1;
     if(th<1e-12||Math.hypot(d[0],d[1])<EPS)return ps;
-    var b=caixa(faces),Ll=Math.hypot(d[0],d[1]),cheia=Math.abs(d[0])<1e-9||Math.abs(d[1])<1e-9||Ll>=Math.max(b.x1-b.x0,b.y1-b.y0)*.98,out=[],zmin=Infinity,zmax=-Infinity,plano=!faces.some(function(f){return f.d3;});
+    var b=caixa(faces),Ll=Math.hypot(d[0],d[1]),cheia=Math.abs(d[0])<1e-9||Math.abs(d[1])<1e-9||Ll>=Math.max(b.x1-b.x0,b.y1-b.y0)*.98||(faces.length===1&&!faces[0].d3),out=[],zmin=Infinity,zmax=-Infinity,plano=!faces.some(function(f){return f.d3;});
     ps.forEach(function(q){q.pts.forEach(function(v){zmin=Math.min(zmin,v[2]);zmax=Math.max(zmax,v[2]);});});
     // Vinco vale passa por fora do topo; montanha, por fora da base. O raio mínimo
     // vem do gap do papel, não de uma elevação fixa no eixo Z que desaparece aos 90°.
@@ -724,6 +728,7 @@ function poligonos(faces,gap,hs){var h=hs||alturas(faces);return faces.map(funct
 // (o motor pode ter rearrumado as camadas depois do movimento: pétala, composta, acomodar). Nos últimos 25% do movimento cada ponto do
 // papel desliza (pelo u,v) da posição do movimento para a posição final. Vale para todos os tipos planos, inclusive os que vierem.
 function quadro(faces,s,idx,u,gap){var t=tipoPasso(s);gap=gap||.004;
+    var MX=motorExato(s);if(MX)try{return MX.quadro(faces,s.exato,u,gap,alturas,s.exato.d3?null:fimExato(faces,s,idx,gap));}catch(e){semExato(s,e);}
     if(!(t==="dobra"||t==="invertida"||t==="petala"||t==="composta"||t==="esmagar"))return quadroCru(faces,s,idx,u,gap);
     var g=ALT_FORCA_GLOBAL?true:alturaDoPasso(faces,s,idx,gap);return quadroModo(faces,s,idx,u,gap,g);}
 // quadro do passo com a altura escolhida no meio do movimento (g = true: altura antiga, por c); os estados de antes e de depois (ini/fim)
@@ -999,7 +1004,8 @@ function leisDobra(faces){var grade={},nPts=0;
 // vincos (no papel aberto) criados por um passo, para o padrão 2D
 // vinco de várias linhas: {linhas:[[p,q],...], tipo} marca todas (dobra e desdobra cada uma), sem mexer no papel
 function subLinha(l,tipo){var d=[l[1][0]-l[0][0],l[1][1]-l[0][1]],m=[(l[0][0]+l[1][0])/2-d[1]*.01,(l[0][1]+l[1][1])/2+d[0]*.01];return {p:l[0],q:l[1],mover:m,tipo:tipo||"vale",vinco:true};}
-function vincos(faces,s){var t=tipoPasso(s);if(s.linhas){var r=[];s.linhas.forEach(function(l){r=r.concat(dobrar(faces,subLinha(l,s.tipo)).vincos);});return r;}if(t==="dobra"||t==="vinco"||t==="invertida")return dobrar(faces,s).vincos;if(t==="petala")return petalaEstados(faces,s,0).vincos;if(t==="esmagar")return esmVincos(faces,s);if(t==="composta")return compostaEstados(faces,s,0).vincos;if(t==="colapso"&&s.vincos)return s.vincos;return [];}
+function fimExato(faces,s,idx,gap){var F=s.exato._fim;if(F&&F.de===faces&&F.gap===gap)return F.f;F={de:faces,gap:gap,f:passo(faces,s,idx,gap)};Object.defineProperty(s.exato,"_fim",{enumerable:false,configurable:true,writable:true,value:F});return F.f;}
+function vincos(faces,s){var t=tipoPasso(s);var MX=motorExato(s);if(MX&&s.exato.novo)try{return MX.vincos(faces,s.exato);}catch(e){}if(s.linhas){var r=[];s.linhas.forEach(function(l){r=r.concat(dobrar(faces,subLinha(l,s.tipo)).vincos);});return r;}if(t==="dobra"||t==="vinco"||t==="invertida")return dobrar(faces,s).vincos;if(t==="petala")return petalaEstados(faces,s,0).vincos;if(t==="esmagar")return esmVincos(faces,s);if(t==="composta")return compostaEstados(faces,s,0).vincos;if(t==="colapso"&&s.vincos)return s.vincos;return [];}
 // conferência: área total, papel preservado (isometria) e camadas
 function conferir(r,gap){var e=estados(r,gap),A=r.w*r.h,rel=[];
     e.forEach(function(f,i){var s=i?r.passos[i-1]:null,tp=s?tipoPasso(s):"papel",a=0,au=0,erroIso=0,nan=false;

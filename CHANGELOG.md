@@ -1,5 +1,23 @@
 # Histórico de versões
 
+## 2026-12-22 — máscaras facetadas, avião em fatias e gravidade do papel
+
+- Novo `js/mascaras_facetadas.js` (embutido): 189 máscaras com facetas grandes numa malha só; focinho, orelhas, chifres e juba nascem do rosto. A versão antiga fica no botão "Anterior". Porcos com as regras do Douglas e as máscaras de asa, capuz e capacete não mudaram.
+- Novo `js/voo_alisio.js` (embutido logo depois de `voo_fisica.js`): massa pelas camadas da folha dobrada, cada fatia da asa com o próprio vento, vento que cresce com a altura, chão, umidade e altitude, asa que cede. Botões "Acertar para ir longe" e "Acertar para ficar no ar". Planador Delta, Asa Larga e Acrobático ganharam o clipe de que precisam para planar.
+- Novo `js/gravidade_papel.js` (embutido): na aba de física, peso do próprio origami, equilíbrio, vento que derruba, carga e queda com o ar.
+- Calibrado com dados publicados de placa de papel e de túnel de vento. Rigidez da asa e carga das paredes são estimativas.
+- Teste novo: `node tests/motores_papel.test.cjs`.
+
+## 2026-12-22 — motores exatos no site
+
+- Novo `js/motores_exatos.js`, também embutido no `index.html`: motores M11, M13, M15 e M16 do pacote MOTORES-ORIGAMI, mais o M17 (parede de papel que curva). O motor antigo continua nas dobras simples e é a reserva se o novo falhar.
+- Barquinho: passos 5 a 21 sem esticar nem atravessar; o controle "Abertura do miolo" vale também com o passo terminado.
+- Tsuru: pétalas, pernas (que não se mexiam nos passos 12 e 13), pescoço, rabo, cabeça e asas. Bases preliminar, pássaro e bomba d'água sem atravessar.
+- Caixa de torção: o passo da cola agora mostra o tubo fechando; o giro curva as paredes. Torre de torção: diagonais sem rasgar a folha e giro com paredes curvas.
+- Tigela: a versão V06, que não estica, virou a oficial. Come-come: sem atravessar no fim.
+- Ainda aproximado: balão (bolsos dos passos 11, 12, 19 e 20; encher, passo 21, estica até 15%), torre (até 9% no meio do giro) e o começo da abertura da tigela.
+- Teste novo: `node tests/motores_exatos.test.cjs`.
+
 ## 2026-12-11 — integração seletiva da versão do E
 
 - Mantida a geometria e toda a validação da versão aprovada no Git.

@@ -2667,6 +2667,413 @@ raiz.REGRAS_COLA=API;if(typeof module!=="undefined"&&module.exports)module.expor
 })(typeof window!=="undefined"?window:globalThis);
 
 </script>
+<script>/* js/motores_exatos.js */
+// MOTORES EXATOS (22/12/2026, pedido do Douglas: usar os motores de dobra novos no site inteiro).
+// Junta os motores M11 (estados planos), M13 (dobras compostas), M15 (juiz) e M16 (vela que abre), do pacote MOTORES-ORIGAMI, com o
+// motor que o site ja tinha: as dobras simples continuam nele; os passos marcados com "exato" nas receitas usam estes daqui.
+// Em todos eles cada pedaco do papel so gira e anda. Nada estica e nada separa.
+(function(raiz){"use strict";
+
+// M11 - Papel por estados planos. O papel e' um conjunto de faces; cada estado guarda, por face, a isometria exata
+// papel -> plano e a ordem de camadas. Um PASSO liga dois estados por um movimento em que cada face so gira e anda (nunca estica).
+// Isometria 2D: [a,b,c,d,tx,ty]  (x,y) -> (a x + b y + tx, c x + d y + ty).   Transformacao 3D: {R:[9], t:[3]} aplicada a (x,y,0) do estado.
+const ID2 = [1,0,0,1,0,0];
+const ap2 = (m, p) => [m[0]*p[0]+m[1]*p[1]+m[4], m[2]*p[0]+m[3]*p[1]+m[5]];
+const comp2 = (m, n) => [m[0]*n[0]+m[1]*n[2], m[0]*n[1]+m[1]*n[3], m[2]*n[0]+m[3]*n[2], m[2]*n[1]+m[3]*n[3], m[0]*n[4]+m[1]*n[5]+m[4], m[2]*n[4]+m[3]*n[5]+m[5]];
+const det2 = m => m[0]*m[3]-m[1]*m[2];
+const espelho = (p, q) => { const l = Math.hypot(q[0]-p[0], q[1]-p[1]), x = (q[0]-p[0])/l, y = (q[1]-p[1])/l, a = 2*x*x-1, b = 2*x*y; return [a, b, b, -a, p[0]-a*p[0]-b*p[1], p[1]-b*p[0]+a*p[1]]; };
+/** isometria 2D que leva os 3 pontos p nos 3 pontos q */
+const iso2 = (p, q) => { const u = [p[1][0]-p[0][0], p[1][1]-p[0][1]], v = [p[2][0]-p[0][0], p[2][1]-p[0][1]], U = [q[1][0]-q[0][0], q[1][1]-q[0][1]], V = [q[2][0]-q[0][0], q[2][1]-q[0][1]], D = u[0]*v[1]-u[1]*v[0]; const a = (U[0]*v[1]-V[0]*u[1])/D, b = (V[0]*u[0]-U[0]*v[0])/D, c = (U[1]*v[1]-V[1]*u[1])/D, d = (V[1]*u[0]-U[1]*v[0])/D; return [a, b, c, d, q[0][0]-a*p[0][0]-b*p[0][1], q[0][1]-c*p[0][0]-d*p[0][1]]; };
+const sub = (a, b) => [a[0]-b[0], a[1]-b[1], a[2]-b[2]], cr = (a, b) => [a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]], uni = a => { const l = Math.hypot(...a); return a.map(q => q/l); };
+const ID3 = { R: [1,0,0,0,1,0,0,0,1], t: [0,0,0] };
+const ap3 = (T, p) => { const z = p[2] ?? 0, { R, t } = T; return [R[0]*p[0]+R[1]*p[1]+R[2]*z+t[0], R[3]*p[0]+R[4]*p[1]+R[5]*z+t[1], R[6]*p[0]+R[7]*p[1]+R[8]*z+t[2]]; };
+const comp3 = (A, B) => { const R = []; for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) R.push(A.R[3*i]*B.R[j]+A.R[3*i+1]*B.R[3+j]+A.R[3*i+2]*B.R[6+j]); return { R, t: ap3(A, B.t) }; };
+/** giro de ang em torno da reta p->q (3D) */
+const giro3 = (p, q, ang) => { const k = uni(sub(q, p)), c = Math.cos(ang), s = Math.sin(ang), v = 1-c, [x, y, z] = k, R = [c+x*x*v, x*y*v-z*s, x*z*v+y*s, y*x*v+z*s, c+y*y*v, y*z*v-x*s, z*x*v-y*s, z*y*v+x*s, c+z*z*v], T = { R, t: [0,0,0] }, r = ap3(T, p); T.t = sub(p, r); return T; };
+/** movimento rigido que leva o triangulo plano (3 pontos 2D) no triangulo 3D congruente */
+const rigido = (p, q) => { const b = (o, a, c) => { const x = uni(sub(a, o)), z = uni(cr(sub(a, o), sub(c, o))); return [x, cr(z, x), z]; }, P = p.map(a => [a[0], a[1], a[2] ?? 0]), A = b(...P), B = b(...q), R = []; for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) R.push(B[0][i]*A[0][j]+B[1][i]*A[1][j]+B[2][i]*A[2][j]); const T = { R, t: [0,0,0] }; T.t = sub(q[0], ap3(T, P[0])); return T; };
+const lado = (p, q, r) => (q[0]-p[0])*(r[1]-p[1])-(q[1]-p[1])*(r[0]-p[0]);
+const centro = P => { let A = 0, x = 0, y = 0; for (let i = 0; i < P.length; i++) { const [a, b] = P[i], [c, d] = P[(i+1)%P.length], w = a*d-c*b; A += w; x += w*(a+c); y += w*(b+d); } return [x/(3*A), y/(3*A)]; };
+const EPS = 1e-9;
+class Papel {
+  /** faces[i] = {P: poligono no papel, iso: [por estado], f: {} marcas} ; ordem[s] = ids da FRENTE para o FUNDO */
+  constructor(P) { this.faces = [{ P, iso: [ID2] }]; this.ordem = [[0]]; this.passos = []; }
+  get s() { return this.ordem.length-1; }
+  img(i, s = this.s) { const f = this.faces[i]; return f.P.map(p => ap2(f.iso[s], p)); }
+  meio(i, s = this.s) { return ap2(this.faces[i].iso[s], centro(this.faces[i].P)); }
+  /** corta as faces escolhidas pela reta (p,q) dada no plano do estado atual. Vale para todo o historico */
+  cortar(p, q, sel = () => true) { const N = this.faces.length; for (let i = 0; i < N; i++) { const f = this.faces[i]; if (!sel(f, i)) continue; const Q = this.img(i), L = Math.hypot(q[0]-p[0], q[1]-p[1]), d = Q.map(r => { const v = lado(p, q, r)/L; return Math.abs(v) < EPS ? 0 : v; }); if (!(d.some(v => v > 0) && d.some(v => v < 0))) continue;
+      const A = [], B = []; for (let k = 0; k < Q.length; k++) { const n = (k+1)%Q.length; if (d[k] >= 0) A.push(f.P[k]); if (d[k] <= 0) B.push(f.P[k]); if (d[k]*d[n] < 0) { const t = d[k]/(d[k]-d[n]), r = [f.P[k][0]+t*(f.P[n][0]-f.P[k][0]), f.P[k][1]+t*(f.P[n][1]-f.P[k][1])]; A.push(r); B.push(r); } }
+      f.P = A; const j = this.faces.length; this.faces.push({ P: B, iso: [...f.iso], g: f.g && [...f.g] }); for (const o of this.ordem) o.splice(o.indexOf(i)+1, 0, j); } return this; }
+  /** Cria o estado seguinte. grupo(f,i) -> nome; def[nome] = {iso2?: isometria aplicada depois da atual}; blocos = nomes da frente para o fundo.
+   *  A ordem dentro do bloco se mantem, ou inverte se o grupo virou de lado. mover(t) -> {nome: transformacao 3D} */
+  passo({ titulo, texto = '', grupo, def, blocos, mover, vista = null, dur = 1, extra = {}, pivo = false }) {
+    const s = this.s, G = this.faces.map((f, i) => grupo(f, i)); this.faces.forEach((f, i) => { if (!(G[i] in def)) throw new Error('face sem grupo: '+G[i]); f.iso.push(def[G[i]] ? comp2(def[G[i]], f.iso[s]) : f.iso[s]); });
+    const o = []; for (const b of blocos) { const l = this.ordem[s].filter(i => (Array.isArray(b) ? b : [b]).includes(G[i])); const nome = Array.isArray(b) ? b[0] : b; if (def[nome] && det2(def[nome]) < 0) l.reverse(); o.push(...l); } if (o.length !== this.faces.length) throw new Error('blocos incompletos em '+titulo+': '+o.length+' de '+this.faces.length);
+    this.ordem.push(o); this.passos.push({ titulo, texto, grupoDe: grupo, chave: null, de: s, para: s+1, mover, vista, dur, extra, pivo }); this.faces.forEach((f, i) => (f.g ??= [])[s] = G[i]); return this; }
+  /** Dobra(s) simples: [{p,q, move:[x,y] ponto do lado que se mexe, sel, frente:true|false}] simultaneas */
+  dobrar(titulo, ds, o = {}) { for (const d of ds) this.cortar(d.p, d.q, d.sel); const s = this.s, g = (f) => { const c = ap2(f.iso[s], centro(f.P)); for (let k = 0; k < ds.length; k++) { const d = ds[k]; if ((!d.sel || d.sel(f)) && lado(d.p, d.q, c)*lado(d.p, d.q, d.move) > 0) return 'm'+k; } return 'fixo'; };
+    const def = { fixo: null }; ds.forEach((d, k) => def['m'+k] = espelho(d.p, d.q)); const fr = ds.map((d, k) => 'm'+k).filter((_, k) => ds[k].frente !== false), tr = ds.map((d, k) => 'm'+k).filter((_, k) => ds[k].frente === false);
+    const ang = o.angulo ?? Math.PI; return this.passo({ titulo, ...o, pivo: true, grupo: g, def, blocos: [...fr, 'fixo', ...tr], mover: t => { const r = { fixo: ID3 }; ds.forEach((d, k) => { const sg = Math.sign(lado(d.p, d.q, d.move))*(d.frente === false ? -1 : 1); r['m'+k] = giro3([...d.p, 0], [...d.q, 0], sg*ang*t); }); return r; } }); }
+  /** desfaz o ultimo passo: volta ao estado anterior com o movimento ao contrario (vinco marcado) */
+  abrir(titulo, o = {}) { const p = this.passos[this.passos.length-1], s = this.s; this.faces.forEach(f => { f.iso.push(f.iso[p.de]); f.g[s] = f.g[p.de]; }); this.ordem.push([...this.ordem[p.de]]); const e = f => f.g[p.de]; void e; this.passos.push({ titulo, texto: '', dur: .6, vista: p.vista, extra: {}, pivo: p.pivo, ...o, de: s, para: s+1, volta: p.de, mover: t => p.mover(1-t) }); return this; }
+  /** termina o preparo: nivela camadas, liga vizinhos */
+  fechar() { this.vizinhos = vizinhanca(this.faces); this.nivel = this.ordem.map((_, s) => niveis(this, s)); this.dobrada = this.ordem.map((_, s) => this.vizinhos.map(v => det2(this.faces[v.a].iso[s])*det2(this.faces[v.b].iso[s]) < 0)); return this; }
+  /** Nas dobras simples o maco gira em torno da SUPERFICIE da pilha: oz = altura do eixo, off = distancia ate ele.
+   *  transformacao 3D (papel -> espaco) da face i no passo k, instante t; tambem o deslocamento de camada */
+  pose(k, t, h = 0) { const p = this.passos[k], T = p.mover(t), base = p.volta ?? p.de; return this.faces.map((f, i) => { const m = f.iso[base], M = comp3(T[f.g[p.de]], { R: [m[0], m[1], 0, m[2], m[3], 0, 0, 0, det2(m)], t: [m[4], m[5], 0] }); const a = det2(f.iso[p.de])*this.nivel[p.de][i], b = det2(f.iso[p.para])*this.nivel[p.para][i]; if (p.pivo && det2(f.iso[p.de])*det2(f.iso[p.para]) < 0) { const z0 = this.nivel[p.de][i], z1 = this.nivel[p.para][i]; return { M, off: h*det2(f.iso[p.de])*(z0-z1)/2, oz: h*(z0+z1)/2 }; } return { M, off: h*(a+(b-a)*t), oz: 0 }; }); }
+}
+/** segmentos comuns entre faces do papel (aceita vertices em T) */
+function vizinhanca(F) { const E = [], V = []; F.forEach((f, i) => f.P.forEach((p, k) => E.push([p, f.P[(k+1)%f.P.length], i]))); const borda = [];
+  E.forEach(([p, q, i], x) => { const L = Math.hypot(q[0]-p[0], q[1]-p[1]), u = [(q[0]-p[0])/L, (q[1]-p[1])/L], usado = []; E.forEach(([r, s, j], y) => { if (i === j) return; if (Math.abs(lado(p, q, r))/L > 1e-8 || Math.abs(lado(p, q, s))/L > 1e-8) return; const a = (r[0]-p[0])*u[0]+(r[1]-p[1])*u[1], b = (s[0]-p[0])*u[0]+(s[1]-p[1])*u[1], lo = Math.max(0, Math.min(a, b)), hi = Math.min(L, Math.max(a, b)); if (hi-lo > 1e-7) { usado.push([lo, hi]); if (y > x) V.push({ a: i, b: j, p: [p[0]+u[0]*lo, p[1]+u[1]*lo], q: [p[0]+u[0]*hi, p[1]+u[1]*hi] }); } }); usado.sort((a, b) => a[0]-b[0]); let c = 0; for (const [l, h] of [...usado, [L, L]]) { if (l-c > 1e-7) borda.push({ a: i, p: [p[0]+u[0]*c, p[1]+u[1]*c], q: [p[0]+u[0]*l, p[1]+u[1]*l] }); c = Math.max(c, h); } }); V.borda = borda; return V; }
+/** area da intersecao de dois poligonos convexos > eps ? */
+function sobrepoem(A, B, eps = 1e-7) { const o = P => { let a = 0; P.forEach((p, i) => { const q = P[(i+1)%P.length]; a += p[0]*q[1]-q[0]*p[1]; }); return a; }; if (o(A) < 0) A = [...A].reverse(); if (o(B) < 0) B = [...B].reverse(); let R = A; for (let i = 0; i < B.length && R.length; i++) { const p = B[i], q = B[(i+1)%B.length], N = []; for (let k = 0; k < R.length; k++) { const a = R[k], b = R[(k+1)%R.length], x = lado(p, q, a), y = lado(p, q, b); if (x >= 0) N.push(a); if (x*y < 0) { const t = x/(x-y); N.push([a[0]+t*(b[0]-a[0]), a[1]+t*(b[1]-a[1])]); } } R = N; } return R.length > 2 && Math.abs(o(R))/2 > eps; }
+/** altura de cada face na pilha (0 = fundo); faces planas vizinhas ficam no mesmo nivel quando da */
+function niveis(P, s) { const n = P.faces.length, I = P.faces.map((_, i) => P.img(i, s)), o = [...P.ordem[s]].reverse(), pos = []; o.forEach((f, k) => pos[f] = k); const pai = I.map((_, i) => i), rz = i => pai[i] === i ? i : (pai[i] = rz(pai[i])); for (const v of P.vizinhos) if (det2(P.faces[v.a].iso[s])*det2(P.faces[v.b].iso[s]) > 0) pai[rz(v.a)] = rz(v.b);
+  const S = []; for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) if (pos[i] < pos[j] && sobrepoem(I[i], I[j])) S.push([i, j]); const tenta = c => { const z = new Array(n).fill(0); for (let k = 0; k <= n+1; k++) { let mu = false; for (const [i, j] of S) if (z[c(j)] < z[c(i)]+1) { z[c(j)] = z[c(i)]+1; mu = true; } if (!mu) return I.map((_, i) => z[c(i)]); } return null; }; const z = tenta(rz) ?? tenta(i => i), m = Math.max(...z)/2; return z.map(q => q-m); }
+
+// M13 - Dobras compostas RIGIDAS: colapso da base quadrada, abrir-e-achatar (cone), petala, reversa por dentro e casco do barco.
+// Cada uma e' um mecanismo de 1 grau de liberdade resolvido em formula fechada: as faces giram e andam, nunca esticam.
+
+const S = Math.SQRT1_2, O3 = [0,0,0], cl = x => Math.max(-1, Math.min(1, x));
+const pos = (P, f, s = P.s) => ap2(f.iso[s], centro(f.P));
+/** Base quadrada (preliminar). Papel com o centro na origem e os cantos em N,S,L,O. Meias-diagonais ja cortadas. */
+function colapso(P, o) {
+  const s2 = [S,-S], n2 = [S,S], so = [-S,-S], no = [-S,S]; const g = f => { const [x, y] = pos(P, f); return Math.abs(x) < -y ? 'S' : Math.abs(x) < y ? 'N' : (x > 0 ? 'L' : 'O')+(y < 0 ? 'b' : 'c'); };
+  return P.passo({ ...o, grupo: g, def: { S: null, N: [1,0,0,-1,0,0], Lb: [0,-1,-1,0,0,0], Lc: [0,1,-1,0,0,0], Ob: [0,1,1,0,0,0], Oc: [0,-1,1,0,0,0] }, blocos: ['S', ['Lb','Ob'], ['Lc','Oc'], 'N'], mover: t => {
+    const a = t*Math.PI/2, e = 2*Math.atan(Math.sin(a)), Sg = [0,-Math.cos(a),-Math.sin(a)], N = [0,Math.cos(a),-Math.sin(a)], L = [Math.cos(e),0,-Math.sin(e)], W = [-L[0],0,L[2]], m = (q, x) => [x*S, q[1]*S, q[2]*S], G = giro3(O3, [1,0,0], -a), r = (p, q) => comp3(G, rigido([[0,0], ...p], [O3, ...q]));
+    return { S: r([[0,-1], s2], [Sg, m(Sg,1)]), N: r([[0,1], n2], [N, m(N,1)]), Lb: r([[1,0], s2], [L, m(Sg,1)]), Lc: r([[1,0], n2], [L, m(N,1)]), Ob: r([[-1,0], so], [W, m(Sg,-1)]), Oc: r([[-1,0], no], [W, m(N,-1)]) }; } });
+}
+/** Abre um triangulo-chapeu (apice na origem, lados a 45 graus) e achata na outra direcao. frente(f) diz se a face esta na metade da frente. */
+function abrirAchatar(P, frente, o) {
+  P.cortar([0,0], [0,-1]); const g = f => (frente(f) ? 'f' : 't')+(pos(P, f)[0] < 0 ? 'e' : 'd'), d = (p, q, a, b) => iso2([[0,0], p, q], [[0,0], a, b]), D = [S,-S], E = [-S,-S], C = [0,-1];
+  return P.passo({ ...o, grupo: g, def: { fd: d(D, C, C, E), td: d(D, C, C, D), fe: d(E, C, C, E), te: d(E, C, C, D) }, blocos: ['fd', 'td', 'fe', 'te'].map((x, i) => i === 0 ? ['fd'] : [x]), mover: t => {
+    const a = (1-t)*Math.PI/4, b = Math.acos(cl(S/Math.cos(a))), R = [Math.sin(a),-Math.cos(a),0], L = [-R[0],R[1],0], F = [0,-Math.cos(b),Math.sin(b)], B = [0,F[1],-F[2]], G = giro3(O3, [0,1,0], -t*Math.PI/2), r = (p, u, v) => comp3(G, rigido([[0,0], p, C], [O3, u, v])); return t < 1e-9 ? { fd: ID3, td: ID3, fe: ID3, te: ID3 } : { fd: r(D, R, F), td: r(D, R, B), fe: r(E, L, F), te: r(E, L, B) }; } });
+}
+/** Petala da base passaro. frente: true/false. meia(f): face pertence a essa metade; quad(f): face do quadrante que sobe */
+const PET = (() => { const k = Math.tan(Math.PI/8), p = k/(1+k); return p; })();
+function petala(P, meia, quad, frente, o) {
+  const p = PET, z = frente ? 1 : -1, d = [p,-p], e = [-p,-p], T = [0,-1], T1 = [0,1-2*p], X1 = [0,-p]; P.cortar(T, d, meia).cortar(T, e, meia).cortar(e, d, quad);
+  const fora = (c, q) => lado(T, q, c)*(q[0] > 0 ? -1 : 1) > 0; const g = f => { const c = pos(P, f); if (!meia(f)) return 'fixo'; const q = c[0] > 0 ? d : e, s = c[0] > 0 ? 'd' : 'e'; if (c[1] < -p*(1+0) || fora(c, q)) { if (fora(c, q)) return (quad(f) ? 'q' : 'r')+s; if (quad(f)) return 'asa'; } return 'fixo'; };
+  const X = x => [x*.5,-.5], def = { fixo: null, asa: espelho(e, d) }; for (const [s, q, x] of [['d', d, 1], ['e', e, -1]]) { def['q'+s] = iso2([T, X(x), q], [T1, X1, q]); def['r'+s] = iso2([T, X(x), q], [T, X1, q]); }
+  const bl = [['qd','qe'], 'asa', ['rd','re'], 'fixo'];
+  return P.passo({ ...o, grupo: g, def, blocos: frente ? bl : [...bl].reverse(), mover: t => { const a = t*Math.PI, q = [0,-p-(1-p)*Math.cos(a), z*(1-p)*Math.sin(a)], r = { fixo: ID3, asa: giro3([...e,0], [...d,0], -z*a) };
+    for (const [s, b, x] of [['d', d, 1], ['e', e, -1]]) { if (t < 1e-6) { r['q'+s] = r['r'+s] = ID3; continue; } const B = [...b,0], Y = tresEsferas(q, S, [0,-1,0], S, B, Math.hypot(.5-p, .5-p)), m = [X(x)[0], X(x)[1], 0]; const c = Y.sort((u, v) => (v[0]-u[0])*x)[0]; void m; r['q'+s] = rigido([T, X(x), b], [q, c, B]); r['r'+s] = rigido([T, X(x), b], [[0,-1,0], c, B]); } return r; } });
+}
+function tresEsferas(a, ra, b, rb, c, rc) { const s = (u, v) => u.map((q, i) => q-v[i]), d = (u, v) => u[0]*v[0]+u[1]*v[1]+u[2]*v[2], x = s(b, a), l = Math.hypot(...x), ex = x.map(q => q/l), ac = s(c, a), i = d(ex, ac), y = ac.map((q, k) => q-i*ex[k]), m = Math.hypot(...y), ey = y.map(q => q/m), ez = [ex[1]*ey[2]-ex[2]*ey[1], ex[2]*ey[0]-ex[0]*ey[2], ex[0]*ey[1]-ex[1]*ey[0]], X = (ra*ra-rb*rb+l*l)/(2*l), Y = (ra*ra-rc*rc+i*i+m*m-2*i*X)/(2*m), Z = Math.sqrt(Math.max(0, ra*ra-X*X-Y*Y)); return [1, -1].map(g => a.map((q, k) => q+X*ex[k]+Y*ey[k]+g*Z*ez[k])); }
+/** Reversa por dentro. K: vertice na espinha; ang(graus): dir da ponta, da linha L e do raio g por onde a aba abre. As duas folhas (frente/tras) abrem
+ *  em torno de g ate a ponta poder trocar de lado, e fecham com ela invertida. aba(f): faces das duas folhas; frente(f): folha da frente. resto: 'f'|'t' */
+function reversa(P, { K, ponta, L, g }, aba, frente, o) {
+  const G = Math.PI/180, u = a => [Math.cos(a*G), Math.sin(a*G)], v = (a, r = 1) => [K[0]+r*u(a)[0], K[1]+r*u(a)[1]], gu = u(g), sg = Math.sign(gu[0]*u(L)[1]-gu[1]*u(L)[0]), sig = Math.acos(cl(gu[0]*u(L)[0]+gu[1]*u(L)[1])), kap = Math.acos(cl(u(L)[0]*u(ponta)[0]+u(L)[1]*u(ponta)[1])), pu = [-gu[1]*sg, gu[0]*sg];
+  P.cortar(K, v(L), aba).cortar(K, v(g), aba); const ld = (a, c) => lado(K, v(a), c); const Gr = f => { const F = frente(f) ? 'f' : 't'; if (!aba(f)) return 'n'+F; const c = pos(P, f); if (ld(L, c)*ld(L, v(ponta)) > 0) return 'p'+F; return ld(g, c)*ld(g, v(L)) > 0 ? 'a'+F : 'n'+F; };
+  const M = espelho(K, v(L)), dm = Math.acos(cl(Math.sqrt(Math.max(0, Math.cos(kap)**2-Math.cos(sig)**2))/Math.sin(sig))), a3 = (x, y, z) => [K[0]+x*gu[0]+y*pu[0], K[1]+x*gu[1]+y*pu[1], z];
+  return P.passo({ ...o, grupo: Gr, def: { nf: null, nt: null, af: null, at: null, pf: M, pt: M }, blocos: [['nf','af'], ['pf'], ['pt'], ['nt','at']], mover: t => { const d = dm*(t < .5 ? 2*t : 2-2*t), R = Math.hypot(Math.cos(sig), Math.sin(sig)*Math.cos(d)), A = Math.atan2(Math.sin(sig)*Math.cos(d), Math.cos(sig)), h = Math.acos(cl(Math.cos(kap)/R)), e = A+(t < .5 ? h : -h), k3 = [...K,0], D = a3(Math.cos(e), Math.sin(e), 0), r = { nf: ID3, nt: ID3 };
+    for (const [n, z] of [['f', 1], ['t', -1]]) { const l = a3(Math.cos(sig), Math.sin(sig)*Math.cos(d), z*Math.sin(sig)*Math.sin(d)); r['a'+n] = rigido([K, v(g), v(L)], [k3, [...v(g),0], l]); const c = [D[0]-k3[0], D[1]-k3[1], D[2]], w = [l[0]-k3[0], l[1]-k3[1], l[2]]; void c; void w; r['p'+n] = rigido([K, v(L), v(ponta)], [k3, l, D]); } return r; } });
+}
+/** Puxar as pontas do quadradinho: o corpo do barco vira para cima e a vela fica no meio. h = meia altura (AM = h*raiz2). ate = angulo final (PI = plano) */
+function casco(P, { h, frente, aba, ate }, o) {
+  P.cortar([-h,-h], [h,-h], f => !aba(f)); const g = f => { const [x, y] = pos(P, f), s = (frente(f) ? 'f' : 't')+(x < 0 ? 'e' : 'd'); return aba(f) ? 'a'+s : y < -h ? 'c'+s : 'vela'; }, m = [1,0,0,-1,0,-2*h], ro = x => iso2([[0,-2*h], [x*h,-h], [0,0]], [[0,0], [x*h,-h], [x*2*h,0]]);
+  return P.passo({ ...o, extra: { parcial: ate < Math.PI-1e-9, ...o.extra }, grupo: g, def: { vela: null, cfe: m, cfd: m, cte: m, ctd: m, afe: ro(-1), afd: ro(1), ate: ro(-1), atd: ro(1) }, blocos: [['afe','afd'], ['cfe','cfd'], 'vela', ['cte','ctd'], ['ate','atd']], mover: t => { const a = t*ate, c = Math.cos(a), zb = h*Math.SQRT2/Math.sqrt(1+c*c), r = { vela: ID3 };
+    for (const [n, z] of [['f', 1], ['t', -1]]) for (const [s, x] of [['e', -1], ['d', 1]]) { const C = [0,-h-h*c, z*h*Math.sin(a)], M = [x*h,-h,0], D = [0,-h,0], B = [x*(h-zb*c), -h+zb, 0]; r['c'+n+s] = rigido([[0,-2*h], [0,-h], [x*h,-h]], [C, D, M]); r['a'+n+s] = t < 1e-9 ? ID3 : rigido([[0,-2*h], [x*h,-h], [0,0]], [C, M, B]); } return r; } });
+}
+
+/* M16 — Abertura da vela com vinco que rola
+ *
+ * Passo 12 do barco: puxa-se o papel do fundo, a vela (o "chapeuzinho") deixa de ser
+ * uma folha dobrada e vira uma pirâmide, e o casco cede papel para ela.
+ *
+ * Por que precisa de um motor próprio: no meio da quilha os vincos se cruzam em 90°.
+ * Com vincos fixos e faces rígidas, a vela só abriria com o casco colado nela. No papel
+ * de verdade o vinco da quilha ROLA: o fundo vira uma ponta e parte do casco passa a
+ * ser vela. Aqui isso é exato: a cada instante o papel é cortado na quilha daquele
+ * instante e cada pedaço só gira, sem esticar.
+ *
+ * Medidas em unidades de h (meia diagonal da vela). Em cada quarto do barco:
+ *   O  topo da vela      A  canto da vela (plano z=0)     K  fundo da quilha (plano x=0)
+ *   T  meio da borda do casco (plano x=0)                 S  ponta do barco (plano z=0)
+ *   mu   abertura da vela: ângulo entre o eixo e a linha O-K
+ *   psi  abertura do casco: ângulo entre a vertical e a linha K-T
+ *   k    quanto a quilha já rolou: |OK| = 1+k e |KT| = 1-k
+ * A folha impõe |AT| = raiz(2), o que dá a relação fechada
+ *   psi = atan(k / tan mu) + atan2((1+k)cos mu - 1/cos mu, (1+k) sen mu)
+ */
+
+const M16_R2 = Math.SQRT2;
+
+function m16Psi(k, mu) {
+  return Math.atan2(k, Math.tan(mu)) +
+    Math.atan2((1 + k) * Math.cos(mu) - 1 / Math.cos(mu), (1 + k) * Math.sin(mu));
+}
+
+function m16Rolagem(mu, psi) {
+  let a = 0, b = 1;
+  if (m16Psi(a, mu) > psi || m16Psi(b, mu) < psi) throw new Error("M16: abertura impossível para esta folha");
+  for (let i = 0; i < 60; i++) { const m = (a + b) / 2; m16Psi(m, mu) > psi ? b = m : a = m; }
+  return (a + b) / 2;
+}
+
+/* Pontos do quarto direito da frente, com O na origem. */
+function m16Pontos(mu, psi) {
+  mu = Math.max(mu, 1e-7);
+  const k = m16Rolagem(mu, psi);
+  const ca = Math.SQRT1_2 / Math.cos(mu);
+  const A = [M16_R2 * Math.sqrt(1 - ca * ca), -M16_R2 * ca, 0];
+  const K = [0, -(1 + k) * Math.cos(mu), (1 + k) * Math.sin(mu)];
+  const T = [0, K[1] + (1 - k) * Math.cos(psi), K[2] + (1 - k) * Math.sin(psi)];
+  const r2 = 4 - T[2] * T[2], dx = A[0], dy = A[1] - T[1], d = Math.hypot(dx, dy);
+  const a = (r2 - 2 + d * d) / (2 * d), b = Math.sqrt(r2 - a * a);
+  const S = [(a * dx - b * dy) / d, T[1] + (a * dy + b * dx) / d, 0];
+  return { k, O: [0, 0, 0], A, K, T, S };
+}
+
+/* Acrescenta o passo ao modelo `n`, logo depois do corpo do barco.
+ * h: tamanho da vela; frente(face): pertence ao lado da frente; de: ângulo em que o corpo parou. */
+function abrirVela(n, { h, frente, de, mu, psi }, dados) {
+  const ult = n.passos[n.passos.length - 1], base = ult.de, fim = n.s;
+  const psi0 = Math.PI - de;
+  const info = n.faces.map((f, i) => {
+    const c = ap2(f.iso[base], centro(f.P)), g = f.g[base];
+    return { tipo: g === "vela" ? "v" : g[0], z: frente(f) ? 1 : -1, x: c[0] < 0 ? -1 : 1 };
+  });
+  const quadro = (t, esp = 6e-4) => {
+    const Q = m16Pontos(mu * t, psi0 + (psi - psi0) * t), { k } = Q;
+    const p3 = (P, q) => [P[0] * q.x * h, P[1] * h, P[2] * q.z * h];
+    const mapa = {};
+    for (const x of [-1, 1]) for (const z of [-1, 1]) {
+      const q = { x, z }, id = "" + x + z, A2 = [x * h, -h];
+      // o papel é o mesmo; o que muda é a que plano cada pedaço pertence
+      mapa["v" + id] = rigido([[0, 0], A2, [0, -h * (1 + k)]], [Q.O, Q.A, Q.K].map(P => p3(P, q)));
+      mapa["c" + id] = rigido([[0, -2 * h], A2, [0, -h * (1 + k)]], [Q.T, Q.A, Q.K].map(P => p3(P, q)));
+      mapa["a" + id] = rigido([[0, -2 * h], A2, [0, 0]], [Q.T, Q.A, Q.S].map(P => p3(P, q)));
+    }
+    const faces = [], poses = [], nivel = [], tipo = [];
+    const poe = (f, i, P, tp) => {
+      const o = info[i], rolou = tp === "v", e = rolou ? base : fim, c = f.iso[base], niv = n.nivel[e][i];
+      faces.push({ P, iso: [f.iso[e]] });
+      nivel.push(niv);
+      tipo.push({ ...o, tipo: tp, orig: i });
+      poses.push({
+        M: comp3(mapa[tp + o.x + o.z], { R: [c[0], c[1], 0, c[2], c[3], 0, 0, 0, det2(c)], t: [c[4], c[5], 0] }),
+        off: esp * det2(f.iso[e]) * niv, oz: 0
+      });
+    };
+    n.faces.forEach((f, i) => {
+      const o = info[i];
+      if (o.tipo !== "c" || k < 1e-6) return poe(f, i, f.P, o.tipo);
+      // corta a face do casco na quilha deste instante (linha A-K)
+      const lado = P => { const q = ap2(f.iso[base], P); return q[1] + h + k * (h - Math.abs(q[0])); };
+      const cima = [], baixo = [];
+      f.P.forEach((P, j) => {
+        const N = f.P[(j + 1) % f.P.length], a = lado(P), b = lado(N), z = 1e-10;
+        if (a >= -z) cima.push(P);
+        if (a <= z) baixo.push(P);
+        if ((a > z && b < -z) || (a < -z && b > z)) {
+          const u = a / (a - b), C = [P[0] + u * (N[0] - P[0]), P[1] + u * (N[1] - P[1])];
+          cima.push(C); baixo.push(C);
+        }
+      });
+      if (cima.length > 2 && cima.some(P => lado(P) > 1e-10)) poe(f, i, cima, "v");
+      if (baixo.length > 2 && baixo.some(P => lado(P) < -1e-10)) poe(f, i, baixo, "c");
+    });
+    const vizinhos = vizinhanca(faces), dobrada = [];
+    for (const v of vizinhos) {
+      const a = tipo[v.a], b = tipo[v.b];
+      const meio = a.x !== b.x && a.z === b.z;
+      const plano = det2(faces[v.a].iso[0]) * det2(faces[v.b].iso[0]) > 0;
+      // cor da emenda: fora da vela aparece um lado do papel; fora do casco, o outro
+      const quilha = a.z === b.z && a.x === b.x && a.tipo !== b.tipo && a.tipo !== "a" && b.tipo !== "a";
+      if ((meio && plano) || (quilha && !plano)) {
+        const foraDaVela = a.z * det2(n.faces[a.orig].iso[base]) > 0 ? 0 : 1;
+        v.cor = a.tipo === "v" && b.tipo === "v" ? foraDaVela : 1 - foraDaVela;
+      }
+      dobrada.push(!plano || meio);
+    }
+    // risco leve onde o papel já teve vinco; dentro da mesma face não existe emenda visível
+    const marca = vizinhos.map(v => tipo[v.a].tipo !== tipo[v.b].tipo || tipo[v.a].x !== tipo[v.b].x);
+    return {
+      Q, tipo, t: poses,
+      m: { faces: faces.map(f => ({ P: f.P, iso: [f.iso[0], f.iso[0]] })), vizinhos, nivel: [nivel, nivel], dobrada: [marca, dobrada] }
+    };
+  };
+  n.passos.push({ texto: "", dur: 2.4, vista: "aberto", extra: {}, ...dados, de: fim, para: fim, quadro });
+  return n;
+}
+
+// ===================== LIGACAO COM O SITE =====================
+// Cada modelo exato e' dobrado inteiro uma vez (memo). O passo do site diz: {exato:{modelo, passo, ...}}.
+// O encaixe entre as coordenadas do modelo e as do site e' DEDUZIDO dos proprios estados (nada de numero posto a mao):
+//   W  leva o papel aberto do site (u,v) ao papel do modelo; entre as simetrias da folha, escolhe a que casa posicao E ordem de camadas
+//   P0/P1 levam o plano do modelo ao plano do site no comeco e no fim; no meio o conjunto gira inteiro (rigido).
+var MOD={},FEITOS={};
+// modelo(id) = inteiro; modelo(id,k) = so ate o passo k, para a folha nao mostrar vincos que ainda nao foram feitos
+function modelo(id,k){var ch=k===undefined?id:id+"/"+k;if(FEITOS[ch])return FEITOS[ch];if(k===undefined)return FEITOS[ch]=MOD[id]();
+    var alvo=k+1,orig=Papel.prototype.passo,P=null;Papel.prototype.passo=function(o){orig.call(this,o);if(this.passos.length===alvo){P=this;throw FIM;}return this;};
+    try{var T=MOD[id]();if(!P)P=T;}catch(e){if(e!==FIM)throw e;}finally{Papel.prototype.passo=orig;}
+    P.folha=FOLHA[id];if(!P.nivel)P.fechar();return FEITOS[ch]=P;}
+var FIM={},FOLHA={preliminar:{k:Math.SQRT2,giro:Math.PI/4},tsuru:{k:Math.SQRT2,giro:Math.PI/4},bomba:{k:2,giro:0},barco:{k:Math.SQRT2,giro:0,ret:true}};
+function areaUV(P){var a=0;for(var i=0;i<P.length;i++){var p=P[i],q=P[(i+1)%P.length];a+=p[0]*q[1]-q[0]*p[1];}return a/2;}
+// simetrias da folha: site (u,v) -> modelo (isometria 2D depois da escala k)
+function simetrias(M,w,h){var F=M.folha,k=F.k,out=[],i;
+    for(i=0;i<8;i++){var a=(F.giro||0)+(i%4)*Math.PI/2,e=i>3?-1:1,c=Math.cos(a),s=Math.sin(a);if(F.ret&&i%2)continue;
+        out.push([k*c*e,-k*s,k*s*e,k*c,-k*(c*e*w/2-s*h/2),-k*(s*e*w/2+c*h/2)]);}
+    return out;}
+var inv2=function(m){var d=det2(m),a=m[3]/d,b=-m[1]/d,c=-m[2]/d,e=m[0]/d;return [a,b,c,e,-(a*m[4]+b*m[5]),-(c*m[4]+e*m[5])];};
+function afimFace(f){var P=f.p,b=null,mx=0,i,j;for(i=1;i<P.length-1;i++)for(j=i+1;j<P.length;j++){var d=Math.abs((P[i][2]-P[0][2])*(P[j][3]-P[0][3])-(P[j][2]-P[0][2])*(P[i][3]-P[0][3]));if(d>mx){mx=d;b=[P[0],P[i],P[j]];}}
+    return mx>1e-12?iso2(b.map(function(v){return [v[2],v[3]];}),b.map(function(v){return [v[0],v[1]];})):null;}
+function achar(faces,u,v){for(var i=0;i<faces.length;i++){var P=faces[i].p,s=0,ok=P.length>2;for(var j=0;ok&&j<P.length;j++){var a=P[j],b=P[(j+1)%P.length],l=(u-a[2])*(b[3]-a[3])-(v-a[3])*(b[2]-a[2]);if(Math.abs(l)<1e-12)continue;if(!s)s=l>0?1:-1;else if((l>0?1:-1)!==s)ok=false;}if(ok&&s)return i;}return -1;}
+// placa(estado do site, W, isos do modelo): transformacao plana modelo->site comum a todas as faces, ou null
+function placa(E,uv,isoM,W){var R=null,al=[],i;for(i=0;i<uv.length;i++){var fi=achar(E,uv[i][0],uv[i][1]);if(fi<0)return null;var A=afimFace(E[fi]);if(!A)return null;var T=comp2(A,inv2(comp2(isoM[i],W)));
+        if(!R)R=T;else for(var k=0;k<6;k++)if(Math.abs(R[k]-T[k])>2e-6)return null;al.push(fi);}return {T:R,face:al};}
+// a ordem das camadas do modelo (frente = nivel maior) bate com a do site (c maior = mais alto)? sentido z: +1 ou -1
+function sentido(E,P,M,nivel,s){var n=P.face.length,sg=0,I=M.faces.map(function(_,i){return M.img(i,s);});
+    for(var i=0;i<n;i++)for(var j=i+1;j<n;j++){var a=nivel[i]-nivel[j],b=E[P.face[i]].c-E[P.face[j]].c;if(Math.abs(a)<1e-9||Math.abs(b)<1e-9||!sobrepoem(I[i],I[j]))continue;var g=a*b>0?1:-1;if(!sg)sg=g;else if(sg!==g)return 0;}return sg||1;}
+function em3(T,z){var k=Math.sqrt(Math.abs(det2(T)));return {k:k,R:[T[0]/k,T[1]/k,0,T[2]/k,T[3]/k,0,0,0,z],t:[T[4],T[5],0]};}
+function transp(R){return [R[0],R[3],R[6],R[1],R[4],R[7],R[2],R[5],R[8]];}
+function mul(A,B){return comp3({R:A,t:[0,0,0]},{R:B,t:[0,0,0]}).R;}
+// giro que leva a base A na base B, dado como eixo e angulo
+function eixoAng(A,B){var R=mul(B,transp(A)),c=Math.max(-1,Math.min(1,(R[0]+R[4]+R[8]-1)/2)),a=Math.acos(c);if(a<1e-7)return {k:[0,0,1],a:0};if(Math.PI-a<1e-5){var x=[R[0]+1,R[3],R[6]],y=[R[1],R[4]+1,R[7]],z=[R[2],R[5],R[8]+1],m=[x,y,z].sort(function(p,q){return Math.hypot(q[0],q[1],q[2])-Math.hypot(p[0],p[1],p[2]);})[0];return {k:uni(m),a:Math.PI};}
+    return {k:uni([R[7]-R[5],R[2]-R[6],R[3]-R[1]]),a:a};}
+function suave(x){x=Math.max(0,Math.min(1,x));return x*x*(3-2*x);}
+// descobre W, P0 e P1 do passo e guarda no proprio passo (nao vai para o JSON)
+function encaixe(E,X,fim){var C=X._enc;if(C&&C.E===E&&(!fim||C.B))return C;
+    if(X.segue){var a=X.segue._enc;if(!a)throw new Error("motor exato: falta o passo anterior");r={E:E,M:modelo(X.modelo,X.passo),W:a.W,V:a.V,z:a.z,A:a.A,B:null,P0:fica(a,X.segue),P1:fica(a,X.segue),c0:X.segue.centro,c1:X.segue.centro};Object.defineProperty(X,"_enc",{enumerable:false,configurable:true,writable:true,value:r});return r;}
+    var r=null,M=modelo(X.modelo,X.passo),p=M.passos[X.passo],s0=p.de,s1=p.para,S=simetrias(M,X.w,X.h);
+    S.some(function(W){var V=inv2(W),uv=M.faces.map(function(f){return ap2(V,centro(f.P));}),A=placa(E,uv,M.faces.map(function(f){return f.iso[s0];}),W);if(!A)return false;
+        var z=sentido(E,A,M,M.nivel[s0],s0);if(!z)return false;var B=null;
+        if(fim){B=placa(fim,uv,M.faces.map(function(f){return f.iso[s1];}),W);if(!B||sentido(fim,B,M,M.nivel[s1],s1)!==z)return false;}
+        r={E:E,M:M,W:W,V:V,z:z,A:A,B:B};return true;});
+    if(!r)throw new Error("motor exato: o passo "+X.modelo+"/"+X.passo+" nao casa com o estado do site");
+    r.P0=em3(r.A.T,r.z);r.P1=r.B?em3(r.B.T,r.z):null;Object.defineProperty(X,"_enc",{enumerable:false,configurable:true,writable:true,value:r});return r;}
+// face do modelo -> poligono do site: sempre no sentido do papel aberto; assim a cor de cada lado acompanha a folha sozinha
+function sai(P3,uv,cor){var a=areaUV(uv),r=P3.map(function(p,i){return [p[0],p[1],p[2],uv[i][0],uv[i][1]];});if(a<0)r.reverse();return {pts:r,virada:cor,exato:true};}
+// quadro do passo: E = estado antes (site), fim = estado depois (site) ou null, A/D = alturas de desenho (em camadas) antes e depois
+function quadroExato(E,X,u,gap,alt,fim){var cor=corDe(E),C=encaixe(E,X,fim),M=C.M,p=M.passos[X.passo],t=suave(u)*(X.abre?X.abre():1),K=C.P0.k,h0=X.segue?null:alt(E),h1=fim?alt(fim):null,G;
+    var P1=C.P1||(X.fica?fica(C,X):C.P0),q=eixoAng(C.P0.R,P1.R),g=X.gira?suave(t/X.gira):t,c0=C.c0,c1=C.c1;
+    if(!c0){c0=C.c0=meioDe(M,p.de);c1=C.c1=X.fica?X.centro||c0:meioDe(M,p.para);}
+    var em=function(P,c){return ap3(P,[c[0]*K,c[1]*K,0]);},w0=X.segue?C.P0.t:em(C.P0,c0),w1=X.fica||X.segue?P1.t:em(P1,c1),cm=[c0[0]+(c1[0]-c0[0])*g,c0[1]+(c1[1]-c0[1])*g],wm=[0,1,2].map(function(i){return w0[i]+(w1[i]-w0[i])*g;});
+    var R=q.a?mul(giro3([0,0,0],q.k,q.a*g).R,C.P0.R):C.P0.R,poe=function(v){var a=ap3({R:R,t:[0,0,0]},[(v[0]-cm[0])*K,(v[1]-cm[1])*K,v[2]*K]);return [a[0]+wm[0],a[1]+wm[1],a[2]+wm[2]];};
+    var esp=gap/K*(X.aperta?1-(1-X.aperta)*Math.sin(Math.PI*t):1); /* aperta: na dobra reversa o papel e' comprimido entre os dedos no meio do movimento */
+    if(p.quadro){G=p.quadro(t,esp);return G.m.faces.map(function(f,i){var o=G.t[i];return sai(f.P.map(function(a){var v=ap3(o.M,[a[0],a[1],o.off]);v[2]+=o.oz;return poe(v);}),f.P.map(function(a){return ap2(C.V,a);}),cor);});}
+    var T=p.mover(t),base=p.volta===undefined?p.de:p.volta;
+    return M.faces.map(function(f,i){var m=f.iso[base],T3=comp3(T[f.g[p.de]],{R:[m[0],m[1],0,m[2],m[3],0,0,0,det2(m)],t:[m[4],m[5],0]}),d0=det2(f.iso[p.de]),d1=det2(f.iso[p.para]),
+            n0=h0[C.A.face[i]]*C.z,n1=h1?h1[C.B.face[i]]*C.z:M.nivel[p.para][i],off,oz=0;
+        if(p.pivo&&d0*d1<0){off=d0*(n0-n1)/2;oz=(n0+n1)/2;}else off=d0*n0+(d1*n1-d0*n0)*t;
+        return sai(f.P.map(function(a){var v=ap3(T3,[a[0],a[1],off*esp]);v[2]+=oz*esp;return poe(v);}),f.P.map(function(a){return ap2(C.V,a);}),cor);});}
+function meioDe(M,s){var a=[1e9,1e9,-1e9,-1e9];M.faces.forEach(function(_,i){M.img(i,s).forEach(function(q){a[0]=Math.min(a[0],q[0]);a[1]=Math.min(a[1],q[1]);a[2]=Math.max(a[2],q[0]);a[3]=Math.max(a[3],q[1]);});});return [(a[0]+a[2])/2,(a[1]+a[3])/2];}
+// forma que termina em pe: o conjunto gira 90 graus; o alto do modelo vira o alto do site (z) e a frente fica para quem olha
+function fica(C,X){return {k:C.P0.k,R:mul([1,0,0,0,0,-1,0,1,0],C.P0.R),t:X.fica};}
+// estado do site depois do passo. Plano: faces do modelo no lugar; 3D: o ultimo quadro
+function estadoExato(E,X,idx,gap,alt){var cor=corDe(E),C=encaixe(E,X,null),M=C.M,p=M.passos[X.passo];
+    if(X.d3||p.quadro)return quadroExato(E,X,1,gap,alt,null).map(function(q,i){return {p:q.pts.map(function(v){return [v[0],v[1],v[3],v[4],v[2]];}),c:p.quadro?i*1e-4:M.nivel[p.para][i]*C.z,virada:q.virada,k:idx,d3:true};});
+    return M.faces.map(function(f,i){var I=comp2(C.A.T,f.iso[p.para]),P=f.P.map(function(a){var x=ap2(I,a),b=ap2(C.V,a);return [x[0],x[1],b[0],b[1]];}),v=cor;if(areaUV(P)<0)P.reverse();
+        if(P.length&&areaUV(P.map(function(q){return [q[2],q[3]];}))<0)v=!v;return {p:P,c:M.nivel[p.para][i]*C.z,virada:v,k:idx};});}
+// lado do papel que esta para cima na folha aberta (true = o verso), a partir de qualquer estado
+function corDe(E){var f=E[0];if(f.d3)return f.virada;var a=areaUV(f.p),b=areaUV(f.p.map(function(v){return [v[2],v[3]];}));return (a>0)===(b>0)?f.virada:!f.virada;}
+// vincos novos do passo no papel aberto: vale (m=false) ou montanha, vistos pelo lado da cor
+function vincosExatos(E,X){var C=encaixe(E,X,null),M=C.M,p=M.passos[X.passo],cor=corDe(E),out=[],s=p.para;M.vizinhos.forEach(function(v,i){if(!M.dobrada[s]||!M.dobrada[s][i]||M.dobrada[p.de][i])return;
+    var up=function(f){return det2(comp2(C.A.T,comp2(M.faces[f].iso[s],C.W)))>0?!cor:cor;},a=up(v.a)?v.a:v.b,b=a===v.a?v.b:v.a;out.push({a:ap2(C.V,v.p),b:ap2(C.V,v.q),m:(M.nivel[s][b]-M.nivel[s][a])*C.z<0});});return out;}
+
+// ===================== M17 TORCAO: parede de papel que curva =====================
+// Entre o tubo em pe e o quadrado achatado nao existe caminho com paredes duras: com placas planas o papel esticava 13%. Aqui cada parede
+// e' uma malha de 6 x 6 que pode CURVAR. As posicoes foram resolvidas uma vez (minimos quadrados: comprimento do papel primeiro, curvatura
+// depois) e guardadas na fita abaixo. LIVRE = um andar, com as bordas soltas (caixa). PLANA = andar preso aos vizinhos (torre).
+var NMAL=6,TORC=(function(){var A="#$%&'()*+,-./0123456789:;=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[]^_`abcdefghijklmnopqrstuvwxyz{|}~",B=A.length,L={"h":[0.012,0.04,0.08,0.14,0.2,0.27,0.33,0.39,0.45,0.51,0.57,0.63,0.66,0.69,0.72,0.75,0.78,0.8,0.825,0.85,0.87,0.89,0.905,0.92,0.9325,0.945,0.955,0.965,0.97,0.975,0.98,0.985,0.99,0.996,1.0],"s":[0.0,0.02806,0.05575,0.08874,0.12184,0.15757,0.19101,0.22467,0.25858,0.29282,0.32745,0.36264,0.38914,0.41591,0.44301,0.47052,0.49839,0.5242,0.55121,0.5787,0.60527,0.63226,0.65899,0.68622,0.71385,0.74268,0.77231,0.80259,0.83246,0.86193,0.89104,0.92036,0.94826,0.97405,1.0],"q":"h7h7Q#`nh7Q#XIh7Q#Q#h7Q#IYh7Q#B4h7Q#`nh7Q+`n`nQ+XI`nQ+Q#`nQ+IY`nQ+B4`nQ+XIh7Q3XI`oQ3XHXIQ3Q#XIQ3IYXIQ3B3XIQ3Q#h7Q;Q#`oQ;Q#XIQ;Q#Q#Q;IYQ#Q;B3Q#Q;IZh7QDIZ`oQDIYXIQDIYQ#QDIYIZQDB3IZQDB4h7QLB4`oQLB4XIQLB4Q#QLB3IZQLB3B4QL9kh7QT9k`oQT9kXIQT9kQ#QT9kIZQT9kB4QThYgnQ#a4gzQEXmh+QiQGh7QkI~hCQ^BYhNQEa5g{QRa)`UQYXa`bQqQ:`nR$Ir`zQ}BLa*QmXmh+Q}Xa`bR#XTX;R$Q.XIR4IfXUR=B@XbR5QIh7RHQ;`oRCQ/XIRBP~Q#RIIYQ0RTB3Q>RXJ%hERqIt`{RgIgXVRYIYQ0RbILIhRqB'IuRyB]hQS*BOa,S%BBXcRtB3Q>RsB'IuS*AvBPSH:7h_Rk:)a9Rz9yXqS39kQKS+9^J%S29QB]S?hugGQ#aSgaQiY2gzRPQih6RTJEhMR:B}hcQgaTgaQva=`;R+Xv`UR`QQ`oRyJ,a*RsBeaARRY3g{RhXw`URmX^X0RpQ9XJS7IqXcSEBKX{S5Qoh7SXQT`oSKQ9XJSFP|Q%SVIXQ?SnB2QXSqJOhQTJJ2a,T+IrXeSoIXQ?S|I?IwTBAvJ5TOC+hkTuBlaGTaBOY#T?B3QZT>AvJ5T]A[BoU2:di+TV:FacTb:+Y>To9lQuT`9QJPTm97C+U2i-f|Q#aogGR1YQgoS5R,h6S=JehWRsCDhsR+apgHR@aM`#RZY-`JSMQf`pSqJAa7ShBzaVS7YUgoSTY/`JSZXeX%SaQBXLT:IyXrTNBUY8T7R9h9TjQl`qTRQCXLTIPyQ)TeIUQPU,B1QuU-J{h_U}JMa=UGI}XuU'IVQPU9I0J.UpAiJUV#C^i(W%C-adV>B]YBUeB3QyUeAiJVV1ABC4Vs;9iTW7:hb1Vp:;YjVQ9mRFV79EJ~VL8{C^W7i>fVQ#b*g.RXYngcSsRJh7S}K'haSMCei&RLb,g/RfaZ_iS+Y>`@T7Qx`sTfJTaET[C2alSyYugeTDYB`@THXiWxTPQIXPU=J%Y&UVB_YRU9Rbh:U}R'`uUXQKXQUKPuQ.UtIRQcVGB.R7VGKNhlWXJhaNVcJ,Y+V;ITQeVTH~JDWBAZJxWVD8i?Y,CNb&WuBjYcW1B2R@W.A[JyWeA)C]Xg;vixYu;1b]X|:MZ>X59nRwWo98KTX+8eD9Y@iFf1Q#b?ftS#Z*gYTQRdh9T_KBhkT$D&i2RlbBfuS1ad_RSXYL`7T|R+`wUWJeaTUNCDb%T_Z8gZU5YR`7U6XkWqU>QNXWV>J,Y9V`BeYoV=S/h>W7R>`zV_QQXXVLPoQ7W&IOQyWcB+RXWcL%hxY7K'abX#J6YBWPIPQ{WpHpJ`XsAMKCY/DviU[5CpbHYTByZ,X]B1RfXVANKFY>@nD/Zd=hj3^#;^c,[-:bZqY{9qSQYL9-L/Yk8ODy[EiIekQ#bPf_SLZAgQU-R{h;U;KZhtTUDBi;S.bSf`SYaj_>T)YX`0UcR9`}VHJsaeV>CTb9UBZXgRV'Yb`0V$XkWkV+QRX`W>J1YOWgBkZ0W@S[h@XPRTa%WeQVXaWMPhQBX3IKR6X~B(R}Y#L^i(ZvKEawYEJAYZXgIMR9Y/HaJ}ZFA@KnZgE_ii^@D:bk[9C,ZTZ.B1S3Z$ABKsZu@WDd]_>`jM`a=3cZ^>:y[L[i9uT/[-9#Ll[R8;Eb^MiEeIQ#b^fJSuZTgJUcS3h@UsKph}U&DZiDSJbbfLT%am_+TUYb`+VHRFa)W5K#avW,CcbNV%ZwgJVwYo`+VnXiWhVsQTXkX;J5YgXnBpZPXBT-hCYiRka-XmQZXlXNP`QPY@IFRSZ>B$SHZAM>i3]YKeb2ZjJKYvY~IHRVZKHRKD[vA3LA]BFOi{`KDfc3^$C?[$[`B1Sc[OA5LG]P@BEA_X?cjbcB=md+`P;8]+^[9zTo]m8vMQ^;8+FR`Xi:e+Q#bif8TAZdgEV8SDhEVJL%i)UPDoiHScblf:TNak^xU$Yi`)W+RNa3W~K-b-WtCnbcVb[8gEWjY{`'W[XcWgW`QUXxY9J8Z%YtBsZqYCT^hG[&S%a8YwQ^X{YPPUQbZLIARt[ZA|Ss[_N$i?_>L+bM]4JVZ9[;IDRx[gHCKj^JA&Lu^yGHj.bXE:cY_oCS[U^7B2T9]}A)L}_-@,F%aR@rjpf#>RdZbg;X]k`S:&UX_T8oN>`(7yGKbfi)dnQ#bof)ThZogDVgSOhLVyL1i2UuE#iJSybsf-Tuag^kUNYk`)WjRTa@XhK3bCX^CubwW@[VgAX]Z)`'XHXZWjXJQTY-Z5J9ZDZxBt[8ZDU4hL]AS>aF[&Q_Y1ZSPJQv[VI:S=]wAwTF]}NmiIa$LQbi^_JcZ]]WI?SC^&H4L9_y@vMS`VHJj9dhEqd%aaCk]._oB4Ts_P@yM_`h?uFmcLB1jxha?Be,e%=#^RbN:1VIa?8iO0as7nHMduhmdYQ#bre{U2ZugEW3SVhVWFL9i;V8E.iHT/bve~U@a^^cUwYk`.XIRVaQYMK6bZYBCzc/Wv[tg@YNZ2`*Y4XPWqY3QPYC[/J7Zf[zBs[_[AUlhQ^ZSVaV]1QaYH[UP=R4]`I4Sh_5AqTy_=OaiRbfL{c,`-Jp[)^uI8So_BH%LlaJ@jN6b0IVjBfvFSdNcVD+]iaMB7UVa$@oNEbD?dG`eEC[jwkB@:eYgD=P_@dO:AWBc+8fP,cb7gIXg&hNdHQ#bqesUVZwgHWXSZhcWkL>iDVTE5iDT>bvewUdaQ^]VCYh`6Y%RVaeZ.K6btY}C{cCXL]5gBZ=Z9`0YzXDW{YyQJY]]&J4[.]vBp]*]8VIhX_oSqak^9QaYc]VP/RR^gI,T9`JAkUS`RPXiYdEMLcNaVK#[V`4I4TD`[GrMFbs@_Nyc^JkjFh~G=dweKDK^Kc,B>V@bS@eO1cw?RHWg3E:jen#AAf%if>)`.fS:TX@du8eQ.eL7eJki.h9d'Q#bue_Uo['gDW~ShhjX8LMiNVvEJiFTQbzedU{aI^LVeYj`5YYR]asZjK?c/ZZD)cWXw]Rg:ZnZD`.ZVX9X#Z[QIYq]sJ5[P^hBr]P]|V}h]`_T/ax_+QdYx^KP#Rm_hI&TeaPAeV+aPQEigeMMvcnb[K3]#a9I1TqajGcM{d1@QOadyKij^j>GweLfaDj_+dDBFW'cr@[Oze@?;IJhaF?k6oBB,fik+>V`}g}:iY;fF8cR0fv7MKjjJh&ccQ#byeJV'[3g@XCSwhqX^L^iYW8E^iHTbb}ePV3a@^;W&Ym`5Z+Reb&[DKGcH[0D4cmY@]ng3[=ZL`-[+X/X&[8QHZ*^]J7[s_QBu]v^[WUhaaDTIb*_qQgZ1_7OtS,`aH|U5bMA`V_bDR3itfJNEd1cWKE]Mb7I/UEbpGRNUeA@DPGf(LkjskOHXe{gpE._ieTBQWle+@SPifW?%J?i}GOkXpaB{gKlK?-apiE;$Z9gk8dS4h:78Lkk[gncDQ#b|e7V9[=g=X[T'hzXzLkieWOEoiJTnc%e>VFa6^-W@Yn`8ZRRkb7[qKNcb[ZD>d&Y`^/g-[eZU`-[WX%X-[lQFZC_?J8]=`3Bw^B_3X/hdb&Teb:`UQjZK_{OiSKaRHvUecBA[W7c1S%j#gCNsdRdPKX]zc0I/UxcoGDO2fH@7Q0g+Mrk'l^I@fMh}ET`LfaB_XXf;@MQ[gh>mK7k7Hhksr#Cwh)ml?gbcjg;B[9i/8iT>iX7(MqljgYc-Q#c#e)VK[Dg=XkT0i)Y0LuiqW^E|iLTuc)e0VWa+^#WVYm`?ZtRobL]:KSc}[~DDd=Yz^Ng)]/Z^`1]$WvX8]@QDZ`_vJ8]e`kBx^k_dXihgbdU&bMa7QoZh``O^Sob>HqV;d0AWWqcuSwj+h9OJdteGKo^Md'I1VSdiG7OpgI@-Qyh)O#k2mkJ-fzj-F#a1gmBpYIgG@JRRht>]L4lIJ-l'sBDzhao0@LcVl,;e]?jN8tUKju6yN~mwgDbxQ#c&d{V][Hg?XsT7i6Y;L{i|WdF)iNTwc,e'Vi`|]{WkYl`I[4Rqbc]XKWd>]>DHdSZ3^og']UZh`8]KWlXH]kQA[#`KJ8^3a?Bx_:`2YIhjcCUFbaasQu[,a@OST9c$HmVqdtASXPdXTqj0i/P%e9f;L-_$dwI5W2e_G-PUhC@&Rkh}P5k8nuJ}gIk9FTathvC*Z=hO@KSNiz>PM5mTKVl.t`F+i5pRA8dImM=3^Fkj9)V^l26tP4o%g7baQ#c-dlVi[Qg=XvTDiAYDM-j.WjF7iUTzc5dsVs`s]pWzYm`O[JRxbw]qK`dZ]TDRdmZD_4f{]pZs`;]iWcXT^1QB[@`uJ=^]agB|_g`TZ'hjcmUgbrbEQ}[JaqOKT`c]HkWJeRARY.e/Ugj5ijP[eYfzLI_Te]I=WmfHG#Q9i1?{SYigQBkCodKngul+G)bXimCC[.iJ@OTHjv>CN5nOLplHuVG/ioqPB$e;nT=a_Jlv9@WmmD6jQAoog'bVQ#c3dhVw[SgCXsTHiOYAM1j;WeF=iXTuc;dmW%`j]qX-Yk`_[]Rzc5^&Kcdz]dDUe)ZP_Yfz^3[#`F^,WYXj^TQ@[ea>J>_.b-B}`8`tZhhkdDV/c+bxR+[pbHOCU/d6HiX)f+ARYnecVfj6jRQ>ezgfLk`-fFIFXQg1FyR%iy?wTNjQRXkBp_Lkh@m+Gec@jkCc]%jH@XUJkq>;O=oLN@lIvaHDj@rbByf-oi>:`Sn+9_Y&nW6kRXpifsbWQ#c4dmW&[PgPXiTGicY4M/jIWWF9i[TlcDdoW4`_]yX8Yg`u[jRwcU^/Kae@]kDReCZX`$f|^S[1`W^JWOY+^rQ;]2a[J;_bbJB|`ja3[PhldvVXcDcOR7]@byO;UddhHgXjf]AQZVf6Wjj4k;R%f@hRM4`hg0ITY;gvFuRrjb?wUIk9Svk:qYMohen,HJd)klD,]~kE@fVQlj>;PJpGOslBwjIcjisuC{fzp~>{a`o>:'ZAoi6sSxqdfkbYQ#c1dvW&[LgaXZTDixY$M+j]WIF4ifTccTdqWA`R^*X>Y`a2[mRucy^3K_eg]oDPecZ^`Nf~^n[@`j^cWEYL_,Q8]basJ;`;bbBzaCaJ]9hmeCW%c_cyRF]ocHO5VAe5HgYRg+AP[Af`Xmj2ktRkfci2M_aHgoIdZ*hVFsSikB?wVHkvU4k5rDNsi/nzI3dqlaDV^~l:@xW^m^>=Q[q8QEl@xaK$k8tuE#gmr)?dbnpH:S[`pq7#UCrWfcbdQ#c*e,V~[BgwXET:j6XiL}jsW4F)iqTUcedzWN`E^@XBYVaT[mRndF^1KWf4]mDHf'Za`zg(_,[Pa'^yW:Yw_BQ3^:b*J7`wbsBva{a^^&hnelWRc}dGRW^HcqO0W%e]HfZAgQAP]0g)Ytj.lOSYg+ipN0b,hPIxZ|i5FtTgk|?zWKlRVRk-s,O~iVomJ#e`mUE*`'m/A4XpnP>CRur(Rxl4yULJkauwF1has1@Ud#qR;)^'qx78VssNfcbkQ#c$e@Vu[9h3X+T3jRXNLtk1V|E{j&TIc{e#WW`9^VXAYMav[gRjdq^+KSfb]iDBfLZ`aLg+_@[ca@_.W2ZF_QQ0^sb8J6aXc$BtbXal^nhnf/X$d@diRk_#d6O-Whe~Hg[1gqAQ]}gIZwj+lyTHgOjFNabni(J3[sikFwUflS?~XNm%Wkk(saQ+i{pQJqfLn?E_a+mwARZ'o=>JT2rjTHl1z7Mml.vhG@iSt+ALe1rS;c_Jrx7RXJt9fdb|Q#bve_Vf[,hRWhT%jrX,LekNVbEij7T8d6e/Wb`-^xX?YBbE[ZRaeF]|KJg5]_D6fsZ[a}g1_S[wa__@W*Z|__Q,_VbBJ3b>c,Boc9av_]hnfMXUdbe-S%_bdXO,XWfAHi](h/AR^rge[~j%mGU;gsjxO9cVi^JN]pjBF~Vmm&@)YVmRY+jzt7R;jCq5Kkg9o*F>b3neAv[@p)>XURsLUyl$zuO:lRwYHWjCu'BLfAsV=H`qsy7tZ&u(fhc6Q#bgf+VOZuhwW@Snk9W_LOknVBERjMT%dPe@Wi_}_FX9Y3bw[IRTe}]jK>gk]OD(g@ZTbTg9_e]/b'_MV~[__iQ'`AbFJ-c*c.Bhc{a}`LhofgY,e,eJS>`JdwO,YOf[Hk^&hFAS_kg{^)i{mjV1h>kIOtdDj3Jo^tjrG+W|mP@0ZdmxZIjptdSPjfqrLjh*ooG#c@oOBE]_po>iVyt)WPku{LPjluxDIwk2u{CUgQtX>5b>tx8A[guqfkc^P~bPfdV/ZXiJVkSNkcW*L-l2UuE-j`SgdmeYWq_o`&X3X{cZ[0R@fb]NK'hH]6ClgkZHc-gH_u]HbW_[Vw]Q_rPya7bEJ#cyc*BZddb#a?hsg$YeeYeiSZa?e:O-ZVftHk_/hXAQ`kh3_5iun/W/hgkyPZe8jiK7`'kHG6Y=my@9[yn@[mjcu2Tmk+rTMthxp]GpdTp?Bw_+q[>~XQtbY1kb|$RIm3y4KGk{vzDlhcub?0cou}8v^Wvefpd/P}b2gIU^Z5j#V1S(l0VJKalSUEDajqSIe-ewWw_c`nX+XfdFZpR'gJ],Jii'[tCOh;Z7cdgX`&]ac1_gVq^P_xPob7b?Iqdsb|BKeOa}b2hwg8ZBf/f(S{b;eXO0[jg-Hk`@heANaphB`BipnKX0i5lIQEf1kBKda?kyGEZdnA@C^7n_^6jUuUV1kLs1O(iiqIHheiq/CU`XrG?:Z1u7ZskP|NT-mKy|L|ldwxF1irvl@5eDw(9Z`Ow]fudjP}akh5U%YgjZULRVlWUaK1lkThD-j|S&eMfBX$_XahX&XNe;ZPQfh4[^JHi_[LC-hfZ#d@gm`3]{cq_tVn_]`$Pcc@b2IaenbkB7f:avc'h}gM[$fefFTEcAeyO6^-gAHjaXhlAKbyhMaPijnfY7i_lxR8g*kzL9b]lPGU]9na@N_Ynz_ajDuuWYkesoPCjSr;Ikf}r$D8b/s1?V[vue]_k5|wUumTzjN`m=x{G_jww{AHfqx4:KbHx]g#eGP|aJhsT>YBk*TaR,ltTsJclzT*C]k(R_emfeX)_TbaW|X=f-Z.QLht[-J+j4Z|Bki0Ygdug|`;^9dW_zVp`j`)PYdEa}IRffbSB(g$aicsi#gW[`g?fYTmdFf6O@_PgPHlbqhmAJd$hObWicnsZ9j'm@S+gylPLpcul~Gg^mnx@[`{o/a)j7v(X}kwtBQ^k0s&Jqh'rqD{cYsq?q^_v)_Ik#}0W^mU{IPBmaywI3khy*B_h1y;;Dd5y]g.f3P{a)iQSTXukHSnQ[lxSzJ4lpS@C)j{R5f2g3X/_WcdWzX+fwYcQ.iJZPIijSZEBJiJYHeOh3`E^VeG`%Vxb$`0POeHafICgTb1AtgaaVdci%ga]CgrfsU@eJfUOM`|g]Hmd-hfAIe)hLcbiYn}[Bj@miT(h`m-MRe+mTGy`Io-@kbHo>bSj&v6ZHkwtvS#kRsuL%hvshEjd{tV@/`KvBa>jg}FYJm=|+R*mbzzJml8z>D$i5zI=Geqz`g9g+P{`fj%RlXLkKRvQ,lXRzIcl@ROBQjWQgfSghX4_bdmW}WvgXY8PmibYkIIjSYcB(iPY&f)hK`N^yf7`1W+cC`;PEf>aGI1h-aeAdh/a>eSi'gk^-h@g4UyfDf|O_bRgiHle;hVAHf%hDdoiMo+]MjCn:U,i-mnN>f.n.H1b*o:@zcqoGd'ilvE[rk]uQTKkMtpM>iGtfF_f.u=@Lb9vVc;jF}Z[8l[|mSrm3|&LQl6{VEMis{Z>Qg={agHgyP{`Mj3R(X+k&R'PekjR&I@kFQgB'ivQAfwh9X9_seqX)Wmg}XnPViVY.I1j/Y(Ali?Xcf^h_`V_Gfw`CWBd_`IPAf{a*I&hFa;AYhEa%fAi$gu^uhUgTV]g(gHOud$gtHof6hEAJflh8exi;o7^Sj+niV0i3nQO+fsncHIceoDA0e.oKePiPvT^6j~v*UmjwueNSiJu_GUfzu{@lc{vee-iy}o]tkV}MUPl/}&N+kZ|gFri{|f?`h8|ag]hHP}`EikQLW}j9QIPYjaQHI3j?Q:Aqi8Q*gAhRX@`.fdX3Wrh/XTPSi3XaI-iVX^Agh~XOg4hc`__sgH`TW^em`VPIgJ`tI)hI`|A_hK`rg'hsh#_[hVgpW=gSgjP5eDh#H|fzh8AWgEh2frh~oD_Li[o0W(h|o'OngFo/Hhe2oLAJf5oNfai-vc_Aj0vSVwj+vFOWi.vBHCgNvOA6eLvofUiH~%_4jE}yVkjp}iOFjY}ZH'iV}Y@ehS}UgthOQ#`Qi'Q+X+i;Q+PciNQ*I>i9Q'AuhdQ#gjhQXE`KgJX@X)h5XJPbhfXLI;hwXLAsh]XHgfhU`h`Cgn`eX#fw`eP_go`nI:hC`pAqhF`mgbhZh/`;hIh*Wtguh(PXfah/I7gYh5Aogoh3g]h^oR`7h}oMWnh^oKPLgnoLI0fXoUAjg7oVgXhbvv`3i6vrWki4voPFhdvmI%gsvpAcfkvzgUhl~;`0i=~;WhiT~7PBiL~3Hzhy~3AVhK~1h7h7Q#`nh7Q#XIh7Q#Q#h7Q#IYh7Q#B4h7Q#h7h7XI`nh7XIXIh7XIQ#h7XIIYh7XIB4h7XIh7h7`n`nh7`nXIh7`nQ#h7`nIYh7`nB4h7`nh7h7h7`nh7h7XIh7h7Q#h7h7IYh7h7B4h7h7h7h7o^`nh7o^XIh7o^Q#h7o^IYh7o^B4h7o^h7h7w&`nh7w&XIh7w&Q#h7w&IYh7w&B4h7w&h7h7~L`nh7~LXIh7~LQ#h7~LIYh7~LB4h7~L"},P={"h":[0.012,0.04,0.08,0.14,0.2,0.27,0.33,0.39,0.45,0.51,0.57,0.63,0.66,0.72,0.75,0.78,0.8,0.85,0.89,0.92,0.945,0.965,0.98,0.99,0.996,1.0],"s":[0.0,0.02427,0.05334,0.08897,0.12483,0.16393,0.20058,0.23778,0.27581,0.31498,0.35493,0.39255,0.42248,0.47432,0.50481,0.55078,0.58379,0.62143,0.69772,0.76755,0.81562,0.84982,0.89398,0.93062,0.96432,1.0],"q":"h7h7Q#`nh7Q#XIh7Q#Q#h7Q#IYh7Q#B4h7Q#`nh7Q+`n`nQ+XI`nQ+Q#`nQ+IY`nQ+B4`nQ+XIh7Q3XI`oQ3XHXIQ3Q#XIQ3IYXIQ3B3XIQ3Q#h7Q;Q#`oQ;Q#XIQ;Q#Q#Q;IYQ#Q;B3Q#Q;IZh7QDIZ`oQDIYXIQDIYQ#QDIYIZQDB3IZQDB4h7QLB4`oQLB4XIQLB4Q#QLB3IZQLB3B4QL9kh7QT9k`oQT9kXIQT9kQ#QT9kIZQT9kB4QTh7h7Q#`nh6Q#XHh6Q#Q#h6Q#IZh6Q#B4h7Q#`oh7QH`n`nQ:XI`nQ@Q#`nQCIZ`oQGB4`oQJXJh7QbXI`nQVXHXIQXQ#XIQ_IYXIQdB3XJQgQ%h7QvQ$`oQmQ#XIQoQ#Q#QuIYQ$Q|B3Q$Q}I[h8R-IZ`oR(IZXJR+IYQ$R0IXIZR6B3I[R8B6h9RFB5`pRDB5XKRGB4Q%RKB3I]ROB2B6RT9nh:Rk9m`qRk9mXLRk9lQ&Rk9kI]Rk9jB7Rkh9h3Q#`ph1Q#XKh2Q#Q&h3Q#I^h5Q#B8h7Q#`sh4Qi`p`kQZXJ`kQ]Q%`mQ`I[`oQeB6`qQiXPh7R@XL`mR2XIXHR6Q#XIR9IZXKR@B4XNRDQ+h9RlQ(`pRcQ%XKReP}Q%RkIWQ'RrB2Q)RuIdh=S;Ia`tS6I]XNS:IYQ)SAIUI`SDB/IbSHBAh@SoB=`wSnB9XRSrB5Q-SwB1IdSzB,B>S|9zhDTV9w`{TV9sXVTV9oQ1TV9kIiTV9eBDTVh3h2Q#`kh+Q#XHh*Q#Q$h+Q#I]h-Q#B7h/Q#`sh5R9`m`kR,XH`hR*Q#`iR-IZ`lR2B5`pR9XTh8S8XM`oS+XFXIS/P}XIS0IWXLS6B2XPS=Q3h>T-Q,`uT$Q%XOT'PyQ)T-ISQ,T3B-Q0T6IphDT~Ii`{TzIbXVU$IYQ1U*INIhU+B(IlU/BQhKU}BIa'U}BBX_V(B9Q9V-B/IqV0A}BLV.:5hTW7:-a/W7:%XhW79xQDW79mI|W79aBXW7h.h-Q#`ig{Q#XFgxQ#Q$gyQ#I_g}Q#B;h'Q#`xh2Rl`l`gR`XG`aRVP~`bRVIZ`hR_B6`qRmX`h:T3XR`pT'XDXJT,PzXIT'ITXOT-B/XXT7QEhEULQ6`{UDQ)XUUHPsQ/ULIMQ4UPB'Q=UTJ+hQVeIxa,VaIkXeVkIYQ?VqICIuVlAyI~VqBoh`X,B_a;X+BRXuX9BBQQXBB,J,XBAkBeX8:]hpYu:MaMYu:=Y*Yu:*QeYu9qJCYu9XB}Yuh&h&Q#`dggQ#XDgbQ#Q%geQ#IbglQ#BAgwQ#`~h/SA`i`bS5XE`US+P}`WS+IZ`cS2B7`rSBXqh>U7XY`qU-X@XKU2PuXJU,IPXTU1B,XcU:QchPW#QHa*VwQ.XaV{PiQ:W#ICQCW'AyQRW+JShfXkJ7aCXhIzX{XqIZQVXvI/J1XpAeJAXuCGi#ZbC)a_ZaBlY>ZpBMQwZwB&JTZwALC1Zm;CiB^#;%a}^#:cY^^#:BR?^#9wJ|^#9IC_^#g{gzQ#`_gRQ#XBgKQ#Q%gNQ#IegZQ#BFgkQ#a&h+Se`e`]S]XB`JSUP{`NSTIY`]SZB9`qSfY(h@V*Xb`sU~X9XMV'PpXLU~IKXYV&B(XoV-R'h[XBQ]a5X;Q3XmX>P^QHXBI7QTXFAmQkXHK&h{ZYJYaZZVJ/Y8Z^IZQrZbHwJNZ]APJfZbD)iF]{CXb)]zC.Yf^)BZRF^/A{K&^.A+Cc^'=2is`a;abV`a;2Z9`a:]R{`a9~Ka`a97DH`agrgpQ#`Xg;Q#X?g0Q#Q%g5Q#IhgFQ#BMg[Q#a+h'T+`_`UT&X=`@S~Pw`DS}IX`UT$B:`pT+Y?hDVwXj`wVqX1XPVwPiXPVtIEXbVvB#X}VzRPhiYaQwaEY]Q;X}Y]PNQZYaI(QkYeA_R-YeKci9]JK'aw]GJGYX]KI[R7]MH^Jt]JA6K9]PDwio`9D6bV`9CUZ:`ABkR{`DAsK``C@aDF`?>4jQcB=Nc9cB;iZ}cB:}ShcB:*LScB9$E@cBgng^Q$`YfuQ#XCfiQ#Q,fsQ#Isg.Q#B]gNQ#a;gyTT`_`JTSX=`/TMPy`6TKI]`QTNBB`vTTYchEWlXy`xWgX,XSWoPcXUWlI@XoWmA{Y9WqS-hx[#R=aVZyQFY4ZzP?Qq[#HuR.['AORX[(LTiX_6K^b>_1JeY~_4I_Rc_6H@KH_3@tKw_;F#jDbNE&c0bND+ZvbTC&S`bWAkLJbU@0E8bO?Qk9e~>Rd(f#=T[sf#;NTef#:9MWf#8mFNf#gogCQ%`afDQ#XMf8Q#Q;fJQ#J)foQ#BsgAQ$aVgiU'`e`:U+XC_uT|Q$`&TwIf`MTzBNa&U'Z8hCXfY6`wX_X*XUXlP`X[XgI>Y%XhA{Y]XlSwi+]BRkah]9QWYI];P.R/]BHeRT]HA@S4]IMZiy`zLFbe`tK0ZN`xIeS7`yGyL%`s@RLia%GBjzd]F'cnd]Dm[^deCHTNdiAgMBdd?TF>dXA2l+h_?rd~h`>V]uha=1Uoha:VNmha8_Gqhagkg'Q'`geeQ#XWeZP~QIeuQ#J;fLQ#C-g-Q$argXUV`k`+UbXH_ZUOQ+_nUGIo`GUKBZa2UUZqh@Y_YP`wYVX(XYYjP]XcYcI;Y:YcA|Z'YgTni9^aSBa{^VQkYa^WOzRN^aHTS&^iA/Su^kNnj>bcM8c/bZK`Z}b_IpSnb_GVLhbW@1MfbkHtkRfkG8dPfkEa]HfvCuUBfzAhNBfr>yGQf_C+lwk>AKewkA?l^wkB>%V}kB;$P,kC8]IBkBg'gHQ+`8e@P}X,e&P}P}e9P~IreiQ#BgfIQ%aRgsV)`J`DV?X(_OV#Ph_TUsIP`)UxB?`rV)ZnhWZXYCa3ZNWnXsZiPEXkZ_H~Y=Z^AdZ(ZcU-iR`#SMb9_qQiY}_sOfRo`#H?SB`/@uT5`1OKjVdJMbcNd@Ky[CdEIvT8dDG>M;d9?vN@dTIqkphyH%dshyF@]pi*DDUqi/AyNyi#>ZH@hdDNm=mwB_fDm}@q_Jn#>vWVn$;cPln%9#J3n%g+g)Q-`OdKPyXDdFP|Q9dlP~J0eMQ#C'f?Q&asg[VK`]`/VgX9_/V>Px_?V-Ic`&V5BTa*VK[@hJ[+Y[a*Z{WwXm[@PMXk[1I*YL[/AoZJ[8UgiR`]Sqb>`LQzZ)`OOcR|`_H=S_`m@tTc`oP4jbe3N6c_e&L?[Xe0J(TSe/G.Mad|?iNweAJkl*irHge3irFy^3j,DmV8j5B-OJj%>?I%iVEmmZo7Cjfgo?Ak_roB?_X(oC=;QCoF9NJloHf%eKQ(bF_+P}Z)`bPyRwb$P|Kmc=Q#DcdeQ'c9euW~a^^VXDYN[DW)R3]IVoK9_mWYD>b#X+^*g(^-Ze_x]^XuWj^FQNXI^(J6Yo^&C0[k^HW%h`avTPaaa>RMYOaQP7RDb#HyS}bPAbUlbaQ+j=etNZcGeXLj[>e{JCT@eyG4MVe]@*OWfEL'kqk$ISe%jwGy]vkHFTUdl3CmNrky>?Iij_IIlqqzF}f%q{Da_1r#B5WFr&?iPRr)=NIFr%eTeUQ(b1^}Q%Ym`%PyR_a;P{KSb@P}DYdBQ(b|f'X%aI^cXRYF[*W?R']8W6K1_rX$D.aoX6]VgD]kZO`/]pXkW{^qQDX_^cJ+Z%^[B{[t^mW4hkbSTFawagR(YkaZP*RZb[HrTHcFAXV/cFQ|j9gJNlc_fHLg[WfWJ5T[fPG'MrfG?~O}g>Lfkul;J'e0l*H-^,l8FrUom#D0Nwl}>8J>klJElgs=Gie}s;F)^{sEC>W@sG@aPUsH=^Iks?e%e-Q&a}^CQ+YX]aPwR5]9PsKna#Q#E%c]Q*bqeeX0a2^IX_YVZ#WhRR]UXCKG_IXHDJaVXD]ng,^DZg_o^NY*Wc_aQ^Xc_]JLZj_yC3]#_=X,hHcpTtafb]RUYWbhP7RKc7HzTCcbAlVGd'RAj5g~OBcTg;LR[kf`J8T_fsG'Mqfv@+P9gsMZk`mKJydwm:Hz]xm8FgUym@D}N`mv>KK-m%Kil9t_I2eJt[GM^At_GAV#tlB}O}tj>(JBtXeacwQ%bD]8Q*Z&ZXPvRQZePwL``>Q$F-cZQ(cmd[X5aQ]OX]Z%Y-X$R{[XX@L6_FXPEFasXG_'f?^X[@_@^[YHW;`)R(X_`'J}Z}`/Cu]o_YY7h-ckUeaUbyRvYZb|P;RYckI9U3dZB1WXd]TFiuh~PZc_g}ME]*gJJTU4gRFkNggP@4QthzOakfnDLWe2n2J#^En)GeVJn9D|ONnU>4LimyMmlIuTJkehuQI$^]uUHaV5u_CqPJu`=oK{uOdkdUQ%aB]yQ+YRYsP{Q}Z/PtL%_]P}ERbzQ(bje@X,`_^-X_YLY=X8R+Z;X0KJ^9X;De`}XA^xfd_5Zs_o_'XwWe`DQSXH`4JKZG`1CK]P_sY^hEdvUzaud1R{Z#d,P*S*dvI%UZecAwX$e_UBj%jYQZckiwNK]3i]K0UYiZFeO_iL@/R}jhQUkXpbN0e3pNK_^FpRIDVLp^E3P@pU>3N=p/OSlEwiL0ewwfJ6^swmITVLwvDcPawo=qM_wcd|irQ#^/gRP~U|f_Q#Njf5Q#GVeoP~@BeWP~_5ijUN^lb;V$VHacVZO(aQVnGia#V^@P`5V4Zcj1[tYObu[uVR[3[VO5[j]XGh[y]h@A[?]EXhjPc{WSc7c{TJ[RcZNsVkc+GZX7d)@)Xgd1WHj_k/VPcGk5Sb[NjyN5VJjRG,T_jL?tV[k+V%jqr@U0c[rGSD[Jr>N)V)r#FxT2qy?_U7r6U0j~yXT>ciy]S-[HyZN3UjySF~SdyP?RTHyTeOiyP~^Dh8Q#V,gKQ#NqffQ#GYf3Q#@AeyP~_}j$Un^{b_UfVYbOVWO:a=V)Gs`JUi@N`3Un^%j(]|[hbr]aVr]L]*OK]P]LG{]$]F@L]1]`^UiceD[JbTd{V_[idXOLYhdGH&Zcdb@f]Ae#_whqlU[bb)l:VQ[Zl%OOY%ksH)Ynl#A?]|l?^[i1si[Pa~sZVP[JsKOTXcsDH*Y:sJA'[]s]`(hOzw[QatzwVO[@zuOSXZzsH-YBztAg^6zugfgoQ#`TfXQ#X9fKQ#P{fMQ#IcfeQ#BLg?P~cShOVy`aaeVQX;b-W*PpahVhIGalVXA{bHV_bChL_4_?ai^dX,]n^2Pa^X^KI3^|^JAi`,^fbvgmfP_#aHf%Wz]#e_PS[;eSI4]_eeB+_yf)c|fama_'`~mDWp[km-PPZRl}I2[gm,Bi`HmIb]gEtq^s`xtdWk[_tUPRZ#tNI2[CtSB:_-tgcmfQ|%^k`y|%Wj[N|#PPYy{}I4[:{~C*`Q|#geh0P}`Ng&Q#X/fuQ#PnfyQ#IQg1Q#B5g`P~eIhLWt`Vc#W1X2cMWZPhcAWPIAcAWDAwcyWNd]h;`._tb]_TX'_o_+P_`Z_EI4`v_CAmb(_[dhg_gH__b4fvWz^wfTPU^FfNI2_9fYA}a:fxe>fcn]_Vamn9Wy^?m|PS]ZmwI1^Cn#BBa(n>cpgXug_Ia[uZWs^-uJPU[suDI4^(uJB(`=u^dpfj|x_=ad|xWt]o|uPS[i|sI6]o|tBkaQ|uh6h7P|`mgzQ#XHh,Q#Q$h=Q#I]hQQ#B6hiP~g7h7X3`gdiWaXDeHWxPzemW~IUefWtB0f&Wwfmh+`N`Kd>`)X6bb_qPtc_`)IMck`&B)d_`3f`gogh`@cygNX1axg:Piaig:IIbZgDB+cugRfXgZo%`:c]npX1aGncPha0naIFaqnhB1cPntf?gbv@`7cGv5X1a(v-Pg`bv,IIanv0B0c?v;f7ge}Y`1cI}WX/`z}VPh`O}VINat}VBPdM}Vh7h;P~`mh:Q#XGhGQ#P~hTQ#IXhbQ#B1hiQ#gqh8XA`if)X)XEf]X5P{frX6IVfeX0B0fyX3g_h0```]ej`NX>dc`DPxeF`OIReG`LB.f&`SgUh%h#`WeMgrX;d/giPsd%giIPdYgnB.eQgugLgzoB`Ve1o8X;cio3Prc]o2INd(o5B2e@o=gGgwvb`Te&v]X=cNvXPrcDvXIQd9vZB/e*vag@h$~$`Se#~#X;cJ~#Prc=~#IXd_~#B?f+~#h8h8Q#`ohHQ#XIhTQ#Q#hbQ#IYhmQ#B2hlQ#h.h8XF`mg,X>XHgIXAP~gZXBIYggXBB3g{XCh)h6`i`eg6`cXEf>`_P}fb`bIWfw`cB3gC`eh%h3h/`dg#h+XBf7h(Pyemh'IVfGh*B3g%h,g~h1oR`dfkoOXBf#oMPxejoLIReooNB3ftoQg|h/vu`cfgvtXBeqvsPxe_vrISf$vsB/fOvug{h2~;`cfa~;XBei~;PxeT~;ITf%~;B3f~~;h7h7Q#`nh7Q#XIh7Q#Q#h7Q#IYh7Q#B4h7Q#h7h7XI`nh7XIXIh7XIQ#h7XIIYh7XIB4h7XIh7h7`n`nh7`nXIh7`nQ#h7`nIYh7`nB4h7`nh7h7h7`nh7h7XIh7h7Q#h7h7IYh7h7B4h7h7h7h7o^`nh7o^XIh7o^Q#h7o^IYh7o^B4h7o^h7h7w&`nh7w&XIh7w&Q#h7w&IYh7w&B4h7w&h7h7~L`nh7~LXIh7~LQ#h7~LIYh7~LB4h7~L"},I={};for(var i=0;i<B;i++)I[A.charAt(i)]=i;
+    [L,P].forEach(function(F){var s=F.q,v=new Float64Array(s.length/2);for(var i=0;i<v.length;i++)v[i]=(I[s.charAt(2*i)]*B+I[s.charAt(2*i+1)]-(B*B>>1))/4000;F.v=v;});return {livre:L,plana:P};}());
+// parede(fita,t): t de 0 (achatada) a 1 (em pe) -> {h, p(i,j)} com i de 0 a NMAL na base e j na altura; a borda i=NMAL e' a i=0 girada 90 graus
+function parede(F,t){var n=NMAL,s=F.s,k=1;t=Math.max(0,Math.min(1,t));while(k<s.length-1&&s[k]<t)k++;var f=(t-s[k-1])/(s[k]-s[k-1]||1),T=n*(n+1)*3,v=F.v,
+        g=function(i,j){var o=(j*n+i)*3,r=[0,1,2].map(function(c){return v[(k-1)*T+o+c]*(1-f)+v[k*T+o+c]*f;});return r;};
+    return {h:F.h[k-1]*(1-f)+F.h[k]*f,p:function(i,j){if(i<n)return g(i,j);var q=g(0,j);return [-q[1],q[0],q[2]];}};}
+// so as linhas que sao vinco ou borda aparecem; as da malha ficam escondidas
+function escondeMalha(par){return function(a,b){var z=function(x){return Math.abs(x-Math.round(x))<1e-6;};if(z(a[3])&&z(b[3])&&Math.abs(a[3]-b[3])<1e-6)return false;if(z(a[4])&&z(b[4])&&Math.abs(a[4]-b[4])<1e-6)return false;
+    if(Math.abs(a[3]-4.25)<1e-6&&Math.abs(b[3]-4.25)<1e-6)return false;var d=function(p){var k=Math.min(par.length-1,Math.floor(Math.min(a[4],b[4])+1e-6));return z(par[k]?p[3]-p[4]:p[3]+p[4]);};return !(d(a)&&d(b)&&Math.abs(a[3]-b[3])>1e-6);};}
+// torcao(t, andares, par): regioes do site (posar em:"uv"). par[k] = diagonal do andar k de baixo-esquerda para cima-direita
+function torcao(t,par,F,cola){var n=NMAL,W=parede(F,t),m=par.length,h=W.h,reg=[],some=escondeMalha(par),k,i,j,w,
+        // F guarda a diagonal (0,0)-(1,1); o andar ao contrario e' o reflexo dela no plano do chao do andar
+        P=function(k,i,j){var a=par[k]?W.p(i,j):W.p(i,n-j);return [a[0],a[1],k*h+(par[k]?a[2]:h-a[2])];},
+        g0=(function(){var a=P(0,0,0);return -Math.PI*3/4-Math.atan2(a[1],a[0]);}()),giro=function(w){var c=Math.cos(g0+w*Math.PI/2),s=Math.sin(g0+w*Math.PI/2);return function(q){return [.5+c*q[0]-s*q[1],.5+s*q[0]+c*q[1],q[2]];};};
+    for(k=0;k<m;k++){var M=[];for(i=0;i<=n;i++){M.push([]);for(j=0;j<=n;j++)M[i].push(P(k,i,j));}
+        // andares seguidos se tocam na mesma borda: os giros alternam, entao a borda de cima de um e' a de baixo do outro
+        var N=M.map(function(l,i){return l.map(function(q,j){var a=M[Math.min(n,i+1)][j],b=M[Math.max(0,i-1)][j],c=l[Math.min(n,j+1)],d=l[Math.max(0,j-1)],
+            v=cruzv([a[0]-b[0],a[1]-b[1],a[2]-b[2]],[c[0]-d[0],c[1]-d[1],c[2]-d[2]]);return uni(v);});});
+        for(w=0;w<5;w++){var G=giro(w%4),e0=w===4?Math.min(cola,h*.015):0,q=function(i,j){var a=M[i][j],b=N[i][j],e=e0*Math.min(1,i*2)*(m>1?Math.min(1,j*2,(n-j)*2):1);return G([a[0]-b[0]*e,a[1]-b[1]*e,a[2]-b[2]*e]);},lim=w===4?Math.ceil(n*.25-1e-9):n;
+            for(i=0;i<lim;i++)for(j=0;j<n;j++){var c=[[i,j],[i+1,j],[i+1,j+1],[i,j+1]],T=par[k]?[[0,1,2],[0,2,3]]:[[0,1,3],[1,2,3]];
+                T.forEach(function(x){var de=x.map(function(y){return [w+c[y][0]/n,k+c[y][1]/n];});reg.push({poli:de,de:de,para:x.map(function(y){return q(c[y][0],c[y][1]);}),sub:some});});}}}
+    return {em:"uv",regioes:reg,escalaGap:0,meio:"baixo"};}
+function cruzv(a,b){return [a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];}
+// o giro do passo: em pe -> achatada -> em pe
+function vaivem(u){return Math.abs(Math.cos(Math.PI*Math.max(0,Math.min(1,u))));}
+var ZIG=[false,true,false,true,false];
+function poseTorreCurva(u){return torcao(vaivem(u),ZIG,TORC.plana,.0015);}
+function poseCaixaCurva(u){return torcao(vaivem(u),[true],TORC.livre,.0015);}
+// tubo da caixa: a tira ja enrolada (paredes 1,3,4,2 de baixo para cima) fica em pe e abre uma parede por vez; por fim a aba entra por dentro
+function poseCaixaTubo(u){var E=.0012*(1-suave(u*1.05)),fase=function(a,b){return suave((u-a)/(b-a));},fe=fase(0,.22)*Math.PI/2,g=[fase(.2,.45),fase(.42,.67),fase(.64,1)].map(function(x){return Math.PI-x*Math.PI/2;}),
+        // a aba comeca dobrada junto com a segunda linha; endireita no meio do caminho (onde ha espaco) e vira para dentro antes de encostar
+        b=180-g[2]*180/Math.PI,aba=(b<30?-g[1]:b<45?-Math.PI/2*(1-suave((b-30)/15)):Math.PI/2*Math.min(1,(b-45)/30)),
+        P=[0,0],a=0,reg=[],d=[0,-3*E,E,-2*E],L=[1,1,1,1,.25];g.push(aba);
+    for(var i=0;i<5;i++){var c=Math.cos(a),s=Math.sin(a),e=i<4?d[i]:aba>0?.0015*suave(aba*2/Math.PI):-2.5*E,Q=[P[0]+c*L[i],P[1]+s*L[i]],nx=-s*e,ny=c*e,V=function(q,y){return [q[0]+nx,(q[1]+ny)*1,y];},
+            K=function(q,y){var v=V(q,y),y0=y*Math.cos(fe),z0=y*Math.sin(fe);return [v[0],y0+v[1]*Math.sin(fe),z0+v[1]*Math.cos(fe)];};
+        reg.push({poli:[[i,0],[i+L[i],0],[i+L[i],1],[i,1]],de:[[i,0],[i+L[i],0],[i,1]],para:[K(P,0),K(Q,0),K(P,1)]});P=Q;a+=g[i]||0;}
+    return {em:"uv",regioes:reg,escalaGap:0,meio:"baixo"};}
+function marcarTorcao(R){var a=R.torre_torcao,b=R.caixa_torcao,ult=function(r){return r&&r.passos[r.passos.length-1];},s=ult(a);if(s&&s.pose3d)s.pose3d=poseTorreCurva;s=ult(b);if(s&&s.pose3d)s.pose3d=poseCaixaCurva;
+    if(b)b.passos.some(function(q){if(/^Passe cola na aba e cole por dentro/.test(q.t)&&!q.p&&!q.leva){q.pose3d=poseCaixaTubo;return true;}});}
+
+// ===================== MODELOS =====================
+var quadrado=function(){return new Papel([[0,-1],[1,0],[0,1],[-1,0]]);};
+// base quadrada (preliminar): cantos do papel nos eixos
+MOD.preliminar=function(){var P=quadrado();P.cortar([-1,0],[1,0]).cortar([-1,-1],[1,1]).cortar([-1,1],[1,-1]);colapso(P,{titulo:"colapso"});P.cortar([0,1],[0,-1]);return P.fechar();};
+// base bomba d'agua: o mesmo mecanismo com a folha girada 45 graus (as pontas passam a ser os meios dos lados)
+MOD.bomba=function(){var P=new Papel([[-1,-1],[1,-1],[1,1],[-1,1]]);P.cortar([-1,0],[1,0]).cortar([-1,-1],[1,1]).cortar([-1,1],[1,-1]);colapso(P,{titulo:"colapso"});return P.fechar();};
+// tsuru inteiro, depois da base passaro. Metade de baixo do papel (y<0) = camadas da frente
+var TSURU={};
+MOD.tsuru=function(){var P=quadrado(),p=PET,c=function(f){return centro(f.P);},fr=function(f){return c(f)[1]<0;},tr=function(f){return !fr(f);},S=function(f){return Math.abs(c(f)[0])<-c(f)[1];},N=function(f){return Math.abs(c(f)[0])<c(f)[1];},
+        x=function(f){return ap2(f.iso[P.s],c(f))[0];},nome=function(n){TSURU[n]=P.passos.length;};
+    P.cortar([-1,0],[1,0]).cortar([-1,-1],[1,1]).cortar([-1,1],[1,-1]);colapso(P,{titulo:"colapso"});P.cortar([0,1],[0,-1],function(f){return S(f)||N(f);});
+    nome("petalaF");petala(P,fr,S,true,{titulo:"petala"});nome("petalaT");petala(P,tr,N,false,{titulo:"petala atras"});
+    var t=Math.tan(Math.PI/16),fino=function(n,s,z){nome(n);P.dobrar(n,[{p:[0,-1],q:[s*t,0],move:[s*.3,-.3],sel:function(f){return (z?fr(f):tr(f))&&x(f)*s>0;},frente:z}]);};
+    fino("fino1",1,true);fino("fino2",-1,true);fino("fino3",1,false);fino("fino4",-1,false);
+    var K=[0,-.33];nome("pescoco");reversa(P,{K:K,ponta:-90,L:-20,g:90},function(f){return x(f)>0;},fr,{titulo:"pescoco"});
+    nome("cauda");reversa(P,{K:K,ponta:-90,L:-158,g:90},function(f){return x(f)<0&&c(f)[0]<0;},fr,{titulo:"cauda"});
+    var a=50*Math.PI/180,r=.5,K2=[K[0]+r*Math.cos(a),K[1]+r*Math.sin(a)],sp=P.s,pk=TSURU.pescoco;nome("cabeca");
+    reversa(P,{K:K2,ponta:50,L:0,g:-90},function(f){return f.g[pk][0]==="p"&&ap2(f.iso[sp],c(f))[0]>.02;},fr,{titulo:"cabeca"});
+    var y=-.155,asa=function(f){return (S(f)&&c(f)[1]<-p)||(N(f)&&c(f)[1]>p);};nome("asas");
+    P.dobrar("asas",[{p:[-1,y],q:[1,y],move:[0,1],sel:function(f){return asa(f)&&fr(f);}},{p:[-1,y],q:[1,y],move:[0,1],sel:function(f){return asa(f)&&tr(f);},frente:false}],{angulo:1.38});
+    return P.fechar();};
+// barco: folha A4 (largura 1, altura raiz de 2)
+var BARCO={};
+MOD.barco=function(){var H=Math.SQRT1_2,h=.5,P=new Papel([[-.5,-H],[.5,-H],[.5,H],[-.5,H]]),sup=function(f){return centro(f.P)[1]>0;},inf=function(f){return !sup(f);},em=function(f,s){return ap2(f.iso[s],centro(f.P));},nome=function(n){BARCO[n]=P.passos.length;},y=-h,x=.5-(H-h),m=-h*Math.SQRT1_2;
+    P.dobrar("meio",[{p:[-1,0],q:[1,0],move:[0,1]}]);P.dobrar("pontas",[{p:[0,0],q:[-1,-1],move:[-.5,0]},{p:[0,0],q:[1,-1],move:[.5,0]}]);
+    // a faixa sobe; depois ela se afasta um pouco do corpo e cada canto que sobra entra atras dela (entre a faixa e o corpo)
+    var tira=function(n,sel,z){nome(n);P.dobrar(n,[{p:[-1,y],q:[1,y],move:[0,-H],sel:sel,frente:z}]);},
+        canto=function(n,e,sel,z){var a=[e*.5,y],q=[e*x,y+(H-h)];nome(n);var fx=function(f){return sel(f)&&centro(f.P)[1]*(z?1:-1)>h;};P.cortar(a,q,fx);var sg=z?1:-1,ln=lado(a,q,[e*.5,q[1]])>0?1:-1;
+            P.passo({titulo:n,grupo:function(f){if(!fx(f))return "fixo";return lado(a,q,ap2(f.iso[P.s],centro(f.P)))*ln>0?"canto":"faixa";},def:{fixo:null,faixa:null,canto:espelho(a,q)},blocos:z?["faixa","canto","fixo"]:["fixo","canto","faixa"],
+                mover:function(t){var A=giro3([-1,y,0],[1,y,0],sg*AFASTA*suave(Math.min(t,1-t)/.3)),B=giro3([a[0],a[1],0],[q[0],q[1],0],-sg*ln*Math.PI*suave((t-.25)/.5));return {fixo:ID3,faixa:A,canto:comp3(A,B)};}});};
+    var AFASTA=115*Math.PI/180;
+    tira("faixa1",sup,true);canto("canto1",-1,sup,true);canto("canto2",1,sup,true);tira("faixa2",inf,false);canto("canto3",1,inf,false);canto("canto4",-1,inf,false);
+    var fundo=function(f){var q=ap2(f.iso[1],centro(f.P));return Math.abs(q[0])<-q[1];};
+    nome("chapeu");abrirAchatar(P,function(f){return !(inf(f)&&fundo(f));},{titulo:"abre o chapeu"});var s7=P.s,fr1=function(f){return em(f,s7-1)[0]>0;};
+    nome("ponta1");P.dobrar("ponta",[{p:[-1,m],q:[1,m],move:[0,-1],sel:fr1}]);nome("ponta2");P.dobrar("ponta atras",[{p:[-1,m],q:[1,m],move:[0,-1],sel:function(f){return !fr1(f);},frente:false}]);
+    nome("achata");abrirAchatar(P,fr1,{titulo:"abre e achata"});var s9=P.s,fr2=function(f){return em(f,s9-1)[0]>0;};
+    nome("casco");casco(P,{h:h/2,frente:fr2,aba:function(f){return em(f,s7)[1]<m;},ate:Math.PI*.7},{titulo:"casco"});P.fechar();
+    nome("vela");abrirVela(P,{h:h/2,frente:fr2,de:Math.PI*.7,mu:Math.acos(Math.SQRT1_2**.5),psi:32*Math.PI/180},{titulo:"vela"});
+    return P;};
+// marca nas receitas do site os passos que passam a usar estes motores
+function marcar(R){
+    var poe=function(r,i,X){if(!r||!r.passos[i-1])return;X.w=r.w;X.h=r.h;var s=r.passos[i-1];Object.defineProperty(s,"exato",{enumerable:false,configurable:true,writable:true,value:X});return X;};
+    if(!R._exatos){Object.defineProperty(R,"_exatos",{enumerable:false,value:true});marcarTorcao(R);
+        [["prelim","preliminar"],["passaro","preliminar"],["tsuru","preliminar"],["bomba","bomba"],["balao","bomba"]].forEach(function(q){var r=R[q[0]];if(r)poe(r,5,{modelo:q[1],passo:0});});
+        if(R.barquinho){modelo("barco");[[5,"faixa1"],[7,"canto1"],[8,"canto2"],[10,"faixa2"],[11,"canto3"],[12,"canto4"],[14,"chapeu"],[16,"ponta1"],[18,"ponta2"],[19,"achata"]].forEach(function(q){poe(R.barquinho,q[0],{modelo:"barco",passo:BARCO[q[1]],novo:true});});
+            var c=poe(R.barquinho,20,{modelo:"barco",passo:BARCO.casco,d3:true,fica:[R.barquinho.w/2,.3,.1],centro:[0,-.25],gira:.5}),v=poe(R.barquinho,21,{modelo:"barco",passo:BARCO.vela,d3:true});if(v){v.segue=c;v.abre=function(){var a=typeof window!=="undefined"?+window.BARCO_ABERTURA:1;return a>=0&&a<=1?a:1;};}}
+        if(R.tsuru||R.passaro){modelo("tsuru");[R.passaro,R.tsuru].forEach(function(r){poe(r,6,{modelo:"tsuru",passo:TSURU.petalaF});poe(r,8,{modelo:"tsuru",passo:TSURU.petalaT});});}
+        if(R.tsuru){["fino1","fino2",0,"fino3","fino4",0,"pescoco","cauda","cabeca","asas"].forEach(function(n,i){if(n)poe(R.tsuru,9+i,{modelo:"tsuru",passo:TSURU[n],novo:true});});
+            [14,15,16].forEach(function(i){R.tsuru.passos[i].exato.aperta=.3;});var a=R.tsuru.passos[17].exato;a.d3=true;a.fica=[.5,.4,.2];a.centro=[0,-.155];a.gira=1;}
+    }return R;}
+
+
+// ===================== O QUE O SITE CHAMA =====================
+var API={quadro:quadroExato,estado:estadoExato,vincos:vincosExatos,modelo:modelo,modelos:MOD,receita:marcar};
+if(typeof module!=="undefined"&&module.exports)module.exports=API;else raiz.motoresExatos=API;
+}(typeof window!=="undefined"?window:this));
+</script>
 <script>/* js/dobra_motor.js */
 // Motor de dobras por camadas (Claude, 08/11). Separado da tela para poder ser testado no Node (node testar_dobras.js).
 // Cada face guarda p = [[x, y, u, v, z?], ...]: (x, y) é a posição dobrada, (u, v) é o ponto de origem no papel aberto,
@@ -3116,7 +3523,11 @@ function quadroEsmagar(faces,s,idx,u,gap){var P=esmPartes(faces,s),G=P.G;if(!P.f
             [[G.ladoS>0?pr[1]:pr[0],Tperto],[G.ladoS>0?pr[0]:pr[1],Tlonge]].forEach(function(q){if(!q[0]||area(q[0])<1e-12)return;
                 out.push({pts:q[0].map(function(v){var r=q[1](v[0],v[1],off);return [r[0],r[1],r[2],v[2],v[3]];}),virada:f.virada});});});});
     return out;}
+// MOTORES EXATOS (22/12): os passos marcados com "exato" usam js/motores_exatos.js; se ele faltar ou nao servir, segue o motor daqui.
+function motorExato(s){if(!s||!s.exato||s.exato._falhou)return null;return typeof motoresExatos!=="undefined"?motoresExatos:(raiz&&raiz.motoresExatos)||null;}
+function semExato(s,e){Object.defineProperty(s.exato,"_falhou",{enumerable:false,configurable:true,value:true});if(typeof console!=="undefined")console.warn("motor exato fora deste passo:",e.message);}
 function passo(faces,s,idx,gap){var t=tipoPasso(s);gap=gap||.004;
+    var MX=motorExato(s);if(MX&&(s.exato.novo||s.exato.d3))try{return MX.estado(faces,s.exato,idx,gap,alturas);}catch(e){semExato(s,e);}
     if(t==="esmagar")return aplicarEsmagar(faces,s,idx);
     if(t==="virar")return virar(faces,idx);
     if(t==="invertida")return aplicarInvertida(dobrar(faces,s),s,idx);
@@ -3139,7 +3550,7 @@ function girarEixo(v,a,d,th,sg){var L=Math.hypot(d[0],d[1])||1,u=[d[0]/L,d[1]/L]
 function areaP(p){var s=0;for(var i=0;i<p.length;i++){var q=p[(i+1)%p.length];s+=p[i][0]*q[1]-q[0]*p[i][1];}return Math.abs(s/2);}
 function vincoLinhas(faces,s,u,gap){var ps=poligonos(faces,gap),n=s.linhas.length;if(u<=0||u>=1||!n)return ps;
     var j=Math.min(n-1,Math.floor(u*n)),t=u*n-j,th=Math.PI*.94*(1-Math.cos(2*Math.PI*Math.min(1,Math.max(0,t))))/2,l=s.linhas[j],a=l[0],d=[l[1][0]-l[0][0],l[1][1]-l[0][1]],sg=s.tipo==="montanha"?-1:1;
-    var b=caixa(faces),Ll=Math.hypot(d[0],d[1]),cheia=Math.abs(d[0])<1e-9||Math.abs(d[1])<1e-9||Ll>=Math.max(b.x1-b.x0,b.y1-b.y0)*.98,out=[],z0=0;ps.forEach(function(q){q.pts.forEach(function(v){z0=Math.max(z0,v[2]);});});
+    var b=caixa(faces),Ll=Math.hypot(d[0],d[1]),cheia=Math.abs(d[0])<1e-9||Math.abs(d[1])<1e-9||Ll>=Math.max(b.x1-b.x0,b.y1-b.y0)*.98||(faces.length===1&&!faces[0].d3),out=[],z0=0;ps.forEach(function(q){q.pts.forEach(function(v){z0=Math.max(z0,v[2]);});});
     function sobe(p){return p.map(function(v){var r=girarEixo(v,a,d,th,sg);r[2]+=sg*.002;r.push(v[3],v[4]);return r;});}
     if(cheia){var A0=0,B0=0,cs=ps.map(function(q){var c=cortar(q.pts,a,d);if(c[0])A0+=areaP(c[0]);if(c[1])B0+=areaP(c[1]);return c;}),move=A0<=B0?0:1;
         ps.forEach(function(q,i){var c=cs[i];if(c[1-move])out.push({pts:c[1-move],virada:q.virada});if(c[move])out.push({pts:sobe(c[move]),virada:!q.virada});});return out;}
@@ -3318,6 +3729,7 @@ function poligonos(faces,gap,hs){var h=hs||alturas(faces);return faces.map(funct
 // (o motor pode ter rearrumado as camadas depois do movimento: pétala, composta, acomodar). Nos últimos 25% do movimento cada ponto do
 // papel desliza (pelo u,v) da posição do movimento para a posição final. Vale para todos os tipos planos, inclusive os que vierem.
 function quadro(faces,s,idx,u,gap){var t=tipoPasso(s);gap=gap||.004;
+    var MX=motorExato(s);if(MX)try{return MX.quadro(faces,s.exato,u,gap,alturas,s.exato.d3?null:fimExato(faces,s,idx,gap));}catch(e){semExato(s,e);}
     if(!(t==="dobra"||t==="invertida"||t==="petala"||t==="composta"||t==="esmagar"))return quadroCru(faces,s,idx,u,gap);
     var g=ALT_FORCA_GLOBAL?true:alturaDoPasso(faces,s,idx,gap);return quadroModo(faces,s,idx,u,gap,g);}
 // quadro do passo com a altura escolhida no meio do movimento (g = true: altura antiga, por c); os estados de antes e de depois (ini/fim)
@@ -3527,7 +3939,8 @@ function leisDobra(faces){var grade={},nPts=0;
 // vincos (no papel aberto) criados por um passo, para o padrão 2D
 // vinco de várias linhas: {linhas:[[p,q],...], tipo} marca todas (dobra e desdobra cada uma), sem mexer no papel
 function subLinha(l,tipo){var d=[l[1][0]-l[0][0],l[1][1]-l[0][1]],m=[(l[0][0]+l[1][0])/2-d[1]*.01,(l[0][1]+l[1][1])/2+d[0]*.01];return {p:l[0],q:l[1],mover:m,tipo:tipo||"vale",vinco:true};}
-function vincos(faces,s){var t=tipoPasso(s);if(s.linhas){var r=[];s.linhas.forEach(function(l){r=r.concat(dobrar(faces,subLinha(l,s.tipo)).vincos);});return r;}if(t==="dobra"||t==="vinco"||t==="invertida")return dobrar(faces,s).vincos;if(t==="petala")return petalaEstados(faces,s,0).vincos;if(t==="esmagar")return esmVincos(faces,s);if(t==="composta")return compostaEstados(faces,s,0).vincos;if(t==="colapso"&&s.vincos)return s.vincos;return [];}
+function fimExato(faces,s,idx,gap){var F=s.exato._fim;if(F&&F.de===faces&&F.gap===gap)return F.f;F={de:faces,gap:gap,f:passo(faces,s,idx,gap)};Object.defineProperty(s.exato,"_fim",{enumerable:false,configurable:true,writable:true,value:F});return F.f;}
+function vincos(faces,s){var t=tipoPasso(s);var MX=motorExato(s);if(MX&&s.exato.novo)try{return MX.vincos(faces,s.exato);}catch(e){}if(s.linhas){var r=[];s.linhas.forEach(function(l){r=r.concat(dobrar(faces,subLinha(l,s.tipo)).vincos);});return r;}if(t==="dobra"||t==="vinco"||t==="invertida")return dobrar(faces,s).vincos;if(t==="petala")return petalaEstados(faces,s,0).vincos;if(t==="esmagar")return esmVincos(faces,s);if(t==="composta")return compostaEstados(faces,s,0).vincos;if(t==="colapso"&&s.vincos)return s.vincos;return [];}
 // conferência: área total, papel preservado (isometria) e camadas
 function conferir(r,gap){var e=estados(r,gap),A=r.w*r.h,rel=[];
     e.forEach(function(f,i){var s=i?r.passos[i-1]:null,tp=s?tipoPasso(s):"papel",a=0,au=0,erroIso=0,nan=false;
@@ -3800,7 +4213,7 @@ function enfiar(k){return [
  {t:"Enfie a pontinha da direita no outro bolso.",leva:[[.5,.375],[.625,.25]],de:k,xmin:.5,bolso:true}];}
 var balao={nome:"Balão quadrado (bomba d'água)",w:1,h:1,passos:[].concat(VINCOS_BOMBA,[BOMBA],ladoBalao(1.5,3.5,""),enfiar(10),
  [{t:"Vire o modelo.",virar:true}],ladoBalao(-1.5,.5," (agora deste lado)"),enfiar(18),
- [{t:"Assopre no furinho da ponta de baixo: o balão enche. (Forma 3D aproximada, ainda não homologada: o ar abre as dobras; o papel não deve se alongar.)",inflar:{h:.125,borda:.2,encolhe:.42}}])};
+ [{t:"Assopre no furinho da ponta de baixo: o balão enche. (Forma 3D aproximada, ainda não homologada: o ar abre as dobras; o papel não deve se alongar.)",inflar:{h:.125,borda:.3,encolhe:.1}}])};
 // balão junino de dobradura (plano, com dois vincos de gomo que dão volume): forma tradicional de festa junina
 function poseJunino(u){var a=u*55*Math.PI/180,t=1/3,c=Math.cos(a)*t,z=-Math.sin(a)*t;return {regioes:[
  {poli:[[-1,-1],[t,-1],[t,2],[-1,2]],de:[[t,0],[t,1],[0,0]],para:[[t,0,0],[t,1,0],[t-c,0,z]]},
@@ -3822,7 +4235,7 @@ function poseComeCome(u){var th=(90-u*76)*Math.PI/180,a=.25*Math.sin(th),b=.25*M
     var M=function(i){return [.5+a*e[i][0],.5+a*e[i][1],b];},K=function(i){var j=(i+1)%4;return [.5+k*(e[i][0]+e[j][0]),.5+k*(e[i][1]+e[j][1]),z];};
     for(var i=0;i<4;i++){var j=(i+1)%4,m1=[.5+.25*e[i][0],.5+.25*e[i][1]],m2=[.5+.25*e[j][0],.5+.25*e[j][1]],kk=[.5+.25*(e[i][0]+e[j][0]),.5+.25*(e[i][1]+e[j][1])];
         reg.push({de:[C,m1,kk],para:[C3,M(i),K(i)]},{de:[C,kk,m2],para:[C3,K(i),M(j)]});}
-    return {regioes:reg,alturaLocal:true,escalaGap:.6};} // 30/11: espessura pela altura local e 60% da folga: no fim do passo o papel atravessava até 66 vezes, agora até 20
+    return {regioes:reg,alturaLocal:true,escalaGap:.5};} // 30/11: espessura pela altura local e 60% da folga: no fim do passo o papel atravessava até 66 vezes, agora até 20
 var comecome={nome:"Come-come (quem-quem)",w:1,h:1,corParaBaixo:true,passos:[
  {t:"Dobre na diagonal e desdobre.",leva:[[1,1],[0,0]],vinco:true},{t:"Dobre na outra diagonal e desdobre: o centro fica marcado.",leva:[[0,1],[1,0]],vinco:true},
  {t:"Leve o canto de baixo à esquerda até o centro.",leva:[[0,0],[.5,.5]]},{t:"Leve o canto de baixo à direita até o centro.",leva:[[1,0],[.5,.5]]},
@@ -4062,26 +4475,27 @@ function poseTigelaLegado(u0){var ua=Math.min(1,u0/.35),a=ua*ua*(3-2*ua),ub=Math
 
 // V06: thin-sheet candidate. All adjacent strips share one transverse direction;
 // corner tips are reflected across the plane of their three shared anchors.
+var TIG_SEP=-.0015,TIG_ABRE=.1; // separacao das duas metades; ate onde a altura da pilha some
 function poseTigelaV06(u){
     var add=(a,b)=>a.map((x,i)=>x+b[i]),sub=(a,b)=>a.map((x,i)=>x-b[i]),mul=(a,t)=>a.map(x=>x*t),dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0),cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],norm=a=>Math.hypot(...a),unit=a=>mul(a,1/(norm(a)||1)),smooth=t=>{t=Math.max(0,Math.min(1,t));return t*t*(3-2*t);};
     var Q=[],E=[],V,reg=[],a=smooth(u/.35),b=smooth((u-.35)/.20),c=smooth((u-.55)/.45),ra=.10,rb=ra*Math.cos(2*Math.PI/NT)+Math.sqrt(WT*WT-ra*ra*Math.pow(Math.sin(2*Math.PI/NT),2)),B=k=>{var r=k%2?rb:ra,t=k*2*Math.PI/NT;return [r*Math.cos(t),r*Math.sin(t),0];};
     if(u<=.35){Q[NT]=[1,HM,0];V=[0,-1,0];for(var k=NT-1;k>=0;k--){var f=(NT-1-k)%2?Math.PI*(1-a):0;E[k]=[Math.cos(f),0,-Math.sin(f)];Q[k]=sub(Q[k+1],mul(E[k],WT));}}
     else{V=[0,-Math.cos(b*Math.PI/2),Math.sin(b*Math.PI/2)];Q[0]=add(mul([0,HM,0],1-c),mul(add(B(0),[.5,HM/2,0]),c));var th=0;for(var k=0;k<NT;k++){var d=sub(B(k+1),B(k)),t=Math.atan2(d[1],d[0]);if(k){while(t-th>Math.PI)t-=2*Math.PI;while(t-th< -Math.PI)t+=2*Math.PI;}th=t;E[k]=[Math.cos(t*c),Math.sin(t*c),0];Q[k+1]=add(Q[k],mul(E[k],WT));}}
     var tips=Q.map((q,k)=>{if(k===0||k===NT||c===0)return q;var A=add(q,mul(V,CT)),L=sub(q,mul(E[k-1],CT)),R=add(q,mul(E[k],CT)),n=cross(sub(L,A),sub(R,A));if(norm(n)<1e-12)return q;n=unit(n);return sub(q,mul(n,2*dot(sub(q,A),n)));});
-    for(var k=0;k<NT;k++){var x0=k*WT,x1=(k+1)*WT,q0=Q[k],q1=Q[k+1],top=add(q0,mul(V,HM));
+    for(var k=0;k<NT;k++){var x0=k*WT,x1=(k+1)*WT,q0=Q[k],q1=Q[k+1],top=add(q0,mul(V,HM));var sep=mul(unit(cross(E[k],V)),TIG_SEP*a);
         reg.push({poli:[[x0,0],[x1,0],[x1,HM-CT],[x1-CT,HM],[x0+CT,HM],[x0,HM-CT]],de:[[x0,HM],[x1,HM],[x0,0]],para:[q0,q1,top]});
-        reg.push({poli:[[x0,HT],[x0,HM+CT],[x0+CT,HM],[x1-CT,HM],[x1,HM+CT],[x1,HT]],de:[[x0,HM],[x1,HM],[x0,HT]],para:[q0,q1,top]});
-        for(var j of [0,1])for(var s of [-1,1]){var x=j?x1:x0,q=j?q1:q0,tip=tips[k+j],A=add(q,mul(V,CT)),C=add(q,mul(E[k],j?-CT:CT)),p=[[x,HM+s*CT],[x+(j?-CT:CT),HM],[x,HM]];reg.push({poli:p,de:p,para:[A,C,tip]});}
-    }return {em:'uv',regioes:reg,meio:0,escalaGap:0};
+        reg.push({poli:[[x0,HT],[x0,HM+CT],[x0+CT,HM],[x1-CT,HM],[x1,HM+CT],[x1,HT]],de:[[x0,HM],[x1,HM],[x0,HT]],para:[q0,q1,top].map(function(p){return add(p,sep);})});
+        for(var j of [0,1])for(var s of [-1,1]){var x=j?x1:x0,q=j?q1:q0,tip=tips[k+j],A=add(q,mul(V,CT)),C=add(q,mul(E[k],j?-CT:CT)),p=[[x,HM+s*CT],[x+(j?-CT:CT),HM],[x,HM]];reg.push({poli:p,de:p,para:s>0?[add(A,sep),add(C,sep),add(tip,sep)]:[A,C,tip]});}
+    }return {em:'uv',regioes:reg,escalaGap:1-smooth(u/TIG_ABRE),zMundo:1};
 }
 
-function poseTigela(u){if(typeof window!=="undefined"&&window.TIGELA_V06_EXPERIMENTAL===true)return poseTigelaV06(u);return (typeof window!=="undefined"&&window.TIGELA_V05_EXPERIMENTAL===true?poseTigelaV05:poseTigelaLegado)(u);}
+function poseTigela(u){if(typeof window==="undefined"||window.TIGELA_V06_EXPERIMENTAL!==false)return poseTigelaV06(u);return (typeof window!=="undefined"&&window.TIGELA_V05_EXPERIMENTAL===true?poseTigelaV05:poseTigelaLegado)(u);}
 var tigela={nome:"Tigela de pregas",w:1,h:HT,passos:[]};
 for(var it=1;it<NT;it++)tigela.passos.push({t:(it===1?"Dobre a primeira faixa da esquerda para cima.":it%2?"Dobre a pilha para cima (vale) na próxima linha.":"Dobre a pilha para trás (montanha) na próxima linha."),p:[it*WT,0],q:[it*WT,HT],mover:[it*WT-.01,HT/2],tipo:it%2?"vale":"montanha"});
 tigela.passos.push({t:"Dobre a pilha de pregas ao meio, de cima para baixo.",p:[0,HM],q:[1,HM],mover:[.5,HT*.9]});
 tigela.passos.push({t:"Dobre o canto esquerdo da dobra do meio em 45°, atravessando todas as camadas.",leva:[[7*WT,HM],[7*WT+CT,HM-CT]]});
 tigela.passos.push({t:"Dobre o canto direito da dobra do meio em 45°, também atravessando todas as camadas.",leva:[[1,HM],[1-CT,HM-CT]]});
-tigela.passos.push({t:"Abra as pregas em roda com a dobra do meio para baixo: os cantinhos fecham o fundo e as bordas livres viram a boca. (Forma 3D aproximada: o papel de verdade se curva.)",pose3d:poseTigela});
+tigela.passos.push({t:"Abra as pregas em roda com a dobra do meio para baixo: os cantinhos fecham o fundo e as bordas livres viram a boca.",pose3d:poseTigela});
 // Caixa de torção (padrão Kresling, a caixa da foto do Douglas: gira o tampo e ela sobe um nível). Tira de 4 paredes quadradas com
 // uma diagonal em cada parede. Medido: com arestas rígidas só existem DOIS estados exatos, a caixa em pé (giro 0°, altura 1) e a
 // caixa achatada (giro 90°, altura 0); no meio do caminho o papel se curva um pouco (é o "estalo" da caixa de torção). A animação
@@ -4112,7 +4526,7 @@ var caixa_torcao={nome:"Caixa de torção (gira e sobe)",w:4.25,h:1,cmUnidade:4,
  {t:"Dobre a pilha sobre a segunda parede.",p:[2,0],q:[2,1],mover:[2.5,.5]},
  {t:"Dobre a pilha sobre a primeira parede: a tira vira um quadrado achatado.",p:[1,0],q:[1,1],mover:[1.5,.5]},
  {t:"Passe cola na aba e cole por dentro da primeira parede, com a borda da aba encostada no vinco: o anel fecha."},
- {t:"Gire o tampo: a caixa sobe um nível e trava em pé. (Forma 3D aproximada: entre o achatado e o em pé o papel se curva um pouco.)",pose3d:poseTorcao}]};
+ {t:"Segure a base e gire o tampo: a caixa desce e fica achatada; gire de volta e ela sobe e trava em pé. No meio do giro as paredes se curvam.",pose3d:poseTorcao}]};
 // Torre de torção (a torre da foto do Douglas: caixas de torção uma sobre a outra). Aqui sai de UMA tira de 4 paredes × 5 andares:
 // a tira é dobrada em sanfona pelos andares, as 4 diagonais são marcadas atravessando a pilha (por isso cada andar fica com a
 // diagonal no sentido contrário do vizinho, como na foto) e a tira é achatada num quadrado. Girando, todos os andares sobem
@@ -4162,7 +4576,7 @@ torre_torcao.passos.push({t:"Marque as 4 linhas entre os andares (montanha).",li
 for(var ka=0;ka<NAND;ka++)torre_torcao.passos.push({t:"Andar "+(ka+1)+": marque a diagonal de cada uma das 4 paredes, "+(ka%2?"de baixo à esquerda para cima à direita":"de baixo à direita para cima à esquerda")+(ka?" — sentido contrário ao do andar "+ka+" (zigue-zague).":"."),linhas:diagTorre(ka),tipo:"vale"});
 torre_torcao.passos.push({t:"Passe cola em bastão (ou cola branca bem fina) na aba da direita. Evite fita dupla-face aqui: ela deixa a primeira parede mais grossa e a torre gira torta. Ainda não feche."});
 torre_torcao.passos.push({t:"Dobre as paredes nas 3 linhas verticais até fechar um tubo quadrado e cole a aba POR DENTRO da primeira parede, com a borda da aba encostada no vinco (a aba é a folga de papel que fica colada). Segure até a cola pegar: sem colar não forma o túnel.",pose3d:poseTubo});
-torre_torcao.passos.push({t:"Segure a base e gire o tampo: os andares descem e a torre fica achatada; gire de volta e ela sobe de novo. (Forma 3D aproximada: no meio do giro o papel se curva um pouco.)",pose3d:poseTorre});
+torre_torcao.passos.push({t:"Segure a base e gire o tampo: os andares descem e a torre fica achatada; gire de volta e ela sobe de novo. No meio do giro as paredes se curvam.",pose3d:poseTorre});
 // regra da cola (10/11): preparo da aba e "espere secar" em toda receita que cola
 // base pássaro (Claude, 19/11): base preliminar + dobra pétala na frente e atrás. A pétala é feita pelo motor (pipa nas duas camadas
 // de cima, a ponta sobe só com o papel da camada da frente); conferida sem rasgo e com camadas possíveis (camadasOk e Rabbit Ear).
@@ -4216,7 +4630,7 @@ var tsuru=(function(){var refletir=function(p,a,d){var t=((p[0]-a[0])*d[0]+(p[1]
  {t:"Dobra invertida por dentro: abra um pouco a perna da esquerda e empurre a ponta para cima, entre as asas. Vira o pescoço.",invertida:"dentro",p:pE,q:Q,mover:[.488,.15]},
  {t:"Faça a mesma dobra invertida na perna da direita: vira o rabo.",invertida:"dentro",p:pD,q:Q,mover:[.512,.15]},
  {t:"Dobra invertida por dentro perto da ponta do pescoço: a ponta desce e vira a cabeça.",invertida:"dentro",p:[C[0]+.05*cd[0],C[1]+.05*cd[1]],q:[C[0]-.05*cd[0],C[1]-.05*cd[1]],mover:[C[0]+.03*n[0],C[1]+.03*n[1]]},
- {t:"Abra as asas: segure uma asa em cada mão e abaixe as duas para os lados, uma para a frente e a outra para trás, dobrando na linha de cima do corpo. O pescoço e o rabo ficam em pé. (Forma 3D aproximada: no papel o corpo estufa um pouco quando as asas abrem.)",pose3d:abrir}])};}());
+ {t:"Abra as asas: segure uma asa em cada mão e abaixe as duas para os lados, uma para a frente e a outra para trás, dobrando na linha de cima do corpo. O pescoço e o rabo ficam em pé.",pose3d:abrir}])};}());
 var RCOLA=(typeof REGRAS_COLA!=="undefined"?REGRAS_COLA:(typeof require!=="undefined"?require("./regras_cola.js"):null));
 // Base preliminar feita com DOBRA ESMAGADA (Claude, 25/11/2026): o jeito mais comum de ensinar a base preliminar nos livros.
 var prelim_esmagada={nome:"Base preliminar por esmagamento",w:1,h:1,corParaBaixo:true,passos:[
@@ -4372,11 +4786,13 @@ var COMPLEMENTOS_V04={
  v04_carteira:{nome:"Carteira de três faixas",w:1,h:.6,passos:[{t:"Marque as três faixas horizontais: primeiro vinco.",p:[0,.2],q:[1,.2],mover:[.5,.1],vinco:true},{t:"Dobre a faixa inferior sobre a central.",p:[0,.2],q:[1,.2],mover:[.5,.1]},{t:"Dobre a faixa superior sobre a central.",p:[0,.4],q:[1,.4],mover:[.5,.55]}]}
 };Object.keys(COMPLEMENTOS_V04).forEach(function(k){LISTA[k]=COMPLEMENTOS_V04[k];});
 if(RCOLA)Object.keys(LISTA).forEach(function(k){LISTA[k].passos=RCOLA.aplicarPassos(LISTA[k].passos);});
-var META=[{id:"torre_torcao",n:"Torre de torção (5 andares)",cat:"Tradicionais",dif:"Avançado",recursos:"Passo a passo · Giro 3D aproximado"},{id:"caixa_torcao",n:"Caixa de torção (gira e sobe)",cat:"Tradicionais",dif:"Intermediário",recursos:"Passo a passo · Giro 3D aproximado"},{id:"tigela",n:"Tigela de pregas (Playing with Pop-Ups)",cat:"Tradicionais",dif:"Intermediário",recursos:"Passo a passo · 3D aproximado"},{id:"sonobe_listrado",n:"Sonobe listrado (do livro Sonobe Variations)",cat:"Modulares",dif:"Intermediário",recursos:"Passo a passo · do disco D"},{id:"veleiro",n:"Veleiro simples",cat:"Tradicionais",dif:"Iniciante",recursos:"Passo a passo"},{id:"junino",n:"Balão junino",cat:"Tradicionais",dif:"Iniciante",recursos:"Passo a passo · 3D"},{id:"balao",n:"Balão quadrado (bomba d'água)",cat:"Tradicionais",dif:"Intermediário",recursos:"Passo a passo · 3D"},{id:"barquinho",n:"Barquinho de papel",cat:"Tradicionais",dif:"Iniciante",recursos:"Passo a passo · 3D"},
+var META=[{id:"torre_torcao",n:"Torre de torção (5 andares)",cat:"Tradicionais",dif:"Avançado",recursos:"Passo a passo · Giro 3D com papel que curva"},{id:"caixa_torcao",n:"Caixa de torção (gira e sobe)",cat:"Tradicionais",dif:"Intermediário",recursos:"Passo a passo · Giro 3D com papel que curva"},{id:"tigela",n:"Tigela de pregas (Playing with Pop-Ups)",cat:"Tradicionais",dif:"Intermediário",recursos:"Passo a passo · 3D aproximado"},{id:"sonobe_listrado",n:"Sonobe listrado (do livro Sonobe Variations)",cat:"Modulares",dif:"Intermediário",recursos:"Passo a passo · do disco D"},{id:"veleiro",n:"Veleiro simples",cat:"Tradicionais",dif:"Iniciante",recursos:"Passo a passo"},{id:"junino",n:"Balão junino",cat:"Tradicionais",dif:"Iniciante",recursos:"Passo a passo · 3D"},{id:"balao",n:"Balão quadrado (bomba d'água)",cat:"Tradicionais",dif:"Intermediário",recursos:"Passo a passo · 3D"},{id:"barquinho",n:"Barquinho de papel",cat:"Tradicionais",dif:"Iniciante",recursos:"Passo a passo · 3D"},
  {id:"comecome",n:"Come-come (quem-quem)",cat:"Tradicionais",dif:"Iniciante",recursos:"Passo a passo · 3D"},{id:"sanfona",n:"Sanfona (base do leque)",cat:"Tradicionais",dif:"Iniciante",recursos:"Passo a passo · 3D"},
  {id:"bomba",n:"Base bomba d'água",cat:"Bases",dif:"Iniciante",recursos:"Passo a passo"},{id:"prelim",n:"Base preliminar",cat:"Bases",dif:"Iniciante",recursos:"Passo a passo"},{id:"pipa",n:"Base pipa",cat:"Bases",dif:"Iniciante",recursos:"Passo a passo"},{id:"passaro",n:"Base pássaro (do tsuru)",cat:"Bases",dif:"Intermediário",recursos:"Passo a passo · dobra pétala"},
  {id:"tsuru",n:"Tsuru (garça)",cat:"Tradicionais",dif:"Intermediário",recursos:"Passo a passo · asas abrem em 3D aproximado"}];
 META=META.concat(FESTAS_DOBRAS.meta,Object.keys(COMPLEMENTOS_V04).map(function(k){return {id:k,n:LISTA[k].nome,cat:"Bases",dif:"Iniciante",recursos:"V04 · exercício de dobragem"};}));
+// 22/12: passos que usam os motores exatos (js/motores_exatos.js)
+(function(){var X=typeof motoresExatos!=="undefined"?motoresExatos:(typeof require!=="undefined"?(function(){try{return require("./motores_exatos.js");}catch(e){return null;}})():null);if(X){if(typeof window==="undefined"&&typeof globalThis!=="undefined")globalThis.motoresExatos=X;X.receita(LISTA);}})();
 var API={receitas:LISTA,meta:META};
 API.BARCO=BARCO;if(typeof module!=="undefined"&&module.exports)module.exports=API;else raiz.RECEITAS_BASICAS=API;
 }(typeof window!=="undefined"?window:this));
@@ -4526,7 +4942,7 @@ function desenharPolis(ps){ ultimaFolhaV08=ps; // ps: [{pts:[[x,y,z]...], virada
     if(window.PONTES_DOBRA===true&&MO.pontes)try{ps=ps.concat(MO.pontes(ps));}catch(e){} /* 18/11: faixa mole contínua na linha de toda dobra (pedido do doug) */
     ps.forEach(function(q){var pts3=q.pts,a=q.virada?tras:fr,b=q.virada?fr:tras;
         for(var i=1;i<pts3.length-1;i++){[pts3[0],pts3[i],pts3[i+1]].forEach(function(v){a.push(v[0],v[1],v[2]);});[pts3[0],pts3[i+1],pts3[i]].forEach(function(v){b.push(v[0],v[1],v[2]);});}
-        if(!q.sub)for(var k=0;k<pts3.length;k++){var w=pts3[(k+1)%pts3.length];ln.push(pts3[k][0],pts3[k][1],pts3[k][2]+.0002,w[0],w[1],w[2]+.0002);}});
+        if(!q.sub||typeof q.sub==="function")for(var k=0;k<pts3.length;k++){var w=pts3[(k+1)%pts3.length];if(q.sub&&q.sub(pts3[k],w))continue;ln.push(pts3[k][0],pts3[k][1],pts3[k][2]+.0002,w[0],w[1],w[2]+.0002);}});
     grupo.add(malha(fr,corF,THREE.FrontSide));grupo.add(malha(tras,0xf7f4ee,THREE.FrontSide));grupo.add(linhas(ln));
 }
 function desenhar(est){desenharPolis(MO.poligonos(est,GAP));}
@@ -4542,8 +4958,8 @@ function mostrar(){
     if($("passoMed"))try{$("passoMed").textContent=n&&MO.medidas?(passo?MO.medidas(estados,r,passo):MO.medidaFolha(r)):"";}catch(e){$("passoMed").textContent="";}
     Array.prototype.forEach.call($("lista").children,function(li,i){li.className=i===passo-1?"on":"";});
     var aviso4=document.getElementById("avisoFisicaV04");if(!aviso4){aviso4=document.createElement("div");aviso4.id="avisoFisicaV04";aviso4.style.cssText="padding:8px;margin:5px 0;border:1px solid #d97706;border-radius:6px;color:inherit;font-size:12px";$("passoTxt").insertAdjacentElement("afterend",aviso4);}aviso4.replaceChildren();aviso4.hidden=true;
-    var critica4=(atual==="barquinho"&&passo>=20)||((atual==="tigela"||atual==="balao"||atual==="caixa_torcao"||atual==="torre_torcao")&&passo>0&&(r.passos[passo-1].pose3d||r.passos[passo-1].inflar));
-    if(critica4){aviso4.hidden=false;aviso4.append(document.createTextNode("V07: geometria ainda não certificada como dobra inextensível ou livre de colisões. "));if(atual==="barquinho"&&window.BARCO_V04_CANDIDATO){aviso4.append(document.createTextNode("A malha V06 reduz alguns erros de comprimento, mas teve mais cruzamentos que a original nos 11 estados amostrados pela auditoria V07. Ambas estão reprovadas no contato. "));var b4=document.createElement("button");b4.type="button";b4.textContent=window.BARCO_V04_USAR_CANDIDATO?"Voltar à malha original":"Comparar candidato V06 (experimental)";b4.onclick=function(){window.BARCO_V04_USAR_CANDIDATO=!window.BARCO_V04_USAR_CANDIDATO;calcular();mostrar();};aviso4.appendChild(b4);}if(atual==="tigela"){var bt5=document.createElement("button");bt5.type="button";bt5.textContent=window.TIGELA_V06_EXPERIMENTAL?"Voltar à tigela original":"Comparar malha contínua V06 (experimental)";bt5.onclick=function(){window.TIGELA_V06_EXPERIMENTAL=!window.TIGELA_V06_EXPERIMENTAL;calcular();mostrar();};aviso4.appendChild(bt5);}}
+    var ultimo4=passo>0&&passo===n,s4=passo>0?r.passos[passo-1]:null,frase4=!s4?"":atual==="balao"&&s4.inflar?"Forma aproximada: ao encher, o desenho ainda estica o papel em até 15%. No papel de verdade ele só se curva e se abre.":atual==="balao"&&s4.bolso?"Forma aproximada: para mostrar a pontinha entrando no bolso, o desenho afasta a camada de cima. No papel de verdade ela se curva.":atual==="torre_torcao"&&ultimo4?"No meio do giro as paredes se curvam. O cálculo ainda estica o papel um pouco (até 9% em alguns pontos), porque um andar prende o outro.":atual==="tigela"&&ultimo4?"No começo, enquanto a pilha se solta, as camadas ainda se atravessam um pouco no desenho. Depois disso nada estica.":"";
+    if(frase4){aviso4.hidden=false;aviso4.append(document.createTextNode(frase4));}
     var painel8=document.getElementById("painelFolhaV08");if(!painel8){painel8=document.createElement("details");painel8.id="painelFolhaV08";painel8.style.cssText="margin:6px 0;padding:6px;border:1px solid #64748b;border-radius:6px;font-size:12px";aviso4.insertAdjacentElement("afterend",painel8);}painel8.replaceChildren();
     var sum8=document.createElement("summary");sum8.textContent="Folha única V12 — contato entre arestas (experimental)";painel8.appendChild(sum8);
     var txt8=document.createElement("div"),btn8=document.createElement("button"),out8=document.createElement("div");btn8.type="button";btn8.textContent="Auditar quadro atual (V09)";out8.setAttribute("role","status");out8.style.whiteSpace="pre-wrap";painel8.append(txt8,btn8,out8);var demo9=document.createElement("button");demo9.type="button";demo9.textContent="Testar vinco rígido em folha única";painel8.appendChild(demo9);demo9.onclick=function(){try{var V=window.folhaV09,F=window.folhaV08,uv=[[0,0],[1,0],[1,1],[0,1],[2,0],[2,1]],P=uv.map(function(p){return [p[0],p[1],0];}),S=F.create(uv,[[0,1,2],[0,2,3],[1,4,5],[1,5,2]],{expectedArea:2}),r=V.fold(S,P,{axis:[1,2],moving:[4,5],angle:Math.PI});out8.textContent="Controle isolado: tentativa de 180°; "+(r.accepted?"avanço aceito "+(r.angle*180/Math.PI).toFixed(2)+"°; erro máximo "+(F.metric(S,r.P).max*100).toExponential(2)+"%":"movimento rejeitado")+". Não modifica a receita aberta.";}catch(e){out8.textContent=String(e);}};
@@ -4564,7 +4980,7 @@ function mostrar(){
     var u=(+$("passoPct").value)/100;
     padrao2D();if(window.studioSalvar&&atual)window.studioSalvar("receita",atual);
     if(passo===0){desenhar(estados[0]);if(n)desenharSetas(estados[0],r.passos[0]);return;}
-    if(u>=.999){desenhar(estados[passo]);if(passo<n)desenharSetas(estados[passo],r.passos[passo]);}else{desenharPolis(MO.quadro(estados[passo-1],r.passos[passo-1],passo,u,GAP));if(u<.05)desenharSetas(estados[passo-1],r.passos[passo-1]);}
+    if(u>=.999){var sx=r.passos[passo-1];if(sx&&sx.exato&&sx.exato.abre&&!sx.exato._falhou)desenharPolis(MO.quadro(estados[passo-1],sx,passo,1,GAP));else desenhar(estados[passo]);if(passo<n)desenharSetas(estados[passo],r.passos[passo]);}else{desenharPolis(MO.quadro(estados[passo-1],r.passos[passo-1],passo,u,GAP));if(u<.05)desenharSetas(estados[passo-1],r.passos[passo-1]);}
 }
 // setas e linhas de dobra no 3D (pedido do Douglas, 10/11): desenhadas um pouco acima da camada de cima
 function desenharSetas(f,s){if(!f||!s||!MO.setas)return;var lista=MO.setas(f,s),zt=0;f.forEach(function(x){x.p.forEach(function(v){zt=Math.max(zt,x.d3?v[4]:x.c*GAP);});});zt+=.006;
@@ -4988,6 +5404,318 @@ if(typeof module!=="undefined"&&module.exports)module.exports=api;raiz.vooFisica
 }(typeof window!=="undefined"?window:globalThis));
 
 </script>
+<script>
+/* js/voo_alisio.js */
+(() => {
+  // papel.mjs
+  var TIPOS = {
+    // espessura em µm = grama · volume específico; rigidez medida por ISO 2493 no papel de 80 g (110 e 55 mN) e levada aos outros pela espessura
+    sulfite: { nome: "Sulfite", bulk: 1.325, E: 3.7 },
+    origami: { nome: "Kami de origami", bulk: 1.2, E: 4 },
+    seda: { nome: "Papel de seda", bulk: 1.6, E: 2.4 },
+    kraft: { nome: "Kraft", bulk: 1.35, E: 5 },
+    couche: { nome: "Couchê", bulk: 0.85, E: 7 },
+    cartolina: { nome: "Cartolina", bulk: 1.3, E: 3.8 },
+    colorplus: { nome: "Color Plus", bulk: 1.3, E: 3.8 },
+    metalizado: { nome: "Metalizado", bulk: 1.05, E: 5.5 },
+    aluminio: { nome: "Folha de alumínio", bulk: 0.37, E: 60 }
+  };
+  var agua = (ur) => 0.012 + 0.075 * Math.min(0.95, ur) + 0.11 * Math.min(0.95, ur) ** 6;
+  function papel(o = {}) {
+    const t2 = TIPOS[o.tipo ?? "sulfite"];
+    if (!t2) throw new Error("'papel' precisa ser " + Object.keys(TIPOS).join(", "));
+    const g = o.gramatura ?? 75, ur = (o.umidade ?? 50) / 100, met = o.tipo === "aluminio", w = agua(ur), w0 = agua(0.5), massa = g / 1e3 * (met ? 1 : (1 + w) / (1 + w0)), esp = g * t2.bulk * 1e-6, E = t2.E * 1e9 * (met ? 1 : Math.exp(-9 * (w - w0)));
+    const rig = E * esp ** 3 / 12;
+    return { massa_m2: massa, espessura: esp, densidade: massa / esp, E, rigidez: rig, rigidez_n: (n) => rig * n ** 1.6, vinco: rig / 0.025, tipo: t2.nome };
+  }
+  function ar(o = {}) {
+    const T = (o.temperatura ?? 20) + 273.15, h = o.altitude ?? 0, P = 101325 * (1 - 225577e-10 * h) ** 5.25588, es = 610.94 * Math.exp(17.625 * (T - 273.15) / (T - 30.11)), pv = Math.min(P, (o.umidade ?? 50) / 100 * es), rho = (P - pv) / (287.058 * T) + pv / (461.495 * T), mu = 1716e-8 * (T / 273.15) ** 1.5 * (273.15 + 110.4) / (T + 110.4);
+    return { rho, mu, nu: mu / rho, pressao: P };
+  }
+  function sorteio(s) {
+    let a = (s ?? 1) >>> 0;
+    const u = () => {
+      a = a + 1831565813 | 0;
+      let t2 = Math.imul(a ^ a >>> 15, 1 | a);
+      t2 = t2 + Math.imul(t2 ^ t2 >>> 7, 61 | t2) ^ t2;
+      return ((t2 ^ t2 >>> 14) >>> 0) / 4294967296;
+    };
+    return { u, n: () => Math.sqrt(-2 * Math.log(1 - u())) * Math.cos(2 * Math.PI * u()) };
+  }
+
+  // alisio.mjs
+  var RAD = Math.PI / 180;
+  var X = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+  var corda = (pts, y) => {
+    const xs = [];
+    for (let i = 0; i < pts.length; i++) {
+      const a = pts[i], b = pts[(i + 1) % pts.length];
+      if (a[1] <= y && b[1] > y || b[1] <= y && a[1] > y) xs.push(a[0] + (y - a[1]) / (b[1] - a[1]) * (b[0] - a[0]));
+    }
+    xs.sort((p, q) => p - q);
+    return xs.length > 1 ? { le: xs[0], c: xs.at(-1) - xs[0] } : { le: 0, c: 0 };
+  };
+  function camadas(a) {
+    let ym = 0, xm = 0;
+    for (const [x, y] of a.pts) {
+      ym = Math.max(ym, y);
+      xm = Math.max(xm, x);
+    }
+    const k = a.quilha ?? 25, xt = Math.max(1, a.pts.filter((q) => q[1] >= ym - 0.5)[0][0]), W2 = ym + k, H = xm, n = 70, nx = n, ny = Math.max(12, Math.round(n * W2 / H)), dA = H / nx * W2 / ny, p = [], L = Math.hypot(xt, W2), u = [xt / L, W2 / L];
+    let fora = 0;
+    for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++) {
+      let x = (i + 0.5) * H / nx, y = (j + 0.5) * W2 / ny;
+      const lado = u[0] * y - u[1] * x;
+      let dob = false;
+      if (lado > 0) {
+        const d = 2 * (x * u[0] + y * u[1]);
+        [x, y] = [d * u[0] - x, d * u[1] - y];
+        dob = true;
+      }
+      if (y > k) {
+        const c = corda(a.pts, y - k);
+        if (x < c.le - 1 || x > c.le + c.c + 1) {
+          fora++;
+          continue;
+        }
+        p.push([x, y - k, 0, dob]);
+      } else p.push([x, 0, Math.abs(y) - k, dob]);
+    }
+    return { p, dA, k, ym, xm, folha: [2 * W2, H], recorte: fora * dA * 2 };
+  }
+  function aviao(a, amb2 = {}) {
+    const pap = papel({ tipo: amb2.papel, gramatura: amb2.gramatura ?? a.gsm, umidade: amb2.umidade }), C = camadas(a), N = amb2.fatias ?? 12, dy = C.ym / N, fat = [];
+    let S = 0, mac = 0;
+    for (let i = 0; i < N; i++) {
+      const y = (i + 0.5) * dy, c = corda(a.pts, y);
+      if (c.c <= 0) continue;
+      const s = c.c * dy / 1e6;
+      fat.push({ y: y / 1e3, le: c.le / 1e3, c: c.c / 1e3, s });
+      S += s;
+      mac += s * c.c / 1e3;
+    }
+    mac /= S;
+    const b = 2 * C.ym / 1e3, AR = b * b / (2 * S), mp = pap.massa_m2 * C.dA / 1e6;
+    let m = 0, mx = 0, mz = 0, g0 = (a.diedro ?? 0) * RAD, las = (a.lastro ?? 0) / 1e3;
+    for (const [x, y, z] of C.p) {
+      m += 2 * mp;
+      mx += 2 * mp * x / 1e3;
+      mz += 2 * mp * (y ? y * Math.sin(g0) : z) / 1e3;
+    }
+    const papelMassa = m;
+    m += las;
+    mx += las * 0.06 * C.xm / 1e3;
+    mz -= las * C.k / 2e3;
+    const xcg = a.cg ?? mx / m, zcg = mz / m;
+    let Ix = 1e-9, Iy = 1e-9, Iz = 1e-9;
+    for (const [x, y, z] of C.p) {
+      const X0 = x / 1e3 - xcg, Y = y / 1e3 * Math.cos(g0), Z = (y ? y * Math.sin(g0) : z) / 1e3 - zcg;
+      Ix += 2 * mp * (Y * Y + Z * Z);
+      Iy += 2 * mp * (X0 * X0 + Z * Z);
+      Iz += 2 * mp * (X0 * X0 + Y * Y);
+    }
+    {
+      const X0 = 0.06 * C.xm / 1e3 - xcg;
+      Iy += las * X0 * X0;
+      Iz += las * X0 * X0;
+    }
+    if (a.massa) {
+      const f = a.massa / m;
+      m = a.massa;
+      Ix *= f;
+      Iy *= f;
+      Iz *= f;
+    }
+    const cam = 1 + C.p.filter((q) => q[1] && q[3]).length / Math.max(1, C.p.filter((q) => q[1] && !q[3]).length), Lr = C.xm / 1e3, kasa = 1 / (1 / (pap.vinco * cam * Lr) + C.ym / 1e3 / (6 * pap.rigidez_n(cam) * Lr));
+    return { a, pap, fat, S: 2 * S, b, mac, AR, m, xcg, zcg, Ix, Iy, Iz, L: Lr, k: C.k / 1e3, g0, prof: (a.prof ?? 3) * RAD, kasa, camadas: cam, papelMassa, folha: C.folha, recorte: C.recorte / 1e6, forma: a.forma ?? 0.01, dam: 1.2 * Math.PI / 4 };
+  }
+  function placa(AR, al, Re, forma = 0.01) {
+    const s = Math.sin(al), c = Math.cos(al), aa = Math.min(Math.abs(al), Math.PI - Math.abs(al)), Kp = 2 * Math.PI * AR / (2 + Math.sqrt(4 + 1.46 * AR * AR)), cur = 1 / (1 + (AR / 2) ** 2), a0 = (14 + 18 * cur) * RAD, f = 0.5 * (1 - Math.tanh((aa - a0) / (6 * RAD))), col = Kp * s * Math.abs(c) + Math.PI * cur * s * Math.abs(s), est = 1.9 * s;
+    const fr = 0.2 + 0.25 / (1 + (AR / 1.3) ** 2), Rm = Math.max(200, Re), cd0 = 2 * 1.328 / Math.sqrt(Rm) * (1 + 1.7 / Math.sqrt(Rm)) * 1.1 + forma;
+    return { cn: f * col + (1 - f) * est, ca: cd0 * c * (0.4 + 0.6 * f), cp: Math.min(0.5, f * Math.min(0.5, fr + 3.5 * (1 - cur) * aa * aa) + (1 - f) * (0.5 - 0.2 * (1 - aa / (Math.PI / 2)))), kp: Kp, colado: f };
+  }
+  function forcas(G, v, w, A, gam, chao) {
+    const F = [0, 0, 0], M = [0, 0, 0];
+    let est = 0, up = 0;
+    const cg = Math.cos(gam), sg = Math.sin(gam);
+    const soma = (r, f) => {
+      const t2 = X(r, f);
+      for (let i = 0; i < 3; i++) {
+        F[i] += f[i];
+        M[i] += t2[i];
+      }
+    };
+    for (const s of G.fat) for (const e of [1, -1]) {
+      const n = [0, -e * sg, cg], r0 = [G.xcg - s.le - 0.5 * s.c, e * s.y * cg, s.y * sg - G.zcg], wr = X(w, r0), u = [v[0] + wr[0], v[1] + wr[1], v[2] + wr[2]], vn = u[1] * n[1] + u[2] * n[2], U2 = u[0] * u[0] + vn * vn, al = Math.atan2(-vn, u[0]), Re = Math.sqrt(U2) * s.c / A.nu, p = placa(G.AR, al, Re, G.forma), q = 0.5 * A.rho * U2 * s.s;
+      const cn = p.cn * (1 + 0.12 * chao), rx = al > Math.PI / 2 || al < -Math.PI / 2 ? 1 - p.cp : p.cp, x = G.xcg - s.le - rx * s.c, fn = q * cn, fa = -q * p.ca + fn * Math.sin(Math.abs(al)) * Math.sign(fn * al || 1) * 0.35 * chao * (Math.abs(al) < 0.4 ? 1 : 0);
+      soma([x, r0[1], r0[2]], [fa, fn * n[1], fn * n[2]]);
+      if (G.prof) {
+        const z = -q * p.kp * 0.4 * Math.sin(G.prof) * p.colado * Math.max(0, Math.cos(al));
+        soma([G.xcg - s.le - 0.65 * s.c, r0[1], r0[2]], [-Math.abs(z) * Math.sin(G.prof), z * n[1], z * n[2]]);
+      }
+      if (p.colado < 0.5) est++;
+      up += Math.max(0, fn) * s.y;
+    }
+    const nq = 4, ARq = Math.max(0.1, 2 * G.k / G.L);
+    if (G.k > 0) for (let i = 0; i < nq; i++) {
+      const xi = (i + 0.5) / nq * G.L, r = [G.xcg - xi, 0, -G.k / 2 - G.zcg], wr = X(w, r), ux = v[0] + wr[0], uy = v[1] + wr[1], U2 = ux * ux + uy * uy, be = Math.atan2(uy, ux), p = placa(ARq, be, Math.sqrt(U2) * G.L / A.nu, 0), q = 0.5 * A.rho * U2 * G.k * G.L / nq * 0.6;
+      soma(r, [-q * p.ca, -q * p.cn, 0]);
+    }
+    return { F, M, est: est / (2 * G.fat.length), up };
+  }
+  function planeio(G, amb2 = {}) {
+    const A = ar(amb2), g = amb2.g ?? 9.81, mom = (al, V2, gam2) => {
+      const v = [V2 * Math.cos(al), 0, -V2 * Math.sin(al)], r = forcas(G, v, [0, 0, 0], A, gam2, 0);
+      return { cm: -r.M[1], F: Math.hypot(r.F[0], r.F[2]), L: r.F[0] * Math.sin(al) + r.F[2] * Math.cos(al), D: -(r.F[0] * Math.cos(al) - r.F[2] * Math.sin(al)), up: r.up };
+    };
+    let V = 4, gam = G.g0, m = null;
+    for (let it = 0; it < 12; it++) {
+      let a = null;
+      for (let d = -4; d < 34; d += 0.5) {
+        const x = mom(d * RAD, V, gam).cm, y = mom((d + 0.5) * RAD, V, gam).cm;
+        if (x > 0 && y <= 0) {
+          a = (d + 0.5 * x / (x - y || 1)) * RAD;
+          break;
+        }
+      }
+      if (a === null) return { equilibrio: false, motivo: mom(8 * RAD, V, gam).cm > 0 ? "cauda pesada: levanta o bico e estola" : "bico pesado: mergulha" };
+      m = { al: a, ...mom(a, V, gam) };
+      V = Math.min(40, V * Math.sqrt(G.m * g / m.F));
+      gam = G.g0 + Math.min(0.7, m.up / 2 / G.kasa * (G.m * g / m.F));
+    }
+    return { equilibrio: m.L > 0, motivo: m.L > 0 ? "planeia" : "bico pesado: mergulha", alfa_graus: m.al / RAD, velocidade: V, planeio: m.L / m.D, desce: V * Math.sin(Math.atan2(m.D, m.L)), diedro_em_voo_graus: gam / RAD };
+  }
+  function acertar(a, amb2 = {}, alvo = "distancia") {
+    const L = [];
+    for (const lastro of [0, 0.25, 0.5, 0.75, 1, 1.5, 2, 3]) for (const prof of [0, 1, 2, 3, 5, 7, 10]) {
+      const G = aviao({ ...a, lastro, prof }, amb2), p = planeio(G, amb2);
+      if (p.equilibrio && p.alfa_graus < 16) L.push({ lastro, prof, p, G });
+    }
+    L.sort((x, y) => alvo === "tempo" ? x.p.desce - y.p.desce : y.p.planeio - x.p.planeio);
+    let m = null;
+    for (const c of L.slice(0, 10)) for (const angulo of alvo === "tempo" ? [5, 25, 45] : [0, 6, 12]) {
+      const velocidade = Math.min(alvo === "tempo" ? 14 : 10, c.p.velocidade * (alvo === "tempo" ? 2.2 : 1.15)), v = voar(c.G, { ...amb2, velocidade, angulo, altura: amb2.altura ?? 1.8 }), n = alvo === "tempo" ? v.tempo : v.dist;
+      if (!m || n > m.nota) m = { nota: n, lastro: c.lastro, prof: c.prof, angulo, velocidade, planeio: c.p, distancia: v.dist, tempo: v.tempo };
+    }
+    return m;
+  }
+  var mq = (a, b) => [a[3] * b[0] + a[0] * b[3] + a[1] * b[2] - a[2] * b[1], a[3] * b[1] - a[0] * b[2] + a[1] * b[3] + a[2] * b[0], a[3] * b[2] + a[0] * b[1] - a[1] * b[0] + a[2] * b[3], a[3] * b[3] - a[0] * b[0] - a[1] * b[1] - a[2] * b[2]];
+  var rot = (q, v) => {
+    const c = [q[1] * v[2] - q[2] * v[1] + q[3] * v[0], q[2] * v[0] - q[0] * v[2] + q[3] * v[1], q[0] * v[1] - q[1] * v[0] + q[3] * v[2]];
+    return [v[0] + 2 * (q[1] * c[2] - q[2] * c[1]), v[1] + 2 * (q[2] * c[0] - q[0] * c[2]), v[2] + 2 * (q[0] * c[1] - q[1] * c[0])];
+  };
+  function voar(G, p = {}, lim) {
+    const A = ar(p), g = p.g ?? 9.81, R2 = sorteio(p.semente ?? 1), th = (p.angulo ?? 5) * RAD, v0 = p.velocidade ?? 5, h0 = p.altura ?? 1.8, W10 = p.vento ?? [0, 0, 0], z0 = p.rugosidade ?? 0.03, w0 = Math.hypot(...W10), sig = (p.rajada ?? 0) / 100 * (0.3 + 0.45 * w0), Lt = 6, dt = p.passo ?? 2e-3, inc = (p.inclina ?? 0) * RAD, m = G.m, term = p.termica ?? 0;
+    let pos = [0, 0, h0], vel = [v0 * Math.cos(th), 0, v0 * Math.sin(th)], q = mq([0, -Math.sin(th / 2), 0, Math.cos(th / 2)], [Math.sin(inc / 2), 0, 0, Math.cos(inc / 2)]), w = [0, 0, 0], gam = G.g0, gd = 0, tb = [0, 0, 0], t2 = 0, n = 0, est = 0, alt = h0, vm = v0, bordo = false;
+    const tr = [], Tm = p.tempo_maximo ?? 40;
+    let lanc = p.impulso ?? 0;
+    while (pos[2] > 0 && t2 < Tm) {
+      const ga = pos[2] > z0 ? Math.log((pos[2] + z0) / z0) / Math.log(10 / z0 + 1) : 0, Va = Math.max(1, Math.hypot(...vel)), ex = Math.exp(-dt * Va / Lt), sg = Math.sqrt(1 - ex * ex);
+      if (sig) for (let i = 0; i < 3; i++) tb[i] = tb[i] * ex + sig * [1, 0.8, 0.5][i] * sg * R2.n();
+      const vz = Math.min(1, pos[2] / 3), ven = [W10[0] * ga + tb[0], W10[1] * ga + tb[1], W10[2] * vz + tb[2] * vz + term * vz], rel = [vel[0] - ven[0], vel[1] - ven[1], vel[2] - ven[2]], vb = rot([-q[0], -q[1], -q[2], q[3]], rel), V = Math.hypot(...vb), hb = 16 * Math.max(0.01, pos[2]) / G.b, chao = 1 - hb * hb / (1 + hb * hb), r = forcas(G, vb, w, A, gam, chao), F = rot(q, r.F), ac = [F[0] / m, F[1] / m, F[2] / m - g];
+      if (lim) for (const e of [0, 1]) {
+        const d2 = pos[e] - lim[e], x = Math.abs(d2) - 210;
+        if (x > 0) {
+          ac[e] -= Math.sign(d2) * x * 1.2;
+          bordo = true;
+        }
+      }
+      const ma = G.dam * A.rho * G.S * G.mac * 0.5, nb = rot(q, [0, 0, 1]), an = ac[0] * nb[0] + ac[1] * nb[1] + ac[2] * nb[2], k = an * (1 / (1 + ma / m) - 1);
+      for (let i = 0; i < 3; i++) {
+        ac[i] += k * nb[i];
+        vel[i] += ac[i] * dt;
+        pos[i] += vel[i] * dt;
+      }
+      const Ia = ma * G.b * G.b / 16, Ib = ma * G.mac * G.mac / 12, I = [G.Ix + Ia, G.Iy + Ib, G.Iz];
+      w[0] += dt * (r.M[0] - (I[2] - I[1]) * w[1] * w[2]) / I[0];
+      w[1] += dt * (r.M[1] - (I[0] - I[2]) * w[2] * w[0]) / I[1];
+      w[2] += dt * (r.M[2] - (I[1] - I[0]) * w[0] * w[1]) / I[2];
+      for (let i = 0; i < 3; i++) w[i] = Math.max(-80, Math.min(80, w[i]));
+      const d = mq(q, [w[0], w[1], w[2], 0]);
+      q = q.map((x, i) => x + 0.5 * dt * d[i]);
+      const nq = Math.hypot(...q);
+      q = q.map((x) => x / nq);
+      const alvo = G.g0 + Math.max(-0.3, Math.min(0.9, r.up / 2 / G.kasa));
+      gam += (alvo - gam) * Math.min(1, dt / 0.03);
+      t2 += dt;
+      n++;
+      alt = Math.max(alt, pos[2]);
+      vm = Math.max(vm, V);
+      est += r.est > 0.5;
+      if (n % (p.cada ?? 10) === 0) tr.push({ t: t2, p: [...pos], v: [...vel], V, q: [...q], al: Math.atan2(-vb[2], vb[0]), diedro: gam });
+    }
+    const dist = Math.hypot(pos[0], pos[1]);
+    return { tempo: t2, dist: pos[0] < 0 ? -dist : dist, x: pos[0], y: pos[1], alt, vmax: vm, estol: est / n, tr, bordo, ar: A };
+  }
+
+  // site_voo.mjs
+  var VF = window.vooFisica;
+  var antes = { geometria: VF.geometria, polar: VF.polar, voar: VF.voar };
+  var R = VF.R_MUNDO;
+  var val = (id, p) => {
+    const e = document.getElementById(id);
+    return e ? +e.value : p;
+  };
+  var amb = (p) => ({ gramatura: p.gsm ?? 75, temperatura: p.T, g: p.g, umidade: p.umidade ?? val("vU", 50), altitude: p.altitude ?? val("vAl", 0) });
+  var guarda = /* @__PURE__ */ new Map();
+  var corpo = (a, am, fatias) => {
+    const k = JSON.stringify([a.pts, a.quilha, a.diedro, a.prof, a.lastro, am.gramatura, am.umidade, fatias]);
+    if (!guarda.has(k)) {
+      if (guarda.size > 40) guarda.clear();
+      guarda.set(k, aviao(a, { ...am, fatias }));
+    }
+    return guarda.get(k);
+  };
+  VF.geometria = (a) => {
+    const g = antes.geometria(a), G = corpo(a, { gramatura: a.gsm ?? 75, umidade: 50 }, 12);
+    return Object.assign(g, { aviao: a, m: G.m, xcg: G.xcg, margem: (g.xac - G.xcg) / g.mac });
+  };
+  VF.voar = (a, p, sorte, lim) => {
+    const am = amb(p), G = corpo(a, am, sorte ? 6 : 12), W = VF.vento(p), s = sorte ? () => sorte() : () => 0, q = { ...am, velocidade: p.v * (1 + 0.1 * s()), angulo: p.ang + 3 * s(), altura: p.alt, vento: W.map((v) => v * (1 + 0.2 * s())), rajada: p.raj, termica: (p.T - 20) * 6e-3, inclina: 7 * s(), semente: sorte ? 1 + Math.floor((s() + 1) * 1e6) : 7, passo: sorte ? 4e-3 : 2e-3, cada: sorte ? 1e9 : 10 };
+    const r = voar(G, q, lim), pl = sorte ? null : planeio(G, am);
+    return Object.assign(r, { dist: Math.sign(r.x || 1) * Math.hypot(r.x, r.y), massa: G.m, planeio: pl && pl.equilibrio ? pl.planeio : 0, equilibrio: pl, rho: r.ar.rho, G: VF.geometria(a) });
+  };
+  VF.polar = (G) => {
+    if (!G.aviao) return antes.polar(G);
+    const am = amb({ gsm: val("vP", 75), T: val("vT", 20), g: val("vG", 9.81) }), C = corpo(G.aviao, am, 12), r = planeio(C, am);
+    if (!r.equilibrio) return null;
+    const q = 0.5 * ar(am).rho * r.velocidade ** 2 * C.S, f = C.m * am.g / q, h = Math.hypot(1, r.planeio);
+    return { alfa: r.alfa_graus * Math.PI / 180, cl: f * r.planeio / h, cd: f / h, planeio: r.planeio };
+  };
+  VF.planeio = (a, p) => planeio(corpo(a, amb(p), 12), amb(p));
+  VF.acertar = (a, p, alvo) => acertar(a, { ...amb(p), altura: p.alt }, alvo);
+  VF.motorAntigo = antes;
+  VF.voarNoMundo = (a, p) => {
+    let r = VF.voar(a, p);
+    const lim = 2 * (R - 40), cx = (f) => {
+      const v = [0, ...r.tr.map((q) => q.p[f])];
+      return [Math.min(...v), Math.max(...v)];
+    }, X2 = cx(0), Y = cx(1), c = [(X2[0] + X2[1]) / 2, (Y[0] + Y[1]) / 2];
+    if (X2[1] - X2[0] > lim || Y[1] - Y[0] > lim) r = VF.voar(a, p, null, c);
+    r.tr.forEach((q) => {
+      q.p = [q.p[0] - c[0], q.p[1] - c[1], q.p[2]];
+    });
+    r.inicio = [-c[0], -c[1]];
+    return r;
+  };
+  var t = setInterval(() => {
+    const S = window.studio;
+    if (!S?.AVIOES) return;
+    clearInterval(t);
+    for (const k of ["delta", "largo", "acro"]) {
+      const a = S.AVIOES[k];
+      if (!a || a.acertado) continue;
+      const r = acertar({ ...a, lastro: 0 }, { gramatura: 75 }, "distancia");
+      if (r) {
+        a.lastro = r.lastro;
+        a.prof = r.prof;
+        a.acertado = true;
+      }
+    }
+  }, 100);
+})();
+</script>
+
 <script>/* js/studio.js */
 // Origami Studio (Claude, 30/10): catálogo real, voo, faixas inferiores e projeto salvo. Nada aqui é número decorativo:
 // cada miniatura vem da geometria real e cada resultado vem de um cálculo; o que é estimado vem escrito como estimado.
@@ -9519,7 +10247,7 @@ var PASSO_EN={
 "Abra o barco por baixo: coloque os polegares no fundo e afaste as duas paredes devagar. O barquinho fica em pé com a vela no meio. (No 3D a mão curva um pouco o papel: a forma é aproximada.)":"Open the boat from below: put your thumbs on the bottom and gently push the two walls apart. The paper boat stands up with the sail in the middle. (In 3D your hands curve the paper a little: the shape is approximate.)",
 "Use uma tira de 4 quadrados mais uma aba estreita (um quarto de quadrado) para a cola: sem essa faixa a mais não há onde colar. Marque a linha da aba (vale).":"Use a strip of 4 squares plus a narrow tab (a quarter of a square) for the glue: without this extra strip there is nowhere to glue. Crease the tab line (valley).",
 "Passe cola na aba e cole por dentro da primeira parede, com a borda da aba encostada no vinco: o anel fecha.":"Put glue on the tab and glue it inside the first wall, with the edge of the tab against the crease: the ring closes.",
-"Gire o tampo: a caixa sobe um nível e trava em pé. (Forma 3D aproximada: entre o achatado e o em pé o papel se curva um pouco.)":"Twist the top: the box rises one level and locks standing. (The 3D shape is approximate: between flat and standing the paper bends a little.)",
+"Segure a base e gire o tampo: a caixa desce e fica achatada; gire de volta e ela sobe e trava em pé. No meio do giro as paredes se curvam.":"Hold the base and twist the top: the box goes down and becomes flat; twist back and it rises and locks standing. Halfway through the twist the walls curve.",
 "Dobre as paredes nas 3 linhas verticais até fechar um tubo quadrado e cole a aba POR DENTRO da primeira parede, com a borda da aba encostada no vinco (a aba é a folga de papel que fica colada). Segure até a cola pegar: sem colar não forma o túnel.":"Fold the walls on the 3 vertical lines until they close a square tube and glue the tab INSIDE the first wall, with the edge of the tab against the crease (the tab is the extra paper that gets glued). Hold it until the glue sets: without glue the tunnel does not form.",
 "Antes de colar: a aba de cola é papel a mais, além da forma (o molde já conta com ela). Passe cola fina só na aba e deixe uns 2 mm sem cola junto do vinco: cola no vinco endurece o papel e a dobra não fecha.":"Before gluing: the glue tab is extra paper beyond the shape (the template already includes it). Spread a thin layer of glue only on the tab and leave about 2 mm without glue next to the crease: glue on the crease stiffens the paper and the fold will not close.",
 "Espere a cola secar antes de dobrar ou fechar (cola branca: uns 15 minutos; cola em bastão: uns 5). Se dobrar com a cola úmida, a peça escorrega e o papel enruga.":"Wait for the glue to dry before folding or closing (white glue: about 15 minutes; glue stick: about 5). If you fold while the glue is wet, the piece slides and the paper wrinkles.",
@@ -9531,7 +10259,7 @@ var PASSO_EN={
 "Marque as 4 linhas entre os andares (montanha).":"Crease the 4 lines between the floors (mountain).",
 "Passe cola na aba da direita (cola branca ou bastão; fita dupla-face também serve). Ainda não feche.":"Put glue on the right tab (white glue or a glue stick; double-sided tape also works). Do not close it yet.",
 "Dobre as paredes nas 3 linhas verticais até fechar um tubo quadrado e cole a aba POR DENTRO da primeira parede. Segure até a cola pegar: sem colar não forma o túnel.":"Fold the walls on the 3 vertical lines until they close a square tube and glue the tab INSIDE the first wall. Hold it until the glue sets: without glue the tunnel does not form.",
-"Segure a base e gire o tampo: os andares descem e a torre fica achatada; gire de volta e ela sobe de novo. (Forma 3D aproximada: no meio do giro o papel se curva um pouco.)":"Hold the base and twist the top: the floors go down and the tower becomes flat; twist back and it rises again. (The 3D shape is approximate: halfway through the twist the paper bends a little.)",
+"Segure a base e gire o tampo: os andares descem e a torre fica achatada; gire de volta e ela sobe de novo. No meio do giro as paredes se curvam.":"Hold the base and twist the top: the floors go down and the tower becomes flat; twist back and it rises again. Halfway through the twist the walls curve.",
 "Dobre a primeira asa para o lado do bico (só as camadas de cima).":"Fold the first wing towards the nose (top layers only).",
 "Dobre a outra asa para trás, espelhando a primeira (só as camadas de baixo).":"Fold the other wing to the back, mirroring the first (bottom layers only).",
 "Abra as asas: a quilha fica em pé e as duas asas abrem iguais, levemente em V. O avião está pronto.":"Open the wings: the keel stands up and both wings open the same, slightly in a V. The plane is ready.",
@@ -9551,10 +10279,10 @@ var PASSO_EN={
 "Dobre a quarta parede sobre a terceira (vale).":"Fold the fourth wall onto the third (valley).",
 "Dobre a pilha sobre a segunda parede.":"Fold the stack onto the second wall.",
 "Dobre a pilha sobre a primeira parede: a tira vira um quadrado achatado.":"Fold the stack onto the first wall: the strip becomes a flat square.",
-"Cole a última borda na primeira para fechar o anel. Gire o tampo: a caixa sobe um nível e trava em pé. (Forma 3D aproximada: entre o achatado e o em pé o papel se curva um pouco.)":"Glue the last edge to the first to close the ring. Twist the top: the box rises one level and locks upright. (The 3D shape is approximate: between flat and upright the paper bends a little.)",
+"Cole a última borda na primeira para fechar o anel. Segure a base e gire o tampo: a caixa desce e fica achatada; gire de volta e ela sobe e trava em pé. No meio do giro as paredes se curvam.":"Glue the last edge to the first to close the ring. Twist the top: the box rises one level and locks upright. (The 3D shape is approximate: between flat and upright the paper bends a little.)",
 "Dobre o canto esquerdo da dobra do meio em 45°, atravessando todas as camadas.":"Fold the left corner of the middle fold at 45 degrees, through all the layers.",
 "Dobre o canto direito da dobra do meio em 45°, também atravessando todas as camadas.":"Fold the right corner of the middle fold at 45 degrees, through all the layers too.",
-"Abra as pregas em roda com a dobra do meio para baixo: os cantinhos fecham o fundo e as bordas livres viram a boca. (Forma 3D aproximada: o papel de verdade se curva.)":"Open the pleats in a circle with the middle fold at the bottom: the little corners close the base and the free edges become the rim. (The 3D shape is approximate: real paper curves a little.)"};
+"Abra as pregas em roda com a dobra do meio para baixo: os cantinhos fecham o fundo e as bordas livres viram a boca.":"Open the pleats in a circle with the middle fold at the bottom: the little corners close the base and the free edges become the rim."};
 var NOME_EN={aviao:"Paper airplane",copo:"Paper cup",sonobe:"Sonobe unit",tulipa:"Tulip",raposa:"Fox face",cachorro:"Dog face",chapeu:"Newspaper hat",casa:"Little house",pinheiro:"Pine tree",peixe:"Fish",baleia:"Whale",
     envelope:"Envelope",coracao:"Heart",veleiro:"Sailboat",balao:"Water balloon",junino:"Festival balloon",barquinho:"Paper boat",comecome:"Fortune teller",sanfona:"Accordion fold (fan)",sonobe_listrado:"Striped Sonobe unit",tigela:"Pleated bowl",caixa_torcao:"Twist box (twist and it rises)",torre_torcao:"Twist tower (5 floors)",bomba:"Water bomb base",prelim:"Square base",pipa:"Kite base"};
 
@@ -10989,6 +11717,1043 @@ window.GiroscopioVista=function(o){
 <script src="js/barco_camadas_v19.js"></script>
 <script src="js/barco_camadas_certificado_v19.js"></script>
 <script src="js/barco_reparo_v18.js"></script>
-<script>(function(){function add(){var nav=document.getElementById("abas");if(!nav||document.getElementById("mesaMascarasV15"))return;var b=document.createElement("button");b.id="mesaMascarasV15";b.textContent="Mesa de máscaras";b.title="Acervo original e fatiamento para impressão";b.addEventListener("click",function(){location.href="mesa_mascaras.html";});nav.appendChild(b);}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",add);else add();})();</script>
+<script>(function(){function add(){var nav=document.getElementById("abas");if(!nav||document.getElementById("mesaMascarasV15"))return;var b=document.createElement("button");b.id="mesaMascarasV15";b.textContent="Mesa de máscaras";b.title="Acervo original e fatiamento para impressão";b.addEventListener("click",function(){location.href="mesa_mascaras.html";});nav.appendChild(b);if(!document.getElementById("dobrasExatas")){var x=document.createElement("button");x.id="dobrasExatas";x.textContent="Dobras exatas";x.title="Barco em 12 passos, tsuru e modular de 12 peças, com o papel sem esticar e sem atravessar";x.addEventListener("click",function(){location.href="dobras_exatas.html";});var d=nav.querySelector('[data-a="dobrar"]');nav.insertBefore(x,d?d.nextSibling:null);}}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",add);else add();})();</script>
+<script>
+/* js/mascaras_facetadas.js */
+(() => {
+  // persona.mjs
+  var add = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
+  var sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+  var mul = (a, k) => [a[0] * k, a[1] * k, a[2] * k];
+  var dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  var cruz = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+  var nor = (a) => Math.hypot(...a);
+  var uni = (a) => mul(a, 1 / (nor(a) || 1));
+  var mix = (a, b, t2) => add(mul(a, 1 - t2), mul(b, t2));
+  var RAD = Math.PI / 180;
+  var ERRO = (m) => {
+    throw new Error(m);
+  };
+  var PADRAO = { largura: 20, altura: 23, fundo: 1, focinho: { comprimento: 4.5, largura: 1, altura: 1, desce: 0, ponta: 0.55 }, nariz: 1, testa: 0, sobrancelha: 0, maca: 1, queixo: 1, maxilar: 1, olho: { largura: 3.6, altura: 2.2, inclina: 8, distancia: 7 }, orelha: null, chifre: null, juba: null, presas: 0, bico: false, cores: {} };
+  var f = (comprimento, largura2 = 1, altura = 1, desce = 0, ponta = 0.55) => ({ comprimento, largura: largura2, altura, desce, ponta });
+  var ol = (largura2, altura, inclina, distancia = 7) => ({ largura: largura2, altura, inclina, distancia });
+  var BICHOS = {
+    gato: { nome: "Gato", focinho: f(2.6, 0.95, 0.85, 0.2, 0.7), nariz: 0.75, queixo: 0.8, maca: 1.05, olho: ol(3.8, 2.4, 14), orelha: { tipo: "pontuda", altura: 7, abre: 2, frente: 0.5 }, cores: { base: "#4b5563", focinho: "#e5e7eb", dentro: "#f9a8d4", nariz: "#f472b6", testa: "#374151" } },
+    raposa: { nome: "Raposa", focinho: f(7.5, 0.8, 0.85, 1.4, 0.42), nariz: 0.8, queixo: 0.72, maca: 1.12, olho: ol(3.7, 2, 20), orelha: { tipo: "pontuda", altura: 8.5, abre: 2.2, frente: 0.4 }, cores: { base: "#ea6a12", bochecha: "#f7f3ea", focinho: "#f28a35", queixo: "#fbf7ef", dentro: "#3b2a20", nariz: "#1c1917" } },
+    lobo: { nome: "Lobo", focinho: f(7.8, 0.98, 1, 0.9, 0.55), nariz: 1.05, testa: 0.4, sobrancelha: 0.8, queixo: 0.85, maca: 1.1, olho: ol(3.6, 1.9, 18), orelha: { tipo: "pontuda", altura: 7.2, abre: 1.4, frente: 0.3 }, presas: 1, cores: { base: "#6b7280", testa: "#3f4650", bochecha: "#c5cad1", focinho: "#aab0b9", queixo: "#e5e7eb", dentro: "#c5cad1", nariz: "#111827" } },
+    urso: { nome: "Urso", focinho: f(4.6, 1.25, 1.05, 0.3, 0.8), nariz: 1.35, testa: 1, queixo: 1.05, maca: 1.05, olho: ol(3.4, 2.2, 4), orelha: { tipo: "redonda", altura: 4.6, abre: 1.2, frente: 0.2 }, cores: { base: "#8b5a2b", focinho: "#d6b088", dentro: "#5b3716", nariz: "#1c1410" } },
+    panda: { nome: "Panda", focinho: f(3.4, 1.15, 0.95, 0.2, 0.85), nariz: 1.1, testa: 1.2, queixo: 1.08, maca: 1.12, olho: ol(3.4, 2.6, -12), orelha: { tipo: "redonda", altura: 4.4, abre: 1.4, frente: 0.2 }, cores: { base: "#f8fafc", olhos: "#1f2937", dentro: "#111827", orelha: "#111827", nariz: "#111827" } },
+    coelho: { nome: "Coelho", focinho: f(2.6, 1.05, 1, 0.2, 0.85), nariz: 0.7, queixo: 0.85, maca: 1.02, testa: 0.5, olho: ol(3.5, 2.7, 4), orelha: { tipo: "longa", altura: 15, abre: 1.2, frente: 0.2 }, cores: { base: "#f3efe9", dentro: "#f5b5c3", nariz: "#ec7f98", focinho: "#ffffff" } },
+    porco: { nome: "Porco", focinho: f(4.6, 1.3, 1.1, -0.4, 1.25), nariz: 1.9, queixo: 1.1, maca: 1.15, testa: 0.5, olho: ol(3.4, 2.2, 2), orelha: { tipo: "caida", altura: 5.5, abre: 2.2, frente: 3.2 }, cores: { base: "#f4a6b8", focinho: "#f7b9c7", dentro: "#d97891", nariz: "#e07f97" } },
+    tigre: { nome: "Tigre", focinho: f(4.2, 1.2, 1, 0.4, 0.8), nariz: 1.1, testa: 0.6, sobrancelha: 0.4, queixo: 1, maca: 1.12, olho: ol(3.7, 2, 14), orelha: { tipo: "redonda", altura: 4.4, abre: 1.6, frente: 0.2 }, presas: 1, cores: { base: "#f08a1d", testa: "#1f1a17", bochecha: "#fff7ea", focinho: "#fff7ea", queixo: "#fff7ea", dentro: "#fff7ea", nariz: "#c2546a" } },
+    leao: { nome: "Leão", focinho: f(5, 1.2, 1.05, 0.6, 0.75), nariz: 1.2, testa: 0.5, sobrancelha: 0.6, queixo: 1.05, maca: 1, olho: ol(3.6, 2, 10), orelha: { tipo: "redonda", altura: 4, abre: 1.6, frente: 0.3 }, juba: { altura: 6.5, dentes: 2 }, cores: { base: "#e0a03a", focinho: "#f3d08a", queixo: "#f7e2b5", juba: "#8a4b12", juba2: "#b4651b", dentro: "#8a4b12", nariz: "#3b2314" } },
+    cervo: { nome: "Cervo", focinho: f(7, 0.82, 0.9, 1.2, 0.7), nariz: 1, queixo: 0.72, maca: 0.98, olho: ol(3.5, 2.3, 8), orelha: { tipo: "pontuda", altura: 6, abre: 5.5, frente: 0.6 }, chifre: { tipo: "galhada", comprimento: 17, abre: 7, tras: 2, grossura: 0.75 }, cores: { base: "#a8703c", focinho: "#d9b083", queixo: "#ead5b8", dentro: "#ead5b8", nariz: "#2a1a10", chifre: "#6b4a2b" } },
+    touro: { nome: "Touro", focinho: f(6.4, 1.25, 1.15, 1, 0.95), nariz: 1.5, testa: 0.8, sobrancelha: 0.8, queixo: 0.95, maca: 1, olho: ol(3.5, 2, 10), orelha: { tipo: "pontuda", altura: 2.8, abre: 5.5, frente: 0.6 }, chifre: { tipo: "curvo", comprimento: 14, abre: 9, tras: -1, grossura: 0.8 }, cores: { base: "#4a2f22", focinho: "#c9a084", dentro: "#c9a084", nariz: "#2a1812", chifre: "#efe3c8" } },
+    dragao: { nome: "Dragão", focinho: f(8, 1.1, 1, 0.6, 0.7), nariz: 1.2, testa: 0.6, sobrancelha: 1.6, queixo: 0.9, maca: 1.15, olho: ol(3.8, 1.7, 24), chifre: { tipo: "curvo", comprimento: 16, abre: 4, tras: 9, grossura: 0.55 }, juba: { altura: 4.5, dentes: 1 }, presas: 1.2, cores: { base: "#15803d", testa: "#166534", focinho: "#22a355", queixo: "#a3e635", chifre: "#f1e5bf", juba: "#b91c1c", juba2: "#dc2626", nariz: "#0f5132" } },
+    coruja: { nome: "Coruja", focinho: f(3.6, 0.6, 0.8, 2.6, 0.12), bico: true, nariz: 0.4, testa: 0.3, sobrancelha: 1.1, queixo: 0.85, maca: 1.1, olho: ol(3.8, 3.4, 6), orelha: { tipo: "pontuda", altura: 4.4, abre: 2.4, frente: 0.4 }, cores: { base: "#8d6a45", olhos: "#ecd9b8", bochecha: "#c9a876", dentro: "#5a3f26", focinho: "#f0a72e", nariz: "#d98a12" } },
+    corvo: { nome: "Corvo e médico da peste", focinho: f(16, 0.72, 0.8, 4.5, 0.1), bico: true, nariz: 0.4, testa: 0.2, queixo: 0.7, maca: 0.95, olho: ol(3.6, 3.2, 0), cores: { base: "#2b2f3a", focinho: "#454b5a", nariz: "#1a1d25", olhos: "#5a6172" } },
+    oni: { nome: "Oni", focinho: f(2.2, 1.35, 0.9, -0.2, 1.1), nariz: 1.5, testa: 0.9, sobrancelha: 1.8, queixo: 1.12, maca: 1.12, olho: ol(3.8, 1.7, 20), chifre: { tipo: "reto", comprimento: 9, abre: 1.8, tras: -1, grossura: 0.75 }, presas: 2, cores: { base: "#b91c1c", testa: "#991b1b", nariz: "#7f1d1d", chifre: "#f3e3b3", presa: "#fffbeb" } },
+    caveira: { nome: "Caveira", focinho: f(1.5, 1.2, 1.15, -0.3, 1), nariz: 1.4, testa: 1.6, sobrancelha: 0.9, queixo: 0.85, maca: 0.92, maxilar: 0.82, olho: ol(4.2, 3.4, -6), cores: { base: "#f3efe2", olhos: "#d9d2bd", nariz: "#26231c", queixo: "#e6dfca" } },
+    anubis: { nome: "Anúbis", focinho: f(9.5, 0.72, 0.8, 1.5, 0.55), nariz: 0.9, queixo: 0.66, maca: 0.92, olho: ol(3.8, 1.8, 16), orelha: { tipo: "longa", altura: 14, abre: 1.6, frente: 0.3 }, cores: { base: "#1f2430", olhos: "#d4a017", dentro: "#d4a017", nariz: "#0b0d12", focinho: "#2b3242" } },
+    unicornio: { nome: "Unicórnio", focinho: f(8.5, 0.92, 1.05, 2.4, 0.85), nariz: 1.1, queixo: 0.75, maca: 0.92, olho: ol(3.5, 2.4, 6), orelha: { tipo: "pontuda", altura: 5.5, abre: 1, frente: 0.4 }, chifre: { tipo: "unico", comprimento: 14, tras: -4, grossura: 0.8 }, cores: { base: "#fbf7ff", focinho: "#f6dff0", dentro: "#f3b6dc", nariz: "#e79ac7", chifre: "#f5c542" } }
+  };
+  var METADE = [
+    ["testa", "M1 M2 C1"],
+    ["testa", "C1 M2 F1"],
+    ["testa", "C1 F1 T1"],
+    ["testa", "M2 M3 BI"],
+    ["testa", "M2 BI F1"],
+    ["base", "F1 BI BP"],
+    ["base", "F1 BP BO"],
+    ["base", "F1 BO T1"],
+    ["base", "T1 BO S1"],
+    ["focinho", "M3 M4 BI"],
+    ["olhos", "BI E1 BP"],
+    ["olhos", "E1 E2 BP"],
+    ["olhos", "BP E2 BO"],
+    ["olhos", "BO E2 E3"],
+    ["olhos", "BO E3 K"],
+    ["olhos", "E3 E4 K"],
+    ["olhos", "E4 U1 K"],
+    ["olhos", "BI M4 E1"],
+    ["olhos", "M4 E4 E1"],
+    ["olhos", "M4 U1 E4"],
+    ["base", "S1 BO K"],
+    ["base", "S1 K S2"],
+    ["focinho", "M4 M5 U1"],
+    ["focinho", "U1 M5 U2"],
+    ["focinho", "M5 M6 N1"],
+    ["focinho", "M5 N1 U2"],
+    ["nariz", "N1 M6 M7"],
+    ["focinho", "N1 M7 M8"],
+    ["focinho", "N1 M8 L1"],
+    ["focinho", "U2 N1 L1"],
+    ["bochecha", "U1 U2 K"],
+    ["bochecha", "K U2 CK"],
+    ["bochecha", "U2 L1 CK"],
+    ["bochecha", "K CK S2"],
+    ["bochecha", "S2 CK J1"],
+    ["queixo", "M8 M9 J3"],
+    ["queixo", "M8 J3 L1"],
+    ["queixo", "L1 J3 CK"],
+    ["bochecha", "CK J3 J2"],
+    ["bochecha", "CK J2 J1"],
+    ["queixo", "M9 M10 J3"],
+    ["queixo", "M10 J2 J3"]
+  ].map(([g, s]) => [g, s.split(" ")]);
+  var BORDA = ["M1", "C1", "T1", "S1", "S2", "J1", "J2", "M10"];
+  function pontos(p) {
+    const X = p.largura / 20.4, Y = p.altura / 22.7, Fo = p.focinho, w = Fo.largura, h = Fo.altura, z0 = 4.6, tz = z0 + Fo.comprimento, d = -Fo.desce, pt = Fo.ponta, nz = p.nariz, q = p.queixo, mx = p.maxilar, k = p.maca, tt = p.testa, sb = p.sobrancelha, meio = (t2) => z0 + Fo.comprimento * t2;
+    const P = {
+      M1: [0, 12.3 + 0.3 * tt, -3.6],
+      C1: [4.9, 12 + 0.2 * tt, -4.4],
+      M2: [0, 8.6 + 0.4 * tt, 2.7 + 0.7 * tt],
+      F1: [4.1, 7.9 + 0.3 * tt, 1.9 + 0.5 * tt],
+      T1: [8.4, 7.2, -3],
+      M3: [0, 4.3, 4.4 + 0.25 * tt],
+      BI: [1.75, 3.5 + 0.1 * sb, 4.9 + 0.5 * sb],
+      BP: [4.9, 4.3 + 0.35 * sb, 4.2 + 0.6 * sb],
+      BO: [7.7, 3.3 + 0.3 * sb, 1.5 + 0.3 * sb],
+      S1: [9.9, 2.4, -3.2],
+      M4: [0, 1, 4.7],
+      K: [6.7 * k, -2.1, 3.1],
+      S2: [10.2 * k, -2.4, -2.6],
+      U1: [1.95 * (w + 1) / 2, -1.2, 4.7],
+      M5: [0, -1.3 + 0.3 * h + d * 0.3, meio(0.45) + 0.5 * h],
+      U2: [2.5 * w * (0.55 + 0.45 * Math.max(pt, 0.4)), -3.5 + d * 0.45, meio(0.42)],
+      M6: [0, -2.7 + 0.3 * h + d, tz],
+      N1: [2.3 * w * pt * (0.55 + 0.45 * nz), -3.1 - 0.1 * nz + 0.3 * h + d, tz - 0.45],
+      M7: [0, -3.4 - 0.95 * nz + d, tz - 0.15],
+      M8: [0, -5.5 - 0.55 * h + d * 0.9, meio(0.66)],
+      L1: [3.1 * w * (0.7 + 0.3 * pt), -5.6 - 0.4 * h + d * 0.35, meio(0.16) - 0.5],
+      CK: [6 * k * (0.6 + 0.4 * mx), -5.4, 2.2],
+      M9: [0, -8.3 - 0.5 * h, 4.2 + Fo.comprimento * 0.13],
+      J3: [2.7 * q, -8.7 - 0.4 * h, 2.9 + Fo.comprimento * 0.05],
+      M10: [0, -10.8, -0.6],
+      J2: [5 * q, -9.6, -1.8],
+      J1: [8.5 * q * mx * 0.5 + 8.5 * mx * 0.5, -6.6, -2.8]
+    };
+    const o = p.olho, g = 26 * RAD, u0 = [Math.cos(g), 0, -Math.sin(g)], c = o.inclina * RAD, u = add(mul(u0, Math.cos(c)), [0, Math.sin(c), 0]), v = add(mul(u0, -Math.sin(c)), [0, Math.cos(c), 0]), e = [o.distancia / 2 + 0.95, 1, 3.75], pe = (a, b) => add(e, add(mul(u, a * o.largura / 2 / X), mul(v, b * o.altura / 2 / Y)));
+    P.E1 = pe(-1, 1);
+    P.E2 = pe(1, 1);
+    P.E3 = pe(1, -1);
+    P.E4 = pe(-1, -1);
+    for (const [a, b] of [["BP", "E1"], ["BP", "E2"], ["BO", "E2"], ["BI", "E1"]]) P[a][1] = Math.max(P[a][1], P[b][1] + (a === "BP" ? 1.1 : a === "BI" ? 0.9 : 0.35));
+    P.K[1] = Math.min(P.K[1], P.E3[1] - 1.3, P.E4[1] - 1.3);
+    P.U1[1] = Math.min(P.U1[1], P.E4[1] - 0.9);
+    P.BO[0] = Math.max(P.BO[0], P.E2[0] + 0.9);
+    for (const n in P) P[n] = [P[n][0] * X, P[n][1] * Y, (P[n][2] + 3) * p.fundo - 3];
+    return P;
+  }
+  var Malha = class {
+    constructor() {
+      this.V = [];
+      this.F = [];
+      this.g = [];
+      this.id = /* @__PURE__ */ new Map();
+    }
+    v(n, p) {
+      if (!this.id.has(n)) {
+        this.id.set(n, this.V.length);
+        this.V.push(p);
+      }
+      return this.id.get(n);
+    }
+    face(g, a, b, c) {
+      this.F.push([a, b, c]);
+      this.g.push(g);
+    }
+    tira(a, b, c) {
+      const k = this.F.findIndex((q) => q.includes(a) && q.includes(b) && q.includes(c));
+      if (k < 0) ERRO("faceta não encontrada");
+      const f2 = this.F[k];
+      this.F.splice(k, 1);
+      this.g.splice(k, 1);
+      return f2;
+    }
+  };
+  function orelha(m, p, s, n) {
+    const o = p.orelha, id = (q) => m.id.get(q + s), V = (q) => m.V[id(q)], sx = s === "d" ? 1 : -1, [c, a, b] = o.tipo === "abano" ? ["T1", "BO", "S1"] : ["C1", "F1", "T1"], f2 = m.tira(id(c), id(a), id(b)), C = V(c), A = V(a), B = V(b), base = mul(add(add(A, B), C), 1 / 3), alto = o.altura, ab = o.abre * sx, tr = o.frente;
+    let aro;
+    if (o.tipo === "pontuda") aro = [add(base, [ab, alto + 1, tr])];
+    else if (o.tipo === "redonda") aro = [[-0.85, 0.72, 0], [-0.05, 1, 0.1], [0.9, 0.55, 0.1]].map((q) => add(base, [sx * (q[0] * alto * 0.62) + ab * q[1], alto * q[1] + 0.6, tr]));
+    else if (o.tipo === "longa") aro = [[-1.35, 0.5], [-0.5, 1], [1.2, 0.55]].map((q) => add(base, [sx * q[0] * 1.25 + ab * q[1], alto * q[1], tr - 1.2 * q[1]]));
+    else if (o.tipo === "caida") aro = [add(base, [sx * -0.6, alto * 0.62, 1.4]), add(base, [ab, alto * 0.28, tr + 2.2])];
+    else if (o.tipo === "abano") aro = [[0.35, 0.75, -0.6], [1, 0.85, -1], [1.15, -0.1, -1], [0.6, -0.9, -0.6]].map((q) => add(base, [sx * q[0] * alto, q[1] * alto, q[2] * 2]));
+    else ERRO("'orelha.tipo' precisa ser pontuda, redonda, longa, caida ou abano");
+    const R = [id(a), ...aro.map((q, i) => m.v(`o${i}${s}`, q)), id(b)], topo = aro.reduce((a2, b2) => add(a2, b2), [0, 0, 0]).map((v) => v / aro.length), D = m.v("od" + s, add(mix(mix(A, B, 0.5), topo, o.tipo === "pontuda" ? 0.28 : 0.4), [0, 0, -1.1])), Q = m.v("oq" + s, add(mix(mix(C, mix(A, B, 0.5), 0.3), topo, 0.45), [0, 0, -1.5]));
+    for (let i = 0; i + 1 < R.length; i++) {
+      m.face("dentro", D, R[i], R[i + 1]);
+      m.face("orelha", Q, R[i + 1], R[i]);
+    }
+    m.face("dentro", D, id(b), id(a));
+    m.face("orelha", Q, id(a), id(c));
+    m.face("orelha", Q, id(c), id(b));
+  }
+  function haste(m, tri, nome, cam, g, gros, fecha = 0.02) {
+    const f2 = m.tira(...tri), gi = m.F.length, P = f2.map((i) => m.V[i]), c = mul(add(add(P[0], P[1]), P[2]), 1 / 3);
+    let ant = P.map((q, i) => m.v(`${nome}b${i}`, mix(c, q, gros)));
+    for (let i = 0; i < 3; i++) {
+      const j = (i + 1) % 3;
+      m.face("testa", f2[i], f2[j], ant[j]);
+      m.face("testa", f2[i], ant[j], ant[i]);
+    }
+    const n0 = uni(cruz(sub(P[1], P[0]), sub(P[2], P[0]))), an = [];
+    let base = ant.map((i) => sub(m.V[i], c)), dir = n0;
+    for (let k = 0; k < cam.length; k++) {
+      const q = add(c, cam[k].p), t2 = uni(sub(k + 1 < cam.length ? add(c, cam[k + 1].p) : q, k ? add(c, cam[k - 1].p) : c)), ei = cruz(dir, t2), s = nor(ei), co = dot(dir, t2);
+      if (s > 1e-6) {
+        const e = mul(ei, 1 / s);
+        base = base.map((b) => add(add(mul(b, co), mul(cruz(e, b), s)), mul(e, dot(e, b) * (1 - co))));
+      }
+      dir = t2;
+      if (k === cam.length - 1) {
+        const z = m.v(`${nome}p`, q);
+        for (let i = 0; i < 3; i++) m.face(g, ant[i], ant[(i + 1) % 3], z);
+        break;
+      }
+      const nv = base.map((b, i) => m.v(`${nome}${k}_${i}`, add(q, mul(b, cam[k].r))));
+      for (let i = 0; i < 3; i++) {
+        const j = (i + 1) % 3;
+        m.face(g, ant[i], ant[j], nv[j]);
+        m.face(g, ant[i], nv[j], nv[i]);
+        an.push([ant[i], ant[j], nv[j], k, i]);
+      }
+      ant = nv;
+    }
+    return an;
+  }
+  function chifre(m, p, s) {
+    const o = p.chifre, sx = s === "d" ? 1 : -1, L = o.comprimento, id = (q) => m.id.get(/^M/.test(q) ? q : q + s), r = (t2) => 1 - 0.72 * t2;
+    let cam;
+    if (o.tipo === "reto") cam = [{ p: [sx * o.abre * 0.45, L * 0.5, -o.tras * 0.5], r: r(0.5) }, { p: [sx * o.abre, L, -o.tras] }];
+    else if (o.tipo === "curvo") cam = [0.28, 0.55, 0.8, 1].map((t2) => ({ p: [sx * o.abre * Math.sin(t2 * 1.75), o.tras > 3 ? L * 0.8 * Math.sin(t2 * 1.25) : L * (0.12 * t2 + 0.62 * t2 * t2 * t2) + 1.2 * t2, -o.tras * (o.tras > 3 ? t2 * t2 : t2)], r: r(t2) }));
+    else if (o.tipo === "galhada") cam = [0.2, 0.45, 0.72, 1].map((t2) => ({ p: [sx * (1 + o.abre * Math.sin(t2 * 1.5)), L * t2, -o.tras * t2], r: r(t2 * 0.8) }));
+    else ERRO("'chifre.tipo' precisa ser reto, curvo, galhada ou unico");
+    {
+      const t2 = [id("M2"), id("F1"), id("C1")].map((i) => m.V[i]);
+      let n = uni(cruz(sub(t2[1], t2[0]), sub(t2[2], t2[0])));
+      if (n[2] < 0) n = mul(n, -1);
+      n = uni(add(n, [sx * 0.35, o.tras > 3 ? 0.7 : 0.25, 0]));
+      const q = mul(n, 1.5 * o.grossura + 0.5);
+      cam = [{ p: q, r: 0.94 }, ...cam.map((c) => ({ ...c, p: add(c.p, mul(q, 0.8)) }))];
+    }
+    const an = haste(m, [id("M2"), id("F1"), id("C1")], "h" + s, cam, "chifre", 0.62 * o.grossura);
+    if (o.tipo === "galhada") [[2, [0.6, 3, 3.6]], [3, [2.8, 3, 1.4]]].forEach(([k, d], j) => {
+      const seg = an.filter((a) => a[3] === k), pts = [...new Set(seg.flatMap((a) => a.slice(0, 3)))].map((i) => m.V[i]), eixo = mul(pts.reduce(add), 1 / pts.length), c = seg.map((a) => {
+        const t2 = [a[0], a[1], a[2]], P2 = t2.map((i) => m.V[i]);
+        let n = uni(cruz(sub(P2[1], P2[0]), sub(P2[2], P2[0])));
+        if (dot(n, sub(P2[0], eixo)) < 0) n = mul(n, -1);
+        return [dot(n, uni([sx * d[0], 0, d[2]])), t2];
+      }).sort((a, b) => b[0] - a[0])[0][1], f2 = m.tira(...c), P = f2.map((i) => m.V[i]), z = m.v(`g${j}${s}`, add(mul(add(add(P[0], P[1]), P[2]), 1 / 3), [sx * d[0], d[1], d[2]]));
+      for (let i = 0; i < 3; i++) m.face("chifre", f2[i], f2[(i + 1) % 3], z);
+    });
+  }
+  function central(m, nome, a, b, k, cam, gros, g, tampa = false) {
+    const I = (q) => m.id.get(q), A = m.V[I(a)], B = m.V[I(b)], K = m.V[I(k + "d")];
+    m.tira(I(a), I(b), I(k + "d"));
+    m.tira(I(a), I(b), I(k + "e"));
+    const y = mix(A, B, 0.5), l = mix(y, K, Math.min(0.62, 0.5 * gros)), a1 = m.v(nome + "a", mix(A, B, 0.1)), d1 = m.v(nome + "d", mix(A, B, 0.9)), R = m.v(nome + "r", l), E = m.v(nome + "l", [-l[0], l[1], l[2]]), W = l[0], H = nor(sub(A, B)) * 0.4;
+    for (const [x, q] of [[R, "d"], [E, "e"]]) {
+      const kk = I(k + q);
+      m.face(REG[k] ?? "base", I(a), a1, x);
+      m.face(REG[k] ?? "base", I(a), x, kk);
+      m.face(REG[k] ?? "base", x, d1, kk);
+      m.face(REG[k] ?? "base", d1, I(b), kk);
+    }
+    let ant = [a1, R, d1, E], up = uni(sub(A, B));
+    cam.forEach((c, i) => {
+      const q = add(y, c.p), t2 = uni(sub(i + 1 < cam.length ? add(y, cam[i + 1].p) : q, i ? add(y, cam[i - 1].p) : y));
+      up = uni(sub(up, mul(t2, dot(up, t2))));
+      if (i === cam.length - 1 && !tampa) {
+        const z = m.v(nome + "p", q);
+        for (let j = 0; j < 4; j++) m.face(g, ant[j], ant[(j + 1) % 4], z);
+        return;
+      }
+      const nv = [add(q, mul(up, H * c.r)), add(q, [W * c.r, 0, 0]), add(q, mul(up, -H * c.r)), add(q, [-W * c.r, 0, 0])].map((v, j) => m.v(`${nome}${i}_${j}`, v));
+      [[0, 1, 1], [1, 2, 0], [2, 3, 1], [3, 0, 0]].forEach(([j, z, d]) => {
+        if (d) {
+          m.face(g, ant[j], ant[z], nv[z]);
+          m.face(g, ant[j], nv[z], nv[j]);
+        } else {
+          m.face(g, ant[j], ant[z], nv[j]);
+          m.face(g, ant[z], nv[z], nv[j]);
+        }
+      });
+      ant = nv;
+      if (i === cam.length - 1) {
+        m.face("nariz", nv[0], nv[1], nv[2]);
+        m.face("nariz", nv[0], nv[2], nv[3]);
+      }
+    });
+  }
+  var REG = { BI: "testa", C1: "testa", N1: "focinho", J3: "queixo" };
+  function juba(m, p) {
+    const o = p.juba, B = [...BORDA.map((n) => m.id.get(/^M/.test(n) ? n : n + "d")), ...BORDA.slice(1, -1).reverse().map((n) => m.id.get(n + "e"))], N = B.length;
+    let k = 0;
+    for (let i = 0; i < N; i++) {
+      const a = B[i], b = B[(i + 1) % N];
+      if (p.orelha && (i === 1 || i === N - 2)) continue;
+      const A = m.V[a], C = m.V[b], c = mul(add(A, C), 0.5), fo = uni([c[0], c[1] - 0.5, 0]), cim = c[1] > 9 ? 0.75 : 1, z = m.v("jp" + i, add(c, add(mul(fo, o.altura * cim * (i % 2 ? 1 : 0.86)), [0, 0, -1.6]))), r = m.v("jr" + i, add(c, add(mul(fo, o.altura * 0.22), [0, 0, 1]))), g = Math.min(i, N - 1 - i) % 2 ? "juba2" : "juba";
+      m.face(g, a, r, b);
+      m.face(g, a, z, r);
+      m.face(g, r, z, b);
+      k++;
+    }
+  }
+  function orientar(m) {
+    const ar = /* @__PURE__ */ new Map();
+    m.F.forEach((q, i) => q.forEach((a, k) => {
+      const b = q[(k + 1) % 3], c = a < b ? a + "_" + b : b + "_" + a;
+      (ar.get(c) ?? ar.set(c, []).get(c)).push(i);
+    }));
+    const f0 = m.F.findIndex((q) => q.every((i) => m.V[i][1] > 2) && q.includes(m.id.get("M2"))), n = (q) => cruz(sub(m.V[q[1]], m.V[q[0]]), sub(m.V[q[2]], m.V[q[0]]));
+    if (n(m.F[f0])[2] < 0) m.F[f0].reverse();
+    const feito = /* @__PURE__ */ new Set([f0]), fila = [f0];
+    while (fila.length) {
+      const i = fila.pop(), q = m.F[i];
+      for (let k = 0; k < 3; k++) {
+        const a = q[k], b = q[(k + 1) % 3];
+        for (const j of ar.get(a < b ? a + "_" + b : b + "_" + a)) if (!feito.has(j)) {
+          const r = m.F[j];
+          if (r.some((x, z) => x === a && r[(z + 1) % 3] === b)) r.reverse();
+          feito.add(j);
+          fila.push(j);
+        }
+      }
+    }
+    return { soltas: m.F.length - feito.size, demais: [...ar.values()].filter((x) => x.length > 2).length, borda: [...ar.values()].filter((x) => x.length === 1).length, ar };
+  }
+  function cruza(A, B) {
+    const lado = (T2, U) => {
+      const n = cruz(sub(U[1], U[0]), sub(U[2], U[0])), L = nor(n);
+      if (L < 1e-9) return false;
+      for (let i = 0; i < 3; i++) {
+        const a = T2[i], b = T2[(i + 1) % 3], da = dot(n, sub(a, U[0])) / L, db = dot(n, sub(b, U[0])) / L;
+        if (da * db >= -1e-10 || Math.min(Math.abs(da), Math.abs(db)) < 1e-6) continue;
+        const q = mix(a, b, da / (da - db));
+        let ok = true;
+        for (let k = 0; k < 3; k++) if (dot(n, cruz(sub(U[(k + 1) % 3], U[k]), sub(q, U[k]))) / L < 1e-5) ok = false;
+        if (ok) return true;
+      }
+      return false;
+    };
+    return lado(A, B) || lado(B, A);
+  }
+  function conferir(V, F) {
+    const cx = F.map((f2) => {
+      const P = f2.map((i) => V[i]);
+      return [0, 1, 2].map((k) => [Math.min(...P.map((q) => q[k])), Math.max(...P.map((q) => q[k]))]);
+    }), at = [];
+    let ang = 180, are = 0;
+    F.forEach((f2, i) => {
+      const P = f2.map((q) => V[q]);
+      are += nor(cruz(sub(P[1], P[0]), sub(P[2], P[0]))) / 2;
+      for (let k = 0; k < 3; k++) ang = Math.min(ang, Math.acos(Math.max(-1, Math.min(1, dot(uni(sub(P[(k + 1) % 3], P[k])), uni(sub(P[(k + 2) % 3], P[k])))))) / RAD);
+      for (let j = 0; j < i; j++) {
+        if (cx[i].some((c, k) => c[0] > cx[j][k][1] || c[1] < cx[j][k][0])) continue;
+        const co = f2.filter((q) => F[j].includes(q)).length;
+        if (co < 2 && cruza(P, F[j].map((q) => V[q]))) at.push([j, i]);
+      }
+    });
+    return { atravessando: at, menor_angulo: ang, area: are };
+  }
+  function gerar(bicho, ajuste = {}) {
+    const b = typeof bicho === "string" ? BICHOS[bicho] ?? ERRO(`'bicho' precisa ser ${Object.keys(BICHOS).join(", ")}`) : bicho ?? {}, p = structuredClone({ ...PADRAO, ...b });
+    for (const o2 of [ajuste]) for (const k in o2) p[k] = o2[k] && typeof o2[k] === "object" && !Array.isArray(o2[k]) && p[k] ? { ...p[k], ...o2[k] } : o2[k];
+    const P = pontos(p), m = new Malha();
+    for (const [g, t2] of METADE) {
+      const c = t2.map((n) => m.v(/^M/.test(n) ? n : n + "d", P[n]));
+      m.face(g, ...c);
+      const e = t2.map((n) => m.v(/^M/.test(n) ? n : n + "e", /^M/.test(n) ? P[n] : [-P[n][0], P[n][1], P[n][2]]));
+      m.face(g, ...e.reverse());
+    }
+    if (p.orelha) for (const s of "de") orelha(m, p, s);
+    if (p.chifre?.tipo === "unico") {
+      const o2 = p.chifre;
+      central(m, "u", "M2", "M3", "BI", [[0, 0.5, 0.75], [0, 1, 3 - o2.tras]].map(([, t2, z]) => ({ p: [0, o2.comprimento * t2, z === 0.75 ? (3 - o2.tras) * 0.5 : z], r: 0.5 })), o2.grossura, "chifre");
+    } else if (p.chifre) for (const s of "de") chifre(m, p, s);
+    if (p.chifreNasal) central(m, "n", "M5", "M6", "N1", [{ p: [0, p.chifreNasal * 0.5, 0.8], r: 0.55 }, { p: [0, p.chifreNasal, -0.6] }], 1, "chifre");
+    if (p.tromba) {
+      const t2 = p.tromba, L = t2.comprimento, a0 = (t2.sobe ?? 0) * RAD, q = [0, 0, 0], cam = [];
+      for (let k = 1; k <= 5; k++) {
+        const a = a0 - (t2.desce ?? 60) * RAD * Math.min(1, k / 4);
+        q[1] += Math.sin(a) * L / 5;
+        q[2] += Math.cos(a) * L / 5;
+        cam.push({ p: [...q], r: 1 - (1 - (t2.ponta ?? 0.6)) * k / 5 });
+      }
+      central(m, "t", "M6", "M7", "N1", cam, t2.grossura ?? 1, "tromba", true);
+    }
+    if (p.crista) {
+      const h = p.crista.altura, n = p.crista.pontas ?? 3;
+      [["M2", "M3", "BI", 0.8], ["M1", "M2", "C1", 1]].slice(p.chifre?.tipo === "unico" ? 1 : 0).slice(0, n).forEach(([a, b2, k, e], i) => central(m, "c" + i, a, b2, k, [{ p: [0, h * e * (i ? 1 : 0.8), i ? -0.6 : h * 0.35] }], 0.75, "crista"));
+    }
+    if (p.barba) central(m, "b", "M9", "M10", "J3", [{ p: [0, -p.barba * 0.5, 0.6], r: 0.7 }, { p: [0, -p.barba, 0] }], 1.1, "barba");
+    if (p.juba) juba(m, p);
+    if (p.presas) for (const s of "de") {
+      const sx = s === "d" ? 1 : -1, k = Math.abs(p.presas), i = (q) => m.id.get(/^M/.test(q) ? q : q + s), f2 = m.tira(i("M8"), i("J3"), i("L1")), Q = f2.map((q) => m.V[q]), c = add(mul(m.V[i("L1")], 0.55), add(mul(m.V[i("M8")], 0.25), mul(m.V[i("J3")], 0.2))), n = f2.map((_, j) => m.v(`d${j}${s}`, mix(c, Q[j], 0.24))), cima = p.presaCima ?? p.presas > 1.5 ? 1 : -1, t2 = m.v("dp" + s, add(c, [sx * 0.2, cima * 1.5 * k, 1.3]));
+      for (let j = 0; j < 3; j++) {
+        const z = (j + 1) % 3;
+        m.face("queixo", f2[j], f2[z], n[z]);
+        m.face("queixo", f2[j], n[z], n[j]);
+        m.face("presa", n[j], n[z], t2);
+      }
+    }
+    const o = orientar(m), usados = [...new Set(m.F.flat())].sort((a, b2) => a - b2), nv = new Map(usados.map((q, i) => [q, i])), V = usados.map((i) => m.V[i]), F = m.F.map((q) => q.map((i) => nv.get(i))), C = { base: "#d9c7a8", presa: "#fffdf5", ...p.cores }, pad = { testa: "base", olhos: "base", bochecha: "base", focinho: "base", queixo: "base", nariz: "focinho", orelha: "base", dentro: "orelha", chifre: "base", juba: "base", juba2: "juba", crista: "juba", tromba: "focinho", barba: "juba", presa: "base" }, cor = (g) => C[g] ?? cor(pad[g]);
+    return { nome: p.nome ?? "Máscara", V, F, regiao: m.g, cores: m.g.map(cor), topo: o, param: p, olhos: ["d", "e"].map((s) => ["E1", "E2", "E3", "E4"].map((n) => nv.get(m.id.get(n + s)))) };
+  }
+
+  // cores.mjs
+  var T = `Cachorro:9a6b3f,d9b98c,5d3d20|Hamster:d99a4e,fff3e0,f2b8a0,,fff3e0|Cobaia:7a4a26,f4e8d8,d99a7c,f4e8d8|Chinchila:9aa0ab,e8eaee,e7b7bd|Furão:efe3cf,fff8ec,8a6a4a,6b4d33|Cavalo:8a4f27,5e3317,3a2010|Burro:8d8a86,e9e4dc,5b5753|Vaca:f7f5f0,f2b8b0,2b2725,2b2725|Bode:e9e2d3,cfc3ab,7d6a4c|Ovelha:f5f0e6,3a3431,d8cfbd|Carneiro:efe6d6,b79f7f,a38b62|Lhama:e8d3b0,fff4e0,b58a56|Alpaca:c98f5a,f2dcc0,8b5a30|Pônei:c77f4a,e9c39e,f4e3c1|Javali:5a4334,8a6a55,2f221a|Búfalo:3b2f2a,6e5a4e,c9b995|Alce:5d4027,8c6a48,c8a672|Rena:8a6242,e6d5bf,d8b98a|Elefante:8f99a6,a5aeba,c9a7ab|Rinoceronte:8b8f94,a6aab0,e6dfcd|Hipopótamo:8a7686,b08f9c,d7a3ad|Girafa:e8b04a,f6dca0,8a5524|Zebra:f8f8f8,2a2a2d,1d1d20,1d1d20|Guaxinim:8d939c,f1f3f5,2b2f36,,f1f3f5|Lontra:6f4b32,d9bf9f,4a301f|Hiena:b08e5c,4b3a2a,5a4430|Chacal:c08a4a,f0ddb8,3e2c1b|Guepardo:edb44c,fff3d6,2b211a,edb44c|Leopardo:e3a63c,fff0cf,3d2a18,c98a28|Águia:5a3b22,f2b01e,fbfaf5,fbfaf5,fbfaf5|Falcão:56606e,f0b429,e8e2d4,2f3742,f3ede0|Gavião:8a5d38,edb02e,d8b88a|Papagaio:1fa34a,3b3b40,f2c81e,f2c81e|Arara:d42626,26262b,1f6fd1,,fbf6ec|Tucano:17181c,f58a1f,f7d21e,,fbfbf6|Flamingo:f58fae,2a2528,ee5f88|Pato:fbd12a,f28a1b,e8b80f|Ganso:f7f7f3,f39a21,dcdcd4|Cisne:fcfcfb,f07f1e,23232a|Galinha:f6efe2,f4b52c,d62a2a|Galo:b5461b,f4b52c,d61f26|Peru:6a4231,e9b14a,c4312c|Pavão:0f6fb0,d9d3c2,17a67c|Pinguim:1f2530,f39a21,f8f8f5,,f8f8f5|Pelicano:f6f4ee,f2a93b,f2c777|Pteranodonte:a9774a,d9b27c,c2412d|Quetzalcoatlus:c49a5e,e6cf9c,b0392b|Morcego:4a3a4c,6d5570,b98aa5|Raposa-voadora:8a4a22,2f2422,c98a5a|Crocodilo:4f7a3a,6f9a4c,2f4d24|Jacaré:3f6b4a,5d8a60,294733|Lagarto:58a83c,8bcb5c,e0a020|Iguana:6fae4a,a5cf74,d98324|Gecko:7ec850,c6ea94,f2a23a|Cobra:4c8c3a,9bc65a,d6362e|Tartaruga:4f8f58,8dbd76,2f6040|Sapo:5f8f3a,b7c96a,f4f0c8|Rã:41b04a,b6e67a,fdf6cc|Axolote:f7b6c6,fbd5de,e0527f|Salamandra:26262a,f2b61c,f2b61c|Tubarão:6c7f92,e9eef2,4d5d6d,,e9eef2|Golfinho:6fa3c8,c9e0ee,4f7fa3|Orca:15181e,f7f8fa,f7f8fa,,f7f8fa|Baleia:3f6d94,a9c8de,2d5170|Peixe-palhaço:f47a1c,ffffff,ffffff,,ffffff|Tiranossauro:6b7a3a,97a45c,3f4a20|Velociraptor:b07a3a,dcb27a,b0382a|Tricerátopo:6f8a5a,b7a77a,d98a3a|Estegossauro:7a8a45,b2b673,d56a2a|Anquilossauro:8a7650,b8a47a,5e4f33|Espinossauro:5f7f6b,9ab59a,d1542f|Alossauro:8f5a3a,c79468,d9a03a|Carnotauro:a3472f,d58a66,3b241c|Dilofossauro:4f8f7a,a8cfa8,e04f2f|Ceratosaurus:7d5f3a,b99a68,c93f2a|Pachycephalosaurus:9a8a5a,cbbd8c,5f7fa0|Parasaurolophus:4f9a8a,b9d8b0,e0802f|Iguanodonte:7f9a58,c1cf90,566b38|Diplodoco:8a93a0,b9c0c8,5f6873|Braquiossauro:7f8f6a,b7c29a,56634a|Smilodon:c9964f,f6e4c4,6b4826,b07f3c|Mamute:6b4028,8a583a,b98a62|Gliptodonte:a58a64,cdb48c,6f5a3e|Abelha:f7c21a,2a2320,2a2320,2a2320|Vespa:f2d21c,1c1a18,1c1a18,1c1a18|Formiga:7a2e1c,a34a30,3a140c|Besouro:1f5f4a,2f8a68,12382c|Besouro-rinoceronte:3a2318,5c3a28,1c100a|Louva-a-deus:6fbf3a,a8e070,3f7a1c|Gafanhoto:8fb53a,c6dc7c,5d7a20|Grilo:4a3524,7a5a3e,221710|Cigarra:5f7a4f,a3b88a,2f3f28|Mosca:3b4550,5f6d7a,c23a2f|Mosquito:5c5550,8a827a,2c2825|Lagosta:d43a22,ee6a48,8f1f10|Caveira mexicana:fffaf0,f7c8dc,e8388a,2aa7b8|Caveira de cristal:bfe6f5,e3f6fc,7fc4e0|Caveira rachada:d8d2c0,bdb59e,5b5445|Caveira de corvo:efeadb,d6cdb4,2a2a2e|Caveira de dragão:e8dfc6,cfc3a0,8a3a2a|Caveira robótica:a9b4c0,7c8896,e23b2e|Caveira flamejante:f7f0dc,e6d9b6,f2641c|Caveira coroada:f3efe2,d9d2bd,f2c12e|Zumbi:8fae7a,a9c493,5c7a4c|Múmia:e6d8b4,d1bf94,a8946a|Lich:cfd8c8,a9b5a2,4fc48a|Vampiro:eee9ec,dfd6da,2a1a22,2a1a22|Palhaço de terror:fdfdfd,f03a2e,e6391f,f2f2f2|Espantalho:d9b36a,e8902f,8a5a24|Boneco assombrado:f6d9c4,efc3a8,6b3a2a|Monstro de Frankenstein:7fa86a,94bd7e,2a2f24,2a2f24|Gárgula:7f858c,969ca3,555b62|Monstro de gelo:a8dcf2,d6f1fb,5fb3de|Monstro de lava:3a2a28,f2641c,f79a1c|Monstro abissal:1f3a5c,2f5a86,45e0d0|Criatura de pântano:4a6b3c,6e8f55,2c4524|Grifo:a87436,f0b429,f3e4c4,f3e4c4|Fênix:e5401c,f7b51c,f7941c,f7791c|Minotauro:5c3823,a57a5a,e9dcc0|Centauro:b5794a,d9a97c,4a2c18|Hórus:c9973f,2b3140,1f66a8|Bastet:26262c,3a3a42,e0b02e|Sátiro:b98256,cf9e74,5a3a22|Elfo:f3d3b4,eec4a0,7fae5a|Duende:7fb04a,93c45e,4f7a2a|Orc:5f8a45,739e57,3d5c2c|Troll:7a8f8a,8fa39e,566a66|Ogro:a3b04f,b6c263,6f7a2f|Arlequim:fdf7ea,f2e8d2,d4262e,1f1f26|Pierrot:fefefe,f2f2f4,1d1d22|Moretta:1c1a20,2b2830,1c1a20|Volto:fcfaf4,f1ecdf,d9a72e|Rainha de gelo:cfeaf7,e8f6fc,6fb7e6|Rei solar:f2b61e,f7ce5a,e8851a|Herói morcego:20222b,2e313d,20222b|Herói aracnídeo:cf2027,b3151c,1f3f8f|Herói felino:1b1b20,2b2b33,6a4fa0|Ninja:23262f,e3b48f,23262f|Kitsune:fdfbf6,f3ede0,d6282b,,fdfbf6|Tengu:c9251e,d8382e,f4f0e6|ANBU felina:fbfaf6,f0ebe0,c7282d|Hollow ósseo:fbfaf4,e9e4d4,b81f24|Samurai sōmen:7a1f1d,8f2a26,d7a63a|Ninja corvo:23252e,3a3d4a,14151b|Kappa:5fae5a,e9c94e,2f7a4a|Tanuki:8a6b4a,f1e4cf,3b2c20|Okame:fff6ee,f7dfd2,e8838a|Noh jovem:fdf6ea,f3e6d2,1f1a18|Noh idoso:ecdcc0,dcc8a4,f5f1e8|Gato yokai:3f2f4f,6a5480,c7a0dc|Dragão:15803d,22a355,b91c1c|Dragão oriental:1f8f5a,f2c12e,d8a01c|Alienígena cinzento:b4bcc4,a2abb4,7f8993|Ciborgue:c9d1d9,8a96a3,2fa8e0|Androide:eef2f6,d5dde5,5aa8d8|Alienígena reptiliano:6a9a3f,97c065,b0c93a|Alienígena tentacular:7a5fb0,9a80cc,4f3a80|Máscara de cristal:c9b8f5,e2d8fc,8f73e0|Máscara de pedra:8c8a84,a19f98,65635d|Máscara de madeira:a8713c,bd8851,6f4722|Máscara de diamante:d4f0fa,f0fbff,8fd3ec|Leão guardião:c8352a,e2a92e,2f7f5a|Lobisomem:4b3f38,6d5d52,2b2420|Raposa de nove caudas:fbf4e8,fffaf2,e2542a,f0a070,fffaf2|Demônio de carneiro:5a1a1a,8a3a30,cbb68a|Diabo:c5161c,a80f15,221010|Hannya:f1e3c6,e2cfa6,b8922e`;
+  var CORES = Object.fromEntries(T.split("|").map((l) => {
+    const [n, c] = l.split(":"), v = c.split(",").map((x) => x && "#" + x.replace(/\s/g, "").slice(0, 6));
+    return [n, v];
+  }));
+  function pintar(p, nome) {
+    const v = CORES[nome];
+    if (!v) return p;
+    const [b, f2, d, t2, m] = v, claro = (x) => parseInt(x.slice(1, 3), 16) * 0.3 + parseInt(x.slice(3, 5), 16) * 0.59 + parseInt(x.slice(5), 16) * 0.11;
+    p.cores = { base: b, focinho: f2, dentro: d, crista: d, juba: d, juba2: b, barba: d, chifre: /Vaca|Búfalo|Minotauro|Rinoceronte/.test(nome) ? "#e9dfc4" : d, tromba: b, nariz: p.bico ? f2 : claro(f2) > 90 ? "#2b2422" : "#0f0f12", presa: "#fffdf5", ...t2 ? { testa: t2 } : {}, ...m ? { bochecha: m, queixo: m } : {} };
+    return p;
+  }
+
+  // familia.mjs
+  var PARECIDO = [[/caveira|esqueleto|lich|ceifador/, "caveira"], [/oni\b|hannya|diabo|dem[oô]nio/, "oni"], [/porco|javali/, "porco"], [/raposa|kitsune|furão|chacal/, "raposa"], [/lobo|lobisomem|cachorro|hiena/, "lobo"], [/panda/, "panda"], [/urso|hamster|cobaia|tanuki|lontra|guaxinim|chinchila/, "urso"], [/coelho/, "coelho"], [/tigre|leopardo|guepardo|smilodon/, "tigre"], [/le[aã]o/, "leao"], [/gato|bastet|felin/, "gato"], [/anúbis/, "anubis"], [/cervo|alce|rena|bode|carneiro|ovelha|lhama|alpaca|girafa/, "cervo"], [/touro|vaca|búfalo|minotauro|rinoceronte|hipopótamo/, "touro"], [/unic|cavalo|burro|pônei|zebra|centauro/, "unicornio"], [/coruja/, "coruja"], [/corvo|médico|pelicano|tucano|quetzal|pterano/, "corvo"]];
+  var num = (o, k, v) => {
+    o[k] = v;
+  };
+  function deFamilia(fam) {
+    const nome = fam.nome.toLowerCase(), pecas = fam.pecas.map((p2) => p2.nome.toLowerCase()), t2 = pecas.join("; ");
+    if (!["animal", "aviária", "reptiliana", "humanoide"].includes(fam.base) || /asa(s)?\b|capuz|visor|abertura|espiral facet|pernas laterais|pinças|discos oculares; mand|engrenag|tubos laterais|olhos em (torres|hastes)|serpentes|boca tubular/.test(t2) || /fantasma|polvo|lula|robô|mecha|joaninha|libélula/.test(nome)) return null;
+    const pare = PARECIDO.find(([r]) => r.test(nome))?.[1], p = structuredClone(BICHOS[pare] ?? { focinho: { comprimento: 3.4, largura: 1, altura: 1, desce: 0.2, ponta: 0.75 }, nariz: 1, olho: { largura: 3.6, altura: 2.2, inclina: 6, distancia: 7 }, cores: {} }), f2 = p.focinho;
+    p.nome = fam.nome;
+    delete p.orelha;
+    if (!/leão/.test(nome)) delete p.juba;
+    delete p.chifre;
+    p.presas = 0;
+    p.bico = false;
+    if (!pare) p.cores = {};
+    if (!pare && fam.base === "humanoide") {
+      Object.assign(f2, { comprimento: 2.6, largura: 0.62, altura: 0.8, desce: 0.6, ponta: 0.75 });
+      p.nariz = 0.9;
+      p.testa = 0.7;
+    }
+    if (!pare && fam.base === "reptiliana") {
+      Object.assign(f2, { comprimento: 6, largura: 1.15, altura: 0.95, desce: 0.4, ponta: 0.85 });
+      num(p, "sobrancelha", 0.8);
+    }
+    if (fam.base === "aviária" && pare !== "coruja" && pare !== "corvo") {
+      Object.assign(f2, { comprimento: 6, largura: 0.72, altura: 0.85, desce: 2, ponta: 0.15 });
+      p.nariz = 0.45;
+      p.testa = 0.4;
+      p.queixo = 0.8;
+      p.maca = 1.05;
+      p.bico = true;
+      p.olho = { largura: 3.6, altura: 2.7, inclina: 4, distancia: 7 };
+    }
+    for (const q of pecas) {
+      const g = /grande|ampl|alta|alto|longa|longo|larg/.test(q), c = /pequen|curt|discret/.test(q);
+      if (/orelha|penacho/.test(q)) p.orelha = /leque|circular|redonda|arredond/.test(q) ? { tipo: "redonda", altura: c ? 3.8 : g ? 6.2 : 4.8, abre: 1.5, frente: 0.2 } : /caída/.test(q) ? { tipo: "caida", altura: 7, abre: 2.4, frente: 2.6 } : /longa|folha/.test(q) && !/rena/.test(nome) ? { tipo: "longa", altura: fam.base === "humanoide" ? 8 : 12, abre: fam.base === "humanoide" ? 4.5 : 1.6, frente: 0.3 } : /lateral|laterais|horizontal|tubular|larga/.test(q) ? { tipo: "pontuda", altura: 3, abre: 5.2, frente: 0.6 } : /elefante/.test(nome) ? { tipo: "abano", altura: 11 } : { tipo: "pontuda", altura: c ? 4.6 : /alta/.test(q) ? 8.4 : 6.4, abre: 1.8, frente: 0.4 };
+      if (/galhad/.test(q)) p.chifre = { tipo: "galhada", comprimento: 17, abre: 7, tras: 2, grossura: 0.75 };
+      else if (/ossicone/.test(q)) p.chifre = { tipo: "reto", comprimento: 5.5, abre: 0.6, tras: 0, grossura: 0.6 };
+      else if (/antena/.test(q)) p.chifre = { tipo: "reto", comprimento: c ? 7 : 12, abre: 3.5, tras: -2, grossura: 0.34 };
+      else if (/chifre nasal/.test(q)) p.chifreNasal = 6;
+      else if (/três chifres/.test(q)) {
+        p.chifreNasal = 4;
+        p.chifre = { tipo: "curvo", comprimento: 12, abre: 4, tras: -1, grossura: 0.7 };
+      } else if (/chifre (frontal|central)/.test(q)) p.chifre = { tipo: "unico", comprimento: /demônio|besouro/.test(nome) ? 10 : 14, tras: -4, grossura: 0.9 };
+      else if (/chifre/.test(q)) p.chifre = /curto|fino|sobre os olhos|retos/.test(q) ? { tipo: "reto", comprimento: /fino/.test(q) ? 11 : 6.5, abre: 1.8, tras: -1, grossura: 0.7 } : /lateral|laterais|bovin|largo/.test(q) ? { tipo: "curvo", comprimento: 13, abre: 9, tras: -1, grossura: 0.8 } : { tipo: "curvo", comprimento: 14, abre: 4.5, tras: 8, grossura: 0.55 };
+      if (/tromba/.test(q)) {
+        if (/cilíndrica|larga/.test(q)) p.nariz = 1.9;
+        else {
+          p.tromba = { comprimento: c ? 5 : /fina/.test(q) ? 9 : 17, desce: /fina/.test(q) ? 35 : 88, sobe: 0, ponta: 0.5, grossura: /fina/.test(q) ? 0.5 : 1.1 };
+          f2.comprimento = 3.6;
+          f2.ponta = 1;
+          p.nariz = 1.5;
+        }
+      }
+      if (/nariz (longo|alongado)/.test(q)) p.tromba = { comprimento: /longo/.test(q) ? 11 : 6, desce: -4, sobe: 0, ponta: 0.45, grossura: 0.9 };
+      if (/nariz (volum|larg|redondo)/.test(q)) p.nariz = 1.7;
+      if (/focinho|bico/.test(q)) {
+        const b = /bico/.test(q);
+        if (/alongad|longo|comprid|crocodil/.test(q)) f2.comprimento = b ? 14 : 9.5;
+        else if (c) f2.comprimento = b ? 4 : 3;
+        if (/larg|robust|em u|achatad/.test(q)) {
+          f2.largura = b ? 1.2 : 1.25;
+          f2.ponta = b ? 0.75 : 0.95;
+        }
+        if (/estreit|fino|cônic/.test(q)) {
+          f2.largura = 0.8;
+          f2.ponta = 0.5;
+        }
+        if (/rombo|oval|bipart/.test(q)) f2.ponta = 0.9;
+        if (/adunc|curv|falcão/.test(q)) {
+          f2.desce = b ? 3.4 : 1.5;
+          f2.ponta = 0.12;
+        }
+        if (/dobrado/.test(q)) {
+          f2.desce = 5;
+          f2.comprimento = 9;
+        }
+        if (/achatad/.test(q)) {
+          f2.altura = 0.6;
+          f2.desce = 1.6;
+        }
+        if (/reto/.test(q)) f2.desce = 1;
+      }
+      if (/crista|crina|topete|penas? (ang|lat)|leque superior|placas superiores|chama/.test(q)) p.crista = { altura: /alta|leque|chama|placas/.test(q) ? 7 : c ? 3.4 : 5 };
+      if (/juba|escudo|coroa|caraç|leque|chamas|pena|adornos|espinhos|raios/.test(q) && !/crista|penacho|orelha/.test(q)) p.juba = { altura: /curt|lateral|angular/.test(q) ? 3.4 : 6, dentes: 1 };
+      if (/presa/.test(q)) {
+        p.presas = /longa/.test(q) ? 3.2 : /inferior|lateral|curva/.test(q) ? 2.4 : 1.2;
+        p.presaCima = /inferior|lateral|curva/.test(q);
+      }
+      if (/dente|incisiv/.test(q)) {
+        p.presas = 1;
+        p.presaCima = false;
+      }
+      if (/barba|barbela|queixo (pont|proj|long|afil)|bolsa|carúncula/.test(q)) p.barba = /queixo/.test(q) ? 2.6 : 5;
+      if (/sobrancelh|supraocular|oculares/.test(q)) p.sobrancelha = 1.7;
+      if (/bochecha|maçãs/.test(q)) p.maca = /estreit/.test(q) ? 0.92 : 1.17;
+      if (/testa|cúpula|crânio/.test(q)) p.testa = /alta|alto|cúpula|volum/.test(q) ? 2.6 : 1.2;
+      if (/mand[ií]bula|maxilar|queixo/.test(q)) p.queixo = /larg|quadr|robust|pesad|exager/.test(q) ? 1.25 : /estreit|afil|fin|pequen|pont/.test(q) ? 0.72 : 1;
+      if (/olhos? (grande|salient|compost|redond)|órbitas (ampl|grand|larg)/.test(q)) p.olho = { ...p.olho, altura: 3.1, largura: 3.9 };
+      if (/olhos (estreit|along|amendo|inclin)|angular/.test(q) && /olho|órbita/.test(q)) p.olho = { ...p.olho, altura: 1.8, inclina: 18 };
+    }
+    if (p.chifre?.tipo === "unico" && p.chifreNasal) delete p.chifreNasal;
+    if (p.tromba) {
+      delete p.chifreNasal;
+      p.presas = 0;
+      if (p.nome !== "Mosquito") p.nariz = 1.4;
+    }
+    if (p.chifre?.tipo === "galhada" && p.orelha) p.orelha = { tipo: "pontuda", altura: 6, abre: 5.5, frente: 0.6 };
+    if (/^(sapo|rã)$/.test(nome)) {
+      p.orelha = { tipo: "redonda", altura: 3.6, abre: 0.4, frente: 1.2 };
+      p.maca = 1.18;
+    }
+    const marcante = pare || p.orelha || p.chifre || p.crista || p.juba || p.tromba || p.barba || p.bico || p.chifreNasal || f2.comprimento > 5;
+    if (!marcante) return null;
+    return pintar(p, fam.nome);
+  }
+
+  // site_mascaras.mjs
+  var OLHO = { quadrado: (o) => ({ largura: 2.8, altura: 2.8 }), retangulo: (o) => ({ largura: 3.8, altura: 2 }) };
+  function paraSite(p, forma) {
+    const m = gerar(p, OLHO[forma] ? { olho: OLHO[forma]() } : {}), cores = [.../* @__PURE__ */ new Set([m.cores[m.regiao.indexOf("base")], ...m.cores])], F = [], grupos = [];
+    for (const c of cores) {
+      const de = F.length;
+      m.F.forEach((f2, i) => {
+        if (m.cores[i] === c) F.push(f2.slice());
+      });
+      grupos.push({ de, ate: F.length, cor: parseInt(c.slice(1), 16) });
+    }
+    return { V: m.V.map((v) => v.slice()), F, grupos, colaBase: {}, marcas: [], avisosGeometria: [], pecasNomes: [] };
+  }
+  var largura = (m) => {
+    let a = 1e9, b = -1e9;
+    for (let f2 = m.grupos[0].de; f2 < m.grupos[0].ate; f2++) for (const i of m.F[f2]) {
+      a = Math.min(a, m.V[i][0]);
+      b = Math.max(b, m.V[i][0]);
+    }
+    return Math.round((b - a) * 100) / 100;
+  };
+  var DE_PARA = { gato: "gato", raposa: "raposa", lobo: "lobo", anubis: "anubis", oni: "oni", leao: "leao", medico_peste: "corvo", caveira: "caveira", coelho: "coelho", porco: "porco", dragao: "dragao", bufalo: "touro", cervo: "cervo", urso: "urso", panda: "panda", coruja: "coruja", unicornio: "unicornio", tigre: "tigre" };
+  function trocar(MS, id, p) {
+    const M = MS.M, d = M[id];
+    if (!d || d.facetada || d.historico) return false;
+    const velho = id + "_anterior", antes = d.variantes, m = paraSite(p), l = largura(m);
+    const copia = (tira, novo) => {
+      const q = Object.getOwnPropertyDescriptors(d);
+      for (const k of tira) delete q[k];
+      return Object.assign(Object.defineProperties({}, q), novo);
+    };
+    M[velho] = copia(["id", "n", "oculto", "base"], { id: velho, n: d.n + " · versão anterior", oculto: true, base: id });
+    M[id] = copia(["fn", "larg", "facetada", "info", "variantes"], { fn: (forma) => paraSite(p, forma), larg: l, facetada: p, info: "Facetada: " + m.F.length + " facetas grandes numa malha só; focinho, orelhas e chifres nascem do rosto. Olhos retangulares.", variantes: () => (antes ? antes.call(d) : [{ id, rot: "Facetada" }]).concat([{ id: velho, rot: "Anterior" }]) });
+    if (MS.miniaturas) delete MS.miniaturas[id];
+    return true;
+  }
+  window.facetadas = { gerar, conferir, BICHOS, deFamilia, paraSite };
+  var t = setInterval(() => {
+    const MS = window.mascaras;
+    if (!MS || !MS.enciclopedia) return;
+    clearInterval(t);
+    let n = 0;
+    for (const id in DE_PARA) if (trocar(MS, id, BICHOS[DE_PARA[id]])) n++;
+    for (const id of Object.keys(MS.M)) {
+      const d = MS.M[id];
+      if (!d.fam || d.v !== 3 || d.historico || d.oculto || /_v04_|porco/i.test(id)) continue;
+      const p = deFamilia(d.fam);
+      if (p) try {
+        if (trocar(MS, id, p)) n++;
+      } catch (e) {
+        console.warn("máscara facetada", id, e.message);
+      }
+    }
+    window.facetadas.trocadas = n;
+    MS.lista();
+  }, 250);
+})();
+</script>
+<script>
+/* js/gravidade_papel.js */
+(() => {
+  var __defProp = Object.defineProperty;
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
+  };
+
+  // pluma.mjs
+  var pluma_exports = {};
+  __export(pluma_exports, {
+    cair: () => cair,
+    carga: () => carga,
+    casco: () => casco,
+    corpo: () => corpo,
+    equilibrio: () => equilibrio
+  });
+
+  // papel.mjs
+  var TIPOS = {
+    // espessura em µm = grama · volume específico; rigidez medida por ISO 2493 no papel de 80 g (110 e 55 mN) e levada aos outros pela espessura
+    sulfite: { nome: "Sulfite", bulk: 1.325, E: 3.7 },
+    origami: { nome: "Kami de origami", bulk: 1.2, E: 4 },
+    seda: { nome: "Papel de seda", bulk: 1.6, E: 2.4 },
+    kraft: { nome: "Kraft", bulk: 1.35, E: 5 },
+    couche: { nome: "Couchê", bulk: 0.85, E: 7 },
+    cartolina: { nome: "Cartolina", bulk: 1.3, E: 3.8 },
+    colorplus: { nome: "Color Plus", bulk: 1.3, E: 3.8 },
+    metalizado: { nome: "Metalizado", bulk: 1.05, E: 5.5 },
+    aluminio: { nome: "Folha de alumínio", bulk: 0.37, E: 60 }
+  };
+  var agua = (ur) => 0.012 + 0.075 * Math.min(0.95, ur) + 0.11 * Math.min(0.95, ur) ** 6;
+  function papel(o = {}) {
+    const t2 = TIPOS[o.tipo ?? "sulfite"];
+    if (!t2) throw new Error("'papel' precisa ser " + Object.keys(TIPOS).join(", "));
+    const g = o.gramatura ?? 75, ur = (o.umidade ?? 50) / 100, met = o.tipo === "aluminio", w = agua(ur), w0 = agua(0.5), massa = g / 1e3 * (met ? 1 : (1 + w) / (1 + w0)), esp = g * t2.bulk * 1e-6, E = t2.E * 1e9 * (met ? 1 : Math.exp(-9 * (w - w0)));
+    const rig = E * esp ** 3 / 12;
+    return { massa_m2: massa, espessura: esp, densidade: massa / esp, E, rigidez: rig, rigidez_n: (n2) => rig * n2 ** 1.6, vinco: rig / 0.025, tipo: t2.nome };
+  }
+  function ar(o = {}) {
+    const T = (o.temperatura ?? 20) + 273.15, h = o.altitude ?? 0, P = 101325 * (1 - 225577e-10 * h) ** 5.25588, es = 610.94 * Math.exp(17.625 * (T - 273.15) / (T - 30.11)), pv = Math.min(P, (o.umidade ?? 50) / 100 * es), rho = (P - pv) / (287.058 * T) + pv / (461.495 * T), mu = 1716e-8 * (T / 273.15) ** 1.5 * (273.15 + 110.4) / (T + 110.4);
+    return { rho, mu, nu: mu / rho, pressao: P };
+  }
+
+  // pluma.mjs
+  var S = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+  var A = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
+  var K = (a, k) => [a[0] * k, a[1] * k, a[2] * k];
+  var D = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  var X = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+  var N = (a) => Math.hypot(...a);
+  var U = (a) => K(a, 1 / (N(a) || 1));
+  function casco(P) {
+    const tam = Math.max(...[0, 1, 2].map((k) => Math.max(...P.map((p) => p[k])) - Math.min(...P.map((p) => p[k])))), eps = tam * 1e-7, vis = /* @__PURE__ */ new Map(), Q = [];
+    P.forEach((p) => {
+      const k = p.map((v) => Math.round(v / tam * 1e6)).join();
+      if (!vis.has(k)) {
+        vis.set(k, 1);
+        Q.push(p);
+      }
+    });
+    let i0 = 0, i1 = 0;
+    Q.forEach((p, i) => {
+      if (p[0] < Q[i0][0]) i0 = i;
+    });
+    Q.forEach((p, i) => {
+      if (N(S(p, Q[i0])) > N(S(Q[i1], Q[i0]))) i1 = i;
+    });
+    const l = U(S(Q[i1], Q[i0])), dl = (p) => N(X(S(p, Q[i0]), l));
+    let i2 = i0;
+    Q.forEach((p, i) => {
+      if (dl(p) > dl(Q[i2])) i2 = i;
+    });
+    const n2 = U(X(S(Q[i1], Q[i0]), S(Q[i2], Q[i0]))), dp = (p) => D(S(p, Q[i0]), n2);
+    let i3 = i0;
+    Q.forEach((p, i) => {
+      if (Math.abs(dp(p)) > Math.abs(dp(Q[i3]))) i3 = i;
+    });
+    if (Math.abs(dp(Q[i3])) < tam * 1e-4) {
+      const c = [...Q];
+      for (const p of c) Q.push(A(p, K(n2, tam * 2e-3)));
+      return casco(Q);
+    }
+    const cen = K(A(A(Q[i0], Q[i1]), A(Q[i2], Q[i3])), 0.25), face = (a, b, c) => {
+      let m = U(X(S(Q[b], Q[a]), S(Q[c], Q[a])));
+      if (D(m, S(cen, Q[a])) > 0) {
+        [b, c] = [c, b];
+        m = K(m, -1);
+      }
+      return { v: [a, b, c], n: m, d: D(m, Q[a]) };
+    };
+    let F = [face(i0, i1, i2), face(i0, i1, i3), face(i0, i2, i3), face(i1, i2, i3)];
+    Q.forEach((p, i) => {
+      const v = F.filter((f) => D(f.n, p) > f.d + eps);
+      if (!v.length) return;
+      const ar2 = /* @__PURE__ */ new Map();
+      v.forEach((f) => f.v.forEach((a, k) => {
+        const b = f.v[(k + 1) % 3];
+        if (ar2.has(b + "_" + a)) ar2.delete(b + "_" + a);
+        else ar2.set(a + "_" + b, [a, b]);
+      }));
+      const s = new Set(v);
+      F = F.filter((f) => !s.has(f));
+      for (const [a, b] of ar2.values()) F.push(face(a, b, i));
+    });
+    return { P: Q, F };
+  }
+  function corpo(V, F, o = {}) {
+    const pap = papel({ tipo: o.papel, gramatura: o.gramatura, umidade: o.umidade }), cam = o.camadas ?? F.map(() => 1);
+    let m = 0, c = [0, 0, 0], area = 0;
+    const T = F.flatMap((f, i) => f.length === 3 ? [[f, cam[i]]] : f.slice(1, -1).map((_, k) => [[f[0], f[k + 1], f[k + 2]], cam[i]])).map(([f, n2]) => {
+      const [a, b, d] = f.map((i) => V[i]), x = X(S(b, a), S(d, a)), s = N(x) / 2, me = s * n2 * pap.massa_m2, ce = K(A(A(a, b), d), 1 / 3);
+      m += me;
+      area += s * n2;
+      c = A(c, K(ce, me));
+      return { p: [a, b, d], n: U(x), s, m: me, c: ce, cam: n2 };
+    }).filter((t2) => t2.s > 1e-12);
+    if (!T.length) throw new Error("o modelo não tem faces com área");
+    for (const l of o.lastros ?? []) {
+      m += l.massa;
+      c = A(c, K(l.p, l.massa));
+    }
+    c = K(c, 1 / m);
+    const I = [[0, 0, 0], [0, 0, 0], [0, 0, 0]], pt = (p, w) => {
+      const r = S(p, c), q = D(r, r);
+      for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) I[i][j] += w * ((i === j ? q : 0) - r[i] * r[j]);
+    };
+    for (const t2 of T) {
+      for (let k = 0; k < 3; k++) pt(K(A(t2.p[k], t2.p[(k + 1) % 3]), 0.5), t2.m / 3);
+    }
+    for (const l of o.lastros ?? []) pt(l.p, l.massa);
+    return { T, massa: m, centro: c, area, I, casco: casco(V), pap, V };
+  }
+  function apoio(B, baixo) {
+    const h = B.casco.P.map((p) => D(p, baixo)), mx = Math.max(...h), tol = Math.max(1e-5, Math.min(0.02 * (mx - Math.min(...h)), 4 * B.pap.espessura, 1e-3)), pts = B.casco.P.filter((_, i) => h[i] > mx - tol), e1 = U(Math.abs(baixo[0]) < 0.9 ? X(baixo, [1, 0, 0]) : X(baixo, [0, 1, 0])), e2 = X(baixo, e1), q = pts.map((p) => [D(p, e1), D(p, e2)]).sort((a, b) => a[0] - b[0] || a[1] - b[1]), cr = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]), meio = (l) => {
+      const r = [];
+      for (const p of l) {
+        while (r.length > 1 && cr(r.at(-2), r.at(-1), p) <= 1e-14) r.pop();
+        r.push(p);
+      }
+      return r.slice(0, -1);
+    };
+    const po = q.length > 2 ? [...meio(q), ...meio([...q].reverse())] : q, c = [D(B.centro, e1), D(B.centro, e2)], alt = mx - D(B.centro, baixo);
+    let d = 1e9, dir = null;
+    if (po.length < 3) d = -1e-9;
+    else po.forEach((a, i) => {
+      const b = po[(i + 1) % po.length], L = Math.hypot(b[0] - a[0], b[1] - a[1]), x = cr(a, b, c) / L;
+      if (x < d) {
+        d = x;
+        dir = A(K(e1, (b[1] - a[1]) / L), K(e2, -(b[0] - a[0]) / L));
+      }
+    });
+    return { margem: d, altura_centro: alt, inclinacao_graus: Math.atan2(d, alt) * 180 / Math.PI, tomba_para: dir, poligono: po, contatos: pts.length };
+  }
+  function equilibrio(B, o = {}) {
+    const baixo = U(o.baixo ?? [0, 0, -1]), g = o.g ?? 9.81, A0 = ar(o), a = apoio(B, baixo), pos = [];
+    for (const f of B.casco.F) {
+      if (pos.some((q) => D(q.baixo, f.n) > 0.9999)) continue;
+      const s = apoio(B, f.n);
+      if (s.margem > 0) pos.push({ baixo: f.n, ...s });
+    }
+    let tot = 0;
+    for (const p of pos) {
+      p.peso = Math.max(0, p.margem) / p.altura_centro;
+      tot += p.peso;
+    }
+    pos.forEach((p) => p.chance = p.peso / tot);
+    pos.sort((x, y) => y.chance - x.chance);
+    let vento = null;
+    if (a.margem > 0) {
+      const d = a.tomba_para;
+      let s = 0, h = 0;
+      const mx = Math.max(...B.casco.P.map((p) => D(p, baixo)));
+      for (const t2 of B.T) {
+        const x = t2.s * Math.abs(D(t2.n, d)) / 2;
+        s += x;
+        h += x * (mx - D(t2.c, baixo));
+      }
+      h /= s || 1;
+      const w2 = B.massa * g * a.margem / (0.5 * A0.rho * 1.2 * Math.max(1e-9, s) * Math.max(1e-6, h)), esc = B.massa * g * (o.atrito ?? 0.35) / (0.5 * A0.rho * 1.2 * Math.max(1e-9, s));
+      vento = { derruba_m_s: Math.sqrt(w2), arrasta_m_s: Math.sqrt(esc) };
+    }
+    return { em_pe: a.margem > 0, ...a, poligono: void 0, vento, posicoes: pos.map(({ poligono, tomba_para, peso, ...q }) => q) };
+  }
+  function carga(B, o = {}) {
+    const baixo = U(o.baixo ?? [0, 0, -1]), g = o.g ?? 9.81, h = B.casco.P.map((p) => D(p, baixo)), mx = Math.max(...h), mi = Math.min(...h), n2 = 24;
+    let pior = null;
+    for (let k = 1; k < n2; k++) {
+      const z = mi + (mx - mi) * k / n2;
+      let F = 0, larg = 0;
+      for (const t2 of B.T) {
+        const q = t2.p.map((p) => D(p, baixo) - z), cor = [];
+        for (let i = 0; i < 3; i++) {
+          const a = q[i], b = q[(i + 1) % 3];
+          if (a * b < 0) {
+            const u = a / (a - b);
+            cor.push(A(K(t2.p[i], 1 - u), K(t2.p[(i + 1) % 3], u)));
+          }
+        }
+        if (cor.length < 2) continue;
+        const w = N(S(cor[1], cor[0])), pe = Math.sqrt(Math.max(0, 1 - D(t2.n, baixo) ** 2));
+        if (pe < 0.2) continue;
+        const ht = (Math.max(...q) - Math.min(...q)) / pe, r = B.pap.rigidez_n(t2.cam);
+        F += Math.PI ** 2 * r * w * (1 / ht ** 2 + 1 / Math.max(w, ht * 0.2) ** 2) * pe;
+        larg += w;
+      }
+      const pr = B.T.reduce((s, t2) => D(t2.c, baixo) < z ? s + t2.m : s, 0) * g, sobra = F - pr;
+      if (!pior || sobra < pior.sobra) pior = { sobra, F, pr, altura: mx - z, larg };
+    }
+    return { aguenta_g: Math.max(0, pior.sobra) / g * 1e3, peso_proprio_g: pior.pr / g * 1e3, folga: pior.F / Math.max(1e-9, pior.pr), altura_fraca_m: pior.altura, em_pe_sozinho: pior.sobra > 0 };
+  }
+  function sombra(B) {
+    const n2 = 48;
+    return [0, 1, 2].map((e) => {
+      const [i, j] = [(e + 1) % 3, (e + 2) % 3], P = B.V, a = Math.min(...P.map((p) => p[i])), b = Math.min(...P.map((p) => p[j])), L = Math.max(Math.max(...P.map((p) => p[i])) - a, Math.max(...P.map((p) => p[j])) - b) || 1, G = new Uint8Array(n2 * n2);
+      let soma = 0;
+      for (const t2 of B.T) {
+        const q = t2.p.map((p) => [(p[i] - a) / L * n2, (p[j] - b) / L * n2]), ar2 = (q[1][0] - q[0][0]) * (q[2][1] - q[0][1]) - (q[1][1] - q[0][1]) * (q[2][0] - q[0][0]);
+        soma += Math.abs(ar2) / 2;
+        if (Math.abs(ar2) < 1e-9) continue;
+        for (let y = Math.max(0, Math.floor(Math.min(...q.map((v) => v[1])))); y < Math.min(n2, Math.max(...q.map((v) => v[1]))); y++) for (let x = Math.max(0, Math.floor(Math.min(...q.map((v) => v[0])))); x < Math.min(n2, Math.max(...q.map((v) => v[0]))); x++) {
+          let ok = true;
+          for (let k = 0; k < 3; k++) {
+            const [u, v] = [q[k], q[(k + 1) % 3]];
+            if (((v[0] - u[0]) * (y + 0.5 - u[1]) - (v[1] - u[1]) * (x + 0.5 - u[0])) * ar2 < 0) ok = false;
+          }
+          if (ok) G[y * n2 + x] = 1;
+        }
+      }
+      return soma > 1e-9 ? Math.min(1, G.reduce((s, v) => s + v, 0) / soma) : 1;
+    });
+  }
+  function cair(B, o = {}) {
+    const g = o.g ?? 9.81, Ar = ar(o), h = o.altura ?? 1, mu = o.atrito ?? 0.35, res = o.quique ?? 0.15, C = B.casco.P.map((p) => S(p, B.centro)), W = o.vento ?? [0, 0, 0], m = B.massa, tam = Math.max(...C.map(N)), T = B.T.map((t3) => ({ c: S(t3.c, B.centro), n: t3.n, s: t3.s / (o.dupla ? 2 : 1), L: Math.sqrt(t3.s) })), I = B.I.map((l, i) => l.map((v2, j) => v2 + (i === j ? m * tam * tam * 2e-3 : 0))), inv = inversa(I);
+    let q = U4(o.giro ?? [0, 0, 0, 1]), R = mat(q), x = [0, 0, h - Math.min(...C.map((p) => MV(R, p)[2]))], v = [...o.velocidade ?? [0, 0, 0]], w = [...o.rotacao ?? [0, 0, 0]], t2 = 0, chegou = null, vq = 0, par = 0, max = 0;
+    const tr = [], Tm = o.tempo_maximo ?? 20;
+    let ac = 0;
+    const dt0 = 1 / 1e3, som = B.sombra ??= sombra(B);
+    const vel = (p) => A(v, X(w, p)), empurra = (r, j) => {
+      v = A(v, K(j, 1 / m));
+      w = A(w, MV(R, MV(inv, TV(R, X(r, j)))));
+    };
+    while (t2 < Tm) {
+      R = mat(q);
+      let F = [0, 0, -m * g], M = [0, 0, 0];
+      for (const f of T) {
+        const r = MV(R, f.c), n2 = MV(R, f.n), u = S(vel(r), W), V = N(u);
+        if (V < 1e-4) continue;
+        const un = D(u, n2), Re = V * f.L / Ar.nu, cf = 1.328 / Math.sqrt(Math.max(30, Re)), tg = S(u, K(n2, un));
+        const p = K(n2, -0.5 * Ar.rho * f.s * Math.abs(un) * un * (1.17 + 12 / Math.max(30, Re)) * (f.n[0] ** 2 * som[0] + f.n[1] ** 2 * som[1] + f.n[2] ** 2 * som[2])), a = K(tg, -0.5 * Ar.rho * f.s * V * cf * 2), fo = A(p, a);
+        F = A(F, fo);
+        M = A(M, X(r, fo));
+      }
+      const lim = m * (N(v) + 1e-3) / dt0;
+      const av = S(F, [0, 0, -m * g]), k = Math.min(1, 0.5 * lim / (N(av) + 1e-12));
+      v = A(v, K(A(K(av, k), [0, 0, -m * g]), dt0 / m));
+      const Mb = TV(R, M), wb = TV(R, w), gi = X(wb, MV(I, wb));
+      let wb2 = A(wb, K(MV(inv, S(Mb, gi)), dt0));
+      const lw = 3 * N(wb) + 60;
+      if (N(wb2) > lw) wb2 = K(U(wb2), lw);
+      w = MV(R, wb2);
+      max = Math.max(max, -v[2]);
+      const con = [];
+      for (const p of C) {
+        const r = MV(R, p), z = x[2] + r[2];
+        if (z < 4e-4 * 1) con.push([r, z]);
+      }
+      if (con.length && chegou === null) {
+        chegou = t2;
+        vq = -v[2];
+      }
+      const cs = con.map(([r, z]) => {
+        const u = vel(r), k2 = (d) => 1 / m + D(d, X(MV(R, MV(inv, TV(R, X(r, d)))), r));
+        return { r, alvo: (u[2] < -0.25 ? -res * u[2] : 0) + Math.min(0.3, Math.max(0, -z - 2e-4) * 30), kz: k2([0, 0, 1]), kx: k2([1, 0, 0]), ky: k2([0, 1, 0]), jn: 0, jx: 0, jy: 0 };
+      });
+      for (let it = 0; it < 20 && cs.length; it++) for (let i0 = 0; i0 < cs.length; i0++) {
+        const c = cs[it % 2 ? cs.length - 1 - i0 : i0];
+        let u = vel(c.r);
+        const n2 = Math.max(0, c.jn - (u[2] - c.alvo) / c.kz);
+        empurra(c.r, [0, 0, n2 - c.jn]);
+        c.jn = n2;
+        u = vel(c.r);
+        let a = c.jx - u[0] / c.kx, b = c.jy - u[1] / c.ky;
+        const l = Math.hypot(a, b), mx = mu * n2;
+        if (l > mx) {
+          a *= mx / l;
+          b *= mx / l;
+        }
+        empurra(c.r, [a - c.jx, b - c.jy, 0]);
+        c.jx = a;
+        c.jy = b;
+      }
+      if (con.length) w = K(w, 1 - 1.5 * dt0);
+      x = A(x, K(v, dt0));
+      q = U4([q[0] + 0.5 * dt0 * (w[0] * q[3] + w[1] * q[2] - w[2] * q[1]), q[1] + 0.5 * dt0 * (w[1] * q[3] + w[2] * q[0] - w[0] * q[2]), q[2] + 0.5 * dt0 * (w[2] * q[3] + w[0] * q[1] - w[1] * q[0]), q[3] - 0.5 * dt0 * (w[0] * q[0] + w[1] * q[1] + w[2] * q[2])]);
+      t2 += dt0;
+      if (++ac % 16 === 0) tr.push({ t: t2, p: [...x], q: [...q] });
+      if (con.length && N(v) < 0.02 && N(w) * tam < 0.02) {
+        if (++par > 120) break;
+      } else par = 0;
+    }
+    R = mat(q);
+    const baixo = TV(R, [0, 0, -1]), tomb = Math.acos(Math.max(-1, Math.min(1, D(baixo, TV(mat(U4(o.giro ?? [0, 0, 0, 1])), [0, 0, -1]))))) * 180 / Math.PI;
+    return { chegou_s: chegou, velocidade_chegada: vq, energia_mJ: 0.5 * m * vq * vq * 1e3, parou_s: t2, parado: par > 120, virou_graus: tomb, ficou_em_pe: tomb < 8, deslocou_m: Math.hypot(x[0], x[1]), quadros: tr, centro: B.centro, vacuo_s: Math.sqrt(2 * h / g) };
+  }
+  var U4 = (q) => {
+    const n2 = Math.hypot(...q);
+    return q.map((v) => v / n2);
+  };
+  var mat = ([x, y, z, w]) => [[1 - 2 * (y * y + z * z), 2 * (x * y - z * w), 2 * (x * z + y * w)], [2 * (x * y + z * w), 1 - 2 * (x * x + z * z), 2 * (y * z - x * w)], [2 * (x * z - y * w), 2 * (y * z + x * w), 1 - 2 * (x * x + y * y)]];
+  var MV = (M, v) => M.map((l) => D(l, v));
+  var TV = (M, v) => [0, 1, 2].map((i) => M[0][i] * v[0] + M[1][i] * v[1] + M[2][i] * v[2]);
+  function inversa(M) {
+    const [a, b, c] = M, r = [X(b, c), X(c, a), X(a, b)], d = D(a, r[0]);
+    return [0, 1, 2].map((i) => [r[0][i] / d, r[1][i] / d, r[2][i] / d]);
+  }
+
+  // site_gravidade.mjs
+  var $ = (id) => document.getElementById(id);
+  var n = (v, c = 1) => v.toFixed(c).replace(".", ",");
+  var ESC = 0.15;
+  var ATR = { mesa: 0.35, concreto: 0.5, grama: 0.6, areia: 0.55, agua: 0.1 };
+  function lerCena(grupo) {
+    const V = [], F = [], vis = /* @__PURE__ */ new Set(), id = /* @__PURE__ */ new Map(), v = new THREE.Vector3();
+    grupo.updateMatrixWorld(true);
+    grupo.children.forEach((r) => {
+      if (r.userData.solo) return;
+      r.traverse((m) => {
+        if (!m.isMesh || !m.geometry?.attributes.position) return;
+        const p = m.geometry.attributes.position, ix = m.geometry.index, N2 = ix ? ix.count : p.count;
+        for (let i = 0; i + 2 < N2; i += 3) {
+          const f = [0, 1, 2].map((k2) => {
+            v.fromBufferAttribute(p, ix ? ix.getX(i + k2) : i + k2).applyMatrix4(m.matrixWorld);
+            const c = [v.x * ESC, v.y * ESC, v.z * ESC], q = c.map((x) => Math.round(x * 1e6)).join();
+            if (!id.has(q)) {
+              id.set(q, V.length);
+              V.push(c);
+            }
+            return id.get(q);
+          }), k = [...f].sort((a, b) => a - b).join();
+          if (new Set(f).size < 3 || vis.has(k)) continue;
+          vis.add(k);
+          F.push(f);
+        }
+      });
+    });
+    return { V, F };
+  }
+  function relatorio(B, e, c, q) {
+    const l = ["Peso do papel: " + n(B.massa * 1e3, 2) + " g (" + n(B.area * 1e4, 0) + " cm² de " + B.pap.tipo.toLowerCase() + ", densidade " + n(B.pap.densidade, 0) + " kg/m³)", e.altura_centro < 3e-3 ? "Está dobrado plano, então fica deitado na mesa." : e.em_pe ? "Fica em pé: sim, e só tomba se inclinar mais de " + n(e.inclinacao_graus, 0) + "°." : "Fica em pé: não. O centro do peso cai fora do apoio e ele tomba.", "Jeitos de parar sozinho: " + e.posicoes.length];
+    if (e.vento && Math.min(e.vento.derruba_m_s, e.vento.arrasta_m_s) < 40) l.push(e.vento.derruba_m_s < e.vento.arrasta_m_s ? "Um vento de " + n(e.vento.derruba_m_s) + " m/s já derruba." : "Um vento de " + n(e.vento.arrasta_m_s) + " m/s já arrasta.");
+    if (e.em_pe && c.aguenta_g >= 1) l.push("As paredes aguentam cerca de " + n(Math.min(99999, c.aguenta_g), 0) + " g em cima (estimativa).");
+    if (q) l.push("Queda: " + n(q.chegou_s, 2) + " s (no vácuo seriam " + n(q.vacuo_s, 2) + " s), chegou a " + n(q.velocidade_chegada) + " m/s e " + (q.ficou_em_pe ? "parou em pé." : "virou " + n(q.virou_graus, 0) + "°."));
+    return l.join("\n");
+  }
+  var anda = null;
+  function soltar(inclina) {
+    const O = window.oficina, S2 = window.sim3d;
+    if (anda) cancelAnimationFrame(anda);
+    S2.abrir();
+    const g = O.grupo(), cena = lerCena(g), sai = $("gSaida");
+    if (!cena.F.length) {
+      sai.textContent = "Abra um origami no catálogo primeiro.";
+      return null;
+    }
+    const o = { gramatura: +$("gGr").value, papel: $("gTp").value, umidade: +$("gUm").value, altura: +$("sH").value, atrito: ATR[$("sSup").value] ?? 0.35, g: +($("sG")?.value || 9.81) }, B = corpo(cena.V, cena.F, o), a = inclina * Math.PI / 360, q = cair(B, { ...o, giro: [Math.sin(a), Math.sin(a) * 0.6, 0, Math.cos(a)] }), e = equilibrio(B, o), c = carga(B, o);
+    sai.textContent = relatorio(B, e, c, q);
+    const ob = g.children.filter((m) => m.userData.obj), mods = g.children.filter((m) => !m.userData.solo), eixo = new THREE.Group();
+    ob.forEach((m) => m.visible = false);
+    const C = B.centro.map((v) => v / ESC);
+    mods.forEach((m) => {
+      g.remove(m);
+      m.position.sub(new THREE.Vector3(...C));
+      eixo.add(m);
+    });
+    g.add(eixo);
+    eixo.userData.modelo = true;
+    const base = new THREE.Vector3(C[0], C[1], 0), por = (k) => {
+      const s = q.quadros[k];
+      eixo.position.set(base.x + s.p[0] / ESC, base.y + s.p[1] / ESC, s.p[2] / ESC);
+      eixo.quaternion.set(...s.q);
+    }, t0 = performance.now();
+    por(0);
+    const passo = () => {
+      const k = Math.min(q.quadros.length - 1, Math.floor((performance.now() - t0) / 16));
+      por(k);
+      if (k < q.quadros.length - 1 && eixo.parent) anda = requestAnimationFrame(passo);
+    };
+    anda = requestAnimationFrame(passo);
+    return { B, e, c, q };
+  }
+  window.gravidadePapel = { motor: pluma_exports, soltar, lerCena };
+  var t = setInterval(() => {
+    const b = $("sSolta"), vT = $("vT");
+    if (!b || !window.sim3d || !vT) return;
+    clearInterval(t);
+    const d = document.createElement("div");
+    d.className = "pn";
+    d.innerHTML = '<div class="tit">Gravidade do próprio origami</div><label>Papel<select id="gTp">' + Object.keys(TIPOS).map((k) => `<option value="${k}">${TIPOS[k].nome}</option>`).join("") + '</select></label><div class="linha"><label>Gramatura (g/m²)<input id="gGr" type="number" min="15" max="400" value="75"></label><label>Umidade do ar (%)<input id="gUm" type="number" min="0" max="95" value="50"></label></div><div class="bts"><button id="gCai">Soltar o origami</button><button id="gTorto">Soltar inclinado</button></div><p id="gSaida" class="prewrap"></p>';
+    b.closest(".bts").after(d);
+    $("gCai").onclick = () => soltar(0);
+    $("gTorto").onclick = () => soltar(35);
+    const lab = (id, nome, un, mi, ma, v, pa) => {
+      const l = document.createElement("label");
+      l.innerHTML = `${nome}: <b id="${id}s">${v}</b> ${un}<input id="${id}" type="range" min="${mi}" max="${ma}" step="${pa}" value="${v}">`;
+      l.querySelector("input").oninput = (e) => {
+        l.querySelector("b").textContent = e.target.value;
+      };
+      return l;
+    }, ref = vT.closest("label"), novos = [lab("vU", "Umidade do ar", "%", 0, 95, 50, 5), lab("vAl", "Altitude do lugar", "m", 0, 4e3, 0, 100)];
+    novos.forEach((l) => l.className = ref.className);
+    ref.after(...novos);
+    const cx = document.createElement("div"), bt = document.createElement("div");
+    cx.className = "pn";
+    cx.innerHTML = '<div class="tit">Acertar o avião</div>';
+    bt.className = "bts";
+    bt.innerHTML = '<button id="vAcD">Acertar para ir longe</button><button id="vAcT">Acertar para ficar no ar</button>';
+    const vs = $("vSim").closest(".bts");
+    vs.after(cx);
+    cx.append(bt);
+    const ac = document.createElement("p");
+    ac.id = "vAcerto";
+    ac.className = "prewrap";
+    bt.after(ac);
+    setInterval(() => {
+      const cond = $("voCond"), ini = $("smIni");
+      if (cond && !cond.contains(novos[0])) {
+        const v = $("vT").closest("label");
+        novos.forEach((l) => {
+          l.className = v.className;
+        });
+        v.after(...novos);
+      }
+      if (cond && cx.parentElement !== cond.closest(".pn").parentElement) cond.closest(".pn").after(cx);
+      if (ini) {
+        const b2 = ini.closest(".bts2");
+        if (d.parentElement !== b2.parentElement) b2.before(d);
+      }
+    }, 500);
+    const acerto = (alvo) => {
+      const S2 = window.studio, a = S2.aviaoAtual && S2.aviaoAtual();
+      if (!a) {
+        ac.textContent = "Escolha um avião primeiro.";
+        return;
+      }
+      const r = window.vooFisica.acertar(a, S2.parametros(), alvo);
+      if (r) {
+        a.lastro = r.lastro;
+        a.prof = r.prof;
+        $("vV").value = Math.min(15, r.velocidade);
+        $("vA").value = r.angulo;
+        for (const k of ["vV", "vA"]) $(k).dispatchEvent(new Event("input"));
+        S2.simular();
+      }
+      ac.textContent = r ? "Já apliquei no avião. Clipe no bico: " + n(r.lastro, 2) + " g · borda de trás: " + r.prof + "° para cima\nLance a " + n(r.velocidade) + " m/s e " + r.angulo + "°: " + n(Math.abs(r.distancia)) + " m em " + n(r.tempo) + " s, sem vento." : "Com clipe de até 3 g este formato não planeia: mude a asa.";
+    };
+    $("vAcD").onclick = () => acerto("distancia");
+    $("vAcT").onclick = () => acerto("tempo");
+  }, 200);
+})();
+</script>
 </body>
 </html>
