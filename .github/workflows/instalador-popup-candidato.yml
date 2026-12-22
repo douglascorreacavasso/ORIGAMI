@@ -1,0 +1,36 @@
+name: Instalador candidato Pop-up V1 (somente artefato)
+on:
+  push:
+    branches: [candidato/instalador-popup-v011]
+    paths:
+      - 'instalador.json'
+      - '.github/workflows/instalador-popup-candidato.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  preflight:
+    if: github.ref == 'refs/heads/candidato/instalador-popup-v011'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Conferir os bytes homologados da Mesa Pop-up
+        run: |
+          set -euo pipefail
+          printf 'c4c0a899c8755630c85987cf35ded6a953871f0b8aa5720392465809ddb66ac4  index.html\n' | sha256sum -c -
+          node tests/popup_auditoria_v1.test.cjs
+          node tests/sincronizar_inline.test.cjs
+          node auditoria/regressao_popup.cjs
+          git diff --exit-code -- auditoria/regressao_popup.json
+  instalador:
+    if: github.ref == 'refs/heads/candidato/instalador-popup-v011'
+    needs: preflight
+    uses: douglascorreacavasso/DOCUMENTA-O-BASE/.github/workflows/instalador-windows.yml@14c64307148e30866dcea2457375d168713e9808
+    with:
+      ref_central: 14c64307148e30866dcea2457375d168713e9808
+      publicar: false
+      sufixo_artefato: '-popup-v011-candidato'
