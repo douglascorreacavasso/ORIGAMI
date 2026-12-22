@@ -1,0 +1,15 @@
+{
+  "revisao": "d89f0a78c65aad33ceed3054f2d62455075527cb",
+  "metodo": "contorno inicial externo",
+  "aceito_pelo_motor": true,
+  "raio": 4,
+  "borda_antes": 0.8555175065994263,
+  "borda_depois": 1.1132802963256836,
+  "razao_area": 0.9673188789000529,
+  "entrada_sha256": "df786bd5cd78a1669a277df29885d51aae2cb46244087e85223dbe5beef28553",
+  "escopo": "contorno visível 2D; sem escala métrica ou geometria oculta",
+  "mascara": "v01-gato",
+  "tipo": "projeção sintética de malha real ORIGAMI",
+  "iou_antes": 0.9263881544156531,
+  "iou_depois": 0.9576864202930243
+}

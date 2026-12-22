@@ -52,13 +52,13 @@ function validate(v){
  return {nodes,edges,faces,holes,larguraMm:v.larguraMm??null,modo:v.modo,confianca:v.confianca??null,avisos:[...(v.avisos||[]),...(naoVinculadas?[naoVinculadas+' regiões candidatas não foram removidas automaticamente; revise o contorno e as aberturas manualmente.']:[])],proveniencia:v.modo==='rgbd-medido'?{sensor:meta.sensor.slice(0,200),calibracao:meta.calibracao.slice(0,200),referenciaProfundidade:meta.referenciaProfundidade.slice(0,200),unidade:'mm',registradoAoRGB:true}:origemRGB(meta)};
 }
 const painel=document.createElement('details');painel.id='photoReconV1';painel.className='volumeCard stack';
-painel.innerHTML='<summary>Reconstrução por imagem · prévia</summary><p>Compare o grafo sugerido antes de substituir o traçado atual. Enviar uma foto não aplica uma reconstrução.</p><label>Profundidade <select data-r="modo"><option value="rgb-estimado">RGB: relevo estimado</option><option value="rgbd-medido">RGB-D: dados medidos declarados</option></select></label><div class="row"><button data-r="sugerir">Sugerir a partir da foto atual</button><button data-r="importar">Importar JSON de reconstrução</button><input type="file" data-r="arquivo" accept=".json,application/json" hidden></div><p role="status" aria-live="polite" data-r="status">RGB não mede profundidade e não revela a parte de trás.</p><svg data-r="preview" viewBox="0 0 800 650" role="img" aria-label="Prévia do grafo sugerido" style="display:none;width:100%;max-height:280px;background:#13111b"></svg><ul data-r="avisos"></ul><div class="row"><button data-r="aplicar" disabled>Confirmar e substituir traçado</button><button data-r="descartar" disabled>Descartar prévia</button></div>';
+painel.innerHTML='<summary>Reconstrução por imagem · prévia</summary><p>Compare o grafo sugerido antes de substituir o traçado atual. Enviar uma foto não aplica uma reconstrução.</p><label>Profundidade <select data-r="modo"><option value="rgb-estimado">RGB: relevo estimado</option><option value="rgbd-medido">RGB-D: dados medidos declarados</option></select></label><div class="row"><button data-r="sugerir">Sugerir a partir da foto atual</button><button data-r="usar-binaria">Carregar recorte binário revisado</button><input type="file" data-r="binaria" accept="image/png" hidden><button data-r="importar">Importar JSON de reconstrução</button><input type="file" data-r="arquivo" accept=".json,application/json" hidden></div><p role="status" aria-live="polite" data-r="status">RGB não mede profundidade e não revela a parte de trás.</p><svg data-r="preview" viewBox="0 0 800 650" role="img" aria-label="Prévia do grafo sugerido" style="display:none;width:100%;max-height:280px;background:#13111b"></svg><ul data-r="avisos"></ul><div class="row"><button data-r="aplicar" disabled>Confirmar e substituir traçado</button><button data-r="descartar" disabled>Descartar prévia</button></div>';
 $('traceSettings').append(painel);
 const r=k=>painel.querySelector('[data-r="'+k+'"]'),msg=t=>{r('status').textContent=t;};
 const token=()=>JSON.stringify([s.nodes,s.edges,s.faces,s.holes,s.connectors,s.roll,s.photoBox,s.settings.width,s.frontCalibration]);
 let pending=null, request=0;
 function clear(){request++;pending=null;r('preview').replaceChildren();r('preview').style.display='none';r('avisos').replaceChildren();r('aplicar').disabled=r('descartar').disabled=true;}
-function refreshMode(){r('sugerir').disabled=r('modo').value==='rgbd-medido';}
+function refreshMode(){const locked=r('modo').value==='rgbd-medido';r('sugerir').disabled=locked;r('usar-binaria').disabled=locked;}
 function stage(v,fromPhoto){
  const q=validate(v);
  if(q.modo!==r('modo').value)throw Error('O modo no arquivo não corresponde ao escolhido no painel.');
@@ -95,6 +95,36 @@ r('sugerir').onclick=async()=>{
   if(s!==project||photo!==s.photo||before!==token())throw Error('O projeto mudou. Gere uma nova prévia.');
   stage(v,true);
  }catch(e){if(job===request)msg(e.message);}
+};
+r('usar-binaria').onclick=()=>r('binaria').click();
+r('binaria').onchange=async()=>{
+ const f=r('binaria').files?.[0];r('binaria').value='';if(!f)return;
+ clear();const job=request,project=s,photo=s?.photo,before=s?token():'';
+ let cut=null;
+ try{
+  if(r('modo').value!=='rgb-estimado'||!photo||!s.photoBox||s.roll||s.frontCalibration)throw Error('Escolha RGB e adicione a foto original sem rotação/recalibração.');
+  if(f.type!=='image/png'||f.size>10485760)throw Error('Selecione um PNG binário de até 10 MB: branco sólido, preto fundo e vazados, sem transparência.');
+  const im=new Image();im.src=photo;await im.decode();
+  const w=im.naturalWidth,h=im.naturalHeight;
+  if(w*h>1048576)throw Error('Recorte/alinha ambos os arquivos na mesma resolução de até 1.048.576 pixels.');
+  cut=await createImageBitmap(f);
+  if(cut.width!==w||cut.height!==h)throw Error('Foto e máscara devem ter exatamente as mesmas dimensões e alinhamento.');
+  const c=document.createElement('canvas');c.width=w;c.height=h;
+  const cx=c.getContext('2d',{willReadFrequently:true});cx.drawImage(cut,0,0);
+  const data=cx.getImageData(0,0,w,h).data,foregroundMask=new Uint8Array(w*h);
+  for(let i=0;i<foregroundMask.length;i++){
+   const k=i*4,p=data[k];
+   if((p!==0&&p!==255)||data[k+1]!==p||data[k+2]!==p||data[k+3]!==255)throw Error('PNG deve usar somente preto e branco opacos, sem cinza, suavização ou transparência.');
+   foregroundMask[i]=p===255?1:0;
+  }
+  if(job!==request)return;
+  if(s!==project||photo!==s.photo||before!==token())throw Error('O projeto mudou; refaça a prévia.');
+  cx.clearRect(0,0,w,h);cx.drawImage(im,0,0);
+  const engine=window.OrigamiPhotoV1;
+  if(typeof engine?.reconstruir!=='function')throw Error('Motor de reconstrução indisponível.');
+  stage(engine.reconstruir(cx.getImageData(0,0,w,h),{modo:'rgb-estimado',photoBox:{...s.photoBox},larguraMm:s.settings.width,foregroundMask,preservarMascaraRevisada:true}),true);
+ }catch(e){if(job===request)msg(e.message);}
+ finally{cut?.close();}
 };
 // Optional same-origin runtime: available only on the locally configured server.
 if(location.protocol==='http:'&&['127.0.0.1','localhost'].includes(location.hostname)){

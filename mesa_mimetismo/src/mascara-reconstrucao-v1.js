@@ -12,26 +12,51 @@ function simplify(p,e){if(p.length<5)return p;let j=1,d=0;for(let i=1;i<p.length
 const ori=(a,b,c)=>(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]);
 function intersects(a,b,c,d){const t=1e-8,on=(p,q,r)=>Math.abs(ori(p,q,r))<t&&r.every((x,i)=>x>=Math.min(p[i],q[i])-t&&x<=Math.max(p[i],q[i])+t);
  return ori(a,b,c)*ori(a,b,d)<0&&ori(c,d,a)*ori(c,d,b)<0||on(a,b,c)||on(a,b,d)||on(c,d,a)||on(c,d,b)}
-function simple(p){if(p.length<3||Math.abs(area(p))<2)return false;for(let i=0;i<p.length;i++)for(let j=i+2;j<p.length;j++)if(!(i===0&&j===p.length-1)&&intersects(p[i],p[(i+1)%p.length],p[j],p[(j+1)%p.length]))return false;return true;}
+function simple(p,minArea=2){if(p.length<3||Math.abs(area(p))<minArea)return false;for(let i=0;i<p.length;i++)for(let j=i+2;j<p.length;j++)if(!(i===0&&j===p.length-1)&&intersects(p[i],p[(i+1)%p.length],p[j],p[(j+1)%p.length]))return false;return true;}
 function disjoint(a,b){for(let i=0;i<a.length;i++)for(let j=0;j<b.length;j++)if(intersects(a[i],a[(i+1)%a.length],b[j],b[(j+1)%b.length]))return false;return true;}
+// A máscara revisada é um contrato raster, não uma estimativa RGB.
+function sameRaster(rings,bits,w,h){
+ for(let y=0;y<h;y++){
+  const scan=y+.5, xs=[];
+  for(const P of rings)for(let j=0;j<P.length;j++){
+   const a=P[j],b=P[(j+1)%P.length];
+   if((a[1]>scan)!==(b[1]>scan))xs.push(a[0]+(b[0]-a[0])*(scan-a[1])/(b[1]-a[1]));
+  }
+  xs.sort((a,b)=>a-b);if(xs.length%2)return false;
+  let k=0,fill=false;
+  for(let x=0;x<w;x++){
+   while(k<xs.length&&xs[k]<=x+.5){fill=!fill;k++;}
+   if(Number(fill)!==bits[y*w+x])return false;
+  }
+ }
+ return true;
+}
 function reconstruir(image,o={}){
  if(o.modo&&o.modo!=='rgb-estimado')throw Error('RGB sem calibração não pode produzir profundidade métrica.');
  if(!S||!earcut)throw Error('Motor de contorno ou triangulação indisponível.');
- const r=S.segmentar(image,{foregroundMask:o.foregroundMask,threshold:o.threshold,minArea:o.minArea});
+ const estrita=o.preservarMascaraRevisada===true;
  const {width:w,height:h}=image;
+ if(estrita&&(!o.foregroundMask||w*h>1048576||!o.foregroundMask.every(x=>x===0||x===1)))throw Error('A máscara revisada exige pixels binários 0/1, alinhados, até 1.048.576 pixels.');
+ const r=S.segmentar(image,{foregroundMask:o.foregroundMask,threshold:o.threshold,minArea:estrita?1:o.minArea});
  const exterior=r.contornos.filter(c=>c.tipo==='externo').sort((a,b)=>Math.abs(area(b.pontos))-Math.abs(area(a.pontos)));
  if(!exterior.length)throw Error('Sem máscara distinguível. Recorte o fundo ou forneça uma máscara binária.');
- const p0=exterior[0].pontos, relevant=r.contornos.filter(c=>c.tipo==='furo'&&inside(c.pontos[0],p0)&&Math.abs(area(c.pontos))>=Math.max(8,Math.abs(area(p0))*.001));
+ if(estrita&&(exterior.length!==1||r.diagnostics.unresolved))throw Error('A máscara revisada deve conter uma única silhueta sem ilhas ou contornos ambíguos.');
+ const p0=exterior[0].pontos, relevant=r.contornos.filter(c=>c.tipo==='furo'&&inside(c.pontos[0],p0)&&(estrita||Math.abs(area(c.pontos))>=Math.max(8,Math.abs(area(p0))*.001)));
+ if(estrita&&relevant.length>12)throw Error('A máscara revisada tem mais de 12 vazados; nenhuma abertura será omitida automaticamente.');
  const totalHoles=relevant.length; relevant.sort((a,b)=>Math.abs(area(b.pontos))-Math.abs(area(a.pontos)));relevant.splice(12);
  let rings=null,err=0;
- for(let e=Math.max(.4,Math.min(w,h)*.002);e<=Math.max(w,h)*.04;e*=1.4){
-  const a=[p0,...relevant.map(c=>c.pontos)].map(p=>simplify(p,e));
-  if(a.reduce((s,p)=>s+p.length,0)>160||a.some(p=>!simple(p)))continue;
+ const tolerancias=[];
+ for(let e=Math.max(.4,Math.min(w,h)*.002);e<=Math.max(w,h)*.04;e*=1.4)tolerancias.push(e);
+ if(estrita)tolerancias.unshift(0,.25,.5);
+ for(const e of tolerancias){
+  const a=[p0,...relevant.map(c=>c.pontos)].map(p=>e===0?p:simplify(p,e));
+  if(a.reduce((s,p)=>s+p.length,0)>160||a.some(p=>!simple(p,estrita?1:2)))continue;
   if(a.slice(1).some((p,i)=>!p.every(q=>inside(q,a[0]))||!disjoint(p,a[0])||a.slice(1,i+1).some(k=>!disjoint(k,p)||inside(k[0],p)||inside(p[0],k))))continue;
   const loss=Math.abs(Math.abs(area(a[0]))-Math.abs(area(p0)))/Math.abs(area(p0));if(loss>.05)continue;
+  if(estrita&&!sameRaster(a,r.mask,w,h))continue;
   rings=a;err=e;break;
  }
- if(!rings)throw Error('Contornos complexos/ambíguos. Revise o fundo ou simplifique manualmente; nenhuma malha aplicada.');
+ if(!rings)throw Error(estrita?'As aberturas não podem ser preservadas sem mudar a máscara raster ou ultrapassar o limite de nós; nada foi aplicado.':'Contornos complexos/ambíguos. Revise o fundo ou simplifique manualmente; nenhuma malha aplicada.');
  const pts=rings.flat(),holes=[];let offset=rings[0].length;for(const p of rings.slice(1)){holes.push(offset);offset+=p.length}
  const inp=pts.flat(),tri=earcut(inp,holes,2);
  if(!tri.length||earcut.deviation(inp,holes,2,tri)>1e-5)throw Error('Triangulação inconsistente: revise o contorno.');
@@ -51,12 +76,32 @@ function reconstruir(image,o={}){
  }
  // Subdivide triangle with internal centroid where there is space for an editable node.
  const T=[];for(const t of faces){const p=t.map(k=>pts[k]),c=[p.reduce((n,q)=>n+q[0],0)/3,p.reduce((n,q)=>n+q[1],0)/3],d=Math.min(...p.map((a,i)=>distSeg(c,a,p[(i+1)%3])));if(d*b.w/w>1.5&&pts.length<300){let n=pts.length;pts.push(c);T.push([t[0],t[1],n],[t[1],t[2],n],[t[2],t[0],n]);}else T.push(t);}
- const ed=new Map();for(const t of T)for(let i=0;i<3;i++){let a=t[i],c=t[(i+1)%3],k=[Math.min(a,c),Math.max(a,c)].join(':');ed.set(k,[a,c]);}
+ const rawEdges=new Map();
+ const put=(m,a,b)=>m.set([Math.min(a,b),Math.max(a,b)].join(':'),[a,b]);
+ for(const t of T)for(let i=0;i<3;i++)put(rawEdges,t[i],t[(i+1)%3]);
+ let ed=rawEdges;
+ if(estrita){
+  // Earcut pode deixar uma junta T quando dois vazados têm lados colineares.
+  // A Mesa exige que ambos os lados do traço compartilhem os mesmos nós.
+  ed=new Map();
+  for(const [a,c] of rawEdges.values()){
+   const A=pts[a],C=pts[c],dx=C[0]-A[0],dy=C[1]-A[1],norm=dx*dx+dy*dy;
+   const cuts=[[0,a],[1,c]];
+   for(let j=0;j<pts.length;j++){
+    if(j===a||j===c)continue;
+    const P=pts[j],t=((P[0]-A[0])*dx+(P[1]-A[1])*dy)/norm;
+    if(t>1e-9&&t<1-1e-9&&Math.abs(ori(A,C,P))<1e-8)cuts.push([t,j]);
+   }
+   cuts.sort((x,y)=>x[0]-y[0]);
+   for(let k=1;k<cuts.length;k++)put(ed,cuts[k-1][1],cuts[k][1]);
+  }
+ }
  const used=new Set([...ed.values()].flat()),map=new Map([...used].map((id,i)=>[id,i]));const to=p=>({x:b.x+p[0]/w*b.w,y:b.y+p[1]/h*b.h});
  const aviso=[...r.avisos,'Somente o contorno dominante foi usado; regiões internas são candidatas a aberturas.','Z '+(rel?'relativo normalizado pela largura nominal; não métrico.':'é relevo geométrico provisório; não usa profundidade medida.'),'Triangulação Earcut; confirme as aberturas, o volume e a montagem antes de fabricar.'];
+ if(estrita)aviso.push('Máscara binária revisada: a frente foi conferida nos centros dos pixels; relevo e fabricação não foram validados.');
  if(totalHoles>relevant.length)aviso.push((totalHoles-relevant.length)+' vazados menores omitidos da prévia; revise a foto e o recorte.');
  if(exterior.length>1)aviso.push(exterior.length+' componentes externos encontrados; os menores foram omitidos.');
- const result={schema:'origami-reconstrucao/1',modo:'rgb-estimado',confianca:null,avisos:aviso,nodes:[...used].map(i=>({...to(pts[i]),z:z(pts[i])})),edges:[...ed.values()].map(e=>e.map(i=>map.get(i))),holeRegions:rings.slice(1).map(p=>p.map(to)),proveniencia:{segmentacao:r.source,heuristica:r.confidence,profundidade:rel?'mapa relativo fornecido':'prior geométrico',larguraNominalMm:size},diagnostico:{...r.diagnostics,simplificacaoPx:err,triangulos:T.length,furos:rings.length-1,contornosOriginais:r.contornos.length}};
+ const result={schema:'origami-reconstrucao/1',modo:'rgb-estimado',confianca:null,avisos:aviso,nodes:[...used].map(i=>({...to(pts[i]),z:z(pts[i])})),edges:[...ed.values()].map(e=>e.map(i=>map.get(i))),holeRegions:rings.slice(1).map(p=>p.map(to)),proveniencia:{segmentacao:estrita?'provided-binary-reviewed':r.source,heuristica:r.confidence,profundidade:rel?'mapa relativo fornecido':'prior geométrico',larguraNominalMm:size},diagnostico:{...r.diagnostics,simplificacaoPx:err,triangulos:T.length,furos:rings.length-1,contornosOriginais:r.contornos.length}};
  return result;
 }
 return {reconstruir};

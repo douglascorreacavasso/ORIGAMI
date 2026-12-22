@@ -1,0 +1,12 @@
+{
+  "mrc_sha256": "b086c79d2a556e1d20ed7cac252103d4baf06ee991deb90e7ccd5090ffefe8a6",
+  "native_function": "_regras1 de MRC",
+  "label_definition": "abertura omitida pelo motor V1 com máscara binária sintética",
+  "train": 72,
+  "holdout": 36,
+  "familias_disjuntas": true,
+  "regra": "area<0.1% silhueta",
+  "acuracia_mrc_reserva": 1.0,
+  "acuracia_piso_exato_de_v1_reserva": 1.0,
+  "scope": "Geometria sintética, só triagem; não integrado nem promovido como estimador."
+}
