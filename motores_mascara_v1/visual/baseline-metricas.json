@@ -1,0 +1,430 @@
+{
+  "comparador_CIS_sha256": "8b3201d08e16b005350c7ea9c312a4c664a064b7afa9cdc3bfb91a8f6140cdc3",
+  "quadro_px": [
+    300,
+    300
+  ],
+  "escopo": "área de papel vista na foto, sem ajuste pós-hoc, sem certeza 3D. Anotações de fotos aproximadas; sintético GT exato.",
+  "casos": {
+    "1": {
+      "nome": "Gato geométrico branco",
+      "nao_anotado": {
+        "boca": "sem abertura identificável"
+      },
+      "modalidades": {
+        "auto_faces_planas": {
+          "projecao_disponivel": true,
+          "malha_valida": true,
+          "tipo": "malha",
+          "quantidade_faces": 111,
+          "status": "94 nós · 61 linhas · 0 faces · 0 selecionados",
+          "sugestoes": "70 candidatos em amarelo. São linhas fotométricas, não dobras certificadas.",
+          "pontuacao": {
+            "iou_material_global": 0.35032,
+            "mae_cis_rgb_0_255": 35.0483,
+            "px_divergentes_cis_pct": 13.7444,
+            "regioes": {
+              "olho_esq": {
+                "iou_material_local": 0.00382,
+                "cobertura_anel_papel_prevista": 0.0,
+                "iou_abertura_local": null,
+                "motivo_abertura_nula": "anel de suporte insuficiente; ausência de superfície não é uma abertura correta"
+              },
+              "olho_dir": {
+                "iou_material_local": 0.65537,
+                "cobertura_anel_papel_prevista": 1.0,
+                "iou_abertura_local": 0.0,
+                "motivo_abertura_nula": null
+              }
+            }
+          }
+        },
+        "auto_malha": {
+          "projecao_disponivel": true,
+          "malha_valida": true,
+          "tipo": "malha",
+          "quantidade_faces": 237,
+          "status": "malha exportável triangulada (projeção frontal na foto)",
+          "sugestoes": null,
+          "pontuacao": {
+            "iou_material_global": 0.35032,
+            "mae_cis_rgb_0_255": 35.0483,
+            "px_divergentes_cis_pct": 13.7444,
+            "regioes": {
+              "olho_esq": {
+                "iou_material_local": 0.00382,
+                "cobertura_anel_papel_prevista": 0.0,
+                "iou_abertura_local": null,
+                "motivo_abertura_nula": "anel de suporte insuficiente; ausência de superfície não é uma abertura correta"
+              },
+              "olho_dir": {
+                "iou_material_local": 0.65537,
+                "cobertura_anel_papel_prevista": 1.0,
+                "iou_abertura_local": 0.0,
+                "motivo_abertura_nula": null
+              }
+            }
+          }
+        },
+        "rastreio_historico_faces_planas": {
+          "projecao_disponivel": true,
+          "malha_valida": true,
+          "tipo": "malha",
+          "quantidade_faces": 15,
+          "status": "Corrija o traçado inicial da referência 1.",
+          "sugestoes": null,
+          "pontuacao": {
+            "iou_material_global": 0.85738,
+            "mae_cis_rgb_0_255": 7.667,
+            "px_divergentes_cis_pct": 3.0067,
+            "regioes": {
+              "olho_esq": {
+                "iou_material_local": 0.76129,
+                "cobertura_anel_papel_prevista": 0.88889,
+                "iou_abertura_local": 0.00448,
+                "motivo_abertura_nula": null
+              },
+              "olho_dir": {
+                "iou_material_local": 0.72984,
+                "cobertura_anel_papel_prevista": 1.0,
+                "iou_abertura_local": 0.0,
+                "motivo_abertura_nula": null
+              }
+            }
+          }
+        },
+        "rastreio_historico_malha": {
+          "projecao_disponivel": true,
+          "malha_valida": true,
+          "tipo": "malha",
+          "quantidade_faces": 51,
+          "status": "malha exportável triangulada (projeção frontal na foto)",
+          "sugestoes": null,
+          "pontuacao": {
+            "iou_material_global": 0.85743,
+            "mae_cis_rgb_0_255": 7.6642,
+            "px_divergentes_cis_pct": 3.0056,
+            "regioes": {
+              "olho_esq": {
+                "iou_material_local": 0.76129,
+                "cobertura_anel_papel_prevista": 0.88889,
+                "iou_abertura_local": 0.00448,
+                "motivo_abertura_nula": null
+              },
+              "olho_dir": {
+                "iou_material_local": 0.72984,
+                "cobertura_anel_papel_prevista": 1.0,
+                "iou_abertura_local": 0.0,
+                "motivo_abertura_nula": null
+              }
+            }
+          }
+        }
+      }
+    },
+    "4": {
+      "nome": "Raposa laranja",
+      "nao_anotado": {
+        "boca": "sem abertura identificável"
+      },
+      "modalidades": {
+        "auto_faces_planas": {
+          "projecao_disponivel": true,
+          "malha_valida": true,
+          "tipo": "malha",
+          "quantidade_faces": 236,
+          "status": "102 nós · 67 linhas · 0 faces · 0 selecionados",
+          "sugestoes": "70 candidatos em amarelo. São linhas fotométricas, não dobras certificadas.",
+          "pontuacao": {
+            "iou_material_global": 0.10639,
+            "mae_cis_rgb_0_255": 44.7667,
+            "px_divergentes_cis_pct": 17.5556,
+            "regioes": {
+              "olho_esq": {
+                "iou_material_local": 0.0,
+                "cobertura_anel_papel_prevista": 0.0,
+                "iou_abertura_local": null,
+                "motivo_abertura_nula": "anel de suporte insuficiente; ausência de superfície não é uma abertura correta"
+              },
+              "olho_dir": {
+                "iou_material_local": 0.14747,
+                "cobertura_anel_papel_prevista": 0.19271,
+                "iou_abertura_local": null,
+                "motivo_abertura_nula": "anel de suporte insuficiente; ausência de superfície não é uma abertura correta"
+              }
+            }
+          }
+        },
+        "auto_malha": {
+          "projecao_disponivel": true,
+          "malha_valida": true,
+          "tipo": "malha",
+          "quantidade_faces": 483,
+          "status": "malha exportável triangulada (projeção frontal na foto)",
+          "sugestoes": null,
+          "pontuacao": {
+            "iou_material_global": 0.1065,
+            "mae_cis_rgb_0_255": 44.761,
+            "px_divergentes_cis_pct": 17.5533,
+            "regioes": {
+              "olho_esq": {
+                "iou_material_local": 0.0,
+                "cobertura_anel_papel_prevista": 0.0,
+                "iou_abertura_local": null,
+                "motivo_abertura_nula": "anel de suporte insuficiente; ausência de superfície não é uma abertura correta"
+              },
+              "olho_dir": {
+                "iou_material_local": 0.14747,
+                "cobertura_anel_papel_prevista": 0.19271,
+                "iou_abertura_local": null,
+                "motivo_abertura_nula": "anel de suporte insuficiente; ausência de superfície não é uma abertura correta"
+              }
+            }
+          }
+        },
+        "rastreio_historico_faces_planas": {
+          "projecao_disponivel": true,
+          "malha_valida": true,
+          "tipo": "malha",
+          "quantidade_faces": 12,
+          "status": "Corrija o traçado inicial da referência 4.",
+          "sugestoes": null,
+          "pontuacao": {
+            "iou_material_global": 0.8513,
+            "mae_cis_rgb_0_255": 7.395,
+            "px_divergentes_cis_pct": 2.9,
+            "regioes": {
+              "olho_esq": {
+                "iou_material_local": 0.82239,
+                "cobertura_anel_papel_prevista": 1.0,
+                "iou_abertura_local": 0.0,
+                "motivo_abertura_nula": null
+              },
+              "olho_dir": {
+                "iou_material_local": 0.83087,
+                "cobertura_anel_papel_prevista": 1.0,
+                "iou_abertura_local": 0.0,
+                "motivo_abertura_nula": null
+              }
+            }
+          }
+        },
+        "rastreio_historico_malha": {
+          "projecao_disponivel": true,
+          "malha_valida": true,
+          "tipo": "malha",
+          "quantidade_faces": 50,
+          "status": "malha exportável triangulada (projeção frontal na foto)",
+          "sugestoes": null,
+          "pontuacao": {
+            "iou_material_global": 0.8513,
+            "mae_cis_rgb_0_255": 7.395,
+            "px_divergentes_cis_pct": 2.9,
+            "regioes": {
+              "olho_esq": {
+                "iou_material_local": 0.82239,
+                "cobertura_anel_papel_prevista": 1.0,
+                "iou_abertura_local": 0.0,
+                "motivo_abertura_nula": null
+              },
+              "olho_dir": {
+                "iou_material_local": 0.83087,
+                "cobertura_anel_papel_prevista": 1.0,
+                "iou_abertura_local": 0.0,
+                "motivo_abertura_nula": null
+              }
+            }
+          }
+        }
+      }
+    },
+    "18": {
+      "nome": "Borboleta de olhos",
+      "nao_anotado": {
+        "boca": "fora da área de papel; não pontuar"
+      },
+      "modalidades": {
+        "auto_faces_planas": {
+          "projecao_disponivel": true,
+          "malha_valida": true,
+          "tipo": "malha",
+          "quantidade_faces": 181,
+          "status": "112 nós · 66 linhas · 0 faces · 0 selecionados",
+          "sugestoes": "70 candidatos em amarelo. São linhas fotométricas, não dobras certificadas.",
+          "pontuacao": {
+            "iou_material_global": 0.08784,
+            "mae_cis_rgb_0_255": 45.22,
+            "px_divergentes_cis_pct": 17.7333,
+            "regioes": {
+              "olho_esq": {
+                "iou_material_local": 0.19715,
+                "cobertura_anel_papel_prevista": 0.03659,
+                "iou_abertura_local": null,
+                "motivo_abertura_nula": "anel de suporte insuficiente; ausência de superfície não é uma abertura correta"
+              },
+              "olho_dir": {
+                "iou_material_local": 0.21611,
+                "cobertura_anel_papel_prevista": 0.31667,
+                "iou_abertura_local": null,
+                "motivo_abertura_nula": "anel de suporte insuficiente; ausência de superfície não é uma abertura correta"
+              }
+            }
+          }
+        },
+        "auto_malha": {
+          "projecao_disponivel": true,
+          "malha_valida": true,
+          "tipo": "malha",
+          "quantidade_faces": 360,
+          "status": "malha exportável triangulada (projeção frontal na foto)",
+          "sugestoes": null,
+          "pontuacao": {
+            "iou_material_global": 0.08794,
+            "mae_cis_rgb_0_255": 45.2512,
+            "px_divergentes_cis_pct": 17.7456,
+            "regioes": {
+              "olho_esq": {
+                "iou_material_local": 0.19715,
+                "cobertura_anel_papel_prevista": 0.03659,
+                "iou_abertura_local": null,
+                "motivo_abertura_nula": "anel de suporte insuficiente; ausência de superfície não é uma abertura correta"
+              },
+              "olho_dir": {
+                "iou_material_local": 0.21686,
+                "cobertura_anel_papel_prevista": 0.31667,
+                "iou_abertura_local": null,
+                "motivo_abertura_nula": "anel de suporte insuficiente; ausência de superfície não é uma abertura correta"
+              }
+            }
+          }
+        },
+        "rastreio_historico_faces_planas": {
+          "projecao_disponivel": true,
+          "malha_valida": true,
+          "tipo": "malha",
+          "quantidade_faces": 13,
+          "status": "Corrija o traçado inicial da referência 18.",
+          "sugestoes": null,
+          "pontuacao": {
+            "iou_material_global": 0.82802,
+            "mae_cis_rgb_0_255": 8.7153,
+            "px_divergentes_cis_pct": 3.4178,
+            "regioes": {
+              "olho_esq": {
+                "iou_material_local": 0.79744,
+                "cobertura_anel_papel_prevista": 1.0,
+                "iou_abertura_local": 0.0,
+                "motivo_abertura_nula": null
+              },
+              "olho_dir": {
+                "iou_material_local": 0.81583,
+                "cobertura_anel_papel_prevista": 1.0,
+                "iou_abertura_local": 0.0,
+                "motivo_abertura_nula": null
+              }
+            }
+          }
+        },
+        "rastreio_historico_malha": {
+          "projecao_disponivel": true,
+          "malha_valida": true,
+          "tipo": "malha",
+          "quantidade_faces": 72,
+          "status": "malha exportável triangulada (projeção frontal na foto)",
+          "sugestoes": null,
+          "pontuacao": {
+            "iou_material_global": 0.82788,
+            "mae_cis_rgb_0_255": 8.7238,
+            "px_divergentes_cis_pct": 3.4211,
+            "regioes": {
+              "olho_esq": {
+                "iou_material_local": 0.79744,
+                "cobertura_anel_papel_prevista": 1.0,
+                "iou_abertura_local": 0.0,
+                "motivo_abertura_nula": null
+              },
+              "olho_dir": {
+                "iou_material_local": 0.81583,
+                "cobertura_anel_papel_prevista": 1.0,
+                "iou_abertura_local": 0.0,
+                "motivo_abertura_nula": null
+              }
+            }
+          }
+        }
+      }
+    },
+    "sintetica": {
+      "nome": "Polígono frontal com dois olhos e boca vazados",
+      "nao_anotado": {},
+      "modalidades": {
+        "auto_faces_planas": {
+          "projecao_disponivel": true,
+          "malha_valida": true,
+          "tipo": "malha",
+          "quantidade_faces": 127,
+          "status": "83 nós · 63 linhas · 0 faces · 0 selecionados",
+          "sugestoes": "70 candidatos em amarelo. São linhas fotométricas, não dobras certificadas.",
+          "pontuacao": {
+            "iou_material_global": 0.89805,
+            "mae_cis_rgb_0_255": 9.8175,
+            "px_divergentes_cis_pct": 3.85,
+            "regioes": {
+              "olho_esq": {
+                "iou_material_local": 0.72701,
+                "cobertura_anel_papel_prevista": 1.0,
+                "iou_abertura_local": 0.0,
+                "motivo_abertura_nula": null
+              },
+              "olho_dir": {
+                "iou_material_local": 0.72701,
+                "cobertura_anel_papel_prevista": 1.0,
+                "iou_abertura_local": 0.0,
+                "motivo_abertura_nula": null
+              },
+              "boca": {
+                "iou_material_local": 0.66004,
+                "cobertura_anel_papel_prevista": 1.0,
+                "iou_abertura_local": 0.0,
+                "motivo_abertura_nula": null
+              }
+            }
+          }
+        },
+        "auto_malha": {
+          "projecao_disponivel": true,
+          "malha_valida": true,
+          "tipo": "malha",
+          "quantidade_faces": 295,
+          "status": "malha exportável triangulada (projeção frontal na foto)",
+          "sugestoes": null,
+          "pontuacao": {
+            "iou_material_global": 0.89781,
+            "mae_cis_rgb_0_255": 9.843,
+            "px_divergentes_cis_pct": 3.86,
+            "regioes": {
+              "olho_esq": {
+                "iou_material_local": 0.72701,
+                "cobertura_anel_papel_prevista": 1.0,
+                "iou_abertura_local": 0.0,
+                "motivo_abertura_nula": null
+              },
+              "olho_dir": {
+                "iou_material_local": 0.72701,
+                "cobertura_anel_papel_prevista": 1.0,
+                "iou_abertura_local": 0.0,
+                "motivo_abertura_nula": null
+              },
+              "boca": {
+                "iou_material_local": 0.66004,
+                "cobertura_anel_papel_prevista": 1.0,
+                "iou_abertura_local": 0.0,
+                "motivo_abertura_nula": null
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

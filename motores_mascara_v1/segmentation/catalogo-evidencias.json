@@ -1,0 +1,1757 @@
+{
+  "gabarito_manual": false,
+  "resolucao_max": 400,
+  "imagens": [
+    {
+      "ref": "ref_01.jpg",
+      "sha256": "eb07b71c2bb86a732c5346eb9323da7f00f7afbb0a509633104833ac0bb914aa",
+      "amostra": [
+        400,
+        400
+      ],
+      "externos": 1,
+      "furos_candidatos": 19,
+      "vertices": 1144,
+      "confianca": 0.5,
+      "avisos": [
+        "Não certifica vincos, materiais, escala física, identidade semântica ou geometria 3D por uma vista.",
+        "Sombras, cabelo e roupas podem se unir à silhueta; furos são apenas candidatos.",
+        "Muitas ilhas internas: textura ou sombra pode estar sendo confundida com furo."
+      ],
+      "indicadores": {
+        "coverage": 0.29365,
+        "borderShare": 0,
+        "components": 1,
+        "componentPixels": [
+          46984
+        ],
+        "foregroundBeforeFilter": 46987,
+        "backgroundRGB": [
+          0,
+          0,
+          0
+        ],
+        "backgroundVariation": 0,
+        "threshold": 23,
+        "unresolved": 0
+      }
+    },
+    {
+      "ref": "ref_02.jpg",
+      "sha256": "18275d08f708c29ca657eecbe3c81f3af97959f675f13287505cd10474f9769b",
+      "amostra": [
+        400,
+        400
+      ],
+      "externos": 7,
+      "furos_candidatos": 14,
+      "vertices": 734,
+      "confianca": 0,
+      "avisos": [
+        "Não certifica vincos, materiais, escala física, identidade semântica ou geometria 3D por uma vista.",
+        "Sombras, cabelo e roupas podem se unir à silhueta; furos são apenas candidatos.",
+        "Muitas ilhas internas: textura ou sombra pode estar sendo confundida com furo.",
+        "Cobertura extrema; inspecione enquadramento e contraste.",
+        "Muitos fragmentos desconexos; revise olhos, ornamentos e fundo."
+      ],
+      "indicadores": {
+        "coverage": 0.0124125,
+        "borderShare": 0.010651629072681704,
+        "components": 7,
+        "componentPixels": [
+          436,
+          202,
+          201,
+          199,
+          249,
+          459,
+          240
+        ],
+        "foregroundBeforeFilter": 4785,
+        "backgroundRGB": [
+          217,
+          236,
+          240
+        ],
+        "backgroundVariation": 11.210114480533491,
+        "threshold": 42.38832054549377,
+        "unresolved": 0
+      }
+    },
+    {
+      "ref": "ref_03.jpg",
+      "sha256": "9e619d6b8a5f2db1d85d6787487345898464acbd9f9712840a8b873d5a2cc8bc",
+      "amostra": [
+        400,
+        302
+      ],
+      "externos": 1,
+      "furos_candidatos": 27,
+      "vertices": 822,
+      "confianca": 0.2,
+      "avisos": [
+        "Não certifica vincos, materiais, escala física, identidade semântica ou geometria 3D por uma vista.",
+        "Sombras, cabelo e roupas podem se unir à silhueta; furos são apenas candidatos.",
+        "Muitas ilhas internas: textura ou sombra pode estar sendo confundida com furo.",
+        "Primeiro plano toca a borda; provável recorte ou fundo confundido."
+      ],
+      "indicadores": {
+        "coverage": 0.3345198675496689,
+        "borderShare": 0.18071428571428572,
+        "components": 1,
+        "componentPixels": [
+          40410
+        ],
+        "foregroundBeforeFilter": 40410,
+        "backgroundRGB": [
+          244,
+          244,
+          244
+        ],
+        "backgroundVariation": 0,
+        "threshold": 23,
+        "unresolved": 0
+      }
+    },
+    {
+      "ref": "ref_04.jpg",
+      "sha256": "f4ae1be00a6b3e209b87d6f20cd26e3cc1ae8372e3b3c6d3be3b7fcdbcd00abb",
+      "amostra": [
+        400,
+        400
+      ],
+      "externos": 1,
+      "furos_candidatos": 62,
+      "vertices": 1778,
+      "confianca": 0.2,
+      "avisos": [
+        "Não certifica vincos, materiais, escala física, identidade semântica ou geometria 3D por uma vista.",
+        "Sombras, cabelo e roupas podem se unir à silhueta; furos são apenas candidatos.",
+        "Muitas ilhas internas: textura ou sombra pode estar sendo confundida com furo.",
+        "Primeiro plano toca a borda; provável recorte ou fundo confundido."
+      ],
+      "indicadores": {
+        "coverage": 0.29979375,
+        "borderShare": 0.18859649122807018,
+        "components": 1,
+        "componentPixels": [
+          47967
+        ],
+        "foregroundBeforeFilter": 48122,
+        "backgroundRGB": [
+          26,
+          34,
+          35
+        ],
+        "backgroundVariation": 5.686240703077327,
+        "threshold": 26.921473968616514,
+        "unresolved": 0
+      }
+    },
+    {
+      "ref": "ref_05.jpg",
+      "sha256": "3f40f1149eb382133a08c1af1bde0f8d848668ecedcb13c077008836b683d8ec",
+      "amostra": [
+        400,
+        400
+      ],
+      "externos": 1,
+      "furos_candidatos": 0,
+      "vertices": 536,
+      "confianca": 0.38,
+      "avisos": [
+        "Não certifica vincos, materiais, escala física, identidade semântica ou geometria 3D por uma vista.",
+        "Sombras, cabelo e roupas podem se unir à silhueta; furos são apenas candidatos.",
+        "Primeiro plano toca a borda; provável recorte ou fundo confundido."
+      ],
+      "indicadores": {
+        "coverage": 0.39085,
+        "borderShare": 0.16604010025062657,
+        "components": 1,
+        "componentPixels": [
+          62536
+        ],
+        "foregroundBeforeFilter": 62536,
+        "backgroundRGB": [
+          244,
+          244,
+          244
+        ],
+        "backgroundVariation": 0,
+        "threshold": 23,
+        "unresolved": 0
+      }
+    },
+    {
+      "ref": "ref_06.jpg",
+      "sha256": "272b50f9a34b2ef94de1587a1e6145b309ad401f4f6d57d16e2a4444f67e2eb0",
+      "amostra": [
+        400,
+        400
+      ],
+      "externos": 1,
+      "furos_candidatos": 28,
+      "vertices": 1702,
+      "confianca": 0.2,
+      "avisos": [
+        "Não certifica vincos, materiais, escala física, identidade semântica ou geometria 3D por uma vista.",
+        "Sombras, cabelo e roupas podem se unir à silhueta; furos são apenas candidatos.",
+        "Muitas ilhas internas: textura ou sombra pode estar sendo confundida com furo.",
+        "Primeiro plano toca a borda; provável recorte ou fundo confundido."
+      ],
+      "indicadores": {
+        "coverage": 0.36791875,
+        "borderShare": 0.22807017543859648,
+        "components": 1,
+        "componentPixels": [
+          58867
+        ],
+        "foregroundBeforeFilter": 59096,
+        "backgroundRGB": [
+          204,
+          204,
+          204
+        ],
+        "backgroundVariation": 14,
+        "threshold": 50.199999999999996,
+        "unresolved": 0
+      }
+    },
+    {
+      "ref": "ref_07.jpg",
+      "sha256": "45abb6f07f95fc057da7c933c20eb20cb72759d199735e5e712a3751d65f641c",
+      "amostra": [
+        267,
+        400
+      ],
+      "externos": 16,
+      "furos_candidatos": 96,
+      "vertices": 2910,
+      "confianca": 0.1,
+      "avisos": [
+        "Não certifica vincos, materiais, escala física, identidade semântica ou geometria 3D por uma vista.",
+        "Sombras, cabelo e roupas podem se unir à silhueta; furos são apenas candidatos.",
+        "Muitas ilhas internas: textura ou sombra pode estar sendo confundida com furo.",
+        "Fundo heterogêneo; prefira recorte manual ou fundo transparente.",
+        "Muitos fragmentos desconexos; revise olhos, ornamentos e fundo."
+      ],
+      "indicadores": {
+        "coverage": 0.1100561797752809,
+        "borderShare": 0.016541353383458645,
+        "components": 16,
+        "componentPixels": [
+          209,
+          1349,
+          2845,
+          1493,
+          119,
+          343,
+          3161,
+          560,
+          259,
+          185,
+          120,
+          133,
+          313,
+          106,
+          385,
+          174
+        ],
+        "foregroundBeforeFilter": 15099,
+        "backgroundRGB": [
+          166,
+          166,
+          103
+        ],
+        "backgroundVariation": 43.382023926967726,
+        "threshold": 75,
+        "unresolved": 0
+      }
+    },
+    {
+      "ref": "ref_08.jpg",
+      "sha256": "750b67df8b519327ae470ed4bcb98bf4947724c6a7a3cd04c372ed764582e588",
+      "amostra": [
+        400,
+        400
+      ],
+      "externos": 2,
+      "furos_candidatos": 17,
+      "vertices": 2246,
+      "confianca": 0,
+      "avisos": [
+        "Não certifica vincos, materiais, escala física, identidade semântica ou geometria 3D por uma vista.",
+        "Sombras, cabelo e roupas podem se unir à silhueta; furos são apenas candidatos.",
+        "Muitas ilhas internas: textura ou sombra pode estar sendo confundida com furo.",
+        "Primeiro plano toca a borda; provável recorte ou fundo confundido.",
+        "Fundo heterogêneo; prefira recorte manual ou fundo transparente."
+      ],
+      "indicadores": {
+        "coverage": 0.3695625,
+        "borderShare": 0.12907268170426064,
+        "components": 2,
+        "componentPixels": [
+          52054,
+          7076
+        ],
+        "foregroundBeforeFilter": 59208,
+        "backgroundRGB": [
+          54,
+          47,
+          69
+        ],
+        "backgroundVariation": 18.01850900231944,
+        "threshold": 61.45182520649443,
+        "unresolved": 0
+      }
+    },
+    {
+      "ref": "ref_09.jpg",
+      "sha256": "510145f5c5da98e301f674f1676f882ffe8656f9796b0ffa23d9f0a3f82d4ca7",
+      "amostra": [
+        332,
+        400
+      ],
+      "externos": 1,
+      "furos_candidatos": 1,
+      "vertices": 594,
+      "confianca": 0.38,
+      "avisos": [
+        "Não certifica vincos, materiais, escala física, identidade semântica ou geometria 3D por uma vista.",
+        "Sombras, cabelo e roupas podem se unir à silhueta; furos são apenas candidatos.",
+        "Primeiro plano toca a borda; provável recorte ou fundo confundido."
+      ],
+      "indicadores": {
+        "coverage": 0.40307981927710845,
+        "borderShare": 0.1232876712328767,
+        "components": 1,
+        "componentPixels": [
+          53529
+        ],
+        "foregroundBeforeFilter": 53529,
+        "backgroundRGB": [
+          209,
+          209,
+          209
+        ],
+        "backgroundVariation": 0,
+        "threshold": 23,
+        "unresolved": 0
+      }
+    },
+    {
+      "ref": "ref_10.jpg",
+      "sha256": "5adec4c6e00b8ee9354deb475b561e2b295e089d9d4bad6927a8989c7a20190b",
+      "amostra": [
+        400,
+        400
+      ],
+      "externos": 1,
+      "furos_candidatos": 99,
+      "vertices": 2434,
+      "confianca": 0.5,
+      "avisos": [
+        "Não certifica vincos, materiais, escala física, identidade semântica ou geometria 3D por uma vista.",
+        "Sombras, cabelo e roupas podem se unir à silhueta; furos são apenas candidatos.",
+        "Muitas ilhas internas: textura ou sombra pode estar sendo confundida com furo."
+      ],
+      "indicadores": {
+        "coverage": 0.1589375,
+        "borderShare": 0,
+        "components": 1,
+        "componentPixels": [
+          25430
+        ],
+        "foregroundBeforeFilter": 25919,
+        "backgroundRGB": [
+          7,
+          9,
+          11
+        ],
+        "backgroundVariation": 6.683312551921141,
+        "threshold": 29.713275145379193,
+        "unresolved": 0
+      }
+    },
+    {
+      "ref": "ref_11.jpg",
+      "sha256": "f95f70b7fe727c82eeb643abb74848bcd72d13cc5cdf49c9cc5f0c7b0824a9df",
+      "amostra": [
+        400,
+        400
+      ],
+      "externos": 1,
+      "furos_candidatos": 27,
+      "vertices": 1936,
+      "confianca": 0.5,
+      "avisos": [
+        "Não certifica vincos, materiais, escala física, identidade semântica ou geometria 3D por uma vista.",
+        "Sombras, cabelo e roupas podem se unir à silhueta; furos são apenas candidatos.",
+        "Muitas ilhas internas: textura ou sombra pode estar sendo confundida com furo."
+      ],
+      "indicadores": {
+        "coverage": 0.2902875,
+        "borderShare": 0,
+        "components": 1,
+        "componentPixels": [
+          46446
+        ],
+        "foregroundBeforeFilter": 46469,
+        "backgroundRGB": [
+          56,
+          51,
+          45
+        ],
+        "backgroundVariation": 4.08248290463863,
+        "threshold": 23,
+        "unresolved": 0
+      }
+    },
+    {
+      "ref": "ref_12.jpg",
+      "sha256": "61a4281c71e87491956f6fab41039d33995abbf09fb48196728b94f81b7b7f58",
+      "amostra": [
+        299,
+        400
+      ],
+      "externos": 1,
+      "furos_candidatos": 9,
+      "vertices": 908,
+      "confianca": 0.68,
+      "avisos": [
+        "Não certifica vincos, materiais, escala física, identidade semântica ou geometria 3D por uma vista.",
+        "Sombras, cabelo e roupas podem se unir à silhueta; furos são apenas candidatos."
+      ],
+      "indicadores": {
+        "coverage": 0.23354515050167224,
+        "borderShare": 0,
+        "components": 1,
+        "componentPixels": [
+          27932
+        ],
+        "foregroundBeforeFilter": 27962,
+        "backgroundRGB": [
+          38,
+          43,
+          54
+        ],
+        "backgroundVariation": 11.313708498984761,
+        "threshold": 42.67838379715733,
+        "unresolved": 0
+      }
+    },
+    {
+      "ref": "ref_13.jpg",
+      "sha256": "4e6834cbd886b4dcb553f0eeb42bb1ac79a628b9f8da7fba5f6bbfd58828d810",
+      "amostra": [
+        400,
+        332
+      ],
+      "externos": 1,
+      "furos_candidatos": 148,
+      "vertices": 4328,
+      "confianca": 0.2,
+      "avisos": [
+        "Não certifica vincos, materiais, escala física, identidade semântica ou geometria 3D por uma vista.",
+        "Sombras, cabelo e roupas podem se unir à silhueta; furos são apenas candidatos.",
+        "Muitas ilhas internas: textura ou sombra pode estar sendo confundida com furo.",
+        "Primeiro plano toca a borda; provável recorte ou fundo confundido."
+      ],
+      "indicadores": {
+        "coverage": 0.47080572289156625,
+        "borderShare": 0.3458904109589041,
+        "components": 1,
+        "componentPixels": [
+          62523
+        ],
+        "foregroundBeforeFilter": 63257,
+        "backgroundRGB": [
+          14,
+          21,
+          15
+        ],
+        "backgroundVariation": 9.678154093971983,
+        "threshold": 38.098831463121556,
+        "unresolved": 0
+      }
+    },
+    {
+      "ref": "ref_14.jpg",
+      "sha256": "13f58def4f1f3b12b4aed9b364aede1ba5ea9d6cf199a6baa5b36225915e8a91",
+      "amostra": [
+        400,
+        400
+      ],
+      "externos": 1,
+      "furos_candidatos": 135,
+      "vertices": 1606,
+      "confianca": 0.2,
+      "avisos": [
+        "Não certifica vincos, materiais, escala física, identidade semântica ou geometria 3D por uma vista.",
+        "Sombras, cabelo e roupas podem se unir à silhueta; furos são apenas candidatos.",
+        "Muitas ilhas internas: textura ou sombra pode estar sendo confundida com furo.",
+        "Primeiro plano toca a borda; provável recorte ou fundo confundido."
+      ],
+      "indicadores": {
+        "coverage": 0.47094375,
+        "borderShare": 0.20739348370927319,
+        "components": 1,
+        "componentPixels": [
+          75351
+        ],
+        "foregroundBeforeFilter": 75377,
+        "backgroundRGB": [
+          143,
+          157,
+          162
+        ],
+        "backgroundVariation": 4.96655480858378,
+        "threshold": 24.90635346403458,
+        "unresolved": 0
+      }
+    },
+    {
+      "ref": "ref_15.jpg",
+      "sha256": "fecb14b5e6728f3f174c63831c708dcd2b6c79216943f01822715919b7ce4280",
+      "amostra": [
+        400,
+        400
+      ],
+      "externos": 1,
+      "furos_candidatos": 3,
+      "vertices": 722,
+      "confianca": 0.68,
+      "avisos": [
+        "Não certifica vincos, materiais, escala física, identidade semântica ou geometria 3D por uma vista.",
+        "Sombras, cabelo e roupas podem se unir à silhueta; furos são apenas candidatos."
+      ],
+      "indicadores": {
+        "coverage": 0.26915,
+        "borderShare": 0,
+        "components": 1,
+        "componentPixels": [
+          43064
+        ],
+        "foregroundBeforeFilter": 43064,
+        "backgroundRGB": [
+          255,
+          255,
+          255
+        ],
+        "backgroundVariation": 0,
+        "threshold": 23,
+        "unresolved": 0
+      }
+    },
+    {
+      "ref": "ref_16.jpg",
+      "sha256": "1c4e8edaabf5dc5c420adc9b87d5f8282e62a48c8d21515ec0c456a1ffaf9adc",
+      "amostra": [
+        400,
+        400
+      ],
+      "externos": 1,
+      "furos_candidatos": 157,
+      "vertices": 1630,
+      "confianca": 0.5,
+      "avisos": [
+        "Não certifica vincos, materiais, escala física, identidade semântica ou geometria 3D por uma vista.",
+        "Sombras, cabelo e roupas podem se unir à silhueta; furos são apenas candidatos.",
+        "Muitas ilhas internas: textura ou sombra pode estar sendo confundida com furo."
+      ],
+      "indicadores": {
+        "coverage": 0.23443125,
+        "borderShare": 0,
+        "components": 1,
+        "componentPixels": [
+          37509
+        ],
+        "foregroundBeforeFilter": 37510,
+        "backgroundRGB": [
+          246,
+          245,
+          244
+        ],
+        "backgroundVariation": 3.696845502136472,
+        "threshold": 23,
+        "unresolved": 0
+      }
+    },
+    {
+      "ref": "ref_17.jpg",
+      "sha256": "f07a1e01b73e404dfbb46131cbb967a374e8962f23cba6bad6e36c2b48c0b93a",
+      "amostra": [
+        400,
+        400
+      ],
+      "externos": 1,
+      "furos_candidatos": 18,
+      "vertices": 992,
+      "confianca": 0.5,
+      "avisos": [
+        "Não certifica vincos, materiais, escala física, identidade semântica ou geometria 3D por uma vista.",
+        "Sombras, cabelo e roupas podem se unir à silhueta; furos são apenas candidatos.",
+        "Muitas ilhas internas: textura ou sombra pode estar sendo confundida com furo."
+      ],
+      "indicadores": {
+        "coverage": 0.3230875,
+        "borderShare": 0,
+        "components": 1,
+        "componentPixels": [
+          51694
+        ],
+        "foregroundBeforeFilter": 51696,
+        "backgroundRGB": [
+          0,
+          0,
+          0
+        ],
+        "backgroundVariation": 0,
+        "threshold": 23,
+        "unresolved": 0
+      }
+    },
+    {
+      "ref": "ref_18.jpg",
+      "sha256": "852a9d7f2c32ced833480e4eb15cf8b439a0e311d8e2785b6bda3c8a5104ed36",
+      "amostra": [
+        400,
+        400
+      ],
+      "externos": 1,
+      "furos_candidatos": 30,
+      "vertices": 1538,
+      "confianca": 0.5,
+      "avisos": [
+        "Não certifica vincos, materiais, escala física, identidade semântica ou geometria 3D por uma vista.",
+        "Sombras, cabelo e roupas podem se unir à silhueta; furos são apenas candidatos.",
+        "Muitas ilhas internas: textura ou sombra pode estar sendo confundida com furo."
+      ],
+      "indicadores": {
+        "coverage": 0.26009375,
+        "borderShare": 0,
+        "components": 1,
+        "componentPixels": [
+          41615
+        ],
+        "foregroundBeforeFilter": 41734,
+        "backgroundRGB": [
+          1,
+          1,
+          1
+        ],
+        "backgroundVariation": 0,
+        "threshold": 23,
+        "unresolved": 0
+      }
+    },
+    {
+      "ref": "ref_19.jpg",
+      "sha256": "7ca880e5a1df8fe727516e6e148c2cc3407113ccffa1df48099679709044f9a3",
+      "amostra": [
+        400,
+        400
+      ],
+      "externos": 3,
+      "furos_candidatos": 176,
+      "vertices": 3228,
+      "confianca": 0.2,
+      "avisos": [
+        "Não certifica vincos, materiais, escala física, identidade semântica ou geometria 3D por uma vista.",
+        "Sombras, cabelo e roupas podem se unir à silhueta; furos são apenas candidatos.",
+        "Muitas ilhas internas: textura ou sombra pode estar sendo confundida com furo.",
+        "Primeiro plano toca a borda; provável recorte ou fundo confundido."
+      ],
+      "indicadores": {
+        "coverage": 0.2896,
+        "borderShare": 0.24060150375939848,
+        "components": 3,
+        "componentPixels": [
+          23481,
+          196,
+          22659
+        ],
+        "foregroundBeforeFilter": 46620,
+        "backgroundRGB": [
+          204,
+          203,
+          202
+        ],
+        "backgroundVariation": 6.879922480183431,
+        "threshold": 30.263782944513608,
+        "unresolved": 0
+      }
+    },
+    {
+      "ref": "ref_20.jpg",
+      "sha256": "36bf26abf68dcd528b3a83e91b974ba4a35d192ed77d77f93f1ca136ceb22e53",
+      "amostra": [
+        267,
+        400
+      ],
+      "externos": 1,
+      "furos_candidatos": 11,
+      "vertices": 1392,
+      "confianca": 0.68,
+      "avisos": [
+        "Não certifica vincos, materiais, escala física, identidade semântica ou geometria 3D por uma vista.",
+        "Sombras, cabelo e roupas podem se unir à silhueta; furos são apenas candidatos."
+      ],
+      "indicadores": {
+        "coverage": 0.3579119850187266,
+        "borderShare": 0,
+        "components": 1,
+        "componentPixels": [
+          38225
+        ],
+        "foregroundBeforeFilter": 38227,
+        "backgroundRGB": [
+          235,
+          235,
+          235
+        ],
+        "backgroundVariation": 7,
+        "threshold": 30.599999999999998,
+        "unresolved": 0
+      }
+    },
+    {
+      "ref": "ref_21.jpg",
+      "sha256": "e0c6269c773640c81d5ba1dbe04468af6bed4234417379d2033f58f2e00da911",
+      "amostra": [
+        400,
+        400
+      ],
+      "externos": 1,
+      "furos_candidatos": 324,
+      "vertices": 3656,
+      "confianca": 0.5,
+      "avisos": [
+        "Não certifica vincos, materiais, escala física, identidade semântica ou geometria 3D por uma vista.",
+        "Sombras, cabelo e roupas podem se unir à silhueta; furos são apenas candidatos.",
+        "Muitas ilhas internas: textura ou sombra pode estar sendo confundida com furo."
+      ],
+      "indicadores": {
+        "coverage": 0.33410625,
+        "borderShare": 0,
+        "components": 1,
+        "componentPixels": [
+          53457
+        ],
+        "foregroundBeforeFilter": 53528,
+        "backgroundRGB": [
+          122,
+          122,
+          122
+        ],
+        "backgroundVariation": 7,
+        "threshold": 30.599999999999998,
+        "unresolved": 0
+      }
+    },
+    {
+      "ref": "ref_22.jpg",
+      "sha256": "cbae4ddbf6e9c0eb621f4be348a4e1f0093e2c8137ada45a9f9d8d9339595a6e",
+      "amostra": [
+        400,
+        400
+      ],
+      "externos": 1,
+      "furos_candidatos": 80,
+      "vertices": 2474,
+      "confianca": 0.5,
+      "avisos": [
+        "Não certifica vincos, materiais, escala física, identidade semântica ou geometria 3D por uma vista.",
+        "Sombras, cabelo e roupas podem se unir à silhueta; furos são apenas candidatos.",
+        "Muitas ilhas internas: textura ou sombra pode estar sendo confundida com furo."
+      ],
+      "indicadores": {
+        "coverage": 0.44755625,
+        "borderShare": 0,
+        "components": 1,
+        "componentPixels": [
+          71609
+        ],
+        "foregroundBeforeFilter": 71705,
+        "backgroundRGB": [
+          227,
+          227,
+          222
+        ],
+        "backgroundVariation": 5.477225575051661,
+        "threshold": 26.33623161014465,
+        "unresolved": 0
+      }
+    },
+    {
+      "ref": "ref_23.jpg",
+      "sha256": "87026415abc2a98c9f9b4bf7aa8e9c1abe901cd9ff3f7c225122593b6340fc14",
+      "amostra": [
+        312,
+        400
+      ],
+      "externos": 6,
+      "furos_candidatos": 67,
+      "vertices": 3298,
+      "confianca": 0.35,
+      "avisos": [
+        "Não certifica vincos, materiais, escala física, identidade semântica ou geometria 3D por uma vista.",
+        "Sombras, cabelo e roupas podem se unir à silhueta; furos são apenas candidatos.",
+        "Muitas ilhas internas: textura ou sombra pode estar sendo confundida com furo.",
+        "Muitos fragmentos desconexos; revise olhos, ornamentos e fundo."
+      ],
+      "indicadores": {
+        "coverage": 0.360536858974359,
+        "borderShare": 0.007746478873239437,
+        "components": 6,
+        "componentPixels": [
+          43058,
+          485,
+          454,
+          351,
+          372,
+          275
+        ],
+        "foregroundBeforeFilter": 45370,
+        "backgroundRGB": [
+          95,
+          97,
+          95
+        ],
+        "backgroundVariation": 17.511900715418264,
+        "threshold": 60.033322003171136,
+        "unresolved": 0
+      }
+    },
+    {
+      "ref": "ref_24.jpg",
+      "sha256": "d8fa11626caf76114dec29678a4c80b0700ae75c7ed45d7f9120581c1c064520",
+      "amostra": [
+        400,
+        400
+      ],
+      "externos": 3,
+      "furos_candidatos": 40,
+      "vertices": 1594,
+      "confianca": 0.2,
+      "avisos": [
+        "Não certifica vincos, materiais, escala física, identidade semântica ou geometria 3D por uma vista.",
+        "Sombras, cabelo e roupas podem se unir à silhueta; furos são apenas candidatos.",
+        "Muitas ilhas internas: textura ou sombra pode estar sendo confundida com furo.",
+        "Primeiro plano toca a borda; provável recorte ou fundo confundido."
+      ],
+      "indicadores": {
+        "coverage": 0.27635,
+        "borderShare": 0.10714285714285714,
+        "components": 3,
+        "componentPixels": [
+          38508,
+          3165,
+          2543
+        ],
+        "foregroundBeforeFilter": 44230,
+        "backgroundRGB": [
+          14,
+          17,
+          19
+        ],
+        "backgroundVariation": 5.597618541248888,
+        "threshold": 26.673331915496888,
+        "unresolved": 0
+      }
+    },
+    {
+      "ref": "ref_25.jpg",
+      "sha256": "9d59d4f55718f12212c31921a8bdc23ea2ba98fbfffa7403ab33612387a3c68b",
+      "amostra": [
+        400,
+        315
+      ],
+      "externos": 10,
+      "furos_candidatos": 31,
+      "vertices": 2472,
+      "confianca": 0,
+      "avisos": [
+        "Não certifica vincos, materiais, escala física, identidade semântica ou geometria 3D por uma vista.",
+        "Sombras, cabelo e roupas podem se unir à silhueta; furos são apenas candidatos.",
+        "Muitas ilhas internas: textura ou sombra pode estar sendo confundida com furo.",
+        "Primeiro plano toca a borda; provável recorte ou fundo confundido.",
+        "Fundo heterogêneo; prefira recorte manual ou fundo transparente.",
+        "Muitos fragmentos desconexos; revise olhos, ornamentos e fundo."
+      ],
+      "indicadores": {
+        "coverage": 0.16615873015873017,
+        "borderShare": 0.06030855539971949,
+        "components": 10,
+        "componentPixels": [
+          4205,
+          207,
+          660,
+          13702,
+          477,
+          191,
+          456,
+          294,
+          580,
+          164
+        ],
+        "foregroundBeforeFilter": 21642,
+        "backgroundRGB": [
+          139,
+          139,
+          136
+        ],
+        "backgroundVariation": 19.485036994233976,
+        "threshold": 65.55810358385513,
+        "unresolved": 0
+      }
+    },
+    {
+      "ref": "ref_26.jpg",
+      "sha256": "bf69c1f902077f986243c631b844d501d94000bdbfb0e8d3ebea6e4c2a5a7021",
+      "amostra": [
+        400,
+        302
+      ],
+      "externos": 1,
+      "furos_candidatos": 42,
+      "vertices": 2038,
+      "confianca": 0.2,
+      "avisos": [
+        "Não certifica vincos, materiais, escala física, identidade semântica ou geometria 3D por uma vista.",
+        "Sombras, cabelo e roupas podem se unir à silhueta; furos são apenas candidatos.",
+        "Muitas ilhas internas: textura ou sombra pode estar sendo confundida com furo.",
+        "Primeiro plano toca a borda; provável recorte ou fundo confundido."
+      ],
+      "indicadores": {
+        "coverage": 0.22407284768211921,
+        "borderShare": 0.10071428571428571,
+        "components": 1,
+        "componentPixels": [
+          27068
+        ],
+        "foregroundBeforeFilter": 27209,
+        "backgroundRGB": [
+          244,
+          244,
+          244
+        ],
+        "backgroundVariation": 0,
+        "threshold": 23,
+        "unresolved": 0
+      }
+    },
+    {
+      "ref": "ref_27.jpg",
+      "sha256": "da592d8ceaedcc9bc77e74ac86d03d9dfd01411c4d5ba9ddb077bf1b4e32b189",
+      "amostra": [
+        400,
+        318
+      ],
+      "externos": 1,
+      "furos_candidatos": 76,
+      "vertices": 1626,
+      "confianca": 0.2,
+      "avisos": [
+        "Não certifica vincos, materiais, escala física, identidade semântica ou geometria 3D por uma vista.",
+        "Sombras, cabelo e roupas podem se unir à silhueta; furos são apenas candidatos.",
+        "Muitas ilhas internas: textura ou sombra pode estar sendo confundida com furo.",
+        "Primeiro plano toca a borda; provável recorte ou fundo confundido."
+      ],
+      "indicadores": {
+        "coverage": 0.21073899371069182,
+        "borderShare": 0.13058659217877094,
+        "components": 1,
+        "componentPixels": [
+          26806
+        ],
+        "foregroundBeforeFilter": 26900,
+        "backgroundRGB": [
+          204,
+          204,
+          204
+        ],
+        "backgroundVariation": 0,
+        "threshold": 23,
+        "unresolved": 0
+      }
+    },
+    {
+      "ref": "ref_28.jpg",
+      "sha256": "61e206f0117b8fa770ce503bb6cc41ccfe442bdd110343d896c13b9deb23e303",
+      "amostra": [
+        400,
+        318
+      ],
+      "externos": 13,
+      "furos_candidatos": 77,
+      "vertices": 3016,
+      "confianca": 0.1,
+      "avisos": [
+        "Não certifica vincos, materiais, escala física, identidade semântica ou geometria 3D por uma vista.",
+        "Sombras, cabelo e roupas podem se unir à silhueta; furos são apenas candidatos.",
+        "Muitas ilhas internas: textura ou sombra pode estar sendo confundida com furo.",
+        "Fundo heterogêneo; prefira recorte manual ou fundo transparente.",
+        "Muitos fragmentos desconexos; revise olhos, ornamentos e fundo."
+      ],
+      "indicadores": {
+        "coverage": 0.16038522012578615,
+        "borderShare": 0.018156424581005588,
+        "components": 13,
+        "componentPixels": [
+          877,
+          450,
+          375,
+          11850,
+          358,
+          150,
+          294,
+          193,
+          914,
+          797,
+          1781,
+          1759,
+          603
+        ],
+        "foregroundBeforeFilter": 24437,
+        "backgroundRGB": [
+          115,
+          113,
+          47
+        ],
+        "backgroundVariation": 33.47635981803677,
+        "threshold": 75,
+        "unresolved": 0
+      }
+    },
+    {
+      "ref": "ref_29.jpg",
+      "sha256": "ab794d8d2a41d1502fcdf6f65cacfd76410bf58b70e2f89d81cea751e0545093",
+      "amostra": [
+        400,
+        400
+      ],
+      "externos": 1,
+      "furos_candidatos": 57,
+      "vertices": 2776,
+      "confianca": 0.5,
+      "avisos": [
+        "Não certifica vincos, materiais, escala física, identidade semântica ou geometria 3D por uma vista.",
+        "Sombras, cabelo e roupas podem se unir à silhueta; furos são apenas candidatos.",
+        "Muitas ilhas internas: textura ou sombra pode estar sendo confundida com furo."
+      ],
+      "indicadores": {
+        "coverage": 0.2371625,
+        "borderShare": 0,
+        "components": 1,
+        "componentPixels": [
+          37946
+        ],
+        "foregroundBeforeFilter": 37978,
+        "backgroundRGB": [
+          4,
+          4,
+          2
+        ],
+        "backgroundVariation": 2,
+        "threshold": 23,
+        "unresolved": 0
+      }
+    },
+    {
+      "ref": "ref_30.jpg",
+      "sha256": "f71ca2625e71160c5a0b22b0d5cbcbf371dd996d6daa0990c04b225a4bdd64f5",
+      "amostra": [
+        400,
+        313
+      ],
+      "externos": 14,
+      "furos_candidatos": 35,
+      "vertices": 3698,
+      "confianca": 0,
+      "avisos": [
+        "Não certifica vincos, materiais, escala física, identidade semântica ou geometria 3D por uma vista.",
+        "Sombras, cabelo e roupas podem se unir à silhueta; furos são apenas candidatos.",
+        "Muitas ilhas internas: textura ou sombra pode estar sendo confundida com furo.",
+        "Primeiro plano toca a borda; provável recorte ou fundo confundido.",
+        "Fundo heterogêneo; prefira recorte manual ou fundo transparente.",
+        "Muitos fragmentos desconexos; revise olhos, ornamentos e fundo."
+      ],
+      "indicadores": {
+        "coverage": 0.3210303514376997,
+        "borderShare": 0.2819971870604782,
+        "components": 14,
+        "componentPixels": [
+          5033,
+          2948,
+          3489,
+          129,
+          3016,
+          20620,
+          479,
+          154,
+          454,
+          156,
+          614,
+          215,
+          2731,
+          155
+        ],
+        "foregroundBeforeFilter": 40674,
+        "backgroundRGB": [
+          98,
+          98,
+          84
+        ],
+        "backgroundVariation": 51.46519859736934,
+        "threshold": 75,
+        "unresolved": 0
+      }
+    },
+    {
+      "ref": "ref_31.jpg",
+      "sha256": "33fe48edab352955a83b2c719277e57a3290e8780b0f81ba49038d204c247da5",
+      "amostra": [
+        400,
+        333
+      ],
+      "externos": 3,
+      "furos_candidatos": 9,
+      "vertices": 1586,
+      "confianca": 0.38,
+      "avisos": [
+        "Não certifica vincos, materiais, escala física, identidade semântica ou geometria 3D por uma vista.",
+        "Sombras, cabelo e roupas podem se unir à silhueta; furos são apenas candidatos.",
+        "Primeiro plano toca a borda; provável recorte ou fundo confundido."
+      ],
+      "indicadores": {
+        "coverage": 0.26618618618618617,
+        "borderShare": 0.041723666210670314,
+        "components": 3,
+        "componentPixels": [
+          33722,
+          1007,
+          727
+        ],
+        "foregroundBeforeFilter": 35534,
+        "backgroundRGB": [
+          26,
+          25,
+          23
+        ],
+        "backgroundVariation": 2,
+        "threshold": 23,
+        "unresolved": 0
+      }
+    },
+    {
+      "ref": "ref_32.jpg",
+      "sha256": "0a59552ca42ab725e45550a7788099999e5e0f62723123eada4971c0ef24856e",
+      "amostra": [
+        400,
+        400
+      ],
+      "externos": 2,
+      "furos_candidatos": 3,
+      "vertices": 730,
+      "confianca": 0.68,
+      "avisos": [
+        "Não certifica vincos, materiais, escala física, identidade semântica ou geometria 3D por uma vista.",
+        "Sombras, cabelo e roupas podem se unir à silhueta; furos são apenas candidatos."
+      ],
+      "indicadores": {
+        "coverage": 0.15018125,
+        "borderShare": 0,
+        "components": 2,
+        "componentPixels": [
+          23662,
+          367
+        ],
+        "foregroundBeforeFilter": 24047,
+        "backgroundRGB": [
+          252,
+          252,
+          254
+        ],
+        "backgroundVariation": 2.516611478423583,
+        "threshold": 23,
+        "unresolved": 0
+      }
+    },
+    {
+      "ref": "ref_33.jpg",
+      "sha256": "98d9768e127b7fecb971cd0b9c1f7411105a75b71bfbba3d2f655af414f62595",
+      "amostra": [
+        400,
+        315
+      ],
+      "externos": 7,
+      "furos_candidatos": 8,
+      "vertices": 1500,
+      "confianca": 0.23,
+      "avisos": [
+        "Não certifica vincos, materiais, escala física, identidade semântica ou geometria 3D por uma vista.",
+        "Sombras, cabelo e roupas podem se unir à silhueta; furos são apenas candidatos.",
+        "Primeiro plano toca a borda; provável recorte ou fundo confundido.",
+        "Muitos fragmentos desconexos; revise olhos, ornamentos e fundo."
+      ],
+      "indicadores": {
+        "coverage": 0.38245238095238093,
+        "borderShare": 0.317671809256662,
+        "components": 7,
+        "componentPixels": [
+          5162,
+          5191,
+          230,
+          262,
+          282,
+          273,
+          36789
+        ],
+        "foregroundBeforeFilter": 48280,
+        "backgroundRGB": [
+          201,
+          215,
+          220
+        ],
+        "backgroundVariation": 15.383974345619102,
+        "threshold": 54.07512816773348,
+        "unresolved": 0
+      }
+    },
+    {
+      "ref": "ref_34.jpg",
+      "sha256": "30795a6d8ba4284d8fadb8d1972c514fd7028a37a99ea70fb93f37c5bf5109b3",
+      "amostra": [
+        400,
+        302
+      ],
+      "externos": 5,
+      "furos_candidatos": 4,
+      "vertices": 1346,
+      "confianca": 0.23,
+      "avisos": [
+        "Não certifica vincos, materiais, escala física, identidade semântica ou geometria 3D por uma vista.",
+        "Sombras, cabelo e roupas podem se unir à silhueta; furos são apenas candidatos.",
+        "Primeiro plano toca a borda; provável recorte ou fundo confundido.",
+        "Muitos fragmentos desconexos; revise olhos, ornamentos e fundo."
+      ],
+      "indicadores": {
+        "coverage": 0.2512003311258278,
+        "borderShare": 0.16642857142857143,
+        "components": 5,
+        "componentPixels": [
+          29208,
+          390,
+          233,
+          238,
+          276
+        ],
+        "foregroundBeforeFilter": 30410,
+        "backgroundRGB": [
+          244,
+          244,
+          244
+        ],
+        "backgroundVariation": 0,
+        "threshold": 23,
+        "unresolved": 0
+      }
+    },
+    {
+      "ref": "ref_35.jpg",
+      "sha256": "91b507bf7c442d9962328d5b0da93e5bb26f0590bb328ee63015f22f87c7cbc1",
+      "amostra": [
+        400,
+        400
+      ],
+      "externos": 3,
+      "furos_candidatos": 157,
+      "vertices": 3160,
+      "confianca": 0.2,
+      "avisos": [
+        "Não certifica vincos, materiais, escala física, identidade semântica ou geometria 3D por uma vista.",
+        "Sombras, cabelo e roupas podem se unir à silhueta; furos são apenas candidatos.",
+        "Muitas ilhas internas: textura ou sombra pode estar sendo confundida com furo.",
+        "Primeiro plano toca a borda; provável recorte ou fundo confundido."
+      ],
+      "indicadores": {
+        "coverage": 0.36385625,
+        "borderShare": 0.18734335839598998,
+        "components": 3,
+        "componentPixels": [
+          50395,
+          3692,
+          4130
+        ],
+        "foregroundBeforeFilter": 58604,
+        "backgroundRGB": [
+          244,
+          244,
+          244
+        ],
+        "backgroundVariation": 0,
+        "threshold": 23,
+        "unresolved": 0
+      }
+    },
+    {
+      "ref": "ref_36.jpg",
+      "sha256": "b392233792521c7b85e3ebf820f39ff3ec0d01121d665bba06a807e277238a2b",
+      "amostra": [
+        400,
+        315
+      ],
+      "externos": 4,
+      "furos_candidatos": 28,
+      "vertices": 1728,
+      "confianca": 0.25,
+      "avisos": [
+        "Não certifica vincos, materiais, escala física, identidade semântica ou geometria 3D por uma vista.",
+        "Sombras, cabelo e roupas podem se unir à silhueta; furos são apenas candidatos.",
+        "Muitas ilhas internas: textura ou sombra pode estar sendo confundida com furo.",
+        "Fundo heterogêneo; prefira recorte manual ou fundo transparente."
+      ],
+      "indicadores": {
+        "coverage": 0.25397619047619047,
+        "borderShare": 0.03506311360448808,
+        "components": 4,
+        "componentPixels": [
+          178,
+          30413,
+          718,
+          692
+        ],
+        "foregroundBeforeFilter": 32284,
+        "backgroundRGB": [
+          57,
+          59,
+          43
+        ],
+        "backgroundVariation": 24.454038521274967,
+        "threshold": 75,
+        "unresolved": 0
+      }
+    },
+    {
+      "ref": "ref_37.jpg",
+      "sha256": "da136a00fb6f20c50fa72ecf3a6233aa42217a58baa2ca0199d7c00914eca218",
+      "amostra": [
+        400,
+        400
+      ],
+      "externos": 3,
+      "furos_candidatos": 81,
+      "vertices": 2794,
+      "confianca": 0.2,
+      "avisos": [
+        "Não certifica vincos, materiais, escala física, identidade semântica ou geometria 3D por uma vista.",
+        "Sombras, cabelo e roupas podem se unir à silhueta; furos são apenas candidatos.",
+        "Muitas ilhas internas: textura ou sombra pode estar sendo confundida com furo.",
+        "Primeiro plano toca a borda; provável recorte ou fundo confundido."
+      ],
+      "indicadores": {
+        "coverage": 0.3913875,
+        "borderShare": 0.06453634085213032,
+        "components": 3,
+        "componentPixels": [
+          55373,
+          7033,
+          216
+        ],
+        "foregroundBeforeFilter": 62868,
+        "backgroundRGB": [
+          109,
+          97,
+          83
+        ],
+        "backgroundVariation": 0,
+        "threshold": 23,
+        "unresolved": 0
+      }
+    },
+    {
+      "ref": "ref_38.jpg",
+      "sha256": "5b8a4b4cb8b1dd3a34e2ee7771e27cc2712005928464ee21551dfaaba8179b8b",
+      "amostra": [
+        400,
+        400
+      ],
+      "externos": 9,
+      "furos_candidatos": 11,
+      "vertices": 2446,
+      "confianca": 0.28,
+      "avisos": [
+        "Não certifica vincos, materiais, escala física, identidade semântica ou geometria 3D por uma vista.",
+        "Sombras, cabelo e roupas podem se unir à silhueta; furos são apenas candidatos.",
+        "Fundo heterogêneo; prefira recorte manual ou fundo transparente.",
+        "Muitos fragmentos desconexos; revise olhos, ornamentos e fundo."
+      ],
+      "indicadores": {
+        "coverage": 0.123025,
+        "borderShare": 0,
+        "components": 9,
+        "componentPixels": [
+          6875,
+          212,
+          291,
+          187,
+          578,
+          411,
+          296,
+          10609,
+          225
+        ],
+        "foregroundBeforeFilter": 20353,
+        "backgroundRGB": [
+          221,
+          222,
+          224
+        ],
+        "backgroundVariation": 27.410460290431704,
+        "threshold": 75,
+        "unresolved": 0
+      }
+    },
+    {
+      "ref": "ref_39.jpg",
+      "sha256": "08e97dfb6fbe4a08e65755cb0fca397be3300b821a9c9f3f2a8cc2b735b18f28",
+      "amostra": [
+        400,
+        400
+      ],
+      "externos": 12,
+      "furos_candidatos": 70,
+      "vertices": 2982,
+      "confianca": 0,
+      "avisos": [
+        "Não certifica vincos, materiais, escala física, identidade semântica ou geometria 3D por uma vista.",
+        "Sombras, cabelo e roupas podem se unir à silhueta; furos são apenas candidatos.",
+        "Muitas ilhas internas: textura ou sombra pode estar sendo confundida com furo.",
+        "Primeiro plano toca a borda; provável recorte ou fundo confundido.",
+        "Fundo heterogêneo; prefira recorte manual ou fundo transparente.",
+        "Muitos fragmentos desconexos; revise olhos, ornamentos e fundo."
+      ],
+      "indicadores": {
+        "coverage": 0.28314375,
+        "borderShare": 0.15914786967418545,
+        "components": 12,
+        "componentPixels": [
+          26906,
+          1606,
+          6536,
+          1598,
+          504,
+          467,
+          1102,
+          849,
+          337,
+          3983,
+          288,
+          1127
+        ],
+        "foregroundBeforeFilter": 46083,
+        "backgroundRGB": [
+          140,
+          129,
+          135
+        ],
+        "backgroundVariation": 30.160680805755472,
+        "threshold": 75,
+        "unresolved": 0
+      }
+    },
+    {
+      "ref": "ref_40.jpg",
+      "sha256": "a70c3fc833a8d3209c14610a5c8148677782d1aa0861509e677c6a41b64dbcb7",
+      "amostra": [
+        400,
+        400
+      ],
+      "externos": 1,
+      "furos_candidatos": 120,
+      "vertices": 1726,
+      "confianca": 0.5,
+      "avisos": [
+        "Não certifica vincos, materiais, escala física, identidade semântica ou geometria 3D por uma vista.",
+        "Sombras, cabelo e roupas podem se unir à silhueta; furos são apenas candidatos.",
+        "Muitas ilhas internas: textura ou sombra pode estar sendo confundida com furo."
+      ],
+      "indicadores": {
+        "coverage": 0.38681875,
+        "borderShare": 0,
+        "components": 1,
+        "componentPixels": [
+          61891
+        ],
+        "foregroundBeforeFilter": 61905,
+        "backgroundRGB": [
+          98,
+          97,
+          92
+        ],
+        "backgroundVariation": 6.164414002968976,
+        "threshold": 28.260359208313133,
+        "unresolved": 0
+      }
+    },
+    {
+      "ref": "ref_41.jpg",
+      "sha256": "4ad2dc8a7a8db9ce6c95a59cc08824579f1c3f4a510d2e8b08f3ece68b78fcc3",
+      "amostra": [
+        400,
+        302
+      ],
+      "externos": 2,
+      "furos_candidatos": 10,
+      "vertices": 1154,
+      "confianca": 0.38,
+      "avisos": [
+        "Não certifica vincos, materiais, escala física, identidade semântica ou geometria 3D por uma vista.",
+        "Sombras, cabelo e roupas podem se unir à silhueta; furos são apenas candidatos.",
+        "Primeiro plano toca a borda; provável recorte ou fundo confundido."
+      ],
+      "indicadores": {
+        "coverage": 0.3352235099337748,
+        "borderShare": 0.18357142857142858,
+        "components": 2,
+        "componentPixels": [
+          27977,
+          12518
+        ],
+        "foregroundBeforeFilter": 40501,
+        "backgroundRGB": [
+          23,
+          22,
+          27
+        ],
+        "backgroundVariation": 11.789826122551595,
+        "threshold": 44.01151314314446,
+        "unresolved": 0
+      }
+    },
+    {
+      "ref": "ref_42.jpg",
+      "sha256": "febd61d5749ba5333a0037b95ce71f9ce31d6f8c6817cb955c62e2d510da4d0b",
+      "amostra": [
+        400,
+        315
+      ],
+      "externos": 25,
+      "furos_candidatos": 122,
+      "vertices": 5322,
+      "confianca": 0,
+      "avisos": [
+        "Não certifica vincos, materiais, escala física, identidade semântica ou geometria 3D por uma vista.",
+        "Sombras, cabelo e roupas podem se unir à silhueta; furos são apenas candidatos.",
+        "Muitas ilhas internas: textura ou sombra pode estar sendo confundida com furo.",
+        "Primeiro plano toca a borda; provável recorte ou fundo confundido.",
+        "Fundo heterogêneo; prefira recorte manual ou fundo transparente.",
+        "Muitos fragmentos desconexos; revise olhos, ornamentos e fundo."
+      ],
+      "indicadores": {
+        "coverage": 0.22342857142857142,
+        "borderShare": 0.270687237026648,
+        "components": 25,
+        "componentPixels": [
+          309,
+          1709,
+          790,
+          1592,
+          418,
+          523,
+          174,
+          4608,
+          261,
+          1141,
+          242,
+          150,
+          408,
+          169,
+          217,
+          1782,
+          377,
+          180,
+          3528,
+          4271,
+          359,
+          546,
+          140,
+          1738,
+          2520
+        ],
+        "foregroundBeforeFilter": 30509,
+        "backgroundRGB": [
+          120,
+          137,
+          122
+        ],
+        "backgroundVariation": 50.269274910227224,
+        "threshold": 75,
+        "unresolved": 0
+      }
+    },
+    {
+      "ref": "ref_43.webp",
+      "sha256": "e6132dc19d14ff85ece0d64c37cc7186abc84db1fbcdcbdec90a103230d0d47a",
+      "amostra": [
+        400,
+        323
+      ],
+      "externos": 14,
+      "furos_candidatos": 19,
+      "vertices": 5284,
+      "confianca": 0.35,
+      "avisos": [
+        "Não certifica vincos, materiais, escala física, identidade semântica ou geometria 3D por uma vista.",
+        "Sombras, cabelo e roupas podem se unir à silhueta; furos são apenas candidatos.",
+        "Muitas ilhas internas: textura ou sombra pode estar sendo confundida com furo.",
+        "Muitos fragmentos desconexos; revise olhos, ornamentos e fundo."
+      ],
+      "indicadores": {
+        "coverage": 0.12804953560371518,
+        "borderShare": 0.0027739251040221915,
+        "components": 14,
+        "componentPixels": [
+          646,
+          835,
+          1058,
+          529,
+          529,
+          159,
+          10573,
+          132,
+          154,
+          134,
+          155,
+          159,
+          164,
+          1317
+        ],
+        "foregroundBeforeFilter": 17753,
+        "backgroundRGB": [
+          255,
+          255,
+          255
+        ],
+        "backgroundVariation": 0,
+        "threshold": 23,
+        "unresolved": 0
+      }
+    },
+    {
+      "ref": "ref_44.webp",
+      "sha256": "8bd57d656f4004a457e75be7683cb9be65d2fb65d5c35da0f641425c7f9065d5",
+      "amostra": [
+        400,
+        300
+      ],
+      "externos": 3,
+      "furos_candidatos": 7,
+      "vertices": 1898,
+      "confianca": 0.68,
+      "avisos": [
+        "Não certifica vincos, materiais, escala física, identidade semântica ou geometria 3D por uma vista.",
+        "Sombras, cabelo e roupas podem se unir à silhueta; furos são apenas candidatos."
+      ],
+      "indicadores": {
+        "coverage": 0.2596833333333333,
+        "borderShare": 0,
+        "components": 3,
+        "componentPixels": [
+          12922,
+          18113,
+          127
+        ],
+        "foregroundBeforeFilter": 31912,
+        "backgroundRGB": [
+          255,
+          255,
+          255
+        ],
+        "backgroundVariation": 0,
+        "threshold": 23,
+        "unresolved": 0
+      }
+    },
+    {
+      "ref": "ref_45.webp",
+      "sha256": "888e9c8c96b6d2826fc999ebd1cbb7afad27f198f4c8bea99a087e355a7adddc",
+      "amostra": [
+        400,
+        300
+      ],
+      "externos": 9,
+      "furos_candidatos": 51,
+      "vertices": 2616,
+      "confianca": 0,
+      "avisos": [
+        "Não certifica vincos, materiais, escala física, identidade semântica ou geometria 3D por uma vista.",
+        "Sombras, cabelo e roupas podem se unir à silhueta; furos são apenas candidatos.",
+        "Muitas ilhas internas: textura ou sombra pode estar sendo confundida com furo.",
+        "Primeiro plano toca a borda; provável recorte ou fundo confundido.",
+        "Fundo heterogêneo; prefira recorte manual ou fundo transparente.",
+        "Muitos fragmentos desconexos; revise olhos, ornamentos e fundo."
+      ],
+      "indicadores": {
+        "coverage": 0.343075,
+        "borderShare": 0.11103151862464183,
+        "components": 9,
+        "componentPixels": [
+          264,
+          184,
+          35810,
+          527,
+          240,
+          2765,
+          174,
+          636,
+          569
+        ],
+        "foregroundBeforeFilter": 42361,
+        "backgroundRGB": [
+          110,
+          104,
+          87
+        ],
+        "backgroundVariation": 18.841443681416774,
+        "threshold": 63.756042307966965,
+        "unresolved": 0
+      }
+    },
+    {
+      "ref": "ref_46.webp",
+      "sha256": "926ec9ecd6392aed16eef81dab3439b9fa4ce38a2c7bf972d71200c253f0cc32",
+      "amostra": [
+        400,
+        400
+      ],
+      "externos": 1,
+      "furos_candidatos": 16,
+      "vertices": 2002,
+      "confianca": 0.5,
+      "avisos": [
+        "Não certifica vincos, materiais, escala física, identidade semântica ou geometria 3D por uma vista.",
+        "Sombras, cabelo e roupas podem se unir à silhueta; furos são apenas candidatos.",
+        "Muitas ilhas internas: textura ou sombra pode estar sendo confundida com furo."
+      ],
+      "indicadores": {
+        "coverage": 0.18665625,
+        "borderShare": 0,
+        "components": 1,
+        "componentPixels": [
+          29865
+        ],
+        "foregroundBeforeFilter": 30019,
+        "backgroundRGB": [
+          255,
+          255,
+          255
+        ],
+        "backgroundVariation": 0,
+        "threshold": 23,
+        "unresolved": 0
+      }
+    }
+  ]
+}

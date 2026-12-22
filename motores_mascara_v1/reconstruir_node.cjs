@@ -1,0 +1,2 @@
+const fs=require('node:fs'),path=require('node:path');const desk=fs.existsSync(path.join(__dirname,'mesa_mimetismo/src/mascara-reconstrucao-v1.js'))?path.join(__dirname,'mesa_mimetismo'):path.join(__dirname,'../mesa_mimetismo');const A=require(path.join(desk,'src/mascara-reconstrucao-v1.js'));
+const v=JSON.parse(fs.readFileSync(0,'utf8'));v.image.data=Uint8ClampedArray.from(v.image.data);process.stdout.write(JSON.stringify(A.reconstruir(v.image,v.options)));

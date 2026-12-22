@@ -1,0 +1,154 @@
+{
+  "comparador_CIS_sha256": "8b3201d08e16b005350c7ea9c312a4c664a064b7afa9cdc3bfb91a8f6140cdc3",
+  "quadro_px": [
+    300,
+    300
+  ],
+  "escopo": "área de papel vista na foto, sem ajuste pós-hoc, sem certeza 3D. Anotações de fotos aproximadas; sintético GT exato.",
+  "casos": {
+    "1": {
+      "nome": "Gato geométrico branco",
+      "nao_anotado": {
+        "boca": "sem abertura identificável"
+      },
+      "modalidades": {
+        "candidato": {
+          "projecao_disponivel": true,
+          "malha_valida": true,
+          "tipo": "malha",
+          "quantidade_faces": 232,
+          "status": null,
+          "sugestoes": null,
+          "pontuacao": {
+            "iou_material_global": 0.64875,
+            "mae_cis_rgb_0_255": 27.0158,
+            "px_divergentes_cis_pct": 10.5944,
+            "regioes": {
+              "olho_esq": {
+                "iou_material_local": 0.79979,
+                "cobertura_anel_papel_prevista": 0.9375,
+                "iou_abertura_local": 0.0,
+                "motivo_abertura_nula": null
+              },
+              "olho_dir": {
+                "iou_material_local": 0.74987,
+                "cobertura_anel_papel_prevista": 1.0,
+                "iou_abertura_local": 0.09886,
+                "motivo_abertura_nula": null
+              }
+            }
+          }
+        }
+      }
+    },
+    "4": {
+      "nome": "Raposa laranja",
+      "nao_anotado": {
+        "boca": "sem abertura identificável"
+      },
+      "modalidades": {
+        "candidato": {
+          "projecao_disponivel": true,
+          "malha_valida": true,
+          "tipo": "malha",
+          "quantidade_faces": 282,
+          "status": null,
+          "sugestoes": null,
+          "pontuacao": {
+            "iou_material_global": 0.52216,
+            "mae_cis_rgb_0_255": 39.797,
+            "px_divergentes_cis_pct": 15.6067,
+            "regioes": {
+              "olho_esq": {
+                "iou_material_local": 0.82239,
+                "cobertura_anel_papel_prevista": 1.0,
+                "iou_abertura_local": 0.0,
+                "motivo_abertura_nula": null
+              },
+              "olho_dir": {
+                "iou_material_local": 0.76076,
+                "cobertura_anel_papel_prevista": 0.94271,
+                "iou_abertura_local": 0.0059,
+                "motivo_abertura_nula": null
+              }
+            }
+          }
+        }
+      }
+    },
+    "18": {
+      "nome": "Borboleta de olhos",
+      "nao_anotado": {
+        "boca": "fora da área de papel; não pontuar"
+      },
+      "modalidades": {
+        "candidato": {
+          "projecao_disponivel": true,
+          "malha_valida": true,
+          "tipo": "malha",
+          "quantidade_faces": 189,
+          "status": null,
+          "sugestoes": null,
+          "pontuacao": {
+            "iou_material_global": 0.62609,
+            "mae_cis_rgb_0_255": 26.2282,
+            "px_divergentes_cis_pct": 10.2856,
+            "regioes": {
+              "olho_esq": {
+                "iou_material_local": 0.80981,
+                "cobertura_anel_papel_prevista": 1.0,
+                "iou_abertura_local": 0.03493,
+                "motivo_abertura_nula": null
+              },
+              "olho_dir": {
+                "iou_material_local": 0.93835,
+                "cobertura_anel_papel_prevista": 0.96667,
+                "iou_abertura_local": 0.71784,
+                "motivo_abertura_nula": null
+              }
+            }
+          }
+        }
+      }
+    },
+    "sintetica": {
+      "nome": "Polígono frontal com dois olhos e boca vazados",
+      "nao_anotado": {},
+      "modalidades": {
+        "candidato": {
+          "projecao_disponivel": true,
+          "malha_valida": true,
+          "tipo": "malha",
+          "quantidade_faces": 256,
+          "status": null,
+          "sugestoes": null,
+          "pontuacao": {
+            "iou_material_global": 0.97902,
+            "mae_cis_rgb_0_255": 1.8558,
+            "px_divergentes_cis_pct": 0.7278,
+            "regioes": {
+              "olho_esq": {
+                "iou_material_local": 0.97136,
+                "cobertura_anel_papel_prevista": 0.98418,
+                "iou_abertura_local": 0.92218,
+                "motivo_abertura_nula": null
+              },
+              "olho_dir": {
+                "iou_material_local": 0.97323,
+                "cobertura_anel_papel_prevista": 0.98734,
+                "iou_abertura_local": 0.92727,
+                "motivo_abertura_nula": null
+              },
+              "boca": {
+                "iou_material_local": 0.96296,
+                "cobertura_anel_papel_prevista": 0.98547,
+                "iou_abertura_local": 0.92593,
+                "motivo_abertura_nula": null
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

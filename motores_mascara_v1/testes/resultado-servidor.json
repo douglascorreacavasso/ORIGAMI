@@ -1,0 +1,16 @@
+{
+  "modo": "rgb-estimado",
+  "nos": 171,
+  "triangulos": 212,
+  "profundidade": 52.8,
+  "etapa": 2,
+  "avisos": [
+    "Não certifica vincos, materiais, escala física, identidade semântica ou geometria 3D por uma vista.",
+    "Somente o contorno dominante foi usado; regiões internas são candidatas a aberturas.",
+    "Z relativo normalizado pela largura nominal; não métrico.",
+    "Triangulação Earcut; confirme as aberturas, o volume e a montagem antes de fabricar.",
+    "Contorno revisado por OCROTA d89f0a78c65a.",
+    "OTA 55d09ce06ac8 e VOTRA 5a1c63cbbf2f: qualidade/evidência relativa; sem escala métrica.",
+    "Depth Anything V2 Small Q4: VOTRA API nativa RelativeDepthQ4; profundidade relativa, sem aprovação de regiões ocultas."
+  ]
+}

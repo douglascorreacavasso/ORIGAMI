@@ -1,0 +1,12 @@
+127.0.0.1 - - [22/Dec/2026 11:24:03] "GET /mesa_mimetismo/ HTTP/1.1" 200 -
+1 167 nós · 402 arestas · 235 faces · sem confiança calibrada. Nada foi alterado.
+True 232 3 39.44701531708424
+127.0.0.1 - - [22/Dec/2026 11:24:05] "GET /mesa_mimetismo/ HTTP/1.1" 200 -
+4 219 nós · 501 arestas · 282 faces · sem confiança calibrada. Nada foi alterado.
+True 282 0 39.275484950993345
+127.0.0.1 - - [22/Dec/2026 11:24:06] "GET /mesa_mimetismo/ HTTP/1.1" 200 -
+18 125 nós · 316 arestas · 192 faces · sem confiança calibrada. Nada foi alterado.
+True 189 3 39.58343347985198
+127.0.0.1 - - [22/Dec/2026 11:24:08] "GET /mesa_mimetismo/ HTTP/1.1" 200 -
+sintetica 206 nós · 464 arestas · 259 faces · sem confiança calibrada. Nada foi alterado.
+True 256 3 39.57613480808375
