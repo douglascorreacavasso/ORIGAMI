@@ -1,0 +1,8 @@
+Revalidação na nuvem (Linux, Chromium 158.0.8127.0 WebGL/SwiftShader, Playwright).
+SHA256 do index publicado: c4c0a899c8755630c85987cf35ded6a953871f0b8aa5720392465809ddb66ac4
+Auditoria de estresse: 2, 4, 8 e 16 mecanismos separados; 182 amostras por cena; 0 achados nas cenas separadas. Controles de atravessamento, articulação inválida, pai ausente, duplicata e orçamento limitado responderam como esperado.
+Regressão de catálogo: 66 modelos; 9 avisos antes, 0 após os ajustes; 0 exceções. O JSON refeito registra o hash do HTML final.
+Sincronização: idempotente; blocos restantes intactos; três entradas inválidas rejeitadas.
+GUI WebGL integral: abertura pela API pública oficina.abrir('popup') / pop180.ligar(true); botões reais para adicionar V, escolher superfície degrau e aplicar vincos/cola assimétricos e posição de cola, bloquear corte que cruza, desfazer, auditar e baixar JSON. Cena com 2 V, 182 amostras, 0 achados, 0 pageerrors. Captura real anexada.
+Reprodução: CHROMIUM_EXECUTABLE=/caminho/chromium ORIGAMI_CAPTURA=/saida/captura.png python tests/popup_editor_v1_webgl.py
+Limites: análise amostrada; não certifica contato coplanar, espessura, propriedades físicas, nem o instalador Windows. MRC, CIS, HIP/RIP e OTA/VOTRA são verificações offline separadas; não houve atualização de pesos neurais de produção.
