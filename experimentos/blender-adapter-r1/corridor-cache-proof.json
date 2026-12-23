@@ -1,0 +1,37 @@
+{
+  "render": {
+    "status": "miss",
+    "key": "ba9fbbc965632160625ccdface7e6e58344d2ad6b6dc5c9abc4f18cd7e5d58e1",
+    "ms": 15679.179200029466,
+    "png_sha256": "d63acebda442bcd3bb329cb926e3b77001ecb4e36b15abe51b867c27eff22ca3",
+    "geometry_hash": "a24440ce65b86ef047cc9a35019f7fc1e86d6869ba9e0a92a73edf9a4f27059d",
+    "engine": {
+      "version": "Blender 4.5.17 LTS",
+      "exe_sha256": "069aa91b6ecd38a3ff3c817ffb342f75dace53c757634c659e05b0349469c2d1",
+      "script_sha256": "def40f6f4390b2c965a7d14b43bb276ba685e999db836d08c66f12350b94e34a",
+      "adapter_sha256": "1fa1733d5e96c803d1d2bbf01c7f3ba58b49a5d0baaff0c1a65f0e5e131d4e08",
+      "backend": "Cycles CPU",
+      "threads": 2
+    },
+    "params": {
+      "level": 8,
+      "light": "studio",
+      "resolution": 384,
+      "samples": 12,
+      "camera": "overview"
+    }
+  },
+  "hit": {
+    "status": "hit",
+    "key": "ba9fbbc965632160625ccdface7e6e58344d2ad6b6dc5c9abc4f18cd7e5d58e1",
+    "ms": 343.0577000253834,
+    "png_sha256": "d63acebda442bcd3bb329cb926e3b77001ecb4e36b15abe51b867c27eff22ca3",
+    "geometry_hash": "a24440ce65b86ef047cc9a35019f7fc1e86d6869ba9e0a92a73edf9a4f27059d"
+  },
+  "speedup": 45.704204274876616,
+  "identical_png": true,
+  "changed_level_key": true,
+  "changed_camera_key": true,
+  "invalid_proof_rejected": true,
+  "invalidate_rollback": true
+}
