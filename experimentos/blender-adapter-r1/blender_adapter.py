@@ -50,10 +50,10 @@ class BlenderBackend:
         p={**p,'camera':p.get('camera','overview')}
         if p['camera'] not in ('overview','wet','wood','metal','macro-wall','macro-floor'):raise ValueError('camera')
         if p['level'] not in (4,5,6,7,8) or p['light'] not in ('base','studio') or p['resolution'] not in (256,384,512) or type(p['samples'])!=int or not 1<=p['samples']<=16:raise ValueError('bounded params')
-        if self.script.name=='render_corridor_r3.py':
+        if self.script.name in ('render_corridor_r3.py','render_corridor_r4.py'):
             p={**p,'wet_mode':p.get('wet_mode','wet')}
             if p['wet_mode'] not in ('wet','dry'):raise ValueError('wet_mode')
-        elif 'wet_mode' in p:raise ValueError('wet_mode requires R3 fixture')
+        elif 'wet_mode' in p:raise ValueError('wet_mode requires R3/R4 fixture')
         return p
     def key(self,p,proof):
         if not self.isapproved(proof):raise ValueError('unapproved')
