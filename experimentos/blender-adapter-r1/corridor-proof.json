@@ -1,0 +1,3023 @@
+InvalidOperation: Cannot create type. Only core types are supported in this language mode.
+{
+  "fixture": "authored corridor, not scan",
+  "blender": "4.5.17 LTS",
+  "cpu_threads": 2,
+  "resolution_px": 384,
+  "samples": 8,
+  "fixed_camera_light": true,
+  "environment_sha256": "f6a989f89432eb4eee3191364a9c1ceed195c4ec3544173a3c04fd96cb91d0ba",
+  "source_manifest_hashes": {
+    "native": "6ed73c3709fda614f2fd8d76040b6475fc718b8daa6725e195c5584a191d07f0",
+    "cc0": "92b5621c532c74f196bad2b64614c1282b7b4d2d5beb405908268c8c687c08dd"
+  },
+  "comparison": {
+    "N4 native vs CC0": {
+      "mean_absolute_rgb": 26.966190338134766,
+      "changed_pixels": 145106,
+      "total_pixels": 147456,
+      "max_rgb_delta": 128.0
+    },
+    "N5 native vs CC0": {
+      "mean_absolute_rgb": 26.72601318359375,
+      "changed_pixels": 145014,
+      "total_pixels": 147456,
+      "max_rgb_delta": 125.0
+    },
+    "N6 native vs CC0": {
+      "mean_absolute_rgb": 25.975204467773438,
+      "changed_pixels": 144875,
+      "total_pixels": 147456,
+      "max_rgb_delta": 140.0
+    },
+    "N7 native vs CC0": {
+      "mean_absolute_rgb": 25.07887840270996,
+      "changed_pixels": 144832,
+      "total_pixels": 147456,
+      "max_rgb_delta": 141.0
+    },
+    "N8 native vs CC0": {
+      "mean_absolute_rgb": 24.72115707397461,
+      "changed_pixels": 144904,
+      "total_pixels": 147456,
+      "max_rgb_delta": 130.0
+    },
+    "native-N4 vs N5": {
+      "mean_absolute_rgb": 2.058885335922241,
+      "changed_pixels": 131574,
+      "total_pixels": 147456,
+      "max_rgb_delta": 59.0
+    },
+    "native-N5 vs N6": {
+      "mean_absolute_rgb": 2.9587085247039795,
+      "changed_pixels": 134165,
+      "total_pixels": 147456,
+      "max_rgb_delta": 52.0
+    },
+    "native-N6 vs N7": {
+      "mean_absolute_rgb": 2.742732286453247,
+      "changed_pixels": 136979,
+      "total_pixels": 147456,
+      "max_rgb_delta": 16.0
+    },
+    "native-N7 vs N8": {
+      "mean_absolute_rgb": 5.250210285186768,
+      "changed_pixels": 139706,
+      "total_pixels": 147456,
+      "max_rgb_delta": 131.0
+    },
+    "cc0-N4 vs N5": {
+      "mean_absolute_rgb": 1.7150472402572632,
+      "changed_pixels": 132778,
+      "total_pixels": 147456,
+      "max_rgb_delta": 30.0
+    },
+    "cc0-N5 vs N6": {
+      "mean_absolute_rgb": 1.9132306575775146,
+      "changed_pixels": 135638,
+      "total_pixels": 147456,
+      "max_rgb_delta": 37.0
+    },
+    "cc0-N6 vs N7": {
+      "mean_absolute_rgb": 3.679450035095215,
+      "changed_pixels": 139449,
+      "total_pixels": 147456,
+      "max_rgb_delta": 13.0
+    },
+    "cc0-N7 vs N8": {
+      "mean_absolute_rgb": 3.5874860286712646,
+      "changed_pixels": 139770,
+      "total_pixels": 147456,
+      "max_rgb_delta": 109.0
+    },
+    "macro-wall": {
+      "mean_absolute_rgb": 29.723217010498047,
+      "changed_pixels": 147456,
+      "total_pixels": 147456,
+      "max_rgb_delta": 119.0
+    },
+    "macro-floor": {
+      "mean_absolute_rgb": 19.46337890625,
+      "changed_pixels": 146485,
+      "total_pixels": 147456,
+      "max_rgb_delta": 147.0
+    }
+  },
+  "render_proofs": {
+    "corridor-native-N4": {
+      "sha256": "d6c19b31b919c4f9674e7dd69fbd6c387b3b6ab19fb72037ce274e7821a43097",
+      "proof": {
+        "blender": "4.5.17 LTS",
+        "device": "CPU",
+        "threads": 2,
+        "level": 4,
+        "light_mode": "studio",
+        "camera": "overview",
+        "resolution": 384,
+        "relief": [
+          {
+            "name": "Cobble floor",
+            "vertices": 13467,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "West wall",
+            "vertices": 9405,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "East column 0",
+            "vertices": 405,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "East sill 0",
+            "vertices": 540,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "East lintel 0",
+            "vertices": 252,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "East pier 0",
+            "vertices": 405,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "East column 1",
+            "vertices": 405,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "East sill 1",
+            "vertices": 540,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "East lintel 1",
+            "vertices": 252,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "East pier 1",
+            "vertices": 405,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "East column 2",
+            "vertices": 405,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "East sill 2",
+            "vertices": 540,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "East lintel 2",
+            "vertices": 252,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "East pier 2",
+            "vertices": 405,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "East column 3",
+            "vertices": 405,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "East sill 3",
+            "vertices": 540,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "East lintel 3",
+            "vertices": 252,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "East pier 3",
+            "vertices": 405,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "Barrel arch",
+            "vertices": 11765,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "Far end",
+            "vertices": 225,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "Arch rib -3",
+            "vertices": 294,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "Arch rib 0",
+            "vertices": 294,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "Arch rib 3",
+            "vertices": 294,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "Arch rib 6",
+            "vertices": 294,
+            "range_mm": [
+              0,
+              0
+            ]
+          }
+        ],
+        "geometry": "authored corridor",
+        "environment": true
+      }
+    },
+    "corridor-native-N5": {
+      "sha256": "240fa16777c06ab7ece8afa5c94d2b8be5f6a0619b4d5ed6a95046b97940e131",
+      "proof": {
+        "blender": "4.5.17 LTS",
+        "device": "CPU",
+        "threads": 2,
+        "level": 5,
+        "light_mode": "studio",
+        "camera": "overview",
+        "resolution": 384,
+        "relief": [
+          {
+            "name": "Cobble floor",
+            "vertices": 13467,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "West wall",
+            "vertices": 9405,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "East column 0",
+            "vertices": 405,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "East sill 0",
+            "vertices": 540,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "East lintel 0",
+            "vertices": 252,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "East pier 0",
+            "vertices": 405,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "East column 1",
+            "vertices": 405,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "East sill 1",
+            "vertices": 540,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "East lintel 1",
+            "vertices": 252,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "East pier 1",
+            "vertices": 405,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "East column 2",
+            "vertices": 405,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "East sill 2",
+            "vertices": 540,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "East lintel 2",
+            "vertices": 252,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "East pier 2",
+            "vertices": 405,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "East column 3",
+            "vertices": 405,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "East sill 3",
+            "vertices": 540,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "East lintel 3",
+            "vertices": 252,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "East pier 3",
+            "vertices": 405,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "Barrel arch",
+            "vertices": 11765,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "Far end",
+            "vertices": 225,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "Arch rib -3",
+            "vertices": 294,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "Arch rib 0",
+            "vertices": 294,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "Arch rib 3",
+            "vertices": 294,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "Arch rib 6",
+            "vertices": 294,
+            "range_mm": [
+              0,
+              0
+            ]
+          }
+        ],
+        "geometry": "authored corridor",
+        "environment": true
+      }
+    },
+    "corridor-native-N6": {
+      "sha256": "b21d1b68679def0a417876ecf6924c48aabe1b43558ce9adee9ad7d358b24c31",
+      "proof": {
+        "blender": "4.5.17 LTS",
+        "device": "CPU",
+        "threads": 2,
+        "level": 6,
+        "light_mode": "studio",
+        "camera": "overview",
+        "resolution": 384,
+        "relief": [
+          {
+            "name": "Cobble floor",
+            "vertices": 13467,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "West wall",
+            "vertices": 9405,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "East column 0",
+            "vertices": 405,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "East sill 0",
+            "vertices": 540,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "East lintel 0",
+            "vertices": 252,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "East pier 0",
+            "vertices": 405,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "East column 1",
+            "vertices": 405,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "East sill 1",
+            "vertices": 540,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "East lintel 1",
+            "vertices": 252,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "East pier 1",
+            "vertices": 405,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "East column 2",
+            "vertices": 405,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "East sill 2",
+            "vertices": 540,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "East lintel 2",
+            "vertices": 252,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "East pier 2",
+            "vertices": 405,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "East column 3",
+            "vertices": 405,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "East sill 3",
+            "vertices": 540,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "East lintel 3",
+            "vertices": 252,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "East pier 3",
+            "vertices": 405,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "Barrel arch",
+            "vertices": 11765,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "Far end",
+            "vertices": 225,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "Arch rib -3",
+            "vertices": 294,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "Arch rib 0",
+            "vertices": 294,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "Arch rib 3",
+            "vertices": 294,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "Arch rib 6",
+            "vertices": 294,
+            "range_mm": [
+              0,
+              0
+            ]
+          }
+        ],
+        "geometry": "authored corridor",
+        "environment": true
+      }
+    },
+    "corridor-native-N7": {
+      "sha256": "00bfc94e595eec61a6a0ef383d95218f710c1969c146114b127cfb36ae4ec2e9",
+      "proof": {
+        "blender": "4.5.17 LTS",
+        "device": "CPU",
+        "threads": 2,
+        "level": 7,
+        "light_mode": "studio",
+        "camera": "overview",
+        "resolution": 384,
+        "relief": [
+          {
+            "name": "Cobble floor",
+            "vertices": 13467,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "West wall",
+            "vertices": 9405,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "East column 0",
+            "vertices": 405,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "East sill 0",
+            "vertices": 540,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "East lintel 0",
+            "vertices": 252,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "East pier 0",
+            "vertices": 405,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "East column 1",
+            "vertices": 405,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "East sill 1",
+            "vertices": 540,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "East lintel 1",
+            "vertices": 252,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "East pier 1",
+            "vertices": 405,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "East column 2",
+            "vertices": 405,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "East sill 2",
+            "vertices": 540,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "East lintel 2",
+            "vertices": 252,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "East pier 2",
+            "vertices": 405,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "East column 3",
+            "vertices": 405,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "East sill 3",
+            "vertices": 540,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "East lintel 3",
+            "vertices": 252,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "East pier 3",
+            "vertices": 405,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "Barrel arch",
+            "vertices": 11765,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "Far end",
+            "vertices": 225,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "Arch rib -3",
+            "vertices": 294,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "Arch rib 0",
+            "vertices": 294,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "Arch rib 3",
+            "vertices": 294,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "Arch rib 6",
+            "vertices": 294,
+            "range_mm": [
+              0,
+              0
+            ]
+          }
+        ],
+        "geometry": "authored corridor",
+        "environment": true
+      }
+    },
+    "corridor-native-N8": {
+      "sha256": "967780bae9fe61ca8b220a0d6b23be707023134d3fc3ada073870d47524310eb",
+      "proof": {
+        "blender": "4.5.17 LTS",
+        "device": "CPU",
+        "threads": 2,
+        "level": 8,
+        "light_mode": "studio",
+        "camera": "overview",
+        "resolution": 384,
+        "relief": [
+          {
+            "name": "Cobble floor",
+            "vertices": 13467,
+            "range_mm": [
+              -17.788,
+              15.906
+            ]
+          },
+          {
+            "name": "West wall",
+            "vertices": 9405,
+            "range_mm": [
+              -10.855,
+              8.345
+            ]
+          },
+          {
+            "name": "East column 0",
+            "vertices": 405,
+            "range_mm": [
+              -10.729,
+              7.843
+            ]
+          },
+          {
+            "name": "East sill 0",
+            "vertices": 540,
+            "range_mm": [
+              -10.855,
+              7.969
+            ]
+          },
+          {
+            "name": "East lintel 0",
+            "vertices": 252,
+            "range_mm": [
+              -10.729,
+              8.345
+            ]
+          },
+          {
+            "name": "East pier 0",
+            "vertices": 405,
+            "range_mm": [
+              -10.729,
+              8.094
+            ]
+          },
+          {
+            "name": "East column 1",
+            "vertices": 405,
+            "range_mm": [
+              -10.855,
+              7.718
+            ]
+          },
+          {
+            "name": "East sill 1",
+            "vertices": 540,
+            "range_mm": [
+              -10.855,
+              7.969
+            ]
+          },
+          {
+            "name": "East lintel 1",
+            "vertices": 252,
+            "range_mm": [
+              -10.729,
+              8.345
+            ]
+          },
+          {
+            "name": "East pier 1",
+            "vertices": 405,
+            "range_mm": [
+              -10.729,
+              7.843
+            ]
+          },
+          {
+            "name": "East column 2",
+            "vertices": 405,
+            "range_mm": [
+              -10.729,
+              8.345
+            ]
+          },
+          {
+            "name": "East sill 2",
+            "vertices": 540,
+            "range_mm": [
+              -10.729,
+              8.094
+            ]
+          },
+          {
+            "name": "East lintel 2",
+            "vertices": 252,
+            "range_mm": [
+              -10.855,
+              8.22
+            ]
+          },
+          {
+            "name": "East pier 2",
+            "vertices": 405,
+            "range_mm": [
+              -10.729,
+              7.718
+            ]
+          },
+          {
+            "name": "East column 3",
+            "vertices": 405,
+            "range_mm": [
+              -10.855,
+              7.969
+            ]
+          },
+          {
+            "name": "East sill 3",
+            "vertices": 540,
+            "range_mm": [
+              -10.855,
+              7.843
+            ]
+          },
+          {
+            "name": "East lintel 3",
+            "vertices": 252,
+            "range_mm": [
+              -10.729,
+              8.345
+            ]
+          },
+          {
+            "name": "East pier 3",
+            "vertices": 405,
+            "range_mm": [
+              -10.729,
+              8.345
+            ]
+          },
+          {
+            "name": "Barrel arch",
+            "vertices": 11765,
+            "range_mm": [
+              -8.82,
+              6.78
+            ]
+          },
+          {
+            "name": "Far end",
+            "vertices": 225,
+            "range_mm": [
+              -10.729,
+              8.094
+            ]
+          },
+          {
+            "name": "Arch rib -3",
+            "vertices": 294,
+            "range_mm": [
+              -3.735,
+              3.088
+            ]
+          },
+          {
+            "name": "Arch rib 0",
+            "vertices": 294,
+            "range_mm": [
+              -3.735,
+              3.088
+            ]
+          },
+          {
+            "name": "Arch rib 3",
+            "vertices": 294,
+            "range_mm": [
+              -3.735,
+              3.088
+            ]
+          },
+          {
+            "name": "Arch rib 6",
+            "vertices": 294,
+            "range_mm": [
+              -3.735,
+              3.088
+            ]
+          }
+        ],
+        "geometry": "authored corridor",
+        "environment": true
+      }
+    },
+    "corridor-cc0-N4": {
+      "sha256": "fdb567f7d779df4ac0a7ab79244325b8e09bee3a381dbc9033c9820395f46d46",
+      "proof": {
+        "blender": "4.5.17 LTS",
+        "device": "CPU",
+        "threads": 2,
+        "level": 4,
+        "light_mode": "studio",
+        "camera": "overview",
+        "resolution": 384,
+        "relief": [
+          {
+            "name": "Cobble floor",
+            "vertices": 13467,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "West wall",
+            "vertices": 9405,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "East column 0",
+            "vertices": 405,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "East sill 0",
+            "vertices": 540,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "East lintel 0",
+            "vertices": 252,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "East pier 0",
+            "vertices": 405,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "East column 1",
+            "vertices": 405,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "East sill 1",
+            "vertices": 540,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "East lintel 1",
+            "vertices": 252,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "East pier 1",
+            "vertices": 405,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "East column 2",
+            "vertices": 405,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "East sill 2",
+            "vertices": 540,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "East lintel 2",
+            "vertices": 252,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "East pier 2",
+            "vertices": 405,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "East column 3",
+            "vertices": 405,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "East sill 3",
+            "vertices": 540,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "East lintel 3",
+            "vertices": 252,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "East pier 3",
+            "vertices": 405,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "Barrel arch",
+            "vertices": 11765,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "Far end",
+            "vertices": 225,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "Arch rib -3",
+            "vertices": 294,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "Arch rib 0",
+            "vertices": 294,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "Arch rib 3",
+            "vertices": 294,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "Arch rib 6",
+            "vertices": 294,
+            "range_mm": [
+              0,
+              0
+            ]
+          }
+        ],
+        "geometry": "authored corridor",
+        "environment": true
+      }
+    },
+    "corridor-cc0-N5": {
+      "sha256": "2b1319ac097f3eaa989e235a74e6b8114cd62b1c60d59de7e00b2cef3001dbd3",
+      "proof": {
+        "blender": "4.5.17 LTS",
+        "device": "CPU",
+        "threads": 2,
+        "level": 5,
+        "light_mode": "studio",
+        "camera": "overview",
+        "resolution": 384,
+        "relief": [
+          {
+            "name": "Cobble floor",
+            "vertices": 13467,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "West wall",
+            "vertices": 9405,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "East column 0",
+            "vertices": 405,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "East sill 0",
+            "vertices": 540,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "East lintel 0",
+            "vertices": 252,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "East pier 0",
+            "vertices": 405,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "East column 1",
+            "vertices": 405,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "East sill 1",
+            "vertices": 540,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "East lintel 1",
+            "vertices": 252,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "East pier 1",
+            "vertices": 405,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "East column 2",
+            "vertices": 405,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "East sill 2",
+            "vertices": 540,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "East lintel 2",
+            "vertices": 252,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "East pier 2",
+            "vertices": 405,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "East column 3",
+            "vertices": 405,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "East sill 3",
+            "vertices": 540,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "East lintel 3",
+            "vertices": 252,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "East pier 3",
+            "vertices": 405,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "Barrel arch",
+            "vertices": 11765,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "Far end",
+            "vertices": 225,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "Arch rib -3",
+            "vertices": 294,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "Arch rib 0",
+            "vertices": 294,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "Arch rib 3",
+            "vertices": 294,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "Arch rib 6",
+            "vertices": 294,
+            "range_mm": [
+              0,
+              0
+            ]
+          }
+        ],
+        "geometry": "authored corridor",
+        "environment": true
+      }
+    },
+    "corridor-cc0-N6": {
+      "sha256": "9e3b6ed64ac4d8da2b95c68977d0d6d8ca8cb1151578729ba7e40f6c5da5602b",
+      "proof": {
+        "blender": "4.5.17 LTS",
+        "device": "CPU",
+        "threads": 2,
+        "level": 6,
+        "light_mode": "studio",
+        "camera": "overview",
+        "resolution": 384,
+        "relief": [
+          {
+            "name": "Cobble floor",
+            "vertices": 13467,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "West wall",
+            "vertices": 9405,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "East column 0",
+            "vertices": 405,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "East sill 0",
+            "vertices": 540,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "East lintel 0",
+            "vertices": 252,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "East pier 0",
+            "vertices": 405,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "East column 1",
+            "vertices": 405,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "East sill 1",
+            "vertices": 540,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "East lintel 1",
+            "vertices": 252,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "East pier 1",
+            "vertices": 405,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "East column 2",
+            "vertices": 405,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "East sill 2",
+            "vertices": 540,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "East lintel 2",
+            "vertices": 252,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "East pier 2",
+            "vertices": 405,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "East column 3",
+            "vertices": 405,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "East sill 3",
+            "vertices": 540,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "East lintel 3",
+            "vertices": 252,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "East pier 3",
+            "vertices": 405,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "Barrel arch",
+            "vertices": 11765,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "Far end",
+            "vertices": 225,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "Arch rib -3",
+            "vertices": 294,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "Arch rib 0",
+            "vertices": 294,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "Arch rib 3",
+            "vertices": 294,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "Arch rib 6",
+            "vertices": 294,
+            "range_mm": [
+              0,
+              0
+            ]
+          }
+        ],
+        "geometry": "authored corridor",
+        "environment": true
+      }
+    },
+    "corridor-cc0-N7": {
+      "sha256": "1029a03f68984eba6ea86d0146dcda2d947d0673664af76dce49843242cd7278",
+      "proof": {
+        "blender": "4.5.17 LTS",
+        "device": "CPU",
+        "threads": 2,
+        "level": 7,
+        "light_mode": "studio",
+        "camera": "overview",
+        "resolution": 384,
+        "relief": [
+          {
+            "name": "Cobble floor",
+            "vertices": 13467,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "West wall",
+            "vertices": 9405,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "East column 0",
+            "vertices": 405,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "East sill 0",
+            "vertices": 540,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "East lintel 0",
+            "vertices": 252,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "East pier 0",
+            "vertices": 405,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "East column 1",
+            "vertices": 405,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "East sill 1",
+            "vertices": 540,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "East lintel 1",
+            "vertices": 252,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "East pier 1",
+            "vertices": 405,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "East column 2",
+            "vertices": 405,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "East sill 2",
+            "vertices": 540,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "East lintel 2",
+            "vertices": 252,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "East pier 2",
+            "vertices": 405,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "East column 3",
+            "vertices": 405,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "East sill 3",
+            "vertices": 540,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "East lintel 3",
+            "vertices": 252,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "East pier 3",
+            "vertices": 405,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "Barrel arch",
+            "vertices": 11765,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "Far end",
+            "vertices": 225,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "Arch rib -3",
+            "vertices": 294,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "Arch rib 0",
+            "vertices": 294,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "Arch rib 3",
+            "vertices": 294,
+            "range_mm": [
+              0,
+              0
+            ]
+          },
+          {
+            "name": "Arch rib 6",
+            "vertices": 294,
+            "range_mm": [
+              0,
+              0
+            ]
+          }
+        ],
+        "geometry": "authored corridor",
+        "environment": true
+      }
+    },
+    "corridor-cc0-N8": {
+      "sha256": "57331ebb4d5cf3721de3de2d7dc41ad2066426b66c7ffb88a0b7cc9f0a42ca99",
+      "proof": {
+        "blender": "4.5.17 LTS",
+        "device": "CPU",
+        "threads": 2,
+        "level": 8,
+        "light_mode": "studio",
+        "camera": "overview",
+        "resolution": 384,
+        "relief": [
+          {
+            "name": "Cobble floor",
+            "vertices": 13467,
+            "range_mm": [
+              -18.358,
+              17.7
+            ]
+          },
+          {
+            "name": "West wall",
+            "vertices": 9405,
+            "range_mm": [
+              -12.578,
+              -0.427
+            ]
+          },
+          {
+            "name": "East column 0",
+            "vertices": 405,
+            "range_mm": [
+              -10.387,
+              -1.594
+            ]
+          },
+          {
+            "name": "East sill 0",
+            "vertices": 540,
+            "range_mm": [
+              -9.754,
+              -0.642
+            ]
+          },
+          {
+            "name": "East lintel 0",
+            "vertices": 252,
+            "range_mm": [
+              -9.25,
+              -0.761
+            ]
+          },
+          {
+            "name": "East pier 0",
+            "vertices": 405,
+            "range_mm": [
+              -11.132,
+              -0.427
+            ]
+          },
+          {
+            "name": "East column 1",
+            "vertices": 405,
+            "range_mm": [
+              -9.97,
+              -1.081
+            ]
+          },
+          {
+            "name": "East sill 1",
+            "vertices": 540,
+            "range_mm": [
+              -9.523,
+              -0.468
+            ]
+          },
+          {
+            "name": "East lintel 1",
+            "vertices": 252,
+            "range_mm": [
+              -9.303,
+              -0.762
+            ]
+          },
+          {
+            "name": "East pier 1",
+            "vertices": 405,
+            "range_mm": [
+              -9.778,
+              -1.074
+            ]
+          },
+          {
+            "name": "East column 2",
+            "vertices": 405,
+            "range_mm": [
+              -10.008,
+              -0.465
+            ]
+          },
+          {
+            "name": "East sill 2",
+            "vertices": 540,
+            "range_mm": [
+              -9.683,
+              -0.533
+            ]
+          },
+          {
+            "name": "East lintel 2",
+            "vertices": 252,
+            "range_mm": [
+              -9.556,
+              -0.706
+            ]
+          },
+          {
+            "name": "East pier 2",
+            "vertices": 405,
+            "range_mm": [
+              -10.18,
+              -1.618
+            ]
+          },
+          {
+            "name": "East column 3",
+            "vertices": 405,
+            "range_mm": [
+              -9.995,
+              -1.122
+            ]
+          },
+          {
+            "name": "East sill 3",
+            "vertices": 540,
+            "range_mm": [
+              -9.694,
+              -0.484
+            ]
+          },
+          {
+            "name": "East lintel 3",
+            "vertices": 252,
+            "range_mm": [
+              -9.212,
+              -0.604
+            ]
+          },
+          {
+            "name": "East pier 3",
+            "vertices": 405,
+            "range_mm": [
+              -12.47,
+              -0.564
+            ]
+          },
+          {
+            "name": "Barrel arch",
+            "vertices": 11765,
+            "range_mm": [
+              -10.35,
+              -0.291
+            ]
+          },
+          {
+            "name": "Far end",
+            "vertices": 225,
+            "range_mm": [
+              -9.686,
+              -1.025
+            ]
+          },
+          {
+            "name": "Arch rib -3",
+            "vertices": 294,
+            "range_mm": [
+              -6.162,
+              4.696
+            ]
+          },
+          {
+            "name": "Arch rib 0",
+            "vertices": 294,
+            "range_mm": [
+              -6.162,
+              4.696
+            ]
+          },
+          {
+            "name": "Arch rib 3",
+            "vertices": 294,
+            "range_mm": [
+              -6.162,
+              4.696
+            ]
+          },
+          {
+            "name": "Arch rib 6",
+            "vertices": 294,
+            "range_mm": [
+              -6.162,
+              4.696
+            ]
+          }
+        ],
+        "geometry": "authored corridor",
+        "environment": true
+      }
+    },
+    "corridor-native-macro-wall": {
+      "sha256": "6084d6845dc4f152134826a7949b3131a937cc86dc696fab8c508adb8751752e",
+      "proof": {
+        "blender": "4.5.17 LTS",
+        "device": "CPU",
+        "threads": 2,
+        "level": 8,
+        "light_mode": "studio",
+        "camera": "macro-wall",
+        "resolution": 384,
+        "relief": [
+          {
+            "name": "Cobble floor",
+            "vertices": 13467,
+            "range_mm": [
+              -17.788,
+              15.906
+            ]
+          },
+          {
+            "name": "West wall",
+            "vertices": 9405,
+            "range_mm": [
+              -10.855,
+              8.345
+            ]
+          },
+          {
+            "name": "East column 0",
+            "vertices": 405,
+            "range_mm": [
+              -10.729,
+              7.843
+            ]
+          },
+          {
+            "name": "East sill 0",
+            "vertices": 540,
+            "range_mm": [
+              -10.855,
+              7.969
+            ]
+          },
+          {
+            "name": "East lintel 0",
+            "vertices": 252,
+            "range_mm": [
+              -10.729,
+              8.345
+            ]
+          },
+          {
+            "name": "East pier 0",
+            "vertices": 405,
+            "range_mm": [
+              -10.729,
+              8.094
+            ]
+          },
+          {
+            "name": "East column 1",
+            "vertices": 405,
+            "range_mm": [
+              -10.855,
+              7.718
+            ]
+          },
+          {
+            "name": "East sill 1",
+            "vertices": 540,
+            "range_mm": [
+              -10.855,
+              7.969
+            ]
+          },
+          {
+            "name": "East lintel 1",
+            "vertices": 252,
+            "range_mm": [
+              -10.729,
+              8.345
+            ]
+          },
+          {
+            "name": "East pier 1",
+            "vertices": 405,
+            "range_mm": [
+              -10.729,
+              7.843
+            ]
+          },
+          {
+            "name": "East column 2",
+            "vertices": 405,
+            "range_mm": [
+              -10.729,
+              8.345
+            ]
+          },
+          {
+            "name": "East sill 2",
+            "vertices": 540,
+            "range_mm": [
+              -10.729,
+              8.094
+            ]
+          },
+          {
+            "name": "East lintel 2",
+            "vertices": 252,
+            "range_mm": [
+              -10.855,
+              8.22
+            ]
+          },
+          {
+            "name": "East pier 2",
+            "vertices": 405,
+            "range_mm": [
+              -10.729,
+              7.718
+            ]
+          },
+          {
+            "name": "East column 3",
+            "vertices": 405,
+            "range_mm": [
+              -10.855,
+              7.969
+            ]
+          },
+          {
+            "name": "East sill 3",
+            "vertices": 540,
+            "range_mm": [
+              -10.855,
+              7.843
+            ]
+          },
+          {
+            "name": "East lintel 3",
+            "vertices": 252,
+            "range_mm": [
+              -10.729,
+              8.345
+            ]
+          },
+          {
+            "name": "East pier 3",
+            "vertices": 405,
+            "range_mm": [
+              -10.729,
+              8.345
+            ]
+          },
+          {
+            "name": "Barrel arch",
+            "vertices": 11765,
+            "range_mm": [
+              -8.82,
+              6.78
+            ]
+          },
+          {
+            "name": "Far end",
+            "vertices": 225,
+            "range_mm": [
+              -10.729,
+              8.094
+            ]
+          },
+          {
+            "name": "Arch rib -3",
+            "vertices": 294,
+            "range_mm": [
+              -3.735,
+              3.088
+            ]
+          },
+          {
+            "name": "Arch rib 0",
+            "vertices": 294,
+            "range_mm": [
+              -3.735,
+              3.088
+            ]
+          },
+          {
+            "name": "Arch rib 3",
+            "vertices": 294,
+            "range_mm": [
+              -3.735,
+              3.088
+            ]
+          },
+          {
+            "name": "Arch rib 6",
+            "vertices": 294,
+            "range_mm": [
+              -3.735,
+              3.088
+            ]
+          }
+        ],
+        "geometry": "authored corridor",
+        "environment": true
+      }
+    },
+    "corridor-native-macro-floor": {
+      "sha256": "3e925287cd22189cbfac7b1985c62c9b278ef6a79f1e38f8aff0d8e1c1124090",
+      "proof": {
+        "blender": "4.5.17 LTS",
+        "device": "CPU",
+        "threads": 2,
+        "level": 8,
+        "light_mode": "studio",
+        "camera": "macro-floor",
+        "resolution": 384,
+        "relief": [
+          {
+            "name": "Cobble floor",
+            "vertices": 13467,
+            "range_mm": [
+              -17.788,
+              15.906
+            ]
+          },
+          {
+            "name": "West wall",
+            "vertices": 9405,
+            "range_mm": [
+              -10.855,
+              8.345
+            ]
+          },
+          {
+            "name": "East column 0",
+            "vertices": 405,
+            "range_mm": [
+              -10.729,
+              7.843
+            ]
+          },
+          {
+            "name": "East sill 0",
+            "vertices": 540,
+            "range_mm": [
+              -10.855,
+              7.969
+            ]
+          },
+          {
+            "name": "East lintel 0",
+            "vertices": 252,
+            "range_mm": [
+              -10.729,
+              8.345
+            ]
+          },
+          {
+            "name": "East pier 0",
+            "vertices": 405,
+            "range_mm": [
+              -10.729,
+              8.094
+            ]
+          },
+          {
+            "name": "East column 1",
+            "vertices": 405,
+            "range_mm": [
+              -10.855,
+              7.718
+            ]
+          },
+          {
+            "name": "East sill 1",
+            "vertices": 540,
+            "range_mm": [
+              -10.855,
+              7.969
+            ]
+          },
+          {
+            "name": "East lintel 1",
+            "vertices": 252,
+            "range_mm": [
+              -10.729,
+              8.345
+            ]
+          },
+          {
+            "name": "East pier 1",
+            "vertices": 405,
+            "range_mm": [
+              -10.729,
+              7.843
+            ]
+          },
+          {
+            "name": "East column 2",
+            "vertices": 405,
+            "range_mm": [
+              -10.729,
+              8.345
+            ]
+          },
+          {
+            "name": "East sill 2",
+            "vertices": 540,
+            "range_mm": [
+              -10.729,
+              8.094
+            ]
+          },
+          {
+            "name": "East lintel 2",
+            "vertices": 252,
+            "range_mm": [
+              -10.855,
+              8.22
+            ]
+          },
+          {
+            "name": "East pier 2",
+            "vertices": 405,
+            "range_mm": [
+              -10.729,
+              7.718
+            ]
+          },
+          {
+            "name": "East column 3",
+            "vertices": 405,
+            "range_mm": [
+              -10.855,
+              7.969
+            ]
+          },
+          {
+            "name": "East sill 3",
+            "vertices": 540,
+            "range_mm": [
+              -10.855,
+              7.843
+            ]
+          },
+          {
+            "name": "East lintel 3",
+            "vertices": 252,
+            "range_mm": [
+              -10.729,
+              8.345
+            ]
+          },
+          {
+            "name": "East pier 3",
+            "vertices": 405,
+            "range_mm": [
+              -10.729,
+              8.345
+            ]
+          },
+          {
+            "name": "Barrel arch",
+            "vertices": 11765,
+            "range_mm": [
+              -8.82,
+              6.78
+            ]
+          },
+          {
+            "name": "Far end",
+            "vertices": 225,
+            "range_mm": [
+              -10.729,
+              8.094
+            ]
+          },
+          {
+            "name": "Arch rib -3",
+            "vertices": 294,
+            "range_mm": [
+              -3.735,
+              3.088
+            ]
+          },
+          {
+            "name": "Arch rib 0",
+            "vertices": 294,
+            "range_mm": [
+              -3.735,
+              3.088
+            ]
+          },
+          {
+            "name": "Arch rib 3",
+            "vertices": 294,
+            "range_mm": [
+              -3.735,
+              3.088
+            ]
+          },
+          {
+            "name": "Arch rib 6",
+            "vertices": 294,
+            "range_mm": [
+              -3.735,
+              3.088
+            ]
+          }
+        ],
+        "geometry": "authored corridor",
+        "environment": true
+      }
+    },
+    "corridor-cc0-macro-wall": {
+      "sha256": "a321ad41916ca2679f246f24e4b6ae0b24e1f7be1a8ba507f38916e90ccb40df",
+      "proof": {
+        "blender": "4.5.17 LTS",
+        "device": "CPU",
+        "threads": 2,
+        "level": 8,
+        "light_mode": "studio",
+        "camera": "macro-wall",
+        "resolution": 384,
+        "relief": [
+          {
+            "name": "Cobble floor",
+            "vertices": 13467,
+            "range_mm": [
+              -18.358,
+              17.7
+            ]
+          },
+          {
+            "name": "West wall",
+            "vertices": 9405,
+            "range_mm": [
+              -12.578,
+              -0.427
+            ]
+          },
+          {
+            "name": "East column 0",
+            "vertices": 405,
+            "range_mm": [
+              -10.387,
+              -1.594
+            ]
+          },
+          {
+            "name": "East sill 0",
+            "vertices": 540,
+            "range_mm": [
+              -9.754,
+              -0.642
+            ]
+          },
+          {
+            "name": "East lintel 0",
+            "vertices": 252,
+            "range_mm": [
+              -9.25,
+              -0.761
+            ]
+          },
+          {
+            "name": "East pier 0",
+            "vertices": 405,
+            "range_mm": [
+              -11.132,
+              -0.427
+            ]
+          },
+          {
+            "name": "East column 1",
+            "vertices": 405,
+            "range_mm": [
+              -9.97,
+              -1.081
+            ]
+          },
+          {
+            "name": "East sill 1",
+            "vertices": 540,
+            "range_mm": [
+              -9.523,
+              -0.468
+            ]
+          },
+          {
+            "name": "East lintel 1",
+            "vertices": 252,
+            "range_mm": [
+              -9.303,
+              -0.762
+            ]
+          },
+          {
+            "name": "East pier 1",
+            "vertices": 405,
+            "range_mm": [
+              -9.778,
+              -1.074
+            ]
+          },
+          {
+            "name": "East column 2",
+            "vertices": 405,
+            "range_mm": [
+              -10.008,
+              -0.465
+            ]
+          },
+          {
+            "name": "East sill 2",
+            "vertices": 540,
+            "range_mm": [
+              -9.683,
+              -0.533
+            ]
+          },
+          {
+            "name": "East lintel 2",
+            "vertices": 252,
+            "range_mm": [
+              -9.556,
+              -0.706
+            ]
+          },
+          {
+            "name": "East pier 2",
+            "vertices": 405,
+            "range_mm": [
+              -10.18,
+              -1.618
+            ]
+          },
+          {
+            "name": "East column 3",
+            "vertices": 405,
+            "range_mm": [
+              -9.995,
+              -1.122
+            ]
+          },
+          {
+            "name": "East sill 3",
+            "vertices": 540,
+            "range_mm": [
+              -9.694,
+              -0.484
+            ]
+          },
+          {
+            "name": "East lintel 3",
+            "vertices": 252,
+            "range_mm": [
+              -9.212,
+              -0.604
+            ]
+          },
+          {
+            "name": "East pier 3",
+            "vertices": 405,
+            "range_mm": [
+              -12.47,
+              -0.564
+            ]
+          },
+          {
+            "name": "Barrel arch",
+            "vertices": 11765,
+            "range_mm": [
+              -10.35,
+              -0.291
+            ]
+          },
+          {
+            "name": "Far end",
+            "vertices": 225,
+            "range_mm": [
+              -9.686,
+              -1.025
+            ]
+          },
+          {
+            "name": "Arch rib -3",
+            "vertices": 294,
+            "range_mm": [
+              -6.162,
+              4.696
+            ]
+          },
+          {
+            "name": "Arch rib 0",
+            "vertices": 294,
+            "range_mm": [
+              -6.162,
+              4.696
+            ]
+          },
+          {
+            "name": "Arch rib 3",
+            "vertices": 294,
+            "range_mm": [
+              -6.162,
+              4.696
+            ]
+          },
+          {
+            "name": "Arch rib 6",
+            "vertices": 294,
+            "range_mm": [
+              -6.162,
+              4.696
+            ]
+          }
+        ],
+        "geometry": "authored corridor",
+        "environment": true
+      }
+    },
+    "corridor-cc0-macro-floor": {
+      "sha256": "b3d98032d9cfc6b9dae3d18709b9caf32d0189619151d7979b0e3f78a4ee0bf2",
+      "proof": {
+        "blender": "4.5.17 LTS",
+        "device": "CPU",
+        "threads": 2,
+        "level": 8,
+        "light_mode": "studio",
+        "camera": "macro-floor",
+        "resolution": 384,
+        "relief": [
+          {
+            "name": "Cobble floor",
+            "vertices": 13467,
+            "range_mm": [
+              -18.358,
+              17.7
+            ]
+          },
+          {
+            "name": "West wall",
+            "vertices": 9405,
+            "range_mm": [
+              -12.578,
+              -0.427
+            ]
+          },
+          {
+            "name": "East column 0",
+            "vertices": 405,
+            "range_mm": [
+              -10.387,
+              -1.594
+            ]
+          },
+          {
+            "name": "East sill 0",
+            "vertices": 540,
+            "range_mm": [
+              -9.754,
+              -0.642
+            ]
+          },
+          {
+            "name": "East lintel 0",
+            "vertices": 252,
+            "range_mm": [
+              -9.25,
+              -0.761
+            ]
+          },
+          {
+            "name": "East pier 0",
+            "vertices": 405,
+            "range_mm": [
+              -11.132,
+              -0.427
+            ]
+          },
+          {
+            "name": "East column 1",
+            "vertices": 405,
+            "range_mm": [
+              -9.97,
+              -1.081
+            ]
+          },
+          {
+            "name": "East sill 1",
+            "vertices": 540,
+            "range_mm": [
+              -9.523,
+              -0.468
+            ]
+          },
+          {
+            "name": "East lintel 1",
+            "vertices": 252,
+            "range_mm": [
+              -9.303,
+              -0.762
+            ]
+          },
+          {
+            "name": "East pier 1",
+            "vertices": 405,
+            "range_mm": [
+              -9.778,
+              -1.074
+            ]
+          },
+          {
+            "name": "East column 2",
+            "vertices": 405,
+            "range_mm": [
+              -10.008,
+              -0.465
+            ]
+          },
+          {
+            "name": "East sill 2",
+            "vertices": 540,
+            "range_mm": [
+              -9.683,
+              -0.533
+            ]
+          },
+          {
+            "name": "East lintel 2",
+            "vertices": 252,
+            "range_mm": [
+              -9.556,
+              -0.706
+            ]
+          },
+          {
+            "name": "East pier 2",
+            "vertices": 405,
+            "range_mm": [
+              -10.18,
+              -1.618
+            ]
+          },
+          {
+            "name": "East column 3",
+            "vertices": 405,
+            "range_mm": [
+              -9.995,
+              -1.122
+            ]
+          },
+          {
+            "name": "East sill 3",
+            "vertices": 540,
+            "range_mm": [
+              -9.694,
+              -0.484
+            ]
+          },
+          {
+            "name": "East lintel 3",
+            "vertices": 252,
+            "range_mm": [
+              -9.212,
+              -0.604
+            ]
+          },
+          {
+            "name": "East pier 3",
+            "vertices": 405,
+            "range_mm": [
+              -12.47,
+              -0.564
+            ]
+          },
+          {
+            "name": "Barrel arch",
+            "vertices": 11765,
+            "range_mm": [
+              -10.35,
+              -0.291
+            ]
+          },
+          {
+            "name": "Far end",
+            "vertices": 225,
+            "range_mm": [
+              -9.686,
+              -1.025
+            ]
+          },
+          {
+            "name": "Arch rib -3",
+            "vertices": 294,
+            "range_mm": [
+              -6.162,
+              4.696
+            ]
+          },
+          {
+            "name": "Arch rib 0",
+            "vertices": 294,
+            "range_mm": [
+              -6.162,
+              4.696
+            ]
+          },
+          {
+            "name": "Arch rib 3",
+            "vertices": 294,
+            "range_mm": [
+              -6.162,
+              4.696
+            ]
+          },
+          {
+            "name": "Arch rib 6",
+            "vertices": 294,
+            "range_mm": [
+              -6.162,
+              4.696
+            ]
+          }
+        ],
+        "geometry": "authored corridor",
+        "environment": true
+      }
+    }
+  },
+  "limits": [
+    "No reference scan, no 4K/8K, no ray-marched atmospheric shafts. Comparative pixel change is not perceptual quality. Physically displaced vertices at N8; no measured material calibration. N7 procedural grime blend, not independently segmented decals."
+  ]
+}
