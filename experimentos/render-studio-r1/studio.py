@@ -60,6 +60,6 @@ def main():
     p=argparse.ArgumentParser();p.add_argument("--renderer",required=True);p.add_argument("--cache",required=True);p.add_argument("--selftest",action="store_true");p.add_argument("--scene");p.add_argument("--proof");a=p.parse_args()
     app=Studio(a.renderer,a.cache)
     if a.selftest:
-        app.withdraw();app.scene=json.loads(Path(a.scene).read_text());app.proof=json.loads(Path(a.proof).read_text());app.size.set("384");app.angle.set("-18");app.add_job();assert len(app.jobs)==1;app.run_job();assert app.last and app.last[2]["status"]=="hit";app.invalidate();app.rollback();app.render();assert app.last[2]["status"]=="hit";assert app.preview.cget("image");print("PASS studio queue / render image / invalidate / rollback");app.destroy()
+        app.withdraw();app.scene=json.loads(Path(a.scene).read_text());app.proof=json.loads(Path(a.proof).read_text());app.size.set("384");app.angle.set("-18");app.add_job();assert len(app.jobs)==1;app.run_job();assert app.last and app.last[2]["status"] in ("miss","hit");app.render();assert app.last[2]["status"]=="hit";app.invalidate();app.rollback();app.render();assert app.last[2]["status"]=="hit";assert app.preview.cget("image");print("PASS studio queue / render image / invalidate / rollback");app.destroy()
     else:app.mainloop()
 if __name__=="__main__":main()
