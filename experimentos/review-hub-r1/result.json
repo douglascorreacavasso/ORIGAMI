@@ -6,5 +6,6 @@
   "samplesPerPopup": 181,
   "popupWarnings": 0,
   "negativeCollisionDetected": true,
-  "scope": "Existing candidates not physical or visual homologation"
+  "scope": "Existing candidates not physical or visual homologation",
+  "browserVerification": "PASS popup preview / 1200 recipes / no fake mesh"
 }
