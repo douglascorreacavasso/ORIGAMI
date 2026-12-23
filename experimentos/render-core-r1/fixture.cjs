@@ -1,0 +1,6 @@
+const fs=require('node:fs'),crypto=require('node:crypto'),C=require('../castle-r2/castle');const G=C.ninety(90);if(G.issues.length)throw Error('calculation failed');const geo=[...G.pages,...G.tabs,...G.polis,...G.decor],vertices=[],triangles=[],colors=[];
+function rgb(s){return [1,3,5].map(i=>parseInt(s.slice(i,i+2),16)/255)}
+const all=geo.flatMap(x=>x.pts),lo=[0,1,2].map(i=>Math.min(...all.map(v=>v[i]))),hi=[0,1,2].map(i=>Math.max(...all.map(v=>v[i]))),center=lo.map((v,i)=>(v+hi[i])/2),scale=.9/Math.max(...hi.map((v,i)=>v-lo[i]));
+for(const p of geo){for(let j=1;j<p.pts.length-1;j++){let ix=vertices.length;for(const v of [p.pts[0],p.pts[j],p.pts[j+1]]){vertices.push([(v[0]-center[0])*scale,(v[2]-center[2])*scale,-(v[1]-center[1])*scale]);colors.push(rgb(p.cor))}triangles.push([ix,ix+1,ix+2])}}
+const version=crypto.createHash('sha256').update(fs.readFileSync(require.resolve('../castle-r2/castle'))).digest('hex');
+fs.writeFileSync(process.argv[2],JSON.stringify({vertices,triangles,colors,calculation_version:version,fixture_scope:'Authored castle thin-paper 90; render approval only, no physical certification'}));
