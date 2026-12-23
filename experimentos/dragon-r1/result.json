@@ -1,0 +1,33 @@
+{
+  "detail": {
+    "vertices": 320,
+    "triangles": 524,
+    "components": 29,
+    "areaMM2": 135626.99241541556,
+    "boundsMM": [
+      405.19269,
+      177.47274,
+      95.9729
+    ],
+    "edgeViolations": 0,
+    "maxFlattenEdgeErrorMM": 3.469446951953614e-13,
+    "existingAudit": true
+  },
+  "simple": {
+    "vertices": 194,
+    "triangles": 324,
+    "components": 16,
+    "areaMM2": 111269.21545121586,
+    "boundsMM": [
+      404.60682,
+      176.96531,
+      88.9514
+    ],
+    "edgeViolations": 0,
+    "maxFlattenEdgeErrorMM": 3.3240077357277187e-13,
+    "existingAudit": true
+  },
+  "browser": "PASS detail 524 / simple 324 / orbit",
+  "visualAssessment": "Candidate shows the intended four-legged silhouette, raised tail and pointed horns/wings; proportions, folded layer geometry, surface patterns and facial detail diverge. Not 100% verified, human feedback pending.",
+  "foldability": "Not proven; disconnected closed pieces. Every-face coverage exceeds 300×300 sheet, but exterior area unknown. No complete crease pattern, seams or physical assembly."
+}
