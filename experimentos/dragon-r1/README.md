@@ -1,0 +1,4 @@
+# Dragão R1 - aproximação autoral
+Abra index.html e carregue sua referência local. Orbit, detailed/simple, OBJ export, item-specific JSON feedback. No image data is uploaded.
+Two author-created mesh approximations, all disconnected pieces. The sum of triangle areas is not external area; intersections, seams, fold graph, paper thickness, physical construction and fidelity remain unresolved. Single-sheet coverage of every triangle by 300x300 mm paper without stretching is excluded for both candidate meshes, not the reference. Every triangle can be flattened preserving side lengths, which does not establish a feasible whole net.
+Run node test.cjs in this folder; uses existing origami_v02.audit.
