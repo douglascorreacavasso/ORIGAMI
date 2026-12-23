@@ -1,0 +1,72 @@
+InvalidOperation: Cannot create type. Only core types are supported in this language mode.
+{
+  "engine": {
+    "version": "Blender 4.5.17 LTS",
+    "exe_sha256": "069aa91b6ecd38a3ff3c817ffb342f75dace53c757634c659e05b0349469c2d1",
+    "script_sha256": "bae092317da563174b5ecd64c9435000de4ae5c01cd38e1d6b565c01f9090c89",
+    "adapter_sha256": "6db174e7b8a088e677b2244de8168bdc9be3f32e92407a64703ba66609e68eff",
+    "backend": "Cycles CPU",
+    "threads": 2
+  },
+  "proof_geometry": "f2138be5ea650e0977c02817f3d03693b619cb3a4d70e14ace8e71ca9df2b3e0",
+  "native_maps": 25,
+  "renders": [
+    "n4-base",
+    "n5-base",
+    "n6-base",
+    "n7-base",
+    "n8-base",
+    "n8-studio"
+  ],
+  "params": {
+    "level": 8,
+    "light": "studio",
+    "resolution": 512,
+    "samples": 8
+  },
+  "cache": {
+    "miss_ms": 6846.659699978773,
+    "hit_ms": 121.22169998474419,
+    "speedup": 56.480479162067745,
+    "same_png_sha256": "c0fb92de91dda5acfd2ed6fb4a6d8acb04ce293ec407d6684eb9e9abdf0c63a5",
+    "direct_vs_adapter_pixel_diff": 775,
+    "direct_vs_adapter_mae": 0.0011202494303385417,
+    "direct_vs_adapter_max_rgb": 2,
+    "unauthorized_bypass": "bypass-unapproved",
+    "invalidate_rollback_hit": true,
+    "changed_resolution_miss": true
+  },
+  "metrics": [
+    {
+      "a": "n4-base",
+      "b": "n5-base",
+      "mean_absolute_rgb": 3.4544893900553384,
+      "pixels_changed": 62366
+    },
+    {
+      "a": "n5-base",
+      "b": "n6-base",
+      "mean_absolute_rgb": 0.49682362874348956,
+      "pixels_changed": 50576
+    },
+    {
+      "a": "n6-base",
+      "b": "n7-base",
+      "mean_absolute_rgb": 0.29813893636067706,
+      "pixels_changed": 31196
+    },
+    {
+      "a": "n7-base",
+      "b": "n8-base",
+      "mean_absolute_rgb": 0.17876052856445312,
+      "pixels_changed": 36826
+    },
+    {
+      "a": "n8-base",
+      "b": "n8-studio",
+      "mean_absolute_rgb": 60.558311462402344,
+      "pixels_changed": 227123
+    }
+  ],
+  "scope": "authored fixture, technical render not photorealistic or reference likeness homologation"
+}
