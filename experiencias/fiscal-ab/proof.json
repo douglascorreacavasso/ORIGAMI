@@ -1,0 +1,992 @@
+{
+  "scope": "pre-specified A/B: native auditarIntegridade vs native + strict FISCAL diagnostics and validation; layered no change",
+  "cases": 96,
+  "baseline": {
+    "right": 73,
+    "fp": 0,
+    "fn": 23
+  },
+  "candidate": {
+    "right": 96,
+    "fp": 0,
+    "fn": 0
+  },
+  "rawFiscal": {
+    "right": 72,
+    "count": 72
+  },
+  "layered": {
+    "count": 20,
+    "abstain": 20,
+    "rawWouldReject": 16,
+    "rawWouldAbstain": 0
+  },
+  "energy": "not supported; no energy/stiffness simulation",
+  "rows": [
+    {
+      "id": "rigid-0-15",
+      "expected": true,
+      "baseline": true,
+      "candidate": true,
+      "fiscalStatus": "diagnostic",
+      "fiscal": true,
+      "invalid": null,
+      "originalCostura": 0
+    },
+    {
+      "id": "stretch-0-15",
+      "expected": false,
+      "baseline": false,
+      "candidate": false,
+      "fiscalStatus": "diagnostic",
+      "fiscal": false,
+      "invalid": null,
+      "originalCostura": 0.03360000000000002
+    },
+    {
+      "id": "tear-0-15",
+      "expected": false,
+      "baseline": true,
+      "candidate": false,
+      "fiscalStatus": "diagnostic",
+      "fiscal": false,
+      "invalid": null,
+      "originalCostura": 0.03
+    },
+    {
+      "id": "rigid-motion-0-15",
+      "expected": true,
+      "baseline": true,
+      "candidate": true,
+      "fiscalStatus": "diagnostic",
+      "fiscal": true,
+      "invalid": null,
+      "originalCostura": 0
+    },
+    {
+      "id": "rigid-0-45",
+      "expected": true,
+      "baseline": true,
+      "candidate": true,
+      "fiscalStatus": "diagnostic",
+      "fiscal": true,
+      "invalid": null,
+      "originalCostura": 0
+    },
+    {
+      "id": "stretch-0-45",
+      "expected": false,
+      "baseline": false,
+      "candidate": false,
+      "fiscalStatus": "diagnostic",
+      "fiscal": false,
+      "invalid": null,
+      "originalCostura": 0.03360000000000002
+    },
+    {
+      "id": "tear-0-45",
+      "expected": false,
+      "baseline": true,
+      "candidate": false,
+      "fiscalStatus": "diagnostic",
+      "fiscal": false,
+      "invalid": null,
+      "originalCostura": 0.03
+    },
+    {
+      "id": "rigid-motion-0-45",
+      "expected": true,
+      "baseline": true,
+      "candidate": true,
+      "fiscalStatus": "diagnostic",
+      "fiscal": true,
+      "invalid": null,
+      "originalCostura": 0
+    },
+    {
+      "id": "rigid-0-90",
+      "expected": true,
+      "baseline": true,
+      "candidate": true,
+      "fiscalStatus": "diagnostic",
+      "fiscal": true,
+      "invalid": null,
+      "originalCostura": 0
+    },
+    {
+      "id": "stretch-0-90",
+      "expected": false,
+      "baseline": true,
+      "candidate": false,
+      "fiscalStatus": "diagnostic",
+      "fiscal": false,
+      "invalid": null,
+      "originalCostura": 0.03360000000000002
+    },
+    {
+      "id": "tear-0-90",
+      "expected": false,
+      "baseline": true,
+      "candidate": false,
+      "fiscalStatus": "diagnostic",
+      "fiscal": false,
+      "invalid": null,
+      "originalCostura": 0.03
+    },
+    {
+      "id": "rigid-motion-0-90",
+      "expected": true,
+      "baseline": true,
+      "candidate": true,
+      "fiscalStatus": "diagnostic",
+      "fiscal": true,
+      "invalid": null,
+      "originalCostura": 0
+    },
+    {
+      "id": "rigid-0-135",
+      "expected": true,
+      "baseline": true,
+      "candidate": true,
+      "fiscalStatus": "diagnostic",
+      "fiscal": true,
+      "invalid": null,
+      "originalCostura": 5.551115123125783e-17
+    },
+    {
+      "id": "stretch-0-135",
+      "expected": false,
+      "baseline": false,
+      "candidate": false,
+      "fiscalStatus": "diagnostic",
+      "fiscal": false,
+      "invalid": null,
+      "originalCostura": 0.033600000000000074
+    },
+    {
+      "id": "tear-0-135",
+      "expected": false,
+      "baseline": true,
+      "candidate": false,
+      "fiscalStatus": "diagnostic",
+      "fiscal": false,
+      "invalid": null,
+      "originalCostura": 0.03
+    },
+    {
+      "id": "rigid-motion-0-135",
+      "expected": true,
+      "baseline": true,
+      "candidate": true,
+      "fiscalStatus": "diagnostic",
+      "fiscal": true,
+      "invalid": null,
+      "originalCostura": 5.551115123125783e-17
+    },
+    {
+      "id": "native-layer-0-0",
+      "expected": true,
+      "baseline": true,
+      "candidate": true,
+      "fiscalStatus": "abstain: intentional layer or unknown",
+      "fiscal": null,
+      "invalid": null,
+      "originalCostura": null
+    },
+    {
+      "id": "native-layer-0-0.25",
+      "expected": true,
+      "baseline": true,
+      "candidate": true,
+      "fiscalStatus": "abstain: intentional layer or unknown",
+      "fiscal": null,
+      "invalid": null,
+      "originalCostura": null
+    },
+    {
+      "id": "native-layer-0-0.5",
+      "expected": true,
+      "baseline": true,
+      "candidate": true,
+      "fiscalStatus": "abstain: intentional layer or unknown",
+      "fiscal": null,
+      "invalid": null,
+      "originalCostura": null
+    },
+    {
+      "id": "native-layer-0-0.75",
+      "expected": true,
+      "baseline": true,
+      "candidate": true,
+      "fiscalStatus": "abstain: intentional layer or unknown",
+      "fiscal": null,
+      "invalid": null,
+      "originalCostura": null
+    },
+    {
+      "id": "native-layer-0-1",
+      "expected": true,
+      "baseline": true,
+      "candidate": true,
+      "fiscalStatus": "abstain: intentional layer or unknown",
+      "fiscal": null,
+      "invalid": null,
+      "originalCostura": null
+    },
+    {
+      "id": "rigid-1-15",
+      "expected": true,
+      "baseline": true,
+      "candidate": true,
+      "fiscalStatus": "diagnostic",
+      "fiscal": true,
+      "invalid": null,
+      "originalCostura": 0
+    },
+    {
+      "id": "stretch-1-15",
+      "expected": false,
+      "baseline": false,
+      "candidate": false,
+      "fiscalStatus": "diagnostic",
+      "fiscal": false,
+      "invalid": null,
+      "originalCostura": 0.057600000000000096
+    },
+    {
+      "id": "tear-1-15",
+      "expected": false,
+      "baseline": true,
+      "candidate": false,
+      "fiscalStatus": "diagnostic",
+      "fiscal": false,
+      "invalid": null,
+      "originalCostura": 0.03
+    },
+    {
+      "id": "rigid-motion-1-15",
+      "expected": true,
+      "baseline": true,
+      "candidate": true,
+      "fiscalStatus": "diagnostic",
+      "fiscal": true,
+      "invalid": null,
+      "originalCostura": 0
+    },
+    {
+      "id": "rigid-1-45",
+      "expected": true,
+      "baseline": true,
+      "candidate": true,
+      "fiscalStatus": "diagnostic",
+      "fiscal": true,
+      "invalid": null,
+      "originalCostura": 0
+    },
+    {
+      "id": "stretch-1-45",
+      "expected": false,
+      "baseline": false,
+      "candidate": false,
+      "fiscalStatus": "diagnostic",
+      "fiscal": false,
+      "invalid": null,
+      "originalCostura": 0.057600000000000096
+    },
+    {
+      "id": "tear-1-45",
+      "expected": false,
+      "baseline": true,
+      "candidate": false,
+      "fiscalStatus": "diagnostic",
+      "fiscal": false,
+      "invalid": null,
+      "originalCostura": 0.03
+    },
+    {
+      "id": "rigid-motion-1-45",
+      "expected": true,
+      "baseline": true,
+      "candidate": true,
+      "fiscalStatus": "diagnostic",
+      "fiscal": true,
+      "invalid": null,
+      "originalCostura": 0
+    },
+    {
+      "id": "rigid-1-90",
+      "expected": true,
+      "baseline": true,
+      "candidate": true,
+      "fiscalStatus": "diagnostic",
+      "fiscal": true,
+      "invalid": null,
+      "originalCostura": 0
+    },
+    {
+      "id": "stretch-1-90",
+      "expected": false,
+      "baseline": true,
+      "candidate": false,
+      "fiscalStatus": "diagnostic",
+      "fiscal": false,
+      "invalid": null,
+      "originalCostura": 0.057600000000000096
+    },
+    {
+      "id": "tear-1-90",
+      "expected": false,
+      "baseline": true,
+      "candidate": false,
+      "fiscalStatus": "diagnostic",
+      "fiscal": false,
+      "invalid": null,
+      "originalCostura": 0.03
+    },
+    {
+      "id": "rigid-motion-1-90",
+      "expected": true,
+      "baseline": true,
+      "candidate": true,
+      "fiscalStatus": "diagnostic",
+      "fiscal": true,
+      "invalid": null,
+      "originalCostura": 0
+    },
+    {
+      "id": "rigid-1-135",
+      "expected": true,
+      "baseline": true,
+      "candidate": true,
+      "fiscalStatus": "diagnostic",
+      "fiscal": true,
+      "invalid": null,
+      "originalCostura": 0
+    },
+    {
+      "id": "stretch-1-135",
+      "expected": false,
+      "baseline": false,
+      "candidate": false,
+      "fiscalStatus": "diagnostic",
+      "fiscal": false,
+      "invalid": null,
+      "originalCostura": 0.057600000000000096
+    },
+    {
+      "id": "tear-1-135",
+      "expected": false,
+      "baseline": true,
+      "candidate": false,
+      "fiscalStatus": "diagnostic",
+      "fiscal": false,
+      "invalid": null,
+      "originalCostura": 0.03
+    },
+    {
+      "id": "rigid-motion-1-135",
+      "expected": true,
+      "baseline": true,
+      "candidate": true,
+      "fiscalStatus": "diagnostic",
+      "fiscal": true,
+      "invalid": null,
+      "originalCostura": 0
+    },
+    {
+      "id": "native-layer-1-0",
+      "expected": true,
+      "baseline": true,
+      "candidate": true,
+      "fiscalStatus": "abstain: intentional layer or unknown",
+      "fiscal": null,
+      "invalid": null,
+      "originalCostura": null
+    },
+    {
+      "id": "native-layer-1-0.25",
+      "expected": true,
+      "baseline": true,
+      "candidate": true,
+      "fiscalStatus": "abstain: intentional layer or unknown",
+      "fiscal": null,
+      "invalid": null,
+      "originalCostura": null
+    },
+    {
+      "id": "native-layer-1-0.5",
+      "expected": true,
+      "baseline": true,
+      "candidate": true,
+      "fiscalStatus": "abstain: intentional layer or unknown",
+      "fiscal": null,
+      "invalid": null,
+      "originalCostura": null
+    },
+    {
+      "id": "native-layer-1-0.75",
+      "expected": true,
+      "baseline": true,
+      "candidate": true,
+      "fiscalStatus": "abstain: intentional layer or unknown",
+      "fiscal": null,
+      "invalid": null,
+      "originalCostura": null
+    },
+    {
+      "id": "native-layer-1-1",
+      "expected": true,
+      "baseline": true,
+      "candidate": true,
+      "fiscalStatus": "abstain: intentional layer or unknown",
+      "fiscal": null,
+      "invalid": null,
+      "originalCostura": null
+    },
+    {
+      "id": "rigid-2-15",
+      "expected": true,
+      "baseline": true,
+      "candidate": true,
+      "fiscalStatus": "diagnostic",
+      "fiscal": true,
+      "invalid": null,
+      "originalCostura": 0
+    },
+    {
+      "id": "stretch-2-15",
+      "expected": false,
+      "baseline": false,
+      "candidate": false,
+      "fiscalStatus": "diagnostic",
+      "fiscal": false,
+      "invalid": null,
+      "originalCostura": 0.09600000000000009
+    },
+    {
+      "id": "tear-2-15",
+      "expected": false,
+      "baseline": true,
+      "candidate": false,
+      "fiscalStatus": "diagnostic",
+      "fiscal": false,
+      "invalid": null,
+      "originalCostura": 0.03
+    },
+    {
+      "id": "rigid-motion-2-15",
+      "expected": true,
+      "baseline": true,
+      "candidate": true,
+      "fiscalStatus": "diagnostic",
+      "fiscal": true,
+      "invalid": null,
+      "originalCostura": 0
+    },
+    {
+      "id": "rigid-2-45",
+      "expected": true,
+      "baseline": true,
+      "candidate": true,
+      "fiscalStatus": "diagnostic",
+      "fiscal": true,
+      "invalid": null,
+      "originalCostura": 0
+    },
+    {
+      "id": "stretch-2-45",
+      "expected": false,
+      "baseline": false,
+      "candidate": false,
+      "fiscalStatus": "diagnostic",
+      "fiscal": false,
+      "invalid": null,
+      "originalCostura": 0.09600000000000009
+    },
+    {
+      "id": "tear-2-45",
+      "expected": false,
+      "baseline": true,
+      "candidate": false,
+      "fiscalStatus": "diagnostic",
+      "fiscal": false,
+      "invalid": null,
+      "originalCostura": 0.03
+    },
+    {
+      "id": "rigid-motion-2-45",
+      "expected": true,
+      "baseline": true,
+      "candidate": true,
+      "fiscalStatus": "diagnostic",
+      "fiscal": true,
+      "invalid": null,
+      "originalCostura": 0
+    },
+    {
+      "id": "rigid-2-90",
+      "expected": true,
+      "baseline": true,
+      "candidate": true,
+      "fiscalStatus": "diagnostic",
+      "fiscal": true,
+      "invalid": null,
+      "originalCostura": 0
+    },
+    {
+      "id": "stretch-2-90",
+      "expected": false,
+      "baseline": true,
+      "candidate": false,
+      "fiscalStatus": "diagnostic",
+      "fiscal": false,
+      "invalid": null,
+      "originalCostura": 0.09600000000000009
+    },
+    {
+      "id": "tear-2-90",
+      "expected": false,
+      "baseline": true,
+      "candidate": false,
+      "fiscalStatus": "diagnostic",
+      "fiscal": false,
+      "invalid": null,
+      "originalCostura": 0.03
+    },
+    {
+      "id": "rigid-motion-2-90",
+      "expected": true,
+      "baseline": true,
+      "candidate": true,
+      "fiscalStatus": "diagnostic",
+      "fiscal": true,
+      "invalid": null,
+      "originalCostura": 0
+    },
+    {
+      "id": "rigid-2-135",
+      "expected": true,
+      "baseline": true,
+      "candidate": true,
+      "fiscalStatus": "diagnostic",
+      "fiscal": true,
+      "invalid": null,
+      "originalCostura": 0
+    },
+    {
+      "id": "stretch-2-135",
+      "expected": false,
+      "baseline": false,
+      "candidate": false,
+      "fiscalStatus": "diagnostic",
+      "fiscal": false,
+      "invalid": null,
+      "originalCostura": 0.09600000000000009
+    },
+    {
+      "id": "tear-2-135",
+      "expected": false,
+      "baseline": true,
+      "candidate": false,
+      "fiscalStatus": "diagnostic",
+      "fiscal": false,
+      "invalid": null,
+      "originalCostura": 0.03
+    },
+    {
+      "id": "rigid-motion-2-135",
+      "expected": true,
+      "baseline": true,
+      "candidate": true,
+      "fiscalStatus": "diagnostic",
+      "fiscal": true,
+      "invalid": null,
+      "originalCostura": 0
+    },
+    {
+      "id": "native-layer-2-0",
+      "expected": true,
+      "baseline": true,
+      "candidate": true,
+      "fiscalStatus": "abstain: intentional layer or unknown",
+      "fiscal": null,
+      "invalid": null,
+      "originalCostura": null
+    },
+    {
+      "id": "native-layer-2-0.25",
+      "expected": true,
+      "baseline": true,
+      "candidate": true,
+      "fiscalStatus": "abstain: intentional layer or unknown",
+      "fiscal": null,
+      "invalid": null,
+      "originalCostura": null
+    },
+    {
+      "id": "native-layer-2-0.5",
+      "expected": true,
+      "baseline": true,
+      "candidate": true,
+      "fiscalStatus": "abstain: intentional layer or unknown",
+      "fiscal": null,
+      "invalid": null,
+      "originalCostura": null
+    },
+    {
+      "id": "native-layer-2-0.75",
+      "expected": true,
+      "baseline": true,
+      "candidate": true,
+      "fiscalStatus": "abstain: intentional layer or unknown",
+      "fiscal": null,
+      "invalid": null,
+      "originalCostura": null
+    },
+    {
+      "id": "native-layer-2-1",
+      "expected": true,
+      "baseline": true,
+      "candidate": true,
+      "fiscalStatus": "abstain: intentional layer or unknown",
+      "fiscal": null,
+      "invalid": null,
+      "originalCostura": null
+    },
+    {
+      "id": "rigid-3-15",
+      "expected": true,
+      "baseline": true,
+      "candidate": true,
+      "fiscalStatus": "diagnostic",
+      "fiscal": true,
+      "invalid": null,
+      "originalCostura": 0
+    },
+    {
+      "id": "stretch-3-15",
+      "expected": false,
+      "baseline": false,
+      "candidate": false,
+      "fiscalStatus": "diagnostic",
+      "fiscal": false,
+      "invalid": null,
+      "originalCostura": 0.019200000000000023
+    },
+    {
+      "id": "tear-3-15",
+      "expected": false,
+      "baseline": true,
+      "candidate": false,
+      "fiscalStatus": "diagnostic",
+      "fiscal": false,
+      "invalid": null,
+      "originalCostura": 0.03
+    },
+    {
+      "id": "rigid-motion-3-15",
+      "expected": true,
+      "baseline": true,
+      "candidate": true,
+      "fiscalStatus": "diagnostic",
+      "fiscal": true,
+      "invalid": null,
+      "originalCostura": 0
+    },
+    {
+      "id": "rigid-3-45",
+      "expected": true,
+      "baseline": true,
+      "candidate": true,
+      "fiscalStatus": "diagnostic",
+      "fiscal": true,
+      "invalid": null,
+      "originalCostura": 0
+    },
+    {
+      "id": "stretch-3-45",
+      "expected": false,
+      "baseline": false,
+      "candidate": false,
+      "fiscalStatus": "diagnostic",
+      "fiscal": false,
+      "invalid": null,
+      "originalCostura": 0.019200000000000023
+    },
+    {
+      "id": "tear-3-45",
+      "expected": false,
+      "baseline": true,
+      "candidate": false,
+      "fiscalStatus": "diagnostic",
+      "fiscal": false,
+      "invalid": null,
+      "originalCostura": 0.03
+    },
+    {
+      "id": "rigid-motion-3-45",
+      "expected": true,
+      "baseline": true,
+      "candidate": true,
+      "fiscalStatus": "diagnostic",
+      "fiscal": true,
+      "invalid": null,
+      "originalCostura": 0
+    },
+    {
+      "id": "rigid-3-90",
+      "expected": true,
+      "baseline": true,
+      "candidate": true,
+      "fiscalStatus": "diagnostic",
+      "fiscal": true,
+      "invalid": null,
+      "originalCostura": 0
+    },
+    {
+      "id": "stretch-3-90",
+      "expected": false,
+      "baseline": true,
+      "candidate": false,
+      "fiscalStatus": "diagnostic",
+      "fiscal": false,
+      "invalid": null,
+      "originalCostura": 0.019200000000000023
+    },
+    {
+      "id": "tear-3-90",
+      "expected": false,
+      "baseline": true,
+      "candidate": false,
+      "fiscalStatus": "diagnostic",
+      "fiscal": false,
+      "invalid": null,
+      "originalCostura": 0.03
+    },
+    {
+      "id": "rigid-motion-3-90",
+      "expected": true,
+      "baseline": true,
+      "candidate": true,
+      "fiscalStatus": "diagnostic",
+      "fiscal": true,
+      "invalid": null,
+      "originalCostura": 0
+    },
+    {
+      "id": "rigid-3-135",
+      "expected": true,
+      "baseline": true,
+      "candidate": true,
+      "fiscalStatus": "diagnostic",
+      "fiscal": true,
+      "invalid": null,
+      "originalCostura": 2.7755575615628914e-17
+    },
+    {
+      "id": "stretch-3-135",
+      "expected": false,
+      "baseline": false,
+      "candidate": false,
+      "fiscalStatus": "diagnostic",
+      "fiscal": false,
+      "invalid": null,
+      "originalCostura": 0.019200000000000023
+    },
+    {
+      "id": "tear-3-135",
+      "expected": false,
+      "baseline": true,
+      "candidate": false,
+      "fiscalStatus": "diagnostic",
+      "fiscal": false,
+      "invalid": null,
+      "originalCostura": 0.03
+    },
+    {
+      "id": "rigid-motion-3-135",
+      "expected": true,
+      "baseline": true,
+      "candidate": true,
+      "fiscalStatus": "diagnostic",
+      "fiscal": true,
+      "invalid": null,
+      "originalCostura": 2.7755575615628914e-17
+    },
+    {
+      "id": "native-layer-3-0",
+      "expected": true,
+      "baseline": true,
+      "candidate": true,
+      "fiscalStatus": "abstain: intentional layer or unknown",
+      "fiscal": null,
+      "invalid": null,
+      "originalCostura": null
+    },
+    {
+      "id": "native-layer-3-0.25",
+      "expected": true,
+      "baseline": true,
+      "candidate": true,
+      "fiscalStatus": "abstain: intentional layer or unknown",
+      "fiscal": null,
+      "invalid": null,
+      "originalCostura": null
+    },
+    {
+      "id": "native-layer-3-0.5",
+      "expected": true,
+      "baseline": true,
+      "candidate": true,
+      "fiscalStatus": "abstain: intentional layer or unknown",
+      "fiscal": null,
+      "invalid": null,
+      "originalCostura": null
+    },
+    {
+      "id": "native-layer-3-0.75",
+      "expected": true,
+      "baseline": true,
+      "candidate": true,
+      "fiscalStatus": "abstain: intentional layer or unknown",
+      "fiscal": null,
+      "invalid": null,
+      "originalCostura": null
+    },
+    {
+      "id": "native-layer-3-1",
+      "expected": true,
+      "baseline": true,
+      "candidate": true,
+      "fiscalStatus": "abstain: intentional layer or unknown",
+      "fiscal": null,
+      "invalid": null,
+      "originalCostura": null
+    },
+    {
+      "id": "cross-0",
+      "expected": false,
+      "baseline": false,
+      "candidate": false,
+      "fiscalStatus": "diagnostic",
+      "fiscal": false,
+      "invalid": null,
+      "originalCostura": 0
+    },
+    {
+      "id": "noncross-0",
+      "expected": true,
+      "baseline": true,
+      "candidate": true,
+      "fiscalStatus": "diagnostic",
+      "fiscal": true,
+      "invalid": null,
+      "originalCostura": 0
+    },
+    {
+      "id": "cross-0.2",
+      "expected": false,
+      "baseline": false,
+      "candidate": false,
+      "fiscalStatus": "diagnostic",
+      "fiscal": false,
+      "invalid": null,
+      "originalCostura": 0
+    },
+    {
+      "id": "noncross-0.2",
+      "expected": true,
+      "baseline": true,
+      "candidate": true,
+      "fiscalStatus": "diagnostic",
+      "fiscal": true,
+      "invalid": null,
+      "originalCostura": 0
+    },
+    {
+      "id": "cross-0.45",
+      "expected": false,
+      "baseline": false,
+      "candidate": false,
+      "fiscalStatus": "diagnostic",
+      "fiscal": false,
+      "invalid": null,
+      "originalCostura": 0
+    },
+    {
+      "id": "noncross-0.45",
+      "expected": true,
+      "baseline": true,
+      "candidate": true,
+      "fiscalStatus": "diagnostic",
+      "fiscal": true,
+      "invalid": null,
+      "originalCostura": 0
+    },
+    {
+      "id": "cross-0.7",
+      "expected": false,
+      "baseline": false,
+      "candidate": false,
+      "fiscalStatus": "diagnostic",
+      "fiscal": false,
+      "invalid": null,
+      "originalCostura": 0
+    },
+    {
+      "id": "noncross-0.7",
+      "expected": true,
+      "baseline": true,
+      "candidate": true,
+      "fiscalStatus": "diagnostic",
+      "fiscal": true,
+      "invalid": null,
+      "originalCostura": 0
+    },
+    {
+      "id": "degenerate",
+      "expected": false,
+      "baseline": true,
+      "candidate": false,
+      "fiscalStatus": "invalid",
+      "fiscal": null,
+      "invalid": "degenerate",
+      "originalCostura": null
+    },
+    {
+      "id": "repeated",
+      "expected": false,
+      "baseline": true,
+      "candidate": false,
+      "fiscalStatus": "invalid",
+      "fiscal": null,
+      "invalid": "degenerate",
+      "originalCostura": null
+    },
+    {
+      "id": "self-cross",
+      "expected": false,
+      "baseline": true,
+      "candidate": false,
+      "fiscalStatus": "invalid",
+      "fiscal": null,
+      "invalid": "nonconvex or repeated",
+      "originalCostura": null
+    },
+    {
+      "id": "nonplanar",
+      "expected": false,
+      "baseline": false,
+      "candidate": false,
+      "fiscalStatus": "invalid",
+      "fiscal": null,
+      "invalid": "nonplanar",
+      "originalCostura": null
+    }
+  ],
+  "nativeWithSeam": {
+    "right": 93,
+    "fp": 0,
+    "fn": 3
+  }
+}
