@@ -46,10 +46,14 @@ class BlenderBackend:
     def isapproved(self,p):
         return isinstance(p,dict) and p.get('schema')=='blender-fixture-approval-v1' and p.get('approved_for_render') is True and p.get('geometry_hash')==self.geometry_hash() and bool(p.get('evidence'))
     def params(self,p):
-        if set(p)-{'level','light','resolution','samples','camera'} or not {'level','light','resolution','samples'}<=set(p):raise ValueError('params')
+        if set(p)-{'level','light','resolution','samples','camera','wet_mode'} or not {'level','light','resolution','samples'}<=set(p):raise ValueError('params')
         p={**p,'camera':p.get('camera','overview')}
         if p['camera'] not in ('overview','wet','wood','metal','macro-wall','macro-floor'):raise ValueError('camera')
         if p['level'] not in (4,5,6,7,8) or p['light'] not in ('base','studio') or p['resolution'] not in (256,384,512) or type(p['samples'])!=int or not 1<=p['samples']<=16:raise ValueError('bounded params')
+        if self.script.name=='render_corridor_r3.py':
+            p={**p,'wet_mode':p.get('wet_mode','wet')}
+            if p['wet_mode'] not in ('wet','dry'):raise ValueError('wet_mode')
+        elif 'wet_mode' in p:raise ValueError('wet_mode requires R3 fixture')
         return p
     def key(self,p,proof):
         if not self.isapproved(proof):raise ValueError('unapproved')
@@ -69,6 +73,7 @@ class BlenderBackend:
         job=self.jobs/uuid.uuid4().hex;job.mkdir();output=job/'render.png';log=job/'render.log';env=os.environ.copy()
         env['BLENDER_USER_CONFIG']=str(self.root/'blender-config');env['BLENDER_USER_SCRIPTS']=str(self.root/'blender-scripts');env['BLENDER_USER_DATAFILES']=str(self.root/'blender-data')
         cmd=[str(self.exe),'--background','--factory-startup','--disable-autoexec','--threads','2','--python-exit-code','1','--python',str(self.script),'--',str(self.maps),str(output),str(p['level']),p['light'],str(p['resolution']),str(p['samples']),p['camera']]
+        if 'wet_mode' in p:cmd.append(p['wet_mode'])
         with log.open('wb') as f:subprocess.run(cmd,stdout=f,stderr=subprocess.STDOUT,check=True,timeout=90,env=env,cwd=job)
         b=output.read_bytes()
         with Image.open(output) as im:
@@ -90,7 +95,9 @@ class BlenderBackend:
 def main():
     ap=argparse.ArgumentParser()
     for n in ('blender','script','maps','root','out'):ap.add_argument('--'+n,required=True,type=Path)
-    ap.add_argument('--camera',default='overview');ap.add_argument('--proof',type=Path);ap.add_argument('--level',type=int,default=8);ap.add_argument('--light',default='studio');ap.add_argument('--resolution',type=int,default=512);ap.add_argument('--samples',type=int,default=8)
+    ap.add_argument('--camera',default='overview');ap.add_argument('--wet-mode',choices=['wet','dry']);ap.add_argument('--proof',type=Path);ap.add_argument('--level',type=int,default=8);ap.add_argument('--light',default='studio');ap.add_argument('--resolution',type=int,default=512);ap.add_argument('--samples',type=int,default=8)
     a=ap.parse_args();r=BlenderBackend(a.blender,a.script,a.maps,a.root);proof=json.loads(a.proof.read_text()) if a.proof else None
-    b,m=r.render({'level':a.level,'light':a.light,'resolution':a.resolution,'samples':a.samples,'camera':a.camera},proof);atomic(a.out,b);print(json.dumps(m,indent=2))
+    params={'level':a.level,'light':a.light,'resolution':a.resolution,'samples':a.samples,'camera':a.camera}
+    if a.wet_mode:params['wet_mode']=a.wet_mode
+    b,m=r.render(params,proof);atomic(a.out,b);print(json.dumps(m,indent=2))
 if __name__=='__main__':main()
