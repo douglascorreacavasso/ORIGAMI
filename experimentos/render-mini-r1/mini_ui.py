@@ -39,6 +39,6 @@ def main():
     p=argparse.ArgumentParser();p.add_argument("--renderer",required=True);p.add_argument("--cache",required=True);p.add_argument("--selftest",action="store_true");p.add_argument("--scene");p.add_argument("--proof");a=p.parse_args()
     app=MiniUI(a.renderer,a.cache)
     if a.selftest:
-        app.withdraw();app.scene=json.loads(Path(a.scene).read_text());app.proof=json.loads(Path(a.proof).read_text());app.render();assert app.last and app.last[1]["status"]=="hit" and app.label.cget("image");app.proof=None;app.render();assert app.last[1]["status"]=="bypass-unapproved";print("PASS mini preview hit / denied bypass");app.destroy()
+        app.withdraw();app.scene=json.loads(Path(a.scene).read_text());app.proof=json.loads(Path(a.proof).read_text());app.render();assert app.last and app.last[1]["status"] in ("miss","hit");app.render();assert app.last[1]["status"]=="hit" and app.label.cget("image");app.proof=None;app.render();assert app.last[1]["status"]=="bypass-unapproved";print("PASS mini preview hit / denied bypass");app.destroy()
     else:app.mainloop()
 if __name__=="__main__":main()
