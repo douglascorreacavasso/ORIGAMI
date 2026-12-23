@@ -22,7 +22,7 @@ ArchitecturesInstallIn64BitMode=x64compatible
 CloseApplications=yes
 RestartApplications=no
 [Files]
-Source: "{#Dist}\RenderKit.exe"; DestDir: "{app}"; DestName: "{#AppExe}"; Flags: ignoreversion
+Source: "{#Dist}\{#AppExe}"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#Dist}\_internal\*"; DestDir: "{app}\_internal"; Flags: ignoreversion recursesubdirs createallsubdirs
 Source: "{#Icon}"; DestDir: "{app}"; DestName: "app.ico"; Flags: ignoreversion
 [Icons]
