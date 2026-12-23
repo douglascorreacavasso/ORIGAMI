@@ -1,0 +1,15 @@
+{
+  "boundsMM": [
+    180,
+    120,
+    100
+  ],
+  "vertices": 279,
+  "triangles": 510,
+  "components": 12,
+  "totalFaceAreaMM2": 56968.047756585045,
+  "triangleFlattenMaxErrorMM": 2.138844656940364e-13,
+  "nativeTopology": true,
+  "visual": "Silhouette approximate; trunk, ears, feet, body proportions and detail differ. Human feedback pending.",
+  "physical": "Disconnected closed parts, no crease graph, seam or physical testing. Mockup impact values not measurement."
+}
