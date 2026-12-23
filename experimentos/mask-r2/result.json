@@ -1,0 +1,16 @@
+{
+  "historicalMasks": 6,
+  "topologyPassAfter": 6,
+  "repair": {
+    "model": "enc003_infantil_v1",
+    "beforeDegenerate": 1,
+    "afterDegenerate": 0,
+    "action": "retriangulate",
+    "views": 26,
+    "silhouetteChangedPixels": 0,
+    "areaBefore": 393.4753112581762,
+    "areaAfter": 393.4753112581762
+  },
+  "surfaceCheckBlocked": 6,
+  "scope": "Separated components; seams, fit and wearability not certified. Photo comparison pending human feedback. No private image included. Supplemental licensed flat reference is not identical."
+}
