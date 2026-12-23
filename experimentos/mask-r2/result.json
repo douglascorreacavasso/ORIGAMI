@@ -12,5 +12,7 @@
     "areaAfter": 393.4753112581762
   },
   "surfaceCheckBlocked": 6,
-  "scope": "Separated components; seams, fit and wearability not certified. Photo comparison pending human feedback. No private image included. Supplemental licensed flat reference is not identical."
+  "scope": "Separated components; seams, fit and wearability not certified. Photo comparison pending human feedback. No private image included. Supplemental licensed flat reference is not identical.",
+  "browser": "PASS triangulation / edit / rollback",
+  "visual": "Child reference has round eyes, broad flat cheeks and rounded snout; candidate has square eyes (legacy rule), pointed ears, different proportions and relief; not faithful."
 }
