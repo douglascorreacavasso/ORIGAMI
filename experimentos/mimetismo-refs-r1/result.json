@@ -1,0 +1,26 @@
+{
+  "base": "bff9fc643ca1f2e431256c5c6ad92cbb440ea898",
+  "node": {
+    "sampled90": 91,
+    "castle180": {
+      "book": {
+        "largura": 18,
+        "altura": 28.2
+      },
+      "baselineAlerts": 2,
+      "candidateAlerts": 0
+    },
+    "masks": 6
+  },
+  "edge": {
+    "result": "PASS",
+    "checks": [
+      "90 render",
+      "180 render",
+      "mask nodes",
+      "feedback delta",
+      "rollback"
+    ]
+  },
+  "scope": "geometry and browser interactions only; no visual likeness or physical homologation"
+}
