@@ -1,5 +1,13 @@
 # Histórico de versões
 
+## 2026-12-22 — motor COSTURA: vinco sempre fechado
+
+- Novo motor M18 COSTURA, dentro de `js/motores_exatos.js` e embutido no `index.html`. Ele acha sozinho as duas bordas de cada vinco e fecha a fresta que a espessura do papel deixava, em todos os origamis e em qualquer ponto do movimento.
+- Barquinho: a vela (abinha do meio) e as pontas do casco não aparecem mais separadas.
+- Fresta maior que a espessura do papel não é escondida: conta como rasgo. Hoje só o balão tem isso (passos 11, 12, 19, 20 e 21).
+- Teste novo: `node tests/costura.test.cjs`.
+- Instalador do Origami Studio passa para 0.1.1, já com os motores exatos, as máscaras facetadas, o voo e a gravidade do papel.
+
 ## 2026-12-22 — máscaras facetadas, avião em fatias e gravidade do papel
 
 - Novo `js/mascaras_facetadas.js` (embutido): 189 máscaras com facetas grandes numa malha só; focinho, orelhas, chifres e juba nascem do rosto. A versão antiga fica no botão "Anterior". Porcos com as regras do Douglas e as máscaras de asa, capuz e capacete não mudaram.

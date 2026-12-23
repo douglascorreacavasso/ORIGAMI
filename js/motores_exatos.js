@@ -347,6 +347,70 @@ function poseCaixaTubo(u){var E=.0012*(1-suave(u*1.05)),fase=function(a,b){retur
 function marcarTorcao(R){var a=R.torre_torcao,b=R.caixa_torcao,ult=function(r){return r&&r.passos[r.passos.length-1];},s=ult(a);if(s&&s.pose3d)s.pose3d=poseTorreCurva;s=ult(b);if(s&&s.pose3d)s.pose3d=poseCaixaCurva;
     if(b)b.passos.some(function(q){if(/^Passe cola na aba e cole por dentro/.test(q.t)&&!q.p&&!q.leva){q.pose3d=poseCaixaTubo;return true;}});}
 
+// ===================== M18 COSTURA: o vinco nunca aparece aberto =====================
+// Os outros motores afastam as camadas pela espessura do papel; sem isto, as duas bordas do mesmo vinco apareciam separadas (uma fresta).
+// A COSTURA acha, em QUALQUER dobra e em qualquer instante, as bordas que sao o mesmo ponto do papel (u,v) e liga uma na outra:
+//   dobra  -> faixa arredondada por fora do vinco (o papel dando a volta na espessura);
+//   degrau -> faixa reta (duas partes do mesmo lado que so ficaram em alturas diferentes).
+// A cor sai sozinha: a faixa continua a face A no sentido da folha. Nao mexe nas faces nem na medida do papel, so desenha o que faltava.
+// Maior que COSTURA_MAX nao e' espessura, e' rasgo de verdade: fica aberto e aparece em .rasgos.
+// Índice das costuras por coordenadas materiais, inclusive junções em T.
+// Divide somente os segmentos de diagnóstico/desenho, nunca as faces físicas.
+function mapaDaCostura(ps){
+    var grupos={},mapa={},tol=1e-8;
+    ps.forEach(function(q,qi){if(q.ponte||!q.pts||q.pts.length<3)return;var n=q.pts.length;
+        for(var i=0;i<n;i++){var a=q.pts[i],b=q.pts[(i+1)%n];if(![a[3],a[4],b[3],b[4]].every(Number.isFinite))continue;
+            var x=b[3]-a[3],y=b[4]-a[4],L=Math.hypot(x,y);if(L<tol)continue;
+            x/=L;y/=L;if(x<-tol||(Math.abs(x)<=tol&&y<0)){x=-x;y=-y;}
+            var off=-y*a[3]+x*a[4],key=[x,y,off].map(function(v){return Math.round(v*1e7);}).join(",");
+            var g=grupos[key]||(grupos[key]={x:x,y:y,edges:[]});
+            var t0=a[3]*g.x+a[4]*g.y,t1=b[3]*g.x+b[4]*g.y;
+            g.edges.push({qi:qi,a:a,b:b,t0:t0,t1:t1,lo:Math.min(t0,t1),hi:Math.max(t0,t1)});
+        }});
+    Object.keys(grupos).forEach(function(k){var E=grupos[k].edges;if(E.length<2)return;
+        var ts=[];E.forEach(function(e){ts.push(e.lo,e.hi);});ts.sort(function(a,b){return a-b;});
+        var cuts=[];ts.forEach(function(t){if(!cuts.length||t-cuts[cuts.length-1]>tol)cuts.push(t);});
+        function at(e,t){var u=Math.max(0,Math.min(1,(t-e.t0)/(e.t1-e.t0)));return e.a.map(function(v,j){return v+(e.b[j]-v)*u;});}
+        // Varre os intervalos em ordem. Cada aresta entra e sai no máximo
+        // uma vez, em vez de percorrer todas as arestas a cada corte.
+        var ids=E.map(function(_,i){return i;}),inicio=ids.slice().sort(function(a,b){return E[a].lo-E[b].lo||a-b;}),
+            fim=ids.slice().sort(function(a,b){return E[a].hi-E[b].hi||a-b;}),ativos=new Set(),ni=0,nf=0;
+        for(var i=0;i+1<cuts.length;i++){var l=cuts[i],h=cuts[i+1];if(h-l<tol)continue;
+            while(ni<inicio.length&&E[inicio[ni]].lo<=l+tol){var id=inicio[ni++];if(E[id].hi>=h-tol)ativos.add(id);}
+            while(nf<fim.length&&E[fim[nf]].hi<h-tol)ativos.delete(fim[nf++]);
+            if(ativos.size!==2)continue;
+            // Conserva a ordem original das faces, inclusive para a cor do vinco.
+            var cover=Array.from(ativos).sort(function(a,b){return a-b;}).map(function(id){return E[id];});
+            if(cover[0].qi===cover[1].qi)continue;
+            var seg=cover.map(function(e){return {qi:e.qi,a:at(e,l),b:at(e,h)};});
+            // A chave da linha é apenas um índice aproximado. Confirma UV
+            // nos dois extremos antes de ligar; linhas próximas não são iguais.
+            function mesmaOrigem(a,b){return Math.hypot(a[3]-b[3],a[4]-b[4])<=tol;}
+            if(!mesmaOrigem(seg[0].a,seg[1].a)||!mesmaOrigem(seg[0].b,seg[1].b))continue;
+            // Linha + intervalo é único, mesmo quando a costura é menor
+            // que a antiga grade de arredondamento de 1e-5.
+            mapa[k+"|"+i]=seg;
+        }});
+    return mapa;
+}
+var COSTURA_MIN=2e-5,COSTURA_MAX=.04;
+function costura(ps,o){o=o||{};var out=[],m=mapaDaCostura(ps),min=o.min||COSTURA_MIN,max=o.max||COSTURA_MAX,nf=o.fatias||3,maior=0,rasgos=[];
+    var some=function(a,b,k){return [a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k,a[2]+(b[2]-a[2])*k];},dif=function(a,b){return [a[0]-b[0],a[1]-b[1],a[2]-b[2]];},pt=function(a,b){return a[0]*b[0]+a[1]*b[1]+a[2]*b[2];},
+        meio=function(q){var c=[0,0,0],n=q.pts.length;q.pts.forEach(function(v){c[0]+=v[0]/n;c[1]+=v[1]/n;c[2]+=v[2]/n;});return c;};
+    // a face A percorre este pedaco de borda de a para b (no papel)?
+    var ordem=function(q,a,b){var P=q.pts,n=P.length,x=b[3]-a[3],y=b[4]-a[4],L=Math.hypot(x,y);for(var i=0;i<n;i++){var p=P[i],r=P[(i+1)%n],X=r[3]-p[3],Y=r[4]-p[4],l=Math.hypot(X,Y);if(l<1e-9)continue;
+        if(Math.abs((a[3]-p[3])*Y-(a[4]-p[4])*X)/l<1e-7&&Math.abs((b[3]-p[3])*Y-(b[4]-p[4])*X)/l<1e-7)return X*x+Y*y>0;}return L>0;};
+    Object.keys(m).forEach(function(k){var A=m[k][0],B=m[k][1],d0=Math.hypot(A.a[0]-B.a[0],A.a[1]-B.a[1],A.a[2]-B.a[2]),d1=Math.hypot(A.b[0]-B.b[0],A.b[1]-B.b[1],A.b[2]-B.b[2]),d=Math.max(d0,d1);
+        if(d<min)return;if(d>max){rasgos.push({faces:[A.qi,B.qi],abre:d});return;}maior=Math.max(maior,d);
+        var fa=ps[A.qi],fb=ps[B.qi],s=ordem(fa,A.a,A.b),P=s?[A.b,A.a]:[A.a,A.b],Q=s?[B.b,B.a]:[B.a,B.b],mm=some(some(P[0],P[1],.5),some(Q[0],Q[1],.5),.5),e=dif(P[1],P[0]),l=Math.hypot(e[0],e[1],e[2])||1;e=e.map(function(v){return v/l;});
+        // para fora = contra os dois corpos; no degrau os corpos ficam em lados opostos e a sobra e' quase nula: faixa reta
+        var perp=function(v){var h=pt(v,e);v=[v[0]-h*e[0],v[1]-h*e[1],v[2]-h*e[2]];var g=Math.hypot(v[0],v[1],v[2]);return g>1e-12?v.map(function(z){return z/g;}):[0,0,0];},
+            u=perp(dif(meio(fa),mm)),w=perp(dif(meio(fb),mm)),f=[-(u[0]+w[0]),-(u[1]+w[1]),-(u[2]+w[2])],g=Math.hypot(f[0],f[1],f[2]),n=g>.3?nf:1,ant=P,i;f=g>.3?f.map(function(z){return z/g;}):[0,0,0];
+        // so a parte perpendicular ao vao; assim o arco e' meia-volta no vinco fechado e quase reto no vinco aberto
+        for(i=1;i<=n;i++){var t=i/n,c=(1-Math.cos(Math.PI*t))/2,h=Math.sin(Math.PI*t)/2*Math.min(1,g/2),q=i===n?Q:[0,1].map(function(j){var z=some(P[j],Q[j],c),r=h*Math.hypot(P[j][0]-Q[j][0],P[j][1]-Q[j][1],P[j][2]-Q[j][2]);return [z[0]+f[0]*r,z[1]+f[1]*r,z[2]+f[2]*r,P[j][3],P[j][4]];});
+            var tira=[ant[0],ant[1],q[1],q[0]].filter(function(v,j,T){var y=T[(j+1)%4];return Math.hypot(v[0]-y[0],v[1]-y[1],v[2]-y[2])>1e-9;});if(tira.length>2)out.push({pts:tira,virada:fa.virada,sub:true,ponte:true,costura:true});ant=q;}
+    });out.maior=maior;out.rasgos=rasgos;return out;}
+
 // ===================== MODELOS =====================
 var quadrado=function(){return new Papel([[0,-1],[1,0],[0,1],[-1,0]]);};
 // base quadrada (preliminar): cantos do papel nos eixos
@@ -400,6 +464,6 @@ function marcar(R){
 
 
 // ===================== O QUE O SITE CHAMA =====================
-var API={quadro:quadroExato,estado:estadoExato,vincos:vincosExatos,modelo:modelo,modelos:MOD,receita:marcar};
+var API={quadro:quadroExato,estado:estadoExato,vincos:vincosExatos,modelo:modelo,modelos:MOD,receita:marcar,costura:costura,mapaDaCostura:mapaDaCostura};
 if(typeof module!=="undefined"&&module.exports)module.exports=API;else raiz.motoresExatos=API;
 }(typeof window!=="undefined"?window:this));
