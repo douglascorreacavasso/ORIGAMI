@@ -11,5 +11,6 @@
   "triangleFlattenMaxErrorMM": 2.138844656940364e-13,
   "nativeTopology": true,
   "visual": "Silhouette approximate; trunk, ears, feet, body proportions and detail differ. Human feedback pending.",
-  "physical": "Disconnected closed parts, no crease graph, seam or physical testing. Mockup impact values not measurement."
+  "physical": "Disconnected closed parts, no crease graph, seam or physical testing. Mockup impact values not measurement.",
+  "browser": "PASS mesh / orbit / native topology"
 }
