@@ -1,0 +1,25 @@
+{
+  "positions90": 91,
+  "negativeFixtures": 3,
+  "result180": {
+    "anglesTested": 181,
+    "book": {
+      "W": 18,
+      "H": 28.2
+    },
+    "parts": 8,
+    "tabs": 16,
+    "tabBounds": {
+      "maxRadial": 7.801176779512641,
+      "maxY": 11.676195567302056
+    },
+    "tabClosedWithin": true,
+    "crossings": [],
+    "pageIntrusions": [],
+    "loose": [],
+    "warnings": []
+  },
+  "svgTemplatesGenerated": 2,
+  "browserVerification": "pending, executor disconnected",
+  "scope": "Geometry and sampled polygon test only. No physical homologation, continuous collision or visual matching."
+}
