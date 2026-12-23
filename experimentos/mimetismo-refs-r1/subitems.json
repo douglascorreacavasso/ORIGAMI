@@ -1,0 +1,160 @@
+{
+  "schema": "origami-reference-subitems-v1",
+  "status": "pending unless otherwise stated",
+  "catalogue": [
+    {
+      "name": "Tsuru classico",
+      "next": "Comparar catalogo existente, reconstruir forma, propor e validar dobras/colagens separadamente"
+    },
+    {
+      "name": "Dragao celestial",
+      "next": "Comparar catalogo existente, reconstruir forma, propor e validar dobras/colagens separadamente"
+    },
+    {
+      "name": "Raposa",
+      "next": "Comparar catalogo existente, reconstruir forma, propor e validar dobras/colagens separadamente"
+    },
+    {
+      "name": "Borboleta real",
+      "next": "Comparar catalogo existente, reconstruir forma, propor e validar dobras/colagens separadamente"
+    },
+    {
+      "name": "Rosa Kawasaki",
+      "next": "Comparar catalogo existente, reconstruir forma, propor e validar dobras/colagens separadamente"
+    },
+    {
+      "name": "Kusudama estrela",
+      "next": "Comparar catalogo existente, reconstruir forma, propor e validar dobras/colagens separadamente"
+    },
+    {
+      "name": "Icosaedro modular",
+      "next": "Comparar catalogo existente, reconstruir forma, propor e validar dobras/colagens separadamente"
+    },
+    {
+      "name": "Sapo saltador",
+      "next": "Comparar catalogo existente, reconstruir forma, propor e validar dobras/colagens separadamente"
+    },
+    {
+      "name": "Barco tradicional",
+      "next": "Comparar catalogo existente, reconstruir forma, propor e validar dobras/colagens separadamente"
+    },
+    {
+      "name": "Aviao planador",
+      "next": "Comparar catalogo existente, reconstruir forma, propor e validar dobras/colagens separadamente"
+    },
+    {
+      "name": "Coruja realista",
+      "next": "Comparar catalogo existente, reconstruir forma, propor e validar dobras/colagens separadamente"
+    },
+    {
+      "name": "Flor de lotus",
+      "next": "Comparar catalogo existente, reconstruir forma, propor e validar dobras/colagens separadamente"
+    },
+    {
+      "name": "Elefante africano",
+      "next": "Comparar catalogo existente, reconstruir forma, propor e validar dobras/colagens separadamente"
+    },
+    {
+      "name": "Arvore modular",
+      "next": "Comparar catalogo existente, reconstruir forma, propor e validar dobras/colagens separadamente"
+    },
+    {
+      "name": "Castelo pop-up",
+      "next": "Comparar catalogo existente, reconstruir forma, propor e validar dobras/colagens separadamente"
+    },
+    {
+      "name": "Pavao",
+      "next": "Comparar catalogo existente, reconstruir forma, propor e validar dobras/colagens separadamente"
+    },
+    {
+      "name": "Estrela Sonobe",
+      "next": "Comparar catalogo existente, reconstruir forma, propor e validar dobras/colagens separadamente"
+    },
+    {
+      "name": "Tesselacao mosaico",
+      "next": "Comparar catalogo existente, reconstruir forma, propor e validar dobras/colagens separadamente"
+    },
+    {
+      "name": "Livro pop-up floresta",
+      "next": "Comparar catalogo existente, reconstruir forma, propor e validar dobras/colagens separadamente"
+    },
+    {
+      "name": "Cubo modular",
+      "next": "Comparar catalogo existente, reconstruir forma, propor e validar dobras/colagens separadamente"
+    }
+  ],
+  "durability": {
+    "environments": [
+      "Mesa de madeira",
+      "Concreto",
+      "Grama",
+      "Areia",
+      "Agua rasa",
+      "Ambiente externo"
+    ],
+    "objects": [
+      "Esfera",
+      "Cubo",
+      "Cilindro",
+      "Cone",
+      "Bloco",
+      "Livro",
+      "Garrafa",
+      "Pedra"
+    ],
+    "visualChallenge": "PLAYER; materiais, iluminação, fundo desfocado, sem inferir física a partir de mockup",
+    "physicalChallenge": "Separar parâmetros de massa, queda, vento, atrito, papel e validação de deformação/tensão. Valores impressos na imagem são exemplos não verificados."
+  },
+  "flight": {
+    "models": [
+      "Planador Delta",
+      "Dardo classico",
+      "Asa larga",
+      "Acrobatico",
+      "Jato estilizado",
+      "Planador modular"
+    ],
+    "environments": [
+      "Campo",
+      "Praia",
+      "Montanha",
+      "Cidade",
+      "Interior",
+      "Tunel de vento"
+    ],
+    "views": [
+      "Visualizacao",
+      "Trajetoria",
+      "Forcas",
+      "Estrutura",
+      "Comparativo"
+    ],
+    "plotFields": [
+      "altura/tempo",
+      "velocidade/tempo",
+      "orientacao",
+      "centro de massa"
+    ],
+    "variants": [
+      "Padrao",
+      "Asa curva",
+      "Estavel",
+      "Longo alcance"
+    ],
+    "scope": "Referência visual de avião de papel recreativo; dados numéricos do mockup não representam medições."
+  },
+  "hogwarts": {
+    "visualReview": "Reprovado tecnicamente para mimetismo: candidato atual é silhueta plana rudimentar, sem volumetria/ornamentos/ponte/textura/dragão realista. Continuar modelagem por peça; verificador dimensional passou somente."
+  },
+  "maskRefs": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:PAPER_Mask.jpg",
+      "scope": "mask reference not matching pig; license verify before reuse"
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Origami_pig_base.svg",
+      "scope": "pig paper base, not wearable; public-domain source noted; validate before reuse"
+    }
+  ],
+  "NoPrivateImageBytes": true
+}
