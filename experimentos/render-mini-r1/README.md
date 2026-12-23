@@ -1,0 +1,3 @@
+# Mini Render R1
+Programa compacto de render local com mecanismo compartilhado em ../render-core-r1. CLI mini_render.py e janela Mini Render mini_ui.py. Para testar, use --renderer caminho da fonte PLAYER confiável --cache pasta --scene arquivo.json --proof proof.json --out render.png --size 384 --angle -18 na CLI. A interface gráfica aceita --renderer e --cache. Para selftest GUI acrescentar --selftest --scene ... --proof ... (prova e cache gerados pelo benchmark).
+Ícone próprio gerado por ../render-core-r1/icons.py. Não publica, não chama serviços, não instala. Cache apenas com prova de geometria correspondida; prévia sem prova rerenderiza sempre. Testados GUI e CLI no Windows local, executável/instalador homologado pendente.
