@@ -15,11 +15,13 @@ Copy-Item -LiteralPath $RendererSource -Destination $native
 $env:TEMP=Join-Path $Stage 'temp';$env:TMP=$env:TEMP;$env:PYINSTALLER_CONFIG_DIR=Join-Path $Stage 'pyinstaller-cache';$env:PYTHONDONTWRITEBYTECODE='1'
 & $Python -B (Join-Path $root 'icons.py') $exp
 if($LASTEXITCODE -ne 0){throw 'icons build failed'}
-& $Python -B -m PyInstaller --noconfirm --onedir --windowed --name RenderKit --icon (Join-Path $studio 'studio.ico') --workpath (Join-Path $Stage 'work') --distpath (Join-Path $Stage 'dist') --specpath (Join-Path $Stage 'spec') --paths $root --paths $studio --paths $mini --exclude-module numba --exclude-module torch --exclude-module scipy --exclude-module matplotlib --exclude-module pandas --add-data ((Join-Path $root 'render_core.py')+';.') --add-data ($native+';native') --add-data ((Join-Path $studio 'studio.ico')+';.') --add-data ((Join-Path $mini 'mini.ico')+';.') (Join-Path $root 'launcher.py') *> (Join-Path $Stage 'build.log')
+$spec=Join-Path $Stage 'spec\RenderKitDual.spec'
+& $Python -B (Join-Path $root 'make_dual_spec.py') --core $root --studio $studio --mini $mini --native $native --out $spec
+if($LASTEXITCODE -ne 0){throw 'spec failed'}
+& $Python -B -m PyInstaller --noconfirm --workpath (Join-Path $Stage 'work') --distpath (Join-Path $Stage 'dist') $spec *> (Join-Path $Stage 'build.log')
 if($LASTEXITCODE -ne 0){throw 'PyInstaller failed'}
 $dist=Join-Path $Stage 'dist\RenderKit'
 foreach($app in @(@{Name='RenderStudio';Exe='RenderStudio.exe';Icon=(Join-Path $studio 'studio.ico')},@{Name='MiniRender';Exe='MiniRender.exe';Icon=(Join-Path $mini 'mini.ico')})){
-  Copy-Item -LiteralPath (Join-Path $dist 'RenderKit.exe') -Destination (Join-Path $dist $app.Exe)
   & $InnoCompiler "/DAppName=$($app.Name)" "/DAppId=Douglas.$($app.Name).R1" "/DAppExe=$($app.Exe)" "/DOutputBase=$($app.Name)-R1-Setup" "/DIcon=$($app.Icon)" "/DDist=$dist" "/DOutputDir=$(Join-Path $Stage 'installers')" (Join-Path $root 'installer.iss') *> (Join-Path $Stage ($app.Name+'-inno.log'))
   if($LASTEXITCODE -ne 0){throw "Inno failed for $($app.Name)"}
 }
