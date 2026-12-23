@@ -1,0 +1,10 @@
+{
+  "records": 1231,
+  "maskRecipes": 1200,
+  "requestedCatalogTargets": 20,
+  "popupCandidates": 11,
+  "samplesPerPopup": 181,
+  "popupWarnings": 0,
+  "negativeCollisionDetected": true,
+  "scope": "Existing candidates not physical or visual homologation"
+}
