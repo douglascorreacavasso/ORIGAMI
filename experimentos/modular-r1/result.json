@@ -1,0 +1,20 @@
+{
+  "nativeSource": "js/oficina.js",
+  "variants": [
+    {
+      "modules": 12,
+      "pyramids": 8,
+      "tabPocketConnections": 24
+    },
+    {
+      "modules": 30,
+      "pyramids": 20,
+      "tabPocketConnections": 60
+    }
+  ],
+  "allModulesTwoTabsTwoPockets": true,
+  "invalidConnections": 0,
+  "browser": "PASS 30/12 module graph, partial build, nominal insertion",
+  "visual": "Mockup four-point star module differs from Sonobe by edge; candidate has less pronounced spikes/fold details. Human feedback pending.",
+  "physical": "Pocket/tab congruence is nominal triangle geometry. Actual clearance, insertion path, paper thickness and simultaneous connection not validated."
+}
