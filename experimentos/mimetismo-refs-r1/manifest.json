@@ -1,0 +1,62 @@
+{
+  "schema": "origami-reference-review-1",
+  "status": "candidate",
+  "privateReferenceBytesIncluded": false,
+  "items": [
+    {
+      "id": "catalogo",
+      "status": "inventariado",
+      "next": "Identificar cada figura; geometria e dobras"
+    },
+    {
+      "id": "mascaras",
+      "status": "duplicata SHA, 240/1200 propostas",
+      "next": "Revisao por familia; porcos historicos editaveis no portal"
+    },
+    {
+      "id": "hogwarts",
+      "status": "candidato redimensionado",
+      "next": "Validar silhueta, mecanismo e montagem fisica"
+    },
+    {
+      "id": "oceano",
+      "status": "inventariado",
+      "next": "Modelar terracos e recortes"
+    },
+    {
+      "id": "modular",
+      "status": "mockup",
+      "next": "Validar modulo, lingueta/bolso, grafo de montagem de cada variante"
+    },
+    {
+      "id": "dragao",
+      "status": "mockup",
+      "next": "Reconstruir detalhado e simplificado separadamente"
+    },
+    {
+      "id": "manual-dragao",
+      "status": "mockup contraditorio",
+      "next": "Hipotese modular independente do crease pattern"
+    },
+    {
+      "id": "castelo90",
+      "status": "protótipo cinematico",
+      "next": "Modelar arquitetura e thumbnails individualmente"
+    },
+    {
+      "id": "elefante",
+      "status": "inventariado",
+      "next": "Reconstruir geometria e testar dobras"
+    },
+    {
+      "id": "voo",
+      "status": "inventariado",
+      "next": "Revisar tela, ambientes, modelo e dados de voo"
+    },
+    {
+      "id": "ambientes",
+      "status": "pendente",
+      "next": "PLAYER: madeira, grama, areia, exterior, agua, concreto; cubo/cilindro; separar visual de simulacao fisica"
+    }
+  ]
+}
