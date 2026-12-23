@@ -20,6 +20,6 @@
     "warnings": []
   },
   "svgTemplatesGenerated": 2,
-  "browserVerification": "pending, executor disconnected",
+  "browserVerification": "PASS 90 tabs / 180 tabs / open 45 / append feedback",
   "scope": "Geometry and sampled polygon test only. No physical homologation, continuous collision or visual matching."
 }
