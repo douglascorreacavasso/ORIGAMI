@@ -1,0 +1,9 @@
+(function(root,f){if(typeof module==='object')module.exports=f();else root.ReviewHub=f()})(this,function(){
+'use strict';const popupIds=['castelo','castelo_grande','castelo_mecanismo','castelo_foto','casa','arvore','floresta_grande','cidade_grande','oceano','dragao','dragao_tabuleiro'];
+const catalog=['Tsuru classico','Dragao celestial','Raposa','Borboleta real','Rosa Kawasaki','Kusudama estrela','Icosaedro modular','Sapo saltador','Barco tradicional','Aviao planador','Coruja realista','Flor de lotus','Elefante africano','Arvore modular','Castelo pop-up','Pavao','Estrela Sonobe','Tesselacao mosaico','Livro pop-up floresta','Cubo modular'];
+function records(p,mask){const pop=popupIds.map(id=>{const pieces=p.MODELOS[id].p(),r=p.paginaNecessaria(pieces),book={largura:Math.max(18,r.largura),altura:Math.max(24,r.altura)},warnings=p.conferir(pieces,book,{angulos:Array.from({length:181},(_,i)=>i||.6)});return {id:'popup-'+id,name:'Pop-up '+id,kind:'popup',modelId:id,book,pieces:pieces.length,warnings,scope:'Existing related candidate, not reference clone; 181 sampled angles, no physical validation.'}});
+ const families=mask.familias.flatMap(f=>f.var.map(v=>({id:'mask-'+f.n+'-'+v.v,name:f.nome+' / '+v.nome,kind:'mask-recipe',family:f.n,variant:v.v,measurements:{W:v.W,H:v.H,P:v.P},description:v.texto,montage:f.montagem,scope:'Recipe only, mesh/physical construction not validated in this round.'})));
+ return [...pop,...catalog.map((name,i)=>({id:'cat-'+(i+1),name,kind:'catalog-reference',scope:'Individual target inventoried, reference reproduction pending.'})),...families]}
+function negative(p){const parts=[{id:1,nome:'A'},{id:2,nome:'B'}],P={polis:[{id:1,pts:[[2,-2,2],[4,-2,2],[4,2,2],[2,2,2]]},{id:2,pts:[[3,-1,1],[3,1,1],[3,1,3],[3,-1,3]]}]};return p.cruzamentos(parts,{angulos:[90],poligonos:()=>P})}
+return {popupIds,catalog,records,negative};
+});
