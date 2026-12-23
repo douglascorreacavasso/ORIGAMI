@@ -1,0 +1,6 @@
+const assert=require('node:assert/strict'), M=require('./motor'), p=require('../../js/popup180');global.window={};require('../../js/mascaras_dados_v14');const check=require('../../js/mascaras_superficie_v14').check;
+let n=0;for(let t=0;t<=90;t++){let m=M.castle90(t);assert.equal(m.polis.length,6);assert.deepEqual(m.issues,[]);n++}
+assert.throws(()=>M.castle90(91));assert.ok(M.castle90(90,{largura:3,altura:3}).issues.length);
+let c=M.castle180(p);assert.equal(c.baseline.length,2);assert.deepEqual(c.warnings,[]);assert.equal(c.book.altura,28.2);
+let masks=window.PORCOS_HISTORICOS_V14.records;for(let r of masks){let b=JSON.stringify(r.mesh),v=r.mesh.V[0],m=M.move(r.mesh,0,[v[0]+.1,v[1],v[2]]);assert.equal(JSON.stringify(r.mesh),b);assert.equal(M.deltas(r.mesh,m).length,1);assert.equal(typeof check(m,'mask').ok,'boolean');assert.throws(()=>M.move(r.mesh,0,[NaN,0,0]));assert.equal(M.feedback({model:r.id},r.mesh,m).trainingApplied,false)}
+console.log(JSON.stringify({sampled90:n,castle180:{book:c.book,baselineAlerts:c.baseline.length,candidateAlerts:c.warnings.length},masks:masks.length,scope:'geometry only, no visual or physical homologation'},null,2));
