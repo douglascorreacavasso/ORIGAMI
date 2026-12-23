@@ -1,0 +1,42 @@
+{
+  "build": "PyInstaller 6.22.3 dual bootloaders; common Analysis/runtime; Inno Setup existing; sequential",
+  "executables": [
+    {
+      "name": "RenderStudio.exe",
+      "bytes": 5927849,
+      "sha256": "8D25319898D9B721170840ECA2BC136FFF713733824529662D9D93B7FDA94562",
+      "smoke": "PASS exit 0 queue / image / invalidate / rollback"
+    },
+    {
+      "name": "MiniRender.exe",
+      "bytes": 5926825,
+      "sha256": "8FE4721114DEE29B391AB94672E8197CF57F002097AE2C88190E2FE5389C7CBB",
+      "smoke": "PASS exit 0 preview hit / denied bypass"
+    }
+  ],
+  "installers": [
+    {
+      "name": "RenderStudio-R1-Setup.exe",
+      "bytes": 51141061,
+      "sha256": "D7CAB455474515FF5EF65C4E2018C839A1D1B0A85B76B486AF5A0EEA39E5BCC1",
+      "compile": "success"
+    },
+    {
+      "name": "MiniRender-R1-Setup.exe",
+      "bytes": 51135802,
+      "sha256": "9B12AD0A3ADBC99BB0A5B67F25D5176DA5E7503ED370AEAA9AB998215001072F",
+      "compile": "success"
+    }
+  ],
+  "installExecuted": false,
+  "upgrade": {
+    "stableAppIds": [
+      "Douglas.RenderStudio.R1",
+      "Douglas.MiniRender.R1"
+    ],
+    "sharedCache": "LocalAppData/RenderKitR1/cache",
+    "manualUpgrade": true,
+    "remoteAutoUpdate": false
+  },
+  "scope": "Windows candidate installer compiled; direct binaries tested in E staging. No production installation or registry changes. Binary packages local only."
+}
