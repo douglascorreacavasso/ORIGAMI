@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ORIGAMI · Laboratório de formas</title>
+<style>
+:root{font:16px/1.4 system-ui,sans-serif;color:#ecf7ff;background:#0b1b2b;--panel:#122b3e;--teal:#77dbc7}*{box-sizing:border-box}body{max-width:1020px;margin:auto;padding:24px}h1{font-size:1.7rem;margin:.1rem 0}.sub{color:#aec3d7;margin:.3rem 0 1.4rem}.layout{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:1rem}.board,.controls{background:var(--panel);padding:20px;border-radius:14px;border:1px solid #36556b}svg{width:100%;display:block;touch-action:none;background:#0b2637;border-radius:10px;user-select:none}.tool{display:flex;gap:.5rem;flex-wrap:wrap}button,select,input{font:inherit;border:1px solid #7ba0ae;background:#204358;color:white;border-radius:8px;padding:.55rem}button{cursor:pointer}button:hover,button:focus-visible{background:#2e6876}label{display:block;margin:.6rem 0 .2rem}input{width:100%;min-width:0}fieldset{border:1px solid #46677c;border-radius:10px;margin:1rem 0;padding:.8rem}.coords{display:grid;grid-template-columns:1fr 1fr;gap:.4rem}.score{font-size:2rem;font-weight:650;color:var(--teal)}.minor{color:#aec3d7;font-size:.9rem}.status{min-height:3em;padding:.6rem;background:#0b2637;border-radius:7px}.key{display:flex;gap:.6rem;font-size:.85rem;margin:.6rem 0}.dot{display:inline-block;width:.85rem;height:.85rem;background:#e7c46b;border-radius:3px;margin-right:.3rem}.goal{background:none;border:2px dashed #77dbc7}.swatch{background:#7aa9ce}.small{font-size:.85rem}@media(max-width:760px){body{padding:12px}.layout{grid-template-columns:1fr}.controls{padding:14px}}
+</style></head>
+<body><h1>ORIGAMI · Laboratório de formas</h1><p class="sub">Dobre a folha até preencher o contorno-alvo. Experiência geométrica autoral, sem papel físico.</p>
+<div class="layout"><section class="board"><svg id="paper" viewBox="-12 -12 124 124" role="img" aria-label="Papel interativo com contorno de destino"><rect x="-12" y="-12" width="124" height="124" fill="#0b2637"/><g id="grid"></g><g id="layers"></g><g id="target"></g><g id="guide"></g></svg><div class="key"><span><i class="dot"></i> folha</span><span><i class="dot swatch"></i> camada</span><span><i class="dot goal"></i> alvo</span></div><p class="minor">Arraste um ponto da folha ao destino: o vinco é a mediatriz do segmento. Use coordenadas no painel se preferir teclado.</p></section>
+<aside class="controls"><label for="level">Desafio</label><select id="level"></select><label>Sobreposição da silhueta</label><div class="score" id="score">—</div><p>Dobras restantes: <strong id="remaining">—</strong></p><p class="minor" id="details"></p><div class="tool"><button id="undo">Desfazer</button><button id="reset">Reiniciar</button><button id="hintBtn">Dica</button></div><p id="hint" class="minor" hidden></p>
+<fieldset><legend>Dobrar por coordenadas</legend><div class="coords"><label>Origem X<input id="fx" type="number" value="100" min="-1000" max="1000" step="any"></label><label>Origem Y<input id="fy" type="number" value="0" min="-1000" max="1000" step="any"></label><label>Destino X<input id="tx" type="number" value="0" min="-1000" max="1000" step="any"></label><label>Destino Y<input id="ty" type="number" value="0" min="-1000" max="1000" step="any"></label></div><button id="foldBtn">Aplicar dobra</button></fieldset><div id="status" class="status" role="status" aria-live="polite">Selecione um ponto.</div><p class="small minor">Modelo planar idealizado: não valida auto-colisão, elasticidade, espessura ou dobrabilidade física. Não é o simulador 3D principal.</p></aside></div>
+<script type="module">
+import {Lab,LEVELS,paperArea} from './fold-lab.mjs';
+const $=id=>document.getElementById(id),lab=new Lab(),svg=$('paper'),ns='http://www.w3.org/2000/svg';
+const elem=(tag,attrs)=>{const n=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);return n;};
+for(let x=0;x<=100;x+=10){$('grid').append(elem('path',{d:`M ${x} 0 V 100 M 0 ${x} H 100`,stroke:'#315063','stroke-width':'.12'}));}
+LEVELS.forEach((x,i)=>{const o=document.createElement('option');o.value=i;o.textContent=x.name;$('level').append(o);});
+const points=p=>p.map(v=>v.join(',')).join(' ');
+function render(msg=''){
+ $('layers').replaceChildren(...lab.faces.map((p,i)=>elem('polygon',{points:points(p),fill:i===0?'#e7c46b':'#7aa9ce','fill-opacity':i===0?'.75':'.65',stroke:'#f0e5a4','stroke-width':'.35'})));
+ $('target').replaceChildren(...lab.level.target.map(p=>elem('polygon',{points:points(p),fill:'none',stroke:'#77dbc7','stroke-width':'.85','stroke-dasharray':'2 1.6','pointer-events':'none'})));
+ $('guide').replaceChildren();if(lab.last){const {mid,n}=lab.last,k=[-n[1]*130,n[0]*130];$('guide').append(elem('line',{x1:mid[0]-k[0],y1:mid[1]-k[1],x2:mid[0]+k[0],y2:mid[1]+k[1],stroke:'#ecf7ff','stroke-dasharray':'1 2','stroke-width':'.4'}));}
+ const s=lab.result;$('score').textContent=(s.iou*100).toFixed(1)+'%';$('remaining').textContent=lab.remaining;$('details').textContent=`Faltando: ${s.missing.toFixed(1)} · Excesso: ${s.extra.toFixed(1)} · Área material: ${paperArea(lab.faces).toFixed(0)}`;
+ $('undo').disabled=!lab.history.length;$('foldBtn').disabled=lab.remaining===0;$('hint').textContent=lab.level.hint;
+ $('status').textContent=msg||(lab.solved?'Forma concluída!':lab.remaining===0?'Dobras esgotadas; desfaça ou reinicie.':'Pronto para dobrar.');
+}
+function move(f,t){const r=lab.move(f,t);render(r.ok?'':r.reason);}
+$('foldBtn').onclick=()=>move([$('fx').valueAsNumber,$('fy').valueAsNumber],[$('tx').valueAsNumber,$('ty').valueAsNumber]);
+$('undo').onclick=()=>{lab.undo();render();};$('reset').onclick=()=>{lab.reset();$('hint').hidden=true;render();};
+$('hintBtn').onclick=()=>{$('hint').hidden=!$('hint').hidden;};$('level').onchange=e=>{lab.select(+e.target.value);$('hint').hidden=true;render();};
+function xy(e){const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const q=p.matrixTransform(svg.getScreenCTM().inverse());return [q.x,q.y];}
+let start=null, pointer=null;
+svg.addEventListener('pointerdown',e=>{if(pointer!==null||e.button!==0)return;start=xy(e);pointer=e.pointerId;svg.setPointerCapture(e.pointerId);});
+svg.addEventListener('pointerup',e=>{if(pointer!==e.pointerId)return;const f=start;start=null;pointer=null;move(f,xy(e));});
+svg.addEventListener('pointercancel',()=>{start=null;pointer=null;render();});render();
+</script></body></html>

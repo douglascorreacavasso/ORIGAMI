@@ -1,0 +1,12 @@
+{
+  "suite": "ORIGAMI formas R1",
+  "passed": 279,
+  "failed": 0,
+  "failures": [],
+  "independentRectangleCases": 100,
+  "randomOrientedFolds": 120,
+  "multistepCases": 40,
+  "validMultistepFolds": 120,
+  "maxMaterialAreaError": 7.275957614183426e-12,
+  "scope": "geometria planar, sem validacao fisica"
+}

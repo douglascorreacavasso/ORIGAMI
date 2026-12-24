@@ -1,0 +1,7 @@
+{
+  "suite": "DOM fixture (não navegador real)",
+  "passed": 12,
+  "failed": 0,
+  "failures": [],
+  "chromium": "wrapper /usr/bin/chromium presente, binário /usr/lib/chromium/chromium ausente"
+}
