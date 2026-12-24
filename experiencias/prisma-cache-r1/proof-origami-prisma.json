@@ -1,0 +1,68 @@
+{
+  "checks": [
+    "actual native 35 degree solver and independent gate",
+    "unapproved solver receipt refused before render",
+    "wrong explicit receipt approval refused",
+    "forged rehashed pose fails independent gate",
+    "one native receipt rendered once, no audio",
+    "unapproved visual cache output withheld",
+    "candidate preview verified",
+    "approved same receipt reuse zero solver/encode/probe/decode",
+    "changed view invalidates render only, same receipt",
+    "actual native 65 degree independent geometry gate",
+    "changed pose invalidates geometry and render, one additional solver call",
+    "arbitrary path rejected",
+    "restart approved reuse no solver or renderer work",
+    "corrupt approved output fails closed without reconstruction"
+  ],
+  "passed": 14,
+  "metrics": {
+    "pose35": {
+      "receipt_sha256": "95bad414ab2ad0093349b4c25cacb7cb59155632b55ae4026f782927f28a8ea5",
+      "geometry_sha256": "a37f3232d17be1144bf68f3239d84df8f038f93151e36b11e9bcd36f09b0e86e",
+      "independent_gate": {
+        "max_position_error": 5.551115123125783e-17,
+        "max_relative_distance_error": 1.1102230246251565e-16,
+        "max_seam_error": 7.850462293418876e-17,
+        "faces": 2,
+        "native_pair_count": 12
+      },
+      "solver_wall_seconds": 0.267509,
+      "native_source_sha256": "939994d04ff94782dab20fbdbd63114b9b102795d895a0c166fabd349d0363fc"
+    },
+    "first": {
+      "sha256": "e7ce26984b2b2803cc4681d0dfdf8a3f1bf3aa79af578880ad59106359736aa0",
+      "bytes": 4623,
+      "native_render_seconds": 0.51999,
+      "gateway_seconds": 0.52282,
+      "preview_png_sha256": "e4efb5b7854e0799cce8fcf394138e0288abee687084c54dbed1f6d3892c8605",
+      "cache_hit_seconds": 0.002632,
+      "new_solver_calls_on_hit": 0,
+      "new_render_calls_on_hit": 0
+    },
+    "view50": {
+      "sha256": "6b152a74e7369eae7173851e1a1105ce19f7d45b6e343a70150cb5b4c3aaa47b",
+      "preview_png_sha256": "c9848e08cf92a3f8bec83d0cf5b56e2a0aacd0000a043e831f232816a93bee6a",
+      "solver_calls_after_view_change": 1
+    },
+    "pose65": {
+      "receipt_sha256": "5c25830083a174cccf5dc2ba8406a9b5b9a86e34033c79cdafe60ac742eee207",
+      "geometry_sha256": "d05a052ff38c9b037d2c131a2fd008fad98028c875ce8b290bb332d1878ffac4",
+      "independent_gate": {
+        "max_position_error": 1.2412670766236366e-16,
+        "max_relative_distance_error": 1.1102230246251565e-16,
+        "max_seam_error": 1.1102230246251565e-16,
+        "faces": 2,
+        "native_pair_count": 12
+      },
+      "solver_wall_seconds": 0.174953,
+      "preview_png_sha256": "f6a0b02a1f27b16fa613179fbd2c1de4d7c7af90783fb0cdd5f4e2d6b73b0130",
+      "output_sha256": "d63a710370378e8692dfd0e9ea47a9d8227c2dea8bfe7b338fa2637126472056"
+    },
+    "restart_hit_seconds": 0.000277
+  },
+  "native_solver_invocations": 2,
+  "wall_seconds": 3.193164,
+  "cpu_affinity": 1,
+  "scope": "Two fresh native virtual rigid plate poses, independent analytic gate, silent static preview only; not physical paper, full animation, boat or Sonobe; no personal media."
+}
