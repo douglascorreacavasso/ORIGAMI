@@ -1,0 +1,264 @@
+{
+  "scope": "exact R1 planar page; native Edge; no physical paper or 3D",
+  "version": "159.0.4402.55",
+  "checks": [
+    {
+      "viewport": "desktop",
+      "name": "entry, responsive layout and initial geometry",
+      "ok": true,
+      "details": {
+        "window": 1366,
+        "scroll": 1366,
+        "columns": "646px 310px",
+        "board": 646,
+        "controls": 310
+      }
+    },
+    {
+      "viewport": "desktop",
+      "name": "hints toggle and reset without consuming a fold",
+      "ok": true
+    },
+    {
+      "viewport": "desktop",
+      "name": "invalid keyboard and outside pointer do not consume a fold",
+      "ok": true
+    },
+    {
+      "viewport": "desktop",
+      "name": "window: real pointer fold, layer order, score, saturation",
+      "ok": true,
+      "details": {
+        "inside": [
+          140,
+          164,
+          166,
+          255
+        ],
+        "outside": [
+          11,
+          38,
+          55,
+          255
+        ],
+        "old": [
+          175,
+          156,
+          93,
+          255
+        ]
+      }
+    },
+    {
+      "viewport": "desktop",
+      "name": "undo reconstructs exact initial polygons and score",
+      "ok": true
+    },
+    {
+      "viewport": "desktop",
+      "name": "tile: keyboard path, four overlaid layers and two-step undo",
+      "ok": true
+    },
+    {
+      "viewport": "desktop",
+      "name": "triangular sail: wrong fold is not accepted, exact diagonal succeeds",
+      "ok": true,
+      "details": {
+        "inside": [
+          140,
+          164,
+          166,
+          255
+        ],
+        "outside": [
+          11,
+          38,
+          55,
+          255
+        ]
+      }
+    },
+    {
+      "viewport": "desktop",
+      "name": "strip: successive folds, score, reset, no stale hint",
+      "ok": true
+    },
+    {
+      "viewport": "compact",
+      "name": "entry, responsive layout and initial geometry",
+      "ok": true,
+      "details": {
+        "window": 390,
+        "scroll": 390,
+        "columns": "366px",
+        "board": 366,
+        "controls": 366
+      }
+    },
+    {
+      "viewport": "compact",
+      "name": "hints toggle and reset without consuming a fold",
+      "ok": true
+    },
+    {
+      "viewport": "compact",
+      "name": "invalid keyboard and outside pointer do not consume a fold",
+      "ok": true
+    },
+    {
+      "viewport": "compact",
+      "name": "window: real pointer fold, layer order, score, saturation",
+      "ok": true,
+      "details": {
+        "inside": [
+          140,
+          164,
+          166,
+          255
+        ],
+        "outside": [
+          11,
+          38,
+          55,
+          255
+        ],
+        "old": [
+          175,
+          156,
+          93,
+          255
+        ]
+      }
+    },
+    {
+      "viewport": "compact",
+      "name": "undo reconstructs exact initial polygons and score",
+      "ok": true
+    },
+    {
+      "viewport": "compact",
+      "name": "tile: keyboard path, four overlaid layers and two-step undo",
+      "ok": true
+    },
+    {
+      "viewport": "compact",
+      "name": "triangular sail: wrong fold is not accepted, exact diagonal succeeds",
+      "ok": true,
+      "details": {
+        "inside": [
+          140,
+          164,
+          167,
+          255
+        ],
+        "outside": [
+          11,
+          38,
+          55,
+          255
+        ]
+      }
+    },
+    {
+      "viewport": "compact",
+      "name": "strip: successive folds, score, reset, no stale hint",
+      "ok": true
+    },
+    {
+      "viewport": "compact",
+      "name": "CDP native touch drag, then touch cancellation keeps state",
+      "ok": true
+    },
+    {
+      "name": "zero external requests and script errors",
+      "ok": true,
+      "details": {
+        "local": 4,
+        "external": [],
+        "errors": []
+      }
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "desktop-initial.png",
+      "bytes": 10924,
+      "width": 604,
+      "height": 605,
+      "sha256": "23099c97c780cbfc229c51d9dcbf81f3f7be5d474106f94516a953591171095c"
+    },
+    {
+      "file": "desktop-window.png",
+      "bytes": 12067,
+      "width": 604,
+      "height": 605,
+      "sha256": "c526479b2adbea9fe02a86408ba4f82c90bf94795f6057de6e2a38a7760f4f7d"
+    },
+    {
+      "file": "desktop-tile.png",
+      "bytes": 9516,
+      "width": 604,
+      "height": 605,
+      "sha256": "4e0f927da7fb89ae9cfa80060424ea037108de0ee4389852494d0067cc644ffb"
+    },
+    {
+      "file": "desktop-sail.png",
+      "bytes": 19723,
+      "width": 604,
+      "height": 605,
+      "sha256": "dc41a1ee3c9cf5224f3c116747e91bec2b44d3793f3eb85e0fa73ed986434b6d"
+    },
+    {
+      "file": "desktop-strip.png",
+      "bytes": 11522,
+      "width": 604,
+      "height": 605,
+      "sha256": "152605ab05c5ac67d13a09993e634211fbeebdef6f11ea58d96e4f2c772a24ec"
+    },
+    {
+      "file": "compact-initial.png",
+      "bytes": 6290,
+      "width": 324,
+      "height": 325,
+      "sha256": "aec4b856b1bf8676cceccc526add058cd7afee2636cfaa4a9a6acea99ad49c14"
+    },
+    {
+      "file": "compact-window.png",
+      "bytes": 7243,
+      "width": 324,
+      "height": 325,
+      "sha256": "d8f4483d0949efc361a0280c8fff5772536bd3f6464e5729d7b6fc1c781d38cb"
+    },
+    {
+      "file": "compact-tile.png",
+      "bytes": 5719,
+      "width": 324,
+      "height": 325,
+      "sha256": "f8c8a7445cb9cfa7fc3705bf40709578e565aac41ddefac2249c55fe0c9b78e6"
+    },
+    {
+      "file": "compact-sail.png",
+      "bytes": 9868,
+      "width": 324,
+      "height": 325,
+      "sha256": "4fb6aeffcf803f221a1bf6b76870ad65d550264f6bc32af1b5eaeaa5f1ccc28a"
+    },
+    {
+      "file": "compact-strip.png",
+      "bytes": 6567,
+      "width": 324,
+      "height": 325,
+      "sha256": "cbb0deebeeb9adcc75bf37e16c9e27389907ea4ec0b9e2786c6558e81b7b621b"
+    }
+  ],
+  "requests": [
+    "http://127.0.0.1:63340/",
+    "http://127.0.0.1:63340/fold-lab.mjs",
+    "http://127.0.0.1:63340/",
+    "http://127.0.0.1:63340/fold-lab.mjs"
+  ],
+  "external": [],
+  "errors": [],
+  "passed": 18,
+  "failed": 0
+}
