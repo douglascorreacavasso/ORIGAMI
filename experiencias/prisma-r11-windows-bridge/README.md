@@ -1,0 +1,7 @@
+# Ponte ORIGAMI → PRISMA R11 Windows — prova candidata
+
+A implementação e as provas estão no repositório de documentação central: [PRISMA R11](https://github.com/douglascorreacavasso/DOCUMENTA-O-BASE/tree/c7b8fba2caa302674a7a992cae999141cf0030a6/programas/PRISMA-Render-Studio/R11-origami-windows-bridge). Não substitui a ponte de pose JS R1, seus testes ou a versão instalada. Reutiliza o motor Python ORIGAMI v04 que já foi pinado pelo PRISMA R9 e o backend Windows R10, ambos intactos.
+
+[Windows CI 51766869895](https://github.com/douglascorreacavasso/DOCUMENTA-O-BASE/actions/runs/51766869895): 12/12, Linux 9/9, FFmpeg/ffprobe reais, faixa de quatro painéis (10 vértices), preview sintético silencioso, cache bit-idêntico por plataforma, retomada de stage após TerminateProcess com zero encode/probe/decode e sem aprovação automática. Colisão real de dois folds na mesma seed recusada, assim como hardlink, junction e raiz NTFS sem ACL protegida. O teste anterior de checkout com pin divergente foi preservado; a segunda execução utilizou o blob original byte-exato. Nenhum motor ORIGAMI foi modificado, e a interface e instalação continuam pendentes.
+
+A geometria é recalculada a cada nova chamada da ponte, portanto não se afirma zero solver; a renderização é ilustrativa, não render fiel da geometria. Não há prova de energia, rede, outro filesystem, PC físico ou execução de trabalho real do usuário. Fonte, passos e hashes estão na documentação central vinculada.
