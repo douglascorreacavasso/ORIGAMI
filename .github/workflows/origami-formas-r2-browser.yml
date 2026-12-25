@@ -1,0 +1,53 @@
+name: ORIGAMI R2 real Edge candidate
+on:
+  push:
+    branches: ['candidate/origami-formas-browser-r2-20261225']
+    paths: ['.github/workflows/origami-formas-r2-browser.yml']
+permissions:
+  contents: read
+jobs:
+  edge-folding:
+    runs-on: windows-2022
+    timeout-minutes: 8
+    steps:
+      - name: Fetch exact public R1 planar source and proof
+        shell: pwsh
+        run: |
+          git init .
+          git config core.autocrlf false
+          git remote add origin "https://github.com/douglascorreacavasso/ORIGAMI.git"
+          git fetch --no-tags --depth=1 --filter=blob:none origin "$env:GITHUB_SHA"
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          git sparse-checkout init --cone
+          git sparse-checkout set experiencias/laboratorio-formas-r1 experiencias/laboratorio-formas-r2-browser
+          git checkout --detach FETCH_HEAD
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          if ((git rev-parse HEAD) -ne $env:GITHUB_SHA) { throw "Unexpected source" }
+          $pins = @{
+            "experiencias/laboratorio-formas-r1/fold-lab.mjs" = "1582ed5aeabe6381872beaff6c0d9ef6c5d8f52d"
+            "experiencias/laboratorio-formas-r1/index.html" = "b4941c83a9b3522bc851859df560df9a551c4ac9"
+            "experiencias/laboratorio-formas-r2-browser/test-edge.cjs" = "2b9585e8cdf5150b4f553f39dc4549e07c2d1c55"
+          }
+          foreach ($f in $pins.Keys) {
+            $actual = (git hash-object --no-filters "$f").Trim()
+            Write-Host "$f $actual"
+            if ($actual -ne $pins[$f]) { throw "Source pin mismatch $f" }
+          }
+      - name: Real Edge with local public authored shapes
+        shell: pwsh
+        run: |
+          $modules = Join-Path $env:RUNNER_TEMP "origami-browser"
+          npm install --prefix "$modules" --registry=https://registry.npmjs.org --no-audit --no-fund --ignore-scripts playwright-core@1.51.1 pngjs@7.0.0
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $env:NODE_PATH = Join-Path $modules "node_modules"
+          $env:ORIGAMI_PROOF_DIR = Join-Path $env:GITHUB_WORKSPACE "proof-origami-r2"
+          node "experiencias/laboratorio-formas-r2-browser/test-edge.cjs"
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+      - name: Preserve screenshots and machine result
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: origami-formas-edge-proof
+          path: proof-origami-r2/
+          if-no-files-found: warn
+          retention-days: 7
