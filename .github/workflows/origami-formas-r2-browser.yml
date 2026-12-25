@@ -26,7 +26,7 @@ jobs:
           $pins = @{
             "experiencias/laboratorio-formas-r1/fold-lab.mjs" = "1582ed5aeabe6381872beaff6c0d9ef6c5d8f52d"
             "experiencias/laboratorio-formas-r1/index.html" = "b4941c83a9b3522bc851859df560df9a551c4ac9"
-            "experiencias/laboratorio-formas-r2-browser/test-edge.cjs" = "2b9585e8cdf5150b4f553f39dc4549e07c2d1c55"
+            "experiencias/laboratorio-formas-r2-browser/test-edge.cjs" = "ad796220e697d4d157e304ab7f882a1fbe546ec7"
           }
           foreach ($f in $pins.Keys) {
             $actual = (git hash-object --no-filters "$f").Trim()

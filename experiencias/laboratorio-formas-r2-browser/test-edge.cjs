@@ -64,7 +64,7 @@ let browser;
    return [...png.data.subarray((y*png.width+x)*4,(y*png.width+x)*4+4)];
   };
   const exactShape=(s,n,bb)=>{assert.equal(s.faces.length,n);s.faces.forEach(p=>B(p,bb,0.55));near(s.faces.reduce((a,p)=>a+area(p),0),10000,.001);assert.match(s.detail,/Área material: 10000/);assert.equal(s.guide,1);};
-  await page.goto(base+'/'); await page.locator('#level option').first().waitFor(); await page.waitForFunction(()=>document.querySelector('#score').textContent!=='—');
+  await page.goto(base+'/'); await page.locator('#level option').first().waitFor({state:'attached'}); await page.waitForFunction(()=>document.querySelector('#score').textContent!=='—');
   const initial=await read();
   const initPNG=await snap('initial');
   await check('entry, responsive layout and initial geometry',async()=>{
