@@ -1,0 +1,120 @@
+{
+  "checks": [
+    "native-first-6",
+    "bounded-verified-or-abstain-6",
+    "area-stable-6",
+    "source-unchanged-6",
+    "native-first-7",
+    "bounded-verified-or-abstain-7",
+    "area-stable-7",
+    "source-unchanged-7",
+    "native-first-8",
+    "bounded-verified-or-abstain-8",
+    "area-stable-8",
+    "source-unchanged-8",
+    "actual-new-three",
+    "tamper-rejected",
+    "explicit-apply-candidate",
+    "reviewed-not-repeated",
+    "reopen-separate",
+    "other-project-empty",
+    "no-training",
+    "objective-descriptors",
+    "manual-review-separate",
+    "no-repeated-reviewed-0",
+    "novelty-exhaustion-abstains",
+    "native-first-9",
+    "bounded-verified-or-abstain-9",
+    "area-stable-9",
+    "source-unchanged-9",
+    "native-first-10",
+    "bounded-verified-or-abstain-10",
+    "area-stable-10",
+    "source-unchanged-10",
+    "negative-photo",
+    "negative-reference",
+    "negative-hole",
+    "negative-connector",
+    "negative-finished",
+    "negative-nonplanar",
+    "consent-required",
+    "holdout-some-new"
+  ],
+  "runs": [
+    {
+      "vertices": 6,
+      "r19": 3,
+      "r24": 3,
+      "evaluated": 5,
+      "status": "proposals",
+      "neural": {
+        "status": "cold_start",
+        "samples": 5,
+        "cycles": 1,
+        "weightsPromoted": false,
+        "reviews": 0
+      }
+    },
+    {
+      "vertices": 7,
+      "r19": 3,
+      "r24": 3,
+      "evaluated": 6,
+      "status": "proposals",
+      "neural": {
+        "status": "cold_start",
+        "samples": 6,
+        "cycles": 1,
+        "weightsPromoted": false,
+        "reviews": 0
+      }
+    },
+    {
+      "vertices": 8,
+      "r19": 3,
+      "r24": 3,
+      "evaluated": 6,
+      "status": "proposals",
+      "neural": {
+        "status": "cold_start",
+        "samples": 6,
+        "cycles": 1,
+        "weightsPromoted": false,
+        "reviews": 0
+      }
+    },
+    {
+      "vertices": 9,
+      "r19": 3,
+      "r24": 3,
+      "evaluated": 5,
+      "status": "proposals",
+      "neural": {
+        "status": "cold_start",
+        "samples": 5,
+        "cycles": 1,
+        "weightsPromoted": false,
+        "reviews": 0
+      }
+    },
+    {
+      "vertices": 10,
+      "r19": 3,
+      "r24": 3,
+      "evaluated": 5,
+      "status": "proposals",
+      "neural": {
+        "status": "cold_start",
+        "samples": 5,
+        "cycles": 1,
+        "weightsPromoted": false,
+        "reviews": 0
+      }
+    }
+  ],
+  "scope": "virtual decorative convex paper only, synthetic fixtures, native geometry slice SHA verified, no private refs or installed app, R19 priority and no promotion",
+  "comparison": "R24 only after existing R19 alternatives reviewed; equal maximum six evaluations in R24, no superiority claim",
+  "overlay_manifest_verified": true,
+  "native_build_script_syntax_verified_without_execution": true,
+  "installed_or_private_baseline_read": false
+}

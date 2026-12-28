@@ -1,0 +1,22 @@
+name: Origami CAIN R24 virtual paper isolated
+on:
+  push:
+    branches: ['candidate/cain-r24-papel-virtual-20261228']
+permissions:
+  contents: read
+jobs:
+  virtual-paper:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          sparse-checkout: |
+            /CAIN-R19-PAPEL-CANDIDATO/
+            /.github/workflows/
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node CAIN-R19-PAPEL-CANDIDATO/qa-r24-paper.mjs /tmp/qa-r24-paper.json

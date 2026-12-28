@@ -1,2 +1,4 @@
 new-source/** -text
 SOURCE-PATCH.json -text
+
+R24-SOURCE/** -text -eol

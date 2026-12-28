@@ -32,14 +32,14 @@
     },
     "build_local.py": {
       "before_sha": "bbcd41827ef15700cd834bd127f91eaf077c1efe75cafa61c8b4780544ab9058",
-      "after_sha": "58e77806429dc406450c30d7f43803a9d7871f526af5c41b05defe501b6e7655",
+      "after_sha": "38927718757f36595f13105ebe79bfde0f9ac41eda83b667738c54a4262245a9",
       "operations": [
         {
           "start": 5,
           "end": 6,
           "replacement": [
             "engines=[s/'cain-r19'/x for x in ('R17/engine/goal.js','R17/engine/translate.js','R17/engine/contract.js','R18/engine/contract.js','R19/engine/contract.js')]\n",
-            "app='\\n'.join(x.read_text(encoding='utf-8-sig') for x in engines)+'\\n'+(s/'app.js').read_text(encoding='utf-8')+'\\n'+(s/'creative-paper-r19.js').read_text(encoding='utf-8-sig')\n"
+            "app='\\n'.join(x.read_text(encoding='utf-8-sig') for x in engines)+'\\n'+(s/'app.js').read_text(encoding='utf-8')+'\\n'+(s/'creative-paper-r24.js').read_text(encoding='utf-8-sig')+'\\n'+(s/'creative-paper-r19.js').read_text(encoding='utf-8-sig')\n"
           ]
         }
       ],
@@ -47,11 +47,12 @@
     }
   },
   "new_source": {
-    "src/creative-paper-r19.js": "4f3ef8510927ecf89d0c3d27d677857c2cb46da5300bd57072e3e493addb905a",
+    "src/creative-paper-r19.js": "e98be3a033b90cc30eed546a22773dd43f8672457a6cbd9265843aac77a06fe3",
     "src/cain-r19/R19/engine/contract.js": "59f4b0bc42d8b42200a9d29c955283917bea2951ecff56ed8a622fa154efde08",
     "src/cain-r19/R18/engine/contract.js": "2c97fde2928b5cb6d2c1a0918c3d886ff6f9be7609805ffc0ec80d635b9c464e",
     "src/cain-r19/R17/engine/contract.js": "8f909f7306be89284aaa9753c7c568377b8e693a509690b0af4953503f941cae",
     "src/cain-r19/R17/engine/goal.js": "45734f8c657b793bf17305d0d8512cf02e9d2e4388ce984a95ff570fb4a9950c",
-    "src/cain-r19/R17/engine/translate.js": "74e482f3ead0b13440cd1c863eadf080524e3ac5518e06cf64c453b167979c2b"
+    "src/cain-r19/R17/engine/translate.js": "74e482f3ead0b13440cd1c863eadf080524e3ac5518e06cf64c453b167979c2b",
+    "src/creative-paper-r24.js": "77a486f9b3fd2d2b861c9ce099343f9fbbe1f4c026bab9400de26a6b625e6604"
   }
 }
