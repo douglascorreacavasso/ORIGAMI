@@ -1,0 +1,133 @@
+{
+  "schema": "origami-cain-native-browser/1",
+  "fixture_generated": true,
+  "native_module": {
+    "proposals": [
+      {
+        "family": "Leque de painéis",
+        "faces": 6,
+        "checks": [
+          true,
+          true,
+          true
+        ],
+        "area": 72407.7343935025
+      },
+      {
+        "family": "Dobras de canto",
+        "faces": 3,
+        "checks": [
+          true,
+          true,
+          true
+        ],
+        "area": 72407.73439350251
+      },
+      {
+        "family": "Rosácea de papel",
+        "faces": 4,
+        "checks": [
+          true,
+          true,
+          true
+        ],
+        "area": 72407.7343935025
+      }
+    ],
+    "receipt": "ee188eec107640a48a55db8f878f32ff5590f3faeb5a9bbc5658020d37d2180d",
+    "same_budget": 6,
+    "negative_rejected": 2,
+    "original_unchanged": true,
+    "project_isolation": true,
+    "explicit_abstention": 3,
+    "no_training": true
+  },
+  "ui": {
+    "previews": 3,
+    "actual_apply": {
+      "faces": 3,
+      "edges": 10,
+      "receipt": "3f1c1d113137d09193210199e367845e390a45af680bd1eb705ab528d43c2372"
+    },
+    "undo_redo": true,
+    "native_paper_plan": {
+      "parts": 6,
+      "faces": 3,
+      "step": 3
+    },
+    "explicit_negative_positive": true,
+    "one_local_feedback_scope": true,
+    "screenshot_sha": "d7595a6eee0158833a8f418b6a9420b1a16b19c501e773fde735623e9fa7887f"
+  },
+  "no_production_changes": true,
+  "scope": "flat decorative convex outline, no physical manufacturing certification",
+  "no_training": true,
+  "exact_patch_reconstruction": {
+    "sha_checks_pass": true,
+    "native_browser_reexecution": {
+      "schema": "origami-cain-native-browser/1",
+      "fixture_generated": true,
+      "native_module": {
+        "proposals": [
+          {
+            "family": "Leque de painéis",
+            "faces": 6,
+            "checks": [
+              true,
+              true,
+              true
+            ],
+            "area": 72407.7343935025
+          },
+          {
+            "family": "Dobras de canto",
+            "faces": 3,
+            "checks": [
+              true,
+              true,
+              true
+            ],
+            "area": 72407.73439350251
+          },
+          {
+            "family": "Rosácea de papel",
+            "faces": 4,
+            "checks": [
+              true,
+              true,
+              true
+            ],
+            "area": 72407.7343935025
+          }
+        ],
+        "receipt": "7b0d62a1372ee464daae9aff17eda0757f38d4bb6dfd7e5322d49e93ce33ca83",
+        "same_budget": 6,
+        "negative_rejected": 2,
+        "original_unchanged": true,
+        "project_isolation": true,
+        "explicit_abstention": 3,
+        "no_training": true
+      },
+      "ui": {
+        "previews": 3,
+        "actual_apply": {
+          "faces": 3,
+          "edges": 10,
+          "receipt": "04381911641ab4b3f47db7f83610b4ebd0b92ef3675e2a92025e27c17c788ed6"
+        },
+        "undo_redo": true,
+        "native_paper_plan": {
+          "parts": 6,
+          "faces": 3,
+          "step": 3
+        },
+        "explicit_negative_positive": true,
+        "one_local_feedback_scope": true,
+        "screenshot_sha": "8d9eb37cb1558b68748241bd3fe9a001c1978c6600d8590f6605245dfc50e826"
+      },
+      "no_production_changes": true,
+      "scope": "flat decorative convex outline, no physical manufacturing certification",
+      "no_training": true
+    }
+  }
+}
