@@ -1,0 +1,188 @@
+{
+  "schema": "origami-cain-native-browser/1",
+  "fixture_generated": true,
+  "native_module": {
+    "proposals": [
+      {
+        "family": "Leque de painéis",
+        "faces": 6,
+        "checks": [
+          true,
+          true,
+          true
+        ],
+        "area": 72407.7343935025
+      },
+      {
+        "family": "Dobras de canto",
+        "faces": 3,
+        "checks": [
+          true,
+          true,
+          true
+        ],
+        "area": 72407.73439350251
+      },
+      {
+        "family": "Rosácea de papel",
+        "faces": 4,
+        "checks": [
+          true,
+          true,
+          true
+        ],
+        "area": 72407.7343935025
+      }
+    ],
+    "receipt": "ee188eec107640a48a55db8f878f32ff5590f3faeb5a9bbc5658020d37d2180d",
+    "same_budget": 6,
+    "negative_rejected": 2,
+    "original_unchanged": true,
+    "project_isolation": true,
+    "explicit_abstention": 3,
+    "no_training": true
+  },
+  "ui": {
+    "previews": 3,
+    "actual_apply": {
+      "faces": 3,
+      "edges": 10,
+      "receipt": "3f1c1d113137d09193210199e367845e390a45af680bd1eb705ab528d43c2372"
+    },
+    "undo_redo": true,
+    "native_paper_plan": {
+      "parts": 6,
+      "faces": 3,
+      "step": 3
+    },
+    "explicit_negative_positive": true,
+    "one_local_feedback_scope": true,
+    "screenshot_sha": "d7595a6eee0158833a8f418b6a9420b1a16b19c501e773fde735623e9fa7887f"
+  },
+  "no_production_changes": true,
+  "scope": "flat decorative convex outline, no physical manufacturing certification",
+  "no_training": true,
+  "exact_patch_reconstruction": {
+    "sha_checks_pass": true,
+    "native_browser_reexecution": {
+      "schema": "origami-cain-native-browser/1",
+      "fixture_generated": true,
+      "native_module": {
+        "proposals": [
+          {
+            "family": "Leque de painéis",
+            "faces": 6,
+            "checks": [
+              true,
+              true,
+              true
+            ],
+            "area": 72407.7343935025
+          },
+          {
+            "family": "Dobras de canto",
+            "faces": 3,
+            "checks": [
+              true,
+              true,
+              true
+            ],
+            "area": 72407.73439350251
+          },
+          {
+            "family": "Rosácea de papel",
+            "faces": 4,
+            "checks": [
+              true,
+              true,
+              true
+            ],
+            "area": 72407.7343935025
+          }
+        ],
+        "receipt": "7b0d62a1372ee464daae9aff17eda0757f38d4bb6dfd7e5322d49e93ce33ca83",
+        "same_budget": 6,
+        "negative_rejected": 2,
+        "original_unchanged": true,
+        "project_isolation": true,
+        "explicit_abstention": 3,
+        "no_training": true
+      },
+      "ui": {
+        "previews": 3,
+        "actual_apply": {
+          "faces": 3,
+          "edges": 10,
+          "receipt": "04381911641ab4b3f47db7f83610b4ebd0b92ef3675e2a92025e27c17c788ed6"
+        },
+        "undo_redo": true,
+        "native_paper_plan": {
+          "parts": 6,
+          "faces": 3,
+          "step": 3
+        },
+        "explicit_negative_positive": true,
+        "one_local_feedback_scope": true,
+        "screenshot_sha": "8d9eb37cb1558b68748241bd3fe9a001c1978c6600d8590f6605245dfc50e826"
+      },
+      "no_production_changes": true,
+      "scope": "flat decorative convex outline, no physical manufacturing certification",
+      "no_training": true
+    }
+  },
+  "incremental_0_1_2": {
+    "installer": {
+      "app": "ORIGAMI",
+      "version": "0.1.2",
+      "incremental_not_standalone": true,
+      "setup_sha": "aa7708e5bfd0bc0b50abe9836d7abd957f33de0e9363358d6d492f6ffa2dd3b0",
+      "setup_bytes": 2095606,
+      "payload_files": {
+        "mesa_mimetismo/src/app.js": "68936e281e3b8c73482f19d28491f6a440f72ca61d67c776300d436cfa489df5",
+        "mesa_mimetismo/src/template.html": "035746ff35a37a29ce34dc2769dfe857cd904649ef1e64edbe8e58e9f8e30011",
+        "mesa_mimetismo/build_local.py": "58e77806429dc406450c30d7f43803a9d7871f526af5c41b05defe501b6e7655",
+        "mesa_mimetismo/src/creative-paper-r19.js": "4f3ef8510927ecf89d0c3d27d677857c2cb46da5300bd57072e3e493addb905a",
+        "mesa_mimetismo/src/cain-r19/R19/engine/contract.js": "59f4b0bc42d8b42200a9d29c955283917bea2951ecff56ed8a622fa154efde08",
+        "mesa_mimetismo/src/cain-r19/R18/engine/contract.js": "2c97fde2928b5cb6d2c1a0918c3d886ff6f9be7609805ffc0ec80d635b9c464e",
+        "mesa_mimetismo/src/cain-r19/R17/engine/contract.js": "8f909f7306be89284aaa9753c7c568377b8e693a509690b0af4953503f941cae",
+        "mesa_mimetismo/src/cain-r19/R17/engine/goal.js": "45734f8c657b793bf17305d0d8512cf02e9d2e4388ce984a95ff570fb4a9950c",
+        "mesa_mimetismo/src/cain-r19/R17/engine/translate.js": "74e482f3ead0b13440cd1c863eadf080524e3ac5518e06cf64c453b167979c2b",
+        "versao.txt": "297b50f08386d3521f8fdaf2f78eb8d9d0acdf452d2e61596905fba37208c792",
+        "instalador.json": "6693754b36855791318a0b5458a0d8f662d65b187085530fcb02a5a1b81fc74e"
+      },
+      "icon_sizes_exact": [
+        [
+          16,
+          16
+        ]
+      ],
+      "original_exe_sha": "ea140561218160daae844fef79b1065567a57560a712257872c9e9d4f90c2161",
+      "no_private_data_payload": true,
+      "setup_not_run": true
+    },
+    "isolated_gate_qa": {
+      "version": "0.1.2",
+      "exact_embedded_python_rebuild": true,
+      "source_negative_cases": [
+        {
+          "case": "wrong_sha",
+          "rejected_before_output": true
+        },
+        {
+          "case": "already_updated",
+          "rejected_before_output": true
+        }
+      ],
+      "isolated_delta_applied_files": 12,
+      "fault_injection_detected": true,
+      "isolated_rollback_original_pins": 11,
+      "rollback_restored_exact_old_hashes": true,
+      "held_new_files_not_deleted": 6,
+      "registry_rollback_not_exercised_on_live": true,
+      "native_setup_not_run_while_active": true,
+      "no_production_changes": true
+    },
+    "installed": false,
+    "blocked_by_running_original": true
+  }
+}
